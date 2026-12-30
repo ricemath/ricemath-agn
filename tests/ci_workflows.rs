@@ -163,17 +163,21 @@ fn names_are_those_of_this_repository() {
 #[test]
 fn only_a_tag_publishes() {
     let release = text("c-release.yml");
-    assert!(
-        release
-            .contains("if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')")
-    );
+    assert!(release
+        .contains("if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')"));
     let body = text("release-ci.yml");
     assert!(
         body.contains("workflow_dispatch:") && body.contains("tags: [\"v*\"]"),
         "release-ci.yml"
     );
-    assert!(!body.contains("\n  publish"), "release-ci.yml has a publish job");
-    assert!(!body.contains("pypi-publish"), "release-ci.yml uploads to PyPI");
+    assert!(
+        !body.contains("\n  publish"),
+        "release-ci.yml has a publish job"
+    );
+    assert!(
+        !body.contains("pypi-publish"),
+        "release-ci.yml uploads to PyPI"
+    );
 }
 
 // The job `publish` of wheels.yml as text: its header line and its indented lines.
@@ -191,7 +195,10 @@ fn publish_job(body: &str) -> Vec<&str> {
 fn publish_job_is_gated_by_py_v_tag_only() {
     let body = text("wheels.yml");
     assert!(body.contains("tags: [\"py-v*\"]"));
-    assert!(!body.contains("tags: [\"v*\"]"), "wheels.yml starts on a v tag");
+    assert!(
+        !body.contains("tags: [\"v*\"]"),
+        "wheels.yml starts on a v tag"
+    );
     assert!(body.contains("workflow_dispatch:"));
     let job = publish_job(&body);
     assert!(!job.is_empty(), "wheels.yml has no publish job");

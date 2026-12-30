@@ -139,8 +139,6 @@ def enum_source(defines: list[tuple[str, int, str]]) -> list[str]:
             rest = name[len(prefix) + 1:]
             if not name.startswith(prefix + "_") or name not in names:
                 continue
-            if prefix == "LINE" and name.startswith("LINE_") and False:
-                continue
             word = camel(rest.lower())
             word = "at" + rest if word[:1].isdigit() else word
             lines += [f"    /// {comment}", f"    case {word} = {value}"]
@@ -251,30 +249,34 @@ def arg_decl(plan: Plan, *, float_form: bool) -> list[str]:
     return decl
 
 
+FIXED_ARGS = {"settings": ["settings.pointer"], "detail": ["&detail"],
+              "out_value": ["&out"], "set_key": ["keyPointer", "keyLength"],
+              "curve_key": ["keyPointer", "keyLength"]}
+
+
+def one_arg(plan: Plan, kind: str, name: str) -> list[str]:
+    """Return the C arguments for one parameter."""
+    if name in FIXED_ARGS:
+        return FIXED_ARGS[name]
+    if kind == "rm_agn_measured":
+        return [f"{camel(name)}.c"]
+    if kind == "int32_t":
+        if enum_for(name, plan.func.name) != "Int32":
+            return [f"{camel(name)}.rawValue"]
+        return [camel(name)]
+    return [camel(name)] if kind == "double" else []
+
+
 def call_expr(plan: Plan) -> list[str]:
     """Return the C arguments of the call in order."""
-    args = []
-    names = [n for _t, n in plan.func.params]
+    args: list[str] = []
     skip = False
-    for t, n in plan.func.params:
+    for kind, name in plan.func.params:
         if skip:
             skip = False
-        elif n == "settings":
-            args.append("settings.pointer")
-        elif n in ("set_key", "curve_key"):
-            args += ["keyPointer", "keyLength"]
-            skip = True
-        elif n == "detail":
-            args.append("&detail")
-        elif n == "out_value":
-            args.append("&out")
-        elif t == "rm_agn_measured":
-            args.append(f"{camel(n)}.c")
-        elif t == "int32_t" and n in names:
-            args.append(f"{camel(n)}.rawValue" if enum_for(n, plan.func.name) != "Int32"
-                        else camel(n))
-        elif t == "double":
-            args.append(camel(n))
+            continue
+        skip = name in ("set_key", "curve_key")
+        args += one_arg(plan, kind, name)
     return args
 
 
@@ -352,7 +354,7 @@ def sibling_inputs(plans: dict[str, Plan], func: Func) -> int:
 
 def wrap_arrays(arrays: list[str], inner: list[str]) -> list[str]:
     """Return lines that nest `withUnsafeBufferPointer` for each array."""
-    lines = list(inner)
+    lines = [*inner]
     for arr in reversed(arrays):
         if not lines[0].startswith("return"):
             lines[0] = "return " + lines[0]
@@ -369,7 +371,7 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
     """Return the lines of a propagate wrapper."""
     func = plan.func
     count = sibling_inputs(plans, func)
-    decl = list(arg_decl(plan, float_form=False))
+    decl = [*arg_decl(plan, float_form=False)]
     sib = plans[func.name[: -len("_propagate")] + "_u"]
     inputs = [f"{camel(n)}: Measured" for t, n in sib.scalars if t == "rm_agn_measured"]
     lead = [d for d in decl if d.startswith(("settings", "setKey", "curveKey"))]
@@ -429,7 +431,7 @@ def batch_function(plan: Plan) -> list[str]:
     func = plan.func
     types = types_of(func)
     arrays = [n for t, n in func.params if t == "double*" and not n.startswith("out_")]
-    decl = list(arg_decl(plan, float_form=False))
+    decl = [*arg_decl(plan, float_form=False)]
     result = "[ActivityClass]" if "class" in func.name else "[Double]"
     out = [f"/// {func.comment.replace('rm_agn_', '')}",
            f"public func {camel(func.name)}({', '.join(decl)}) throws -> {result} {{",

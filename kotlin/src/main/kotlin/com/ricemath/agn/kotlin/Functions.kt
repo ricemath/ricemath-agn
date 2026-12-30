@@ -23,7 +23,7 @@ import com.ricemath.agn.WidthKind
  * Source: record eddington_pure_h.
  *
  * @param mass_msun the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun eddington_luminosity_erg_s(
@@ -40,7 +40,7 @@ fun eddington_luminosity_erg_s(
  * Source: record eddington_pure_h.
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_luminosity_erg_s_u(
@@ -58,7 +58,7 @@ fun eddington_luminosity_erg_s_u(
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_luminosity_erg_s_propagate(
@@ -77,7 +77,7 @@ fun eddington_luminosity_erg_s_propagate(
  *
  * @param mass_msun the argument (see the name for the unit)
  * @param opacity_cm2_g the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun eddington_luminosity_opacity_erg_s(
@@ -96,7 +96,7 @@ fun eddington_luminosity_opacity_erg_s(
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param opacity_cm2_g the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_luminosity_opacity_erg_s_u(
@@ -116,7 +116,7 @@ fun eddington_luminosity_opacity_erg_s_u(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param opacity_cm2_g the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_luminosity_opacity_erg_s_propagate(
@@ -135,7 +135,7 @@ fun eddington_luminosity_opacity_erg_s_propagate(
  * Source: record none (derived).
  *
  * @param hydrogen_mass_fraction the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun electron_scattering_opacity_cm2_g(
@@ -152,7 +152,7 @@ fun electron_scattering_opacity_cm2_g(
  * Source: record none (derived).
  *
  * @param hydrogen_mass_fraction the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_scattering_opacity_cm2_g_u(
@@ -170,7 +170,7 @@ fun electron_scattering_opacity_cm2_g_u(
  *
  * @param hydrogen_mass_fraction the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_scattering_opacity_cm2_g_propagate(
@@ -189,7 +189,7 @@ fun electron_scattering_opacity_cm2_g_propagate(
  *
  * @param luminosity_bol_erg_s the argument (see the name for the unit)
  * @param mass_msun the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun eddington_ratio(
@@ -208,7 +208,7 @@ fun eddington_ratio(
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_ratio_u(
@@ -228,7 +228,7 @@ fun eddington_ratio_u(
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_ratio_propagate(
@@ -247,7 +247,7 @@ fun eddington_ratio_propagate(
  * Source: record none (derived).
  *
  * @param luminosity_bol_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun accretion_rate_msun_yr(
@@ -264,7 +264,7 @@ fun accretion_rate_msun_yr(
  * Source: record none (derived).
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun accretion_rate_msun_yr_u(
@@ -282,7 +282,7 @@ fun accretion_rate_msun_yr_u(
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun accretion_rate_msun_yr_propagate(
@@ -300,7 +300,7 @@ fun accretion_rate_msun_yr_propagate(
  * Source: record eddington_kappa.
  *
  * @param mass_msun the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun eddington_accretion_rate_msun_yr(
@@ -317,7 +317,7 @@ fun eddington_accretion_rate_msun_yr(
  * Source: record eddington_kappa.
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_accretion_rate_msun_yr_u(
@@ -335,7 +335,7 @@ fun eddington_accretion_rate_msun_yr_u(
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun eddington_accretion_rate_msun_yr_propagate(
@@ -353,7 +353,7 @@ fun eddington_accretion_rate_msun_yr_propagate(
  * Source: record yutremaine02_salpeter.
  *
  * @param eddington_ratio the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun salpeter_time_yr(eddington_ratio: Double, settings: Settings = Settings.defaults()): Double =
@@ -367,7 +367,7 @@ fun salpeter_time_yr(eddington_ratio: Double, settings: Settings = Settings.defa
  * Source: record yutremaine02_salpeter.
  *
  * @param eddington_ratio the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun salpeter_time_yr_u(
@@ -385,7 +385,7 @@ fun salpeter_time_yr_u(
  *
  * @param eddington_ratio the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun salpeter_time_yr_propagate(
@@ -405,7 +405,7 @@ fun salpeter_time_yr_propagate(
  * @param mass_msun the argument (see the name for the unit)
  * @param eddington_ratio the argument (see the name for the unit)
  * @param time_yr the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun mass_after_growth_msun(
@@ -426,7 +426,7 @@ fun mass_after_growth_msun(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param eddington_ratio the number with its standard deviation (see the name for the unit)
  * @param time_yr the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun mass_after_growth_msun_u(
@@ -448,7 +448,7 @@ fun mass_after_growth_msun_u(
  * @param eddington_ratio the number with its standard deviation (see the name for the unit)
  * @param time_yr the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun mass_after_growth_msun_propagate(
@@ -470,7 +470,7 @@ fun mass_after_growth_msun_propagate(
  * @param luminosity_opt_erg_s the argument (see the name for the unit)
  * @param mass_msun the argument (see the name for the unit)
  * @param cos_inclination the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun accretion_rate_thin_disc_msun_yr(
@@ -491,7 +491,7 @@ fun accretion_rate_thin_disc_msun_yr(
  * @param luminosity_opt_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun accretion_rate_thin_disc_msun_yr_u(
@@ -513,7 +513,7 @@ fun accretion_rate_thin_disc_msun_yr_u(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun accretion_rate_thin_disc_msun_yr_propagate(
@@ -535,7 +535,7 @@ fun accretion_rate_thin_disc_msun_yr_propagate(
  * @param luminosity_opt_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun accretion_rate_thin_disc_msun_yr_budget(
@@ -554,7 +554,7 @@ fun accretion_rate_thin_disc_msun_yr_budget(
  * @param luminosity_5100_erg_s the argument (see the name for the unit)
  * @param mass_msun the argument (see the name for the unit)
  * @param cos_inclination the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun dimensionless_accretion_rate_thin_disc(
@@ -573,7 +573,7 @@ fun dimensionless_accretion_rate_thin_disc(
  * @param luminosity_5100_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun dimensionless_accretion_rate_thin_disc_u(
@@ -593,7 +593,7 @@ fun dimensionless_accretion_rate_thin_disc_u(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun dimensionless_accretion_rate_thin_disc_propagate(
@@ -613,7 +613,7 @@ fun dimensionless_accretion_rate_thin_disc_propagate(
  * @param luminosity_5100_erg_s the number with its standard deviation (see the name for the unit)
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param cos_inclination the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun dimensionless_accretion_rate_thin_disc_budget(
@@ -672,7 +672,7 @@ fun rest_frame_lag_days_propagate(
  *
  * @param lag_days the argument (see the name for the unit)
  * @param line_width_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun virial_product_msun(
@@ -689,7 +689,7 @@ fun virial_product_msun(
  *
  * @param lag_days the number with its standard deviation (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun virial_product_msun_u(
@@ -707,7 +707,7 @@ fun virial_product_msun_u(
  * @param lag_days the number with its standard deviation (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun virial_product_msun_propagate(
@@ -726,7 +726,7 @@ fun virial_product_msun_propagate(
  * @param width_kind the argument (see the name for the unit)
  * @param lag_days the argument (see the name for the unit)
  * @param line_width_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun reverberation_log_mass_msun(
@@ -745,7 +745,7 @@ fun reverberation_log_mass_msun(
  * @param width_kind the argument (see the name for the unit)
  * @param lag_days the number with its standard deviation (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun reverberation_log_mass_msun_u(
@@ -765,7 +765,7 @@ fun reverberation_log_mass_msun_u(
  * @param lag_days the number with its standard deviation (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun reverberation_log_mass_msun_propagate(
@@ -785,7 +785,7 @@ fun reverberation_log_mass_msun_propagate(
  * @param line the argument (see the name for the unit)
  * @param line_width_km_s the argument (see the name for the unit)
  * @param luminosity_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun single_epoch_log_mass_msun(
@@ -804,7 +804,7 @@ fun single_epoch_log_mass_msun(
  * @param line the argument (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun single_epoch_log_mass_msun_u(
@@ -824,7 +824,7 @@ fun single_epoch_log_mass_msun_u(
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun single_epoch_log_mass_msun_propagate(
@@ -844,7 +844,7 @@ fun single_epoch_log_mass_msun_propagate(
  * @param line the argument (see the name for the unit)
  * @param line_width_km_s the number with its standard deviation (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun single_epoch_log_mass_msun_budget(
@@ -861,7 +861,7 @@ fun single_epoch_log_mass_msun_budget(
  * Source: record see spec/functions/hbeta_log_radius_light_days.yaml.
  *
  * @param luminosity_5100_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun hbeta_log_radius_light_days(
@@ -876,7 +876,7 @@ fun hbeta_log_radius_light_days(
  * Source: record see spec/functions/hbeta_log_radius_light_days.yaml.
  *
  * @param luminosity_5100_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun hbeta_log_radius_light_days_u(
@@ -892,7 +892,7 @@ fun hbeta_log_radius_light_days_u(
  *
  * @param luminosity_5100_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun hbeta_log_radius_light_days_propagate(
@@ -908,7 +908,7 @@ fun hbeta_log_radius_light_days_propagate(
  * Source: record see spec/functions/hbeta_log_radius_light_days.yaml.
  *
  * @param luminosity_5100_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun hbeta_log_radius_light_days_budget(
@@ -923,7 +923,7 @@ fun hbeta_log_radius_light_days_budget(
  * Source: record see spec/functions/xray_bolometric_correction.yaml.
  *
  * @param luminosity_bol_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun xray_bolometric_correction(
@@ -938,7 +938,7 @@ fun xray_bolometric_correction(
  * Source: record see spec/functions/xray_bolometric_correction.yaml.
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_bolometric_correction_u(
@@ -954,7 +954,7 @@ fun xray_bolometric_correction_u(
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_bolometric_correction_propagate(
@@ -970,7 +970,7 @@ fun xray_bolometric_correction_propagate(
  * Source: record see spec/functions/xray_bolometric_correction.yaml.
  *
  * @param luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun xray_bolometric_correction_budget(
@@ -985,7 +985,7 @@ fun xray_bolometric_correction_budget(
  * Source: record see spec/functions/bolometric_luminosity_xray_erg_s.yaml.
  *
  * @param luminosity_2_10_kev_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun bolometric_luminosity_xray_erg_s(
@@ -1000,7 +1000,7 @@ fun bolometric_luminosity_xray_erg_s(
  * Source: record see spec/functions/bolometric_luminosity_xray_erg_s.yaml.
  *
  * @param luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_luminosity_xray_erg_s_u(
@@ -1016,7 +1016,7 @@ fun bolometric_luminosity_xray_erg_s_u(
  *
  * @param luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_luminosity_xray_erg_s_propagate(
@@ -1032,7 +1032,7 @@ fun bolometric_luminosity_xray_erg_s_propagate(
  * Source: record see spec/functions/bolometric_luminosity_xray_erg_s.yaml.
  *
  * @param luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun bolometric_luminosity_xray_erg_s_budget(
@@ -1048,7 +1048,7 @@ fun bolometric_luminosity_xray_erg_s_budget(
  *
  * @param luminosity_2500_erg_s_hz the argument (see the name for the unit)
  * @param luminosity_2_kev_erg_s_hz the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun alpha_ox(
@@ -1065,7 +1065,7 @@ fun alpha_ox(
  *
  * @param luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
  * @param luminosity_2_kev_erg_s_hz the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun alpha_ox_u(
@@ -1083,7 +1083,7 @@ fun alpha_ox_u(
  * @param luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
  * @param luminosity_2_kev_erg_s_hz the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun alpha_ox_propagate(
@@ -1101,7 +1101,7 @@ fun alpha_ox_propagate(
  *
  * @param band the argument (see the name for the unit)
  * @param luminosity_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun bolometric_luminosity_continuum_erg_s(
@@ -1118,7 +1118,7 @@ fun bolometric_luminosity_continuum_erg_s(
  *
  * @param band the argument (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_luminosity_continuum_erg_s_u(
@@ -1136,7 +1136,7 @@ fun bolometric_luminosity_continuum_erg_s_u(
  * @param band the argument (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_luminosity_continuum_erg_s_propagate(
@@ -1153,7 +1153,7 @@ fun bolometric_luminosity_continuum_erg_s_propagate(
  * Source: record see spec/functions/log_luminosity_2_kev_erg_s_hz.yaml.
  *
  * @param log_luminosity_2500_erg_s_hz the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun log_luminosity_2_kev_erg_s_hz(
@@ -1168,7 +1168,7 @@ fun log_luminosity_2_kev_erg_s_hz(
  * Source: record see spec/functions/log_luminosity_2_kev_erg_s_hz.yaml.
  *
  * @param log_luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_luminosity_2_kev_erg_s_hz_u(
@@ -1184,7 +1184,7 @@ fun log_luminosity_2_kev_erg_s_hz_u(
  *
  * @param log_luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_luminosity_2_kev_erg_s_hz_propagate(
@@ -1200,7 +1200,7 @@ fun log_luminosity_2_kev_erg_s_hz_propagate(
  * Source: record see spec/functions/log_luminosity_2_kev_erg_s_hz.yaml.
  *
  * @param log_luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun log_luminosity_2_kev_erg_s_hz_budget(
@@ -1215,7 +1215,7 @@ fun log_luminosity_2_kev_erg_s_hz_budget(
  * Source: record see spec/functions/alpha_ox_expected.yaml.
  *
  * @param log_luminosity_2500_erg_s_hz the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun alpha_ox_expected(
@@ -1230,7 +1230,7 @@ fun alpha_ox_expected(
  * Source: record see spec/functions/alpha_ox_expected.yaml.
  *
  * @param log_luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun alpha_ox_expected_u(
@@ -1246,7 +1246,7 @@ fun alpha_ox_expected_u(
  *
  * @param log_luminosity_2500_erg_s_hz the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun alpha_ox_expected_propagate(
@@ -1330,7 +1330,7 @@ fun power_law_band_ratio_propagate(
  * @param luminosity_distance_mpc the argument (see the name for the unit)
  * @param redshift the argument (see the name for the unit)
  * @param photon_index the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun xray_luminosity_erg_s(
@@ -1351,7 +1351,7 @@ fun xray_luminosity_erg_s(
  * @param luminosity_distance_mpc the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param photon_index the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_luminosity_erg_s_u(
@@ -1373,7 +1373,7 @@ fun xray_luminosity_erg_s_u(
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param photon_index the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_luminosity_erg_s_propagate(
@@ -1392,7 +1392,7 @@ fun xray_luminosity_erg_s_propagate(
  * Source: record see spec/functions/log_luminosity_2_10_kev_from_mir_erg_s.yaml.
  *
  * @param log_luminosity_12um_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun log_luminosity_2_10_kev_from_mir_erg_s(
@@ -1407,7 +1407,7 @@ fun log_luminosity_2_10_kev_from_mir_erg_s(
  * Source: record see spec/functions/log_luminosity_2_10_kev_from_mir_erg_s.yaml.
  *
  * @param log_luminosity_12um_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_luminosity_2_10_kev_from_mir_erg_s_u(
@@ -1423,7 +1423,7 @@ fun log_luminosity_2_10_kev_from_mir_erg_s_u(
  *
  * @param log_luminosity_12um_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_luminosity_2_10_kev_from_mir_erg_s_propagate(
@@ -1442,7 +1442,7 @@ fun log_luminosity_2_10_kev_from_mir_erg_s_propagate(
  * @param luminosity_distance_mpc the argument (see the name for the unit)
  * @param redshift the argument (see the name for the unit)
  * @param spectral_index the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun radio_luminosity_w_hz(
@@ -1463,7 +1463,7 @@ fun radio_luminosity_w_hz(
  * @param luminosity_distance_mpc the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param spectral_index the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun radio_luminosity_w_hz_u(
@@ -1485,7 +1485,7 @@ fun radio_luminosity_w_hz_u(
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param spectral_index the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun radio_luminosity_w_hz_propagate(
@@ -1508,7 +1508,7 @@ fun radio_luminosity_w_hz_propagate(
  * @param redshift the argument (see the name for the unit)
  * @param spectral_index the argument (see the name for the unit)
  * @param flux_density_2500_jy the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun radio_loudness(
@@ -1531,7 +1531,7 @@ fun radio_loudness(
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param spectral_index the number with its standard deviation (see the name for the unit)
  * @param flux_density_2500_jy the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun radio_loudness_u(
@@ -1555,7 +1555,7 @@ fun radio_loudness_u(
  * @param spectral_index the number with its standard deviation (see the name for the unit)
  * @param flux_density_2500_jy the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun radio_loudness_propagate(
@@ -1576,7 +1576,7 @@ fun radio_loudness_propagate(
  *
  * @param log_luminosity_2_10_kev_erg_s the argument (see the name for the unit)
  * @param log_mass_msun the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun log_radio_core_luminosity_erg_s(
@@ -1593,7 +1593,7 @@ fun log_radio_core_luminosity_erg_s(
  *
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_mass_msun the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_radio_core_luminosity_erg_s_u(
@@ -1611,7 +1611,7 @@ fun log_radio_core_luminosity_erg_s_u(
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_mass_msun the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_radio_core_luminosity_erg_s_propagate(
@@ -1629,7 +1629,7 @@ fun log_radio_core_luminosity_erg_s_propagate(
  *
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_mass_msun the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun log_radio_core_luminosity_erg_s_budget(
@@ -1646,7 +1646,7 @@ fun log_radio_core_luminosity_erg_s_budget(
  *
  * @param log_radio_core_luminosity_erg_s the argument (see the name for the unit)
  * @param log_luminosity_2_10_kev_erg_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun log_mass_msun_from_fundamental_plane(
@@ -1663,7 +1663,7 @@ fun log_mass_msun_from_fundamental_plane(
  *
  * @param log_radio_core_luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_mass_msun_from_fundamental_plane_u(
@@ -1681,7 +1681,7 @@ fun log_mass_msun_from_fundamental_plane_u(
  * @param log_radio_core_luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun log_mass_msun_from_fundamental_plane_propagate(
@@ -1699,7 +1699,7 @@ fun log_mass_msun_from_fundamental_plane_propagate(
  *
  * @param log_radio_core_luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the three parts of the uncertainty and their total
  */
 fun log_mass_msun_from_fundamental_plane_budget(
@@ -2050,7 +2050,7 @@ fun log_mass_msun_from_stellar_mass(stellar_mass_msun: Double): Double =
  *
  * @param mass_msun the argument (see the name for the unit)
  * @param velocity_dispersion_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun sphere_of_influence_radius_pc(
@@ -2067,7 +2067,7 @@ fun sphere_of_influence_radius_pc(
  *
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param velocity_dispersion_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun sphere_of_influence_radius_pc_u(
@@ -2085,7 +2085,7 @@ fun sphere_of_influence_radius_pc_u(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param velocity_dispersion_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun sphere_of_influence_radius_pc_propagate(
@@ -2104,7 +2104,7 @@ fun sphere_of_influence_radius_pc_propagate(
  * @param mass_msun the argument (see the name for the unit)
  * @param velocity_dispersion_km_s the argument (see the name for the unit)
  * @param distance_mpc the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun sphere_of_influence_angle_arcsec(
@@ -2123,7 +2123,7 @@ fun sphere_of_influence_angle_arcsec(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param velocity_dispersion_km_s the number with its standard deviation (see the name for the unit)
  * @param distance_mpc the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun sphere_of_influence_angle_arcsec_u(
@@ -2143,7 +2143,7 @@ fun sphere_of_influence_angle_arcsec_u(
  * @param velocity_dispersion_km_s the number with its standard deviation (see the name for the unit)
  * @param distance_mpc the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun sphere_of_influence_angle_arcsec_propagate(
@@ -2301,7 +2301,7 @@ fun demarcation_excess_dex_propagate(
  *
  * @param log_nii_ha the argument (see the name for the unit)
  * @param log_oiii_hb the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun nii_class(
@@ -2318,7 +2318,7 @@ fun nii_class(
  *
  * @param log_sii_ha the argument (see the name for the unit)
  * @param log_oiii_hb the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun sii_class(
@@ -2335,7 +2335,7 @@ fun sii_class(
  *
  * @param log_oi_ha the argument (see the name for the unit)
  * @param log_oiii_hb the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun oi_class(
@@ -2354,7 +2354,7 @@ fun oi_class(
  * @param log_sii_ha the argument (see the name for the unit)
  * @param log_oi_ha the argument (see the name for the unit)
  * @param log_oiii_hb the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun combined_class(
@@ -2373,7 +2373,7 @@ fun combined_class(
  *
  * @param doublet the argument (see the name for the unit)
  * @param ratio the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun electron_density_cm3(
@@ -2390,7 +2390,7 @@ fun electron_density_cm3(
  *
  * @param doublet the argument (see the name for the unit)
  * @param ratio the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_density_cm3_u(
@@ -2408,7 +2408,7 @@ fun electron_density_cm3_u(
  * @param doublet the argument (see the name for the unit)
  * @param ratio the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_density_cm3_propagate(
@@ -2425,7 +2425,7 @@ fun electron_density_cm3_propagate(
  * Source: record see spec/functions/electron_temperature_oiii_k.yaml.
  *
  * @param ratio the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun electron_temperature_oiii_k(ratio: Double, settings: Settings = Settings.defaults()): Double =
@@ -2437,7 +2437,7 @@ fun electron_temperature_oiii_k(ratio: Double, settings: Settings = Settings.def
  * Source: record see spec/functions/electron_temperature_oiii_k.yaml.
  *
  * @param ratio the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_temperature_oiii_k_u(
@@ -2453,7 +2453,7 @@ fun electron_temperature_oiii_k_u(
  *
  * @param ratio the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun electron_temperature_oiii_k_propagate(
@@ -2472,7 +2472,7 @@ fun electron_temperature_oiii_k_propagate(
  *
  * @param velocity_shift_km_s the argument (see the name for the unit)
  * @param sigma_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun outflow_max_velocity_km_s(
@@ -2491,7 +2491,7 @@ fun outflow_max_velocity_km_s(
  *
  * @param velocity_shift_km_s the number with its standard deviation (see the name for the unit)
  * @param sigma_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_max_velocity_km_s_u(
@@ -2511,7 +2511,7 @@ fun outflow_max_velocity_km_s_u(
  * @param velocity_shift_km_s the number with its standard deviation (see the name for the unit)
  * @param sigma_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_max_velocity_km_s_propagate(
@@ -2532,7 +2532,7 @@ fun outflow_max_velocity_km_s_propagate(
  * @param line the argument (see the name for the unit)
  * @param luminosity_erg_s the argument (see the name for the unit)
  * @param density_cm3 the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun ionised_gas_mass_balmer_msun(
@@ -2553,7 +2553,7 @@ fun ionised_gas_mass_balmer_msun(
  * @param line the argument (see the name for the unit)
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param density_cm3 the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun ionised_gas_mass_balmer_msun_u(
@@ -2575,7 +2575,7 @@ fun ionised_gas_mass_balmer_msun_u(
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param density_cm3 the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun ionised_gas_mass_balmer_msun_propagate(
@@ -2597,7 +2597,7 @@ fun ionised_gas_mass_balmer_msun_propagate(
  * @param luminosity_erg_s the argument (see the name for the unit)
  * @param density_cm3 the argument (see the name for the unit)
  * @param log_oxygen_to_solar the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun ionised_gas_mass_oiii_msun(
@@ -2618,7 +2618,7 @@ fun ionised_gas_mass_oiii_msun(
  * @param luminosity_erg_s the number with its standard deviation (see the name for the unit)
  * @param density_cm3 the number with its standard deviation (see the name for the unit)
  * @param log_oxygen_to_solar the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun ionised_gas_mass_oiii_msun_u(
@@ -2640,7 +2640,7 @@ fun ionised_gas_mass_oiii_msun_u(
  * @param density_cm3 the number with its standard deviation (see the name for the unit)
  * @param log_oxygen_to_solar the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun ionised_gas_mass_oiii_msun_propagate(
@@ -2662,7 +2662,7 @@ fun ionised_gas_mass_oiii_msun_propagate(
  * @param mass_msun the argument (see the name for the unit)
  * @param velocity_km_s the argument (see the name for the unit)
  * @param radius_kpc the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun mass_outflow_rate_msun_yr(
@@ -2683,7 +2683,7 @@ fun mass_outflow_rate_msun_yr(
  * @param mass_msun the number with its standard deviation (see the name for the unit)
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
  * @param radius_kpc the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun mass_outflow_rate_msun_yr_u(
@@ -2705,7 +2705,7 @@ fun mass_outflow_rate_msun_yr_u(
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
  * @param radius_kpc the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun mass_outflow_rate_msun_yr_propagate(
@@ -2727,7 +2727,7 @@ fun mass_outflow_rate_msun_yr_propagate(
  * @param mass_rate_msun_yr the argument (see the name for the unit)
  * @param velocity_km_s the argument (see the name for the unit)
  * @param sigma_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun outflow_kinetic_power_erg_s(
@@ -2748,7 +2748,7 @@ fun outflow_kinetic_power_erg_s(
  * @param mass_rate_msun_yr the number with its standard deviation (see the name for the unit)
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
  * @param sigma_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_kinetic_power_erg_s_u(
@@ -2770,7 +2770,7 @@ fun outflow_kinetic_power_erg_s_u(
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
  * @param sigma_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_kinetic_power_erg_s_propagate(
@@ -2791,7 +2791,7 @@ fun outflow_kinetic_power_erg_s_propagate(
  *
  * @param mass_rate_msun_yr the argument (see the name for the unit)
  * @param velocity_km_s the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun outflow_momentum_rate_dyn(
@@ -2810,7 +2810,7 @@ fun outflow_momentum_rate_dyn(
  *
  * @param mass_rate_msun_yr the number with its standard deviation (see the name for the unit)
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_momentum_rate_dyn_u(
@@ -2830,7 +2830,7 @@ fun outflow_momentum_rate_dyn_u(
  * @param mass_rate_msun_yr the number with its standard deviation (see the name for the unit)
  * @param velocity_km_s the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun outflow_momentum_rate_dyn_propagate(
@@ -2978,7 +2978,7 @@ fun double_power_law_per_mag_propagate(
  *
  * @param log_luminosity_bol_erg_s the argument (see the name for the unit)
  * @param redshift the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun bolometric_lf_per_dex_mpc3(
@@ -2995,7 +2995,7 @@ fun bolometric_lf_per_dex_mpc3(
  *
  * @param log_luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_lf_per_dex_mpc3_u(
@@ -3013,7 +3013,7 @@ fun bolometric_lf_per_dex_mpc3_u(
  * @param log_luminosity_bol_erg_s the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun bolometric_lf_per_dex_mpc3_propagate(
@@ -3031,7 +3031,7 @@ fun bolometric_lf_per_dex_mpc3_propagate(
  *
  * @param log_luminosity_2_10_kev_erg_s the argument (see the name for the unit)
  * @param redshift the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun xray_lf_per_dex_mpc3(
@@ -3048,7 +3048,7 @@ fun xray_lf_per_dex_mpc3(
  *
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_lf_per_dex_mpc3_u(
@@ -3066,7 +3066,7 @@ fun xray_lf_per_dex_mpc3_u(
  * @param log_luminosity_2_10_kev_erg_s the number with its standard deviation (see the name for the unit)
  * @param redshift the number with its standard deviation (see the name for the unit)
  * @param correlation the correlation matrix of the numbers, one row for each number
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the value, the standard deviation and a warning (or null)
  */
 fun xray_lf_per_dex_mpc3_propagate(
@@ -3086,7 +3086,7 @@ fun xray_lf_per_dex_mpc3_propagate(
  * @param flux_density_ch2 the argument (see the name for the unit)
  * @param flux_density_ch3 the argument (see the name for the unit)
  * @param flux_density_ch4 the argument (see the name for the unit)
- * @param settings the settings, or null for the settings of the process
+ * @param settings the settings
  * @return the result
  */
 fun irac_agn_selected(

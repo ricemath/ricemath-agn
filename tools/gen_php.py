@@ -180,7 +180,7 @@ def call_text(plan: Plan, with_name: str) -> str:
     if plan.out in ("u", "b"):
         return f"Native::{'uncertain' if plan.out == 'u' else 'budget'}({head})"
     wname = f"'rm_agn_{with_name}'" if with_name else "null"
-    given = "$settings" if with_name or not plan.settings else settings
+    given = "$settings" if with_name else settings
     call = f"Native::plain('rm_agn_{plan.name}', {wname}, {given}, {key}, [{values}], {flag})"
     if plan.out != "i":
         return call

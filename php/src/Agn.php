@@ -114,7 +114,7 @@ final class Agn
      */
     public static function rest_frame_lag_days(float $lag_observed_days, float $redshift): float
     {
-        return Native::plain('rm_agn_rest_frame_lag_days', null, $settings, null, [$lag_observed_days, $redshift], false);
+        return Native::plain('rm_agn_rest_frame_lag_days', null, null, null, [$lag_observed_days, $redshift], false);
     }
 
     /**
@@ -202,7 +202,7 @@ final class Agn
      */
     public static function power_law_band_ratio(float $photon_index, float $from_low_kev, float $from_high_kev, float $to_low_kev, float $to_high_kev): float
     {
-        return Native::plain('rm_agn_power_law_band_ratio', null, $settings, null, [$photon_index, $from_low_kev, $from_high_kev, $to_low_kev, $to_high_kev], false);
+        return Native::plain('rm_agn_power_law_band_ratio', null, null, null, [$photon_index, $from_low_kev, $from_high_kev, $to_low_kev, $to_high_kev], false);
     }
 
     /**
@@ -258,7 +258,7 @@ final class Agn
      */
     public static function virial_log_mass_msun(string $set_key, float $line_width_km_s, float $luminosity_erg_s): float
     {
-        return Native::plain('rm_agn_virial_log_mass_msun', null, $settings, $set_key, [$line_width_km_s, $luminosity_erg_s], false);
+        return Native::plain('rm_agn_virial_log_mass_msun', null, null, $set_key, [$line_width_km_s, $luminosity_erg_s], false);
     }
 
     /**
@@ -266,7 +266,7 @@ final class Agn
      */
     public static function radius_luminosity_log_radius_light_days(string $set_key, float $luminosity_erg_s): float
     {
-        return Native::plain('rm_agn_radius_luminosity_log_radius_light_days', null, $settings, $set_key, [$luminosity_erg_s], false);
+        return Native::plain('rm_agn_radius_luminosity_log_radius_light_days', null, null, $set_key, [$luminosity_erg_s], false);
     }
 
     /**
@@ -274,7 +274,7 @@ final class Agn
      */
     public static function bolometric_luminosity_constant_erg_s(string $set_key, float $luminosity_erg_s): float
     {
-        return Native::plain('rm_agn_bolometric_luminosity_constant_erg_s', null, $settings, $set_key, [$luminosity_erg_s], false);
+        return Native::plain('rm_agn_bolometric_luminosity_constant_erg_s', null, null, $set_key, [$luminosity_erg_s], false);
     }
 
     /**
@@ -282,7 +282,7 @@ final class Agn
      */
     public static function bolometric_luminosity_power_law_erg_s(string $set_key, float $luminosity_erg_s): float
     {
-        return Native::plain('rm_agn_bolometric_luminosity_power_law_erg_s', null, $settings, $set_key, [$luminosity_erg_s], false);
+        return Native::plain('rm_agn_bolometric_luminosity_power_law_erg_s', null, null, $set_key, [$luminosity_erg_s], false);
     }
 
     /**
@@ -290,7 +290,7 @@ final class Agn
      */
     public static function log_cavity_power_erg_s(string $set_key, float $log_radio_luminosity_erg_s): float
     {
-        return Native::plain('rm_agn_log_cavity_power_erg_s', null, $settings, $set_key, [$log_radio_luminosity_erg_s], false);
+        return Native::plain('rm_agn_log_cavity_power_erg_s', null, null, $set_key, [$log_radio_luminosity_erg_s], false);
     }
 
     /**
@@ -298,7 +298,7 @@ final class Agn
      */
     public static function log_mass_msun_from_velocity_dispersion(float $velocity_dispersion_km_s): float
     {
-        return Native::plain('rm_agn_log_mass_msun_from_velocity_dispersion', null, $settings, null, [$velocity_dispersion_km_s], false);
+        return Native::plain('rm_agn_log_mass_msun_from_velocity_dispersion', null, null, null, [$velocity_dispersion_km_s], false);
     }
 
     /**
@@ -306,7 +306,7 @@ final class Agn
      */
     public static function log_mass_msun_from_bulge_mass(float $bulge_mass_msun): float
     {
-        return Native::plain('rm_agn_log_mass_msun_from_bulge_mass', null, $settings, null, [$bulge_mass_msun], false);
+        return Native::plain('rm_agn_log_mass_msun_from_bulge_mass', null, null, null, [$bulge_mass_msun], false);
     }
 
     /**
@@ -314,7 +314,7 @@ final class Agn
      */
     public static function log_mass_msun_from_bulge_luminosity_k(float $bulge_luminosity_k_lsun): float
     {
-        return Native::plain('rm_agn_log_mass_msun_from_bulge_luminosity_k', null, $settings, null, [$bulge_luminosity_k_lsun], false);
+        return Native::plain('rm_agn_log_mass_msun_from_bulge_luminosity_k', null, null, null, [$bulge_luminosity_k_lsun], false);
     }
 
     /**
@@ -322,7 +322,7 @@ final class Agn
      */
     public static function log_mass_msun_from_bulge_luminosity_v(float $bulge_luminosity_v_lsun): float
     {
-        return Native::plain('rm_agn_log_mass_msun_from_bulge_luminosity_v', null, $settings, null, [$bulge_luminosity_v_lsun], false);
+        return Native::plain('rm_agn_log_mass_msun_from_bulge_luminosity_v', null, null, null, [$bulge_luminosity_v_lsun], false);
     }
 
     /**
@@ -330,7 +330,7 @@ final class Agn
      */
     public static function log_mass_msun_from_stellar_mass(float $stellar_mass_msun): float
     {
-        return Native::plain('rm_agn_log_mass_msun_from_stellar_mass', null, $settings, null, [$stellar_mass_msun], false);
+        return Native::plain('rm_agn_log_mass_msun_from_stellar_mass', null, null, null, [$stellar_mass_msun], false);
     }
 
     /**
@@ -354,7 +354,7 @@ final class Agn
      */
     public static function host_log_mass_msun(string $set_key, float $host_property): float
     {
-        return Native::plain('rm_agn_host_log_mass_msun', null, $settings, $set_key, [$host_property], false);
+        return Native::plain('rm_agn_host_log_mass_msun', null, null, $set_key, [$host_property], false);
     }
 
     /**
@@ -362,7 +362,7 @@ final class Agn
      */
     public static function demarcation_log_ratio(string $set_key, float $log_x): float
     {
-        return Native::plain('rm_agn_demarcation_log_ratio', null, $settings, $set_key, [$log_x], false);
+        return Native::plain('rm_agn_demarcation_log_ratio', null, null, $set_key, [$log_x], false);
     }
 
     /**
@@ -370,7 +370,7 @@ final class Agn
      */
     public static function demarcation_excess_dex(string $set_key, float $log_x, float $log_y): float
     {
-        return Native::plain('rm_agn_demarcation_excess_dex', null, $settings, $set_key, [$log_x, $log_y], false);
+        return Native::plain('rm_agn_demarcation_excess_dex', null, null, $set_key, [$log_x, $log_y], false);
     }
 
     /**
@@ -486,7 +486,7 @@ final class Agn
      */
     public static function double_power_law_per_dex(float $log_luminosity, float $log_luminosity_star, float $phi_star, float $gamma_1, float $gamma_2): float
     {
-        return Native::plain('rm_agn_double_power_law_per_dex', null, $settings, null, [$log_luminosity, $log_luminosity_star, $phi_star, $gamma_1, $gamma_2], false);
+        return Native::plain('rm_agn_double_power_law_per_dex', null, null, null, [$log_luminosity, $log_luminosity_star, $phi_star, $gamma_1, $gamma_2], false);
     }
 
     /**
@@ -494,7 +494,7 @@ final class Agn
      */
     public static function double_power_law_per_mag(float $absolute_magnitude, float $magnitude_star, float $phi_star_per_mag, float $alpha, float $beta): float
     {
-        return Native::plain('rm_agn_double_power_law_per_mag', null, $settings, null, [$absolute_magnitude, $magnitude_star, $phi_star_per_mag, $alpha, $beta], false);
+        return Native::plain('rm_agn_double_power_law_per_mag', null, null, null, [$absolute_magnitude, $magnitude_star, $phi_star_per_mag, $alpha, $beta], false);
     }
 
     /**

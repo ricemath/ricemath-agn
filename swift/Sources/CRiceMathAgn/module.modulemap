@@ -1,0 +1,5 @@
+module CRiceMathAgn {
+    header "../../../capi/include/ricemath_agn.h"
+    link "ricemath_agn_capi"
+    export *
+}

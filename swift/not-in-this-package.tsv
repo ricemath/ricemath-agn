@@ -1,0 +1,5 @@
+profile_velocities	takes a profile as two arrays and gives a struct of nine velocities; use the C function directly in this release
+gaussian_sum_velocities	takes an array of C structs and gives a struct of nine velocities; use the C function directly in this release
+double_power_law_mag_parameters	gives a struct of three parameters; use the C function directly in this release
+one_over_va_density	takes an array of volumes and a bin width; use the C function directly in this release
+binned_density	takes a count and two arrays of different lengths; use the C function directly in this release

@@ -125,6 +125,12 @@ public final class Settings: @unchecked Sendable {
         throw AgnError(shape: "yaml")
     }
 
+    /// Checks that each value is finite and in its range. Throws when it is not.
+    public func validate() throws {
+        var detail = rm_agn_detail()
+        try check(rm_agn_settings_validate(pointer, &detail), detail)
+    }
+
     /// A number that is the same for equal settings.
     public func fingerprint() throws -> UInt64 {
         var out: UInt64 = 0

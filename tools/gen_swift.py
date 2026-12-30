@@ -39,6 +39,7 @@ SETTINGS_METHODS = {
     "settings_apply_env_var": "Settings.applyEnvVar",
     "settings_yaml": "Settings.yaml",
     "settings_fingerprint": "Settings.fingerprint",
+    "settings_validate": "Settings.validate",
     "settings_info_count": "Settings.describe",
     "settings_info": "Settings.describe",
 }

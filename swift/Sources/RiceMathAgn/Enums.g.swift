@@ -44,7 +44,7 @@ public enum AgnErrorKind: Int32, Sendable {
     case configDuplicateSection = 38
     /// 'ConfigErrorKind::NotSupported'.
     case configNotSupported = 39
-    /// A shape error of the Swift package (for example arrays of different lengths).
+    /// A shape error of the Swift package (for example arrays of unequal length).
     case badShape = -1
     /// A status that this version does not know.
     case unknown = -2

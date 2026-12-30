@@ -21,7 +21,7 @@ def main() -> int:
     if code.group(1).strip() != Path(source).read_text(encoding="utf-8").strip():
         sys.stderr.write("swift: the first example of the page is not the example program\n")
         return 1
-    got = subprocess.run([exe], check=True  # noqa: S603, capture_output=True, text=True).stdout
+    got = subprocess.run([exe], check=True, capture_output=True, text=True).stdout  # noqa: S603
     if got != output.group(1):
         sys.stderr.write(f"swift: the example prints\n{got}but the page says\n{output.group(1)}")
         return 1

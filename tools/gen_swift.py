@@ -300,7 +300,8 @@ def plain_function(plan: Plan, *, float_form: bool) -> list[str]:
     doc = "/// " + func.comment.replace("rm_agn_", "")
     if float_form:
         result = "Float"
-    head = f"public func {swift}({', '.join(arg_decl(plan, float_form=float_form))}) throws -> {result} {{"
+    decl = ", ".join(arg_decl(plan, float_form=float_form))
+    head = f"public func {swift}({decl}) throws -> {result} {{"
     if float_form:
         return [doc + " (Float form.)", head, *float_body(plan), "}", ""]
     decl, ret = out_decl(plan)
@@ -500,7 +501,8 @@ def replay_source(plans: dict[str, Plan]) -> list[str]:
              "/// The functions with plain numbers and no settings argument.",
              "public let replayTable: [ReplayEntry] = ["]
     for name, keyed, count, expr in rows:
-        lines.append(f'    ReplayEntry(name: "{name}", keyed: {str(keyed).lower()}, count: {count}, '
+        flag = str(keyed).lower()
+        lines.append(f'    ReplayEntry(name: "{name}", keyed: {flag}, count: {count}, '
                      f"call: {{ key, a in {expr} }}),")
     lines += ["]", ""]
     return lines

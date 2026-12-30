@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Python wheels: the workflow `wheels.yml` has a publish job that uploads pyrmathagn to PyPI (trusted publishing, environment `pypi`) only for a tag `py-v<version>`; the version step rejects a wheel of another version than the tag.
 - CI: the GitHub gate job is skipped for a private repository and runs when it is public.
 - Rust no_std install example: `ricemath-agn = { version = "0.1", default-features = false }`; a temporary path-dependent crate built for `thumbv7em-none-eabihf` with this feature disabled.
 - Package test: the gate and the platform run (native, Alpine, emulated) test the unpacked crate package, as a user gets it; tests that read the repository or start python3, git or cargo run in tools/gate.sh only (not in the package or on the platforms: settings_data, benchmarks_doc, ci_workflows, excel_xll_coverage, cobol_coverage, fortran_coverage, gitattributes, guide_ratio_section, guide_uncertainty, lint_check, microcontroller_build, user_pages, bibliography, exact_numbers_check; in the other crates: the new capi release_ci test).

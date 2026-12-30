@@ -18,7 +18,11 @@ final class Settings
         $size = $ffi->new('size_t');
         $detail = Native::detail();
         Native::check($ffi->rm_agn_settings_size(\FFI::addr($size), \FFI::addr($detail)), $detail);
-        $block = $ffi->new('char[' . max((int) $size->cdata, 1) . ']');
+        $align = $ffi->new('size_t');
+        Native::check($ffi->rm_agn_settings_align(\FFI::addr($align), \FFI::addr($detail)), $detail);
+        // The block is a multiple of its alignment; the memory of PHP is aligned for 16 bytes.
+        $unit = max((int) $align->cdata, 1);
+        $block = $ffi->new('char[' . (intdiv(max((int) $size->cdata, 1) + $unit - 1, $unit) * $unit) . ']');
         Native::check($ffi->rm_agn_settings_default($block, \FFI::addr($detail)), $detail);
 
         return new self($block);

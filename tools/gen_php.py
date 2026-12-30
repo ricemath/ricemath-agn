@@ -72,6 +72,14 @@ def input_kind(ctype: str, star: str, name: str) -> str | None:
     return None
 
 
+def add_input(plan: Plan, ctype: str, star: str, pname: str) -> bool:
+    """Add one input to the plan; return False when its type is not supported."""
+    kind = input_kind(ctype, star, pname)
+    if kind is not None:
+        plan.inputs.append((pname, kind))
+    return kind is not None
+
+
 def plan_of(name: str, comment: str, params: list[str]) -> Plan | None:
     """Return the plan of a function, or None when a parameter is not supported."""
     plan = Plan(name, comment)
@@ -95,11 +103,8 @@ def plan_of(name: str, comment: str, params: list[str]) -> Plan | None:
             plan.batch = True
         elif pname in PROPAGATE_NAMES:
             plan.propagate = True
-        elif pname not in STRUCTURAL:
-            kind = input_kind(ctype, star, pname)
-            if kind is None:
-                return None
-            plan.inputs.append((pname, kind))
+        elif pname not in STRUCTURAL and not add_input(plan, ctype, star, pname):
+            return None
     return plan if plan.out else None
 
 
@@ -151,11 +156,35 @@ def doc_lines(plan: Plan) -> list[str]:
     if unit:
         lines += ["     *", f"     * Result unit: {unit}."]
     if plan.propagate:
-        lines += ["     *", "     * @param list<list<float>>|null $correlation one row for each number"]
+        lines += ["     *", "     * @param list<list<float>>|null $correlation one row each"]
     if plan.batch:
         lines += ["     *", "     * @return list<float|AgnClass> one result for each element"]
     lines.append("     */")
     return lines
+
+
+def call_text(plan: Plan, with_name: str) -> str:
+    """Return the PHP expression that calls the native layer for one method."""
+    values = ", ".join(value_text(p, k) for p, k in plan.inputs)
+    key = "$set_key" if plan.key else "null"
+    settings = "$settings ?? Settings::defaults()" if plan.settings else "null"
+    head = f"'rm_agn_{plan.name}', {settings}, {key}, [{values}]"
+    flag = "true" if plan.out == "i" else "false"
+    if plan.batch:
+        call = f"Native::batch({head}, {flag})"
+        if plan.out == "i":
+            call = f"array_map(static fn (int $c): AgnClass => AgnClass::from($c), {call})"
+        return call
+    if plan.propagate:
+        return f"Native::propagate({head}, $correlation)"
+    if plan.out in ("u", "b"):
+        return f"Native::{'uncertain' if plan.out == 'u' else 'budget'}({head})"
+    wname = f"'rm_agn_{with_name}'" if with_name else "null"
+    given = "$settings" if with_name or not plan.settings else settings
+    call = f"Native::plain('rm_agn_{plan.name}', {wname}, {given}, {key}, [{values}], {flag})"
+    if plan.out != "i":
+        return call
+    return f"{call} !== 0" if plan.name in BOOL_RESULT else f"AgnClass::from({call})"
 
 
 def method_lines(plan: Plan, with_name: str) -> list[str]:
@@ -167,25 +196,9 @@ def method_lines(plan: Plan, with_name: str) -> list[str]:
         params.append("?array $correlation = null")
     if plan.settings or with_name:
         params.append("?Settings $settings = null")
-    values = ", ".join(value_text(p, k) for p, k in plan.inputs)
-    key = "$set_key" if plan.key else "null"
-    settings = "$settings ?? Settings::defaults()" if plan.settings else "null"
-    quoted = f"'{plan.name}'"
-    if plan.batch:
-        call = f"Native::batch({quoted}, {settings}, {key}, [{values}], {'true' if plan.out == 'i' else 'false'})"
-        if plan.out == "i":
-            call = f"array_map(static fn (int $c): AgnClass => AgnClass::from($c), {call})"
-    elif plan.propagate:
-        call = f"Native::propagate({quoted}, {settings}, {key}, [{values}], $correlation)"
-    elif plan.out in ("u", "b"):
-        call = f"Native::{'uncertain' if plan.out == 'u' else 'budget'}({quoted}, {settings}, {key}, [{values}])"
-    else:
-        wname = f"'{with_name}'" if with_name else "null"
-        call = f"Native::plain({quoted}, {wname}, $settings, {key}, [{values}], {'true' if plan.out == 'i' else 'false'})"
-        if plan.out == "i":
-            call = f"{call} !== 0" if plan.name in BOOL_RESULT else f"AgnClass::from({call})"
     head = f"    public static function {plan.name}({', '.join(params)}): {result_type(plan)}"
-    return [*doc_lines(plan), head, "    {", f"        return {call};", "    }", ""]
+    body = f"        return {call_text(plan, with_name)};"
+    return [*doc_lines(plan), head, "    {", body, "    }", ""]
 
 
 def is_form_of_other(name: str, plans: dict[str, Plan]) -> bool:
@@ -195,7 +208,8 @@ def is_form_of_other(name: str, plans: dict[str, Plan]) -> bool:
 
 def build_agn(plans: dict[str, Plan]) -> str:
     """Return the text of php/src/Agn.php."""
-    lines = ["<?php", f"// {NOTICE}", "declare(strict_types=1);", "", "namespace RiceMath\\Agn;", "",
+    lines = ["<?php", f"// {NOTICE}", "declare(strict_types=1);", "",
+             "namespace RiceMath\\Agn;", "",
              "/** The functions of the library: one static method for each function and form. */",
              "final class Agn", "{", "    private function __construct()", "    {", "    }", ""]
     for name, plan in plans.items():
@@ -214,14 +228,16 @@ def camel(text: str) -> str:
 
 def build_error_kind(header: str) -> str:
     """Return the text of php/src/ErrorKind.php."""
-    head = header.split("RM_AGN_WARNING_NONE")[0]
+    head = header.split("RM_AGN_WARNING_NONE", 1)[0]
     codes = re.findall(r"#define RM_AGN_(\w+) (\d+)", head)
-    lines = ["<?php", f"// {NOTICE}", "declare(strict_types=1);", "", "namespace RiceMath\\Agn;", "",
+    lines = ["<?php", f"// {NOTICE}", "declare(strict_types=1);", "",
+             "namespace RiceMath\\Agn;", "",
              "/** The kind of an error: the status code of the C library. */",
              "enum ErrorKind: int", "{"]
     lines += [f"    case {camel(n)} = {v};" for n, v in codes]
     lines += ["    /** The C library cannot be loaded. */", "    case Library = -1;",
-              "    /** A status code that this version does not know. */", "    case Unknown = -2;", "",
+              "    /** A status code that this version does not know. */",
+              "    case Unknown = -2;", "",
               "    /** Return the kind of a status code. */",
               "    public static function fromStatus(int $status): self", "    {",
               "        return self::tryFrom($status) ?? self::Unknown;", "    }", "}"]
@@ -234,7 +250,7 @@ def build_declarations(header: str) -> str:
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
     lines = [ln.rstrip() for ln in text.splitlines() if not ln.lstrip().startswith("#")]
     body = re.sub(r"\n{2,}", "\n", "\n".join(lines)).strip()
-    return f"/* {NOTICE} */\n/* Do not edit. */\n/* One declaration for each type and function. */\n{body}\n"
+    return f"/* {NOTICE} */\n/* One declaration for each type and function. */\n{body}\n"
 
 
 def words() -> dict[str, tuple[str, str]]:
@@ -242,8 +258,8 @@ def words() -> dict[str, tuple[str, str]]:
     found: dict[str, tuple[str, str]] = {}
     for line in FUNCTIONS_MD.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("| `") and len(cells) >= 3:  # noqa: PLR2004
-            found.setdefault(cells[0].strip("`").split("(")[0], (cells[1], cells[2]))
+        if line.startswith("| `") and len(cells) >= 3:
+            found.setdefault(cells[0].strip("`").split("(", 1)[0], (cells[1], cells[2]))
     return found
 
 
@@ -317,7 +333,7 @@ def main() -> None:
     for path, text in outputs().items():
         if check:
             if not path.is_file() or path.read_text(encoding="utf-8") != text:
-                message = f"{path.relative_to(ROOT)} differs from the generator output: run tools/gen_php.py"
+                message = f"{path.relative_to(ROOT)} differs: run tools/gen_php.py"
                 sys.exit(message)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)

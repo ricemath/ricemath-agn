@@ -9,6 +9,7 @@ import importlib.util
 import re
 import sys
 from dataclasses import dataclass, field
+from itertools import starmap
 from pathlib import Path
 from types import ModuleType
 
@@ -21,7 +22,6 @@ FUNCTIONS_MD = ROOT / "docs" / "pages" / "functions.md"
 NOTICE = "DO NOT EDIT: written by tools/gen_php.py from capi/include/ricemath_agn.h."
 ENUMS = {"line": "Line", "width_kind": "WidthKind", "band": "Band", "doublet": "Doublet"}
 BOOL_RESULT = {"irac_agn_selected"}
-FORM_SUFFIX = ("_with", "_u", "_propagate", "_budget", "_batch")
 STRUCTURAL = {"detail", "out_value", "out_values", "out_failed_index", "out_gradient", "n"}
 PROPAGATE_NAMES = {"values", "std_devs", "correlation"}
 OUT_KIND = {"double": "d", "int32_t": "i", "rm_agn_uncertain": "u", "rm_agn_budget": "b"}
@@ -165,7 +165,7 @@ def doc_lines(plan: Plan) -> list[str]:
 
 def call_text(plan: Plan, with_name: str) -> str:
     """Return the PHP expression that calls the native layer for one method."""
-    values = ", ".join(value_text(p, k) for p, k in plan.inputs)
+    values = ", ".join(starmap(value_text, plan.inputs))
     key = "$set_key" if plan.key else "null"
     settings = "$settings ?? Settings::defaults()" if plan.settings else "null"
     head = f"'rm_agn_{plan.name}', {settings}, {key}, [{values}]"
@@ -189,7 +189,7 @@ def call_text(plan: Plan, with_name: str) -> str:
 
 def method_lines(plan: Plan, with_name: str) -> list[str]:
     """Return the lines of one wrapper method."""
-    params = [param_text(p, k) for p, k in plan.inputs]
+    params = list(starmap(param_text, plan.inputs))
     if plan.key:
         params.insert(0, "string $set_key")
     if plan.propagate:

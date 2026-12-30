@@ -2,7 +2,7 @@
 # Builds the C library, builds the Swift package with warnings as errors, runs the XCTest tests,
 # then runs the example and compares its output with the page swift/README.md.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "${BASH_SOURCE[0]%/*}/.."
 command -v swift >/dev/null 2>&1 || { echo "SKIPPED: Swift: swift is not installed, nothing was tested"; exit 0; }
 out="$PWD/target/swift"
 mkdir -p "$out"

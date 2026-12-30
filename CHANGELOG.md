@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Swift package `RiceMathAgn` (`swift/`, not published, Swift 6 on Linux): throwing `Double` and `Float` functions with the uncertain, propagate, budget and batch forms (written by `tools/gen_swift.py`), `Settings`, `AgnError`, XCTest tests with replay of `tests/data`, coverage and four threads, the user page and `swift/gate.sh`.
 - Gate: tools/gate.sh has a title for each step; a review that sets `SKYBUILD_REVIEW_BASE` runs only the steps of the languages that changed (`tools/gate_scope.py`), and the whole gate when a step fails or a file is not known. The merge gate is the same as before.
 - CI: the GitHub check runs in the shared tool image (`ghcr.io/ricemath/ricemath-gate`, pinned by digest) and fetches the crates with `.github/workflows/gate-setup.sh`.
 - Python wheels: the workflow `wheels.yml` has a publish job that uploads pyrmathagn to PyPI (trusted publishing, environment `pypi`) only for a tag `py-v<version>`; the version step rejects a wheel of another version than the tag.

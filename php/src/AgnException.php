@@ -11,7 +11,7 @@ final class AgnException extends \RuntimeException
         public readonly ErrorKind $kind,
         public readonly ?string $argument = null,
         public readonly ?string $reason = null,
-        public readonly int $line = 0,
+        public readonly int $configLine = 0,
         public readonly int $status = 0,
         public readonly ?int $index = null,
     ) {

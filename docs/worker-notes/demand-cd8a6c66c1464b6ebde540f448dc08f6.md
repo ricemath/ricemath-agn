@@ -2,3 +2,4 @@ Plan: read AGENTS.md, java/README + csharp pattern, write tools/gen_swift.py, sw
 t1: read header/java pattern; writing tools/gen_swift.py (scalar wrappers, enums, structs), then Package, gate.sh, tests, page
 - 2026-12-30T22:45:53Z launcher: no commit for 60 s; 121 s elapsed. Files changed so far: docs/worker-notes/demand-cd8a6c66c1464b6ebde540f448dc08f6.md.
 t2: generator + Package + Support/Settings swift written; next build
+t3: package builds, example runs; next tests, gate.sh, tsv, page

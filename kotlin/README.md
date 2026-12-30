@@ -39,6 +39,7 @@ fun main() {
 ```
 
 ```output
+Eddington ratio: 0.0795503694336722
 ```
 
 ## The same call with an uncertainty
@@ -70,6 +71,10 @@ fun main() {
 ```
 
 ```output
+value: 0.0795503694336722
+standard deviation: 0.011250121134488936
+warning: null
+with correlation 0.5: 0.00795503694336722
 ```
 
 ## Errors
@@ -95,6 +100,9 @@ fun main() {
 ```
 
 ```output
+kind: OutOfRange
+argument: luminosity_bol_erg_s
+message: OutOfRange (luminosity_bol_erg_s)
 ```
 
 ## Settings

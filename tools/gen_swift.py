@@ -101,10 +101,9 @@ def parse_functions(text: str) -> list[Func]:
 
 def parse_defines(text: str) -> list[tuple[str, int, str]]:
     """Return (name, value, comment) of each numeric define."""
-    out = []
-    for m in re.finditer(r"/\* (.*?) \*/\s*#define RM_AGN_(\w+) (-?\d+)", text, re.DOTALL):
-        out.append((m.group(2), int(m.group(3)), " ".join(m.group(1).split())))
-    return out
+    pattern = r"/\* (.*?) \*/\s*#define RM_AGN_(\w+) (-?\d+)"
+    return [(m.group(2), int(m.group(3)), " ".join(m.group(1).split()))
+            for m in re.finditer(pattern, text, re.DOTALL)]
 
 
 def error_kinds(defines: list[tuple[str, int, str]]) -> list[tuple[str, int, str]]:
@@ -125,15 +124,17 @@ def escape(word: str) -> str:
 
 def enum_source(defines: list[tuple[str, int, str]]) -> list[str]:
     """Return the lines of the enums."""
-    lines = [FIRST, "", "/// The kind of an error of the C library.", "public enum AgnErrorKind: Int32, Sendable {"]
+    lines = [FIRST, "", "/// The kind of an error of the C library.",
+             "public enum AgnErrorKind: Int32, Sendable {"]
     for name, value, comment in error_kinds(defines):
         lines += [f"    /// {comment}", f"    case {escape(camel(name.lower()))} = {value}"]
-    lines += ["    /// A shape error of the Swift package (for example arrays of different lengths).",
+    lines += ["    /// A shape error of the Swift package (for example arrays of unequal length).",
               "    case badShape = -1", "    /// A status that this version does not know.",
               "    case unknown = -2", "}", ""]
     names = [n for n, _v, _c in defines if n != "OK"]
     for prefix, swift in ENUM_GROUPS:
-        lines += [f"/// The values `{swift}` of the C library.", f"public enum {swift}: Int32, Sendable {{"]
+        lines += [f"/// The values `{swift}` of the C library.",
+                  f"public enum {swift}: Int32, Sendable {{"]
         for name, value, comment in parse_defines(HEADER.read_text(encoding="utf-8")):
             rest = name[len(prefix) + 1:]
             if not name.startswith(prefix + "_") or name not in names:
@@ -228,7 +229,7 @@ def out_swift(plan: Plan) -> str:
     return base
 
 
-def arg_decl(plan: Plan, float_form: bool) -> list[str]:
+def arg_decl(plan: Plan, *, float_form: bool) -> list[str]:
     """Return the Swift parameter declarations."""
     decl = []
     types = types_of(plan.func)
@@ -291,7 +292,7 @@ def out_decl(plan: Plan) -> tuple[list[str], str]:
     return ["var out = rm_agn_budget()"], "Budget(out)"
 
 
-def plain_function(plan: Plan, float_form: bool) -> list[str]:
+def plain_function(plan: Plan, *, float_form: bool) -> list[str]:
     """Return the lines of one scalar wrapper."""
     func = plan.func
     result = out_swift(plan)
@@ -299,7 +300,7 @@ def plain_function(plan: Plan, float_form: bool) -> list[str]:
     doc = "/// " + func.comment.replace("rm_agn_", "")
     if float_form:
         result = "Float"
-    head = f"public func {swift}({', '.join(arg_decl(plan, float_form))}) throws -> {result} {{"
+    head = f"public func {swift}({', '.join(arg_decl(plan, float_form=float_form))}) throws -> {result} {{"
     if float_form:
         return [doc + " (Float form.)", head, *float_body(plan), "}", ""]
     decl, ret = out_decl(plan)
@@ -367,7 +368,7 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
     """Return the lines of a propagate wrapper."""
     func = plan.func
     count = sibling_inputs(plans, func)
-    decl = [d for d in arg_decl(plan, False)]
+    decl = list(arg_decl(plan, float_form=False))
     sib = plans[func.name[: -len("_propagate")] + "_u"]
     inputs = [f"{camel(n)}: Measured" for t, n in sib.scalars if t == "rm_agn_measured"]
     lead = [d for d in decl if d.startswith(("settings", "setKey", "curveKey"))]
@@ -387,7 +388,7 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
             args.append("settings.pointer")
         elif n in ("set_key", "curve_key"):
             args += ["keyPointer", "keyLength"]
-        elif n == "band" or n == "line" or n == "doublet" or n == "width_kind":
+        elif n in {"band", "line", "doublet", "width_kind"}:
             args.append(f"{camel(n)}.rawValue")
     args += ["valuesPointer", "stdDevsPointer", "flatPointer", "&out", "gradientPointer", "&detail"]
     call = [f"return rm_agn_{func.name}({', '.join(args)})"]
@@ -403,41 +404,42 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
             "    return Propagated(result: Uncertain(out), gradient: gradient)", "}", ""]
 
 
-def batch_function(plan: Plan) -> list[str]:
-    """Return the lines of a batch wrapper."""
-    func = plan.func
-    types = types_of(func)
-    arrays = [n for t, n in func.params if t == "double*" and not n.startswith("out_")]
-    decl = [d for d in arg_decl(plan, False)]
-    result = "[ActivityClass]" if "class" in func.name else "[Double]"
-    out = [f"/// {func.comment.replace('rm_agn_', '')}",
-           f"public func {camel(func.name)}({', '.join(decl)}) throws -> {result} {{",
-           f"    let count = {camel(arrays[0])}.count"]
-    for n in arrays[1:]:
-        out.append(f"    guard {camel(n)}.count == count else {{ throw AgnError(shape: \"{n}\") }}")
-    is_int = types["out_values"] == "int32_t*"
-    out += [f"    var outValues = [{'Int32' if is_int else 'Double'}](repeating: 0, count: count)",
-            "    var failed = 0", "    var detail = rm_agn_detail()"]
+def batch_args(func: Func) -> list[str]:
+    """Return the C arguments of a batch call."""
+    fixed = {"settings": "settings.pointer", "n": "count", "out_values": "outValuesPointer",
+             "out_failed_index": "&failed", "detail": "&detail"}
     args = []
     for t, n in func.params:
-        if n == "settings":
-            args.append("settings.pointer")
+        if n in fixed:
+            args.append(fixed[n])
         elif n in ("set_key", "curve_key"):
             args += ["keyPointer", "keyLength"]
-        elif t == "double*" and not n.startswith("out_"):
+        elif t == "double*":
             args.append(f"{camel(n)}Pointer")
         elif t == "int32_t":
             args.append(f"{camel(n)}.rawValue")
         elif t == "double":
             args.append(camel(n))
-        elif n == "n":
-            args.append("count")
-        elif n == "out_values":
-            args.append("outValuesPointer")
-        elif n == "out_failed_index":
-            args.append("&failed")
-        elif n == "detail":
-            args.append("&detail")
+    return args
+
+
+def batch_function(plan: Plan) -> list[str]:
+    """Return the lines of a batch wrapper."""
+    func = plan.func
+    types = types_of(func)
+    arrays = [n for t, n in func.params if t == "double*" and not n.startswith("out_")]
+    decl = list(arg_decl(plan, float_form=False))
+    result = "[ActivityClass]" if "class" in func.name else "[Double]"
+    out = [f"/// {func.comment.replace('rm_agn_', '')}",
+           f"public func {camel(func.name)}({', '.join(decl)}) throws -> {result} {{",
+           f"    let count = {camel(arrays[0])}.count"]
+    for n in arrays[1:]:
+        shape = f'throw AgnError(shape: "{n}")'
+        out.append(f"    guard {camel(n)}.count == count else {{ {shape} }}")
+    is_int = types["out_values"] == "int32_t*"
+    out += [f"    var outValues = [{'Int32' if is_int else 'Double'}](repeating: 0, count: count)",
+            "    var failed = 0", "    var detail = rm_agn_detail()"]
+    args = batch_args(func)
     call = [f"return rm_agn_{func.name}({', '.join(args)})"]
     named = [camel(n) for n in arrays]
     inner = wrap_arrays([*named, "outValues"], call)
@@ -448,8 +450,8 @@ def batch_function(plan: Plan) -> list[str]:
         inner = [f"withKey({camel(key)}) {{ keyPointer, keyLength -> Int32 in",
                  *["    " + x for x in inner], "}"]
     body = ["    let status: Int32 = " + inner[0], *["    " + x for x in inner[1:]]]
-    ret = ("outValues.map { ActivityClass(rawValue: $0) ?? .none }" if is_int and "class" in func.name
-           else "outValues")
+    classes = "outValues.map { ActivityClass(rawValue: $0) ?? .none }"
+    ret = classes if is_int and "class" in func.name else "outValues"
     return [*out, *body, "    try check(status, detail, failedIndex: failed)", f"    return {ret}",
             "}", ""]
 
@@ -459,9 +461,9 @@ def generate(plans: dict[str, Plan]) -> list[str]:
     lines = [FIRST, "", "import CRiceMathAgn", ""]
     for plan in plans.values():
         if plan.kind in ("plain", "u", "budget"):
-            lines += plain_function(plan, False)
+            lines += plain_function(plan, float_form=False)
             if has_float(plan):
-                lines += plain_function(plan, True)
+                lines += plain_function(plan, float_form=True)
         elif plan.kind == "propagate":
             lines += propagate_function(plan, plans)
         else:
@@ -485,10 +487,12 @@ def replay_source(plans: dict[str, Plan]) -> list[str]:
         if keyed:
             key = "setKey" if "set_key" in names else "curveKey"
             labels.insert(0, f"{key}: key")
-        rows.append((plan.func.name, keyed, count, f"try {camel(plan.func.name)}({', '.join(labels)})"))
+        call = f"try {camel(plan.func.name)}({', '.join(labels)})"
+        rows.append((plan.func.name, keyed, count, call))
     lines = [FIRST, "", "/// One function that the replay test can call with an array of numbers.",
              "public struct ReplayEntry: Sendable {",
-             "    /// The C name of the function without the prefix.", "    public let name: String",
+             "    /// The C name of the function without the prefix.",
+             "    public let name: String",
              "    /// True when the first argument is a set key.", "    public let keyed: Bool",
              "    /// The number of numbers.", "    public let count: Int",
              "    /// Calls the function (Double form).",
@@ -506,12 +510,14 @@ def table_rows(funcs: list[Func], plans: dict[str, Plan], not_here: dict[str, st
     """Return the lines of the function table of the page."""
     names = {f.name for f in funcs}
     byname = {f.name: f for f in funcs}
-    rows = ["| Swift function | Inputs (units in the names) | Result | Forms |", "|---|---|---|---|"]
+    rows = ["| Swift function | Inputs (units in the names) | Result | Forms |",
+            "|---|---|---|---|"]
     for func in funcs:
         stem, suffix = split_name(func.name)
         if suffix and stem in names:
             continue
-        forms = [x for x in ("with", "u", "budget", "propagate", "batch") if f"{func.name}_{x}" in names]
+        forms = [x for x in ("with", "u", "budget", "propagate", "batch")
+                 if f"{func.name}_{x}" in names]
         ins = [camel(n) for t, n in func.params
                if t in ("double", "rm_agn_measured", "int32_t", "double*", "int64_t")]
         plan = plans.get(func.name)
@@ -525,6 +531,8 @@ def table_rows(funcs: list[Func], plans: dict[str, Plan], not_here: dict[str, st
         else:
             call = f"`{camel(func.name)}`"
         result = result_text(func, byname)
+        if func.name in SETTINGS_METHODS:
+            result, ins = "a method of `Settings`", ["-"]
         rows.append(f"| {call} | {', '.join(ins) or '-'} | {result} | {listed or '-'} |")
     return rows
 

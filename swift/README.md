@@ -103,6 +103,88 @@ standard deviation), `Propagate` (correlation matrix), `Budget` and `Batch` (arr
 column is one call). The table is written by `tools/gen_swift.py`.
 
 <!-- functions:start -->
+| Swift function | Inputs (units in the names) | Result | Forms |
+|---|---|---|---|
+| `Settings.init` | - | a method of `Settings` | - |
+| `Settings.init` | - | a method of `Settings` | - |
+| `Settings.init` | - | a method of `Settings` | - |
+| `Settings.get` | - | a method of `Settings` | - |
+| `Settings.set` | - | a method of `Settings` | - |
+| `Settings.setFraction` | - | a method of `Settings` | - |
+| `Settings.setNamed` | - | a method of `Settings` | - |
+| `Settings.applyYaml` | - | a method of `Settings` | - |
+| `Settings.applyEnvText` | - | a method of `Settings` | - |
+| `Settings.applyEnvVar` | - | a method of `Settings` | - |
+| `Settings.yaml` | - | a method of `Settings` | - |
+| `Settings.fingerprint` | - | a method of `Settings` | - |
+| `Settings.validate` | - | a method of `Settings` | - |
+| `Settings.describe` | - | a method of `Settings` | - |
+| `Settings.describe` | - | a method of `Settings` | - |
+| `eddingtonLuminosityErgS` | massMsun, outValue | The Eddington luminosity in erg/s of a mass in solar masses (default settings) | Float, settings, U, Propagate |
+| `eddingtonLuminosityOpacityErgS` | massMsun, opacityCm2G, outValue | The Eddington luminosity in erg/s for a given opacity in cm^2/g | Float, settings, U, Propagate |
+| `electronScatteringOpacityCm2G` | hydrogenMassFraction, outValue | The electron scattering opacity in cm^2/g of a hydrogen mass fraction | Float, settings, U, Propagate |
+| `eddingtonRatio` | luminosityBolErgS, massMsun, outValue | The Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses | Float, settings, U, Propagate, Batch |
+| `accretionRateMsunYr` | luminosityBolErgS, outValue | The accretion rate in Msun/yr of a bolometric luminosity in erg/s | Float, settings, U, Propagate |
+| `eddingtonAccretionRateMsunYr` | massMsun, outValue | The Eddington accretion rate in Msun/yr of a mass in solar masses | Float, settings, U, Propagate |
+| `salpeterTimeYr` | eddingtonRatio, outValue | The Salpeter time in years of an Eddington ratio | Float, settings, U, Propagate |
+| `massAfterGrowthMsun` | massMsun, eddingtonRatio, timeYr, outValue | The mass in solar masses after growth at a constant Eddington ratio for a time in years | Float, settings, U, Propagate |
+| `accretionRateThinDiscMsunYr` | luminosityOptErgS, massMsun, cosInclination, outValue | The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the | Float, settings, U, Budget, Propagate |
+| `dimensionlessAccretionRateThinDisc` | luminosity5100ErgS, massMsun, cosInclination, outValue | The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s | Float, settings, U, Budget, Propagate |
+| `restFrameLagDays` | lagObservedDays, redshift, outValue | The rest frame lag in days of an observed lag in days at a redshift | Float, U, Propagate |
+| `virialProductMsun` | lagDays, lineWidthKmS, outValue | The virial product in solar masses of a lag in days and a line width in km/s | Float, settings, U, Propagate |
+| `reverberationLogMassMsun` | widthKind, lagDays, lineWidthKmS, outValue | The log mass in solar masses from a lag; 'width_kind' is 'RM_AGN_WIDTH_*' | Float, settings, U, Propagate |
+| `singleEpochLogMassMsun` | line, lineWidthKmS, luminosityErgS, outValue | The single epoch log mass in solar masses of a line ('RM_AGN_LINE_*'), a width in km/s and a luminosity in erg | Float, settings, U, Budget, Propagate, Batch |
+| `hbetaLogRadiusLightDays` | luminosity5100ErgS, outValue | The log radius in light days of the H-beta region from the luminosity at 5100 Angstrom in erg/s | Float, settings, U, Budget, Propagate |
+| `xrayBolometricCorrection` | luminosityBolErgS, outValue | The X-ray bolometric correction of a bolometric luminosity in erg/s | Float, settings, U, Budget, Propagate |
+| `bolometricLuminosityXrayErgS` | luminosity210KevErgS, outValue | The bolometric luminosity in erg/s from the 2-10 keV luminosity in erg/s | Float, settings, U, Budget, Propagate |
+| `alphaOx` | luminosity2500ErgSHz, luminosity2KevErgSHz, outValue | The optical to X-ray spectral index from the luminosities at 2500 Angstrom and 2 keV in erg/s/Hz | Float, settings, U, Propagate |
+| `bolometricLuminosityContinuumErgS` | band, luminosityErgS, outValue | The bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*') | Float, settings, U, Propagate, Batch |
+| `logLuminosity2KevErgSHz` | logLuminosity2500ErgSHz, outValue | The log luminosity at 2 keV in erg/s/Hz from the log luminosity at 2500 Angstrom | Float, settings, U, Budget, Propagate |
+| `alphaOxExpected` | logLuminosity2500ErgSHz, outValue | The expected optical to X-ray index from the log luminosity at 2500 Angstrom | Float, settings, U, Propagate |
+| `powerLawBandRatio` | photonIndex, fromLowKev, fromHighKev, toLowKev, toHighKev, outValue | The ratio of the power law flux in a target band to that in a source band (energies in keV) | Float, U, Propagate |
+| `xrayLuminosityErgS` | fluxErgSCm2, luminosityDistanceMpc, redshift, photonIndex, outValue | The 2-10 keV luminosity in erg/s from a flux in erg/s/cm^2, a distance in Mpc, a redshift and a photon index | Float, settings, U, Propagate |
+| `logLuminosity210KevFromMirErgS` | logLuminosity12umErgS, outValue | The log 2-10 keV luminosity in erg/s from the log luminosity at 12 um in erg/s | Float, settings, U, Propagate |
+| `radioLuminosityWHz` | fluxDensityJy, luminosityDistanceMpc, redshift, spectralIndex, outValue | The radio luminosity in W/Hz from a flux density in Jy, a distance in Mpc, a redshift and a spectral index | Float, settings, U, Propagate |
+| `radioLoudness` | fluxDensityRadioJy, frequencyGhz, redshift, spectralIndex, fluxDensity2500Jy, outValue | The radio loudness from the radio flux density in Jy at a frequency in GHz and the flux density at 2500 Angstr | Float, settings, U, Propagate |
+| `logRadioCoreLuminosityErgS` | logLuminosity210KevErgS, logMassMsun, outValue | The log radio core luminosity in erg/s from the log 2-10 keV luminosity in erg/s and the log mass in solar mas | Float, settings, U, Budget, Propagate |
+| `logMassMsunFromFundamentalPlane` | logRadioCoreLuminosityErgS, logLuminosity210KevErgS, outValue | The log mass in solar masses from the fundamental plane | Float, settings, U, Budget, Propagate |
+| `virialLogMassMsun` | lineWidthKmS, luminosityErgS, outValue | The log mass in solar masses of a virial set (key, for example 'vp06_hbeta_fwhm_l5100'), a line width in km/s  | Float, U, Budget, Propagate, Batch |
+| `radiusLuminosityLogRadiusLightDays` | luminosityErgS, outValue | The log radius in light days of a radius-luminosity set (key, for example 'bentz13_rl_all') and a luminosity i | Float, U, Budget, Propagate |
+| `bolometricLuminosityConstantErgS` | luminosityErgS, outValue | The bolometric luminosity in erg/s with a constant correction set (key, for example 'heckman04_oiii') | Float, U, Budget, Propagate |
+| `bolometricLuminosityPowerLawErgS` | luminosityErgS, outValue | The bolometric luminosity in erg/s with a power law correction set (key, for example 'netzer19_5100') | Float, U, Propagate |
+| `logCavityPowerErgS` | logRadioLuminosityErgS, outValue | The log cavity power in erg/s of a log linear set (key 'cavagnolo10_14' or 'cavagnolo10_200_400') and a log ra | Float, U, Budget, Propagate |
+| `logMassMsunFromVelocityDispersion` | velocityDispersionKmS, outValue | The log mass in solar masses from the velocity dispersion in km/s (default relation) | Float |
+| `logMassMsunFromBulgeMass` | bulgeMassMsun, outValue | The log mass in solar masses from the bulge mass in solar masses (default relation) | Float |
+| `logMassMsunFromBulgeLuminosityK` | bulgeLuminosityKLsun, outValue | The log mass in solar masses from the K band bulge luminosity in solar luminosities (default relation) | Float |
+| `logMassMsunFromBulgeLuminosityV` | bulgeLuminosityVLsun, outValue | The log mass in solar masses from the V band bulge luminosity in solar luminosities (default relation) | Float |
+| `logMassMsunFromStellarMass` | stellarMassMsun, outValue | The log mass in solar masses from the stellar mass in solar masses (default relation) | Float |
+| `sphereOfInfluenceRadiusPc` | massMsun, velocityDispersionKmS, outValue | The radius in pc of the sphere of influence of a mass in solar masses and a dispersion in km/s | Float, settings, U, Propagate |
+| `sphereOfInfluenceAngleArcsec` | massMsun, velocityDispersionKmS, distanceMpc, outValue | The angle in arcsec of the sphere of influence at a distance in Mpc | Float, settings, U, Propagate |
+| `hostLogMassMsun` | hostProperty, outValue | The log mass in solar masses of a host scaling set (key, for example 'kh13_msigma') and the host property in t | Float, U, Budget, Propagate |
+| `demarcationLogRatio` | logX, outValue | The log line ratio 'y' on a demarcation curve (key, for example 'ka03_sf_nii') at 'log_x' | Float, U, Propagate |
+| `demarcationExcessDex` | logX, logY, outValue | The excess in dex of a point above a demarcation curve (key, for example 'ka03_sf_nii') | Float, U, Propagate |
+| `niiClass` | logNiiHa, logOiiiHb | The class ('RM_AGN_CLASS_*') in the [N II] diagram | settings, Batch |
+| `siiClass` | logSiiHa, logOiiiHb | The class ('RM_AGN_CLASS_*') in the [S II] diagram | settings, Batch |
+| `oiClass` | logOiHa, logOiiiHb | The class ('RM_AGN_CLASS_*') in the [O I] diagram | settings, Batch |
+| `combinedClass` | logNiiHa, logSiiHa, logOiHa, logOiiiHb | The class ('RM_AGN_CLASS_*') of the three diagrams together | settings |
+| `electronDensityCm3` | doublet, ratio, outValue | The electron density in cm^-3 of a doublet ('RM_AGN_DOUBLET_*') and its line ratio | Float, settings, U, Propagate |
+| `electronTemperatureOiiiK` | ratio, outValue | The [O III] electron temperature in K of the line ratio | Float, settings, U, Propagate |
+| `outflowMaxVelocityKmS` | velocityShiftKmS, sigmaKmS, outValue | The maximum outflow velocity in km/s of a shift and a width in km/s | Float, settings, U, Propagate |
+| `ionisedGasMassBalmerMsun` | line, luminosityErgS, densityCm3, outValue | The ionised gas mass in solar masses from a Balmer line ('RM_AGN_GAS_LINE_*'), a luminosity in erg/s and a den | Float, settings, U, Propagate |
+| `ionisedGasMassOiiiMsun` | luminosityErgS, densityCm3, logOxygenToSolar, outValue | The ionised gas mass in solar masses from [O III], a luminosity in erg/s, a density in cm^-3 and the log oxyge | Float, settings, U, Propagate |
+| `massOutflowRateMsunYr` | massMsun, velocityKmS, radiusKpc, outValue | The mass outflow rate in Msun/yr of a mass in solar masses, a velocity in km/s and a radius in kpc | Float, settings, U, Propagate |
+| `outflowKineticPowerErgS` | massRateMsunYr, velocityKmS, sigmaKmS, outValue | The kinetic power in erg/s of an outflow of a rate in Msun/yr, a velocity and a width in km/s | Float, settings, U, Propagate |
+| `outflowMomentumRateDyn` | massRateMsunYr, velocityKmS, outValue | The momentum rate in dyn of an outflow of a rate in Msun/yr and a velocity in km/s | Float, settings, U, Propagate |
+| not in this package | velocityKmS, flux | The velocities of a profile: the velocity grid in km/s and the flux on it (two lengths; Rust checks that they  | takes a profile as two arrays and gives a struct of nine velocities; use the C function directly in this release |
+| not in this package | - | The velocities of a sum of Gaussian components (at most 'RM_AGN_MAX_COMPONENTS'; more gives 'RM_AGN_OUT_OF_RAN | takes an array of C structs and gives a struct of nine velocities; use the C function directly in this release |
+| `doublePowerLawPerDex` | logLuminosity, logLuminosityStar, phiStar, gamma1, gamma2, outValue | The double power law per dex of the log luminosity | Float, U, Propagate, Batch |
+| `doublePowerLawPerMag` | absoluteMagnitude, magnitudeStar, phiStarPerMag, alpha, beta, outValue | The double power law per magnitude of the absolute magnitude | Float, U, Propagate, Batch |
+| `bolometricLfPerDexMpc3` | logLuminosityBolErgS, redshift, outValue | The bolometric luminosity function per dex per Mpc^3 of a log luminosity in erg/s and a redshift | Float, settings, U, Propagate, Batch |
+| `xrayLfPerDexMpc3` | logLuminosity210KevErgS, redshift, outValue | The X-ray luminosity function per dex per Mpc^3 of a log 2-10 keV luminosity in erg/s and a redshift | Float, settings, U, Propagate |
+| `iracAgnSelected` | fluxDensityCh1, fluxDensityCh2, fluxDensityCh3, fluxDensityCh4 | 1 when the four IRAC flux densities pass the AGN selection, else 0 | settings |
+| not in this package | phiStarPerDex, gamma1, gamma2 | The parameters of the magnitude form from those of the dex form | gives a struct of three parameters; use the C function directly in this release |
+| not in this package | accessibleVolumesMpc3, binWidth | The 1/Vmax density of the accessible volumes in Mpc^3 of the sources of a bin and the bin width | takes an array of volumes and a bin width; use the C function directly in this release |
+| not in this package | nodes, accessibleVolumesMpc3 | The density of a count in a bin from the nodes and the accessible volumes in Mpc^3 | takes a count and two arrays of different lengths; use the C function directly in this release |
 <!-- functions:end -->
 
 ## Left out

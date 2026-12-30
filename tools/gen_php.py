@@ -249,6 +249,8 @@ def build_declarations(header: str) -> str:
     text = re.sub(r"#ifdef __cplusplus.*?#endif", "", header, flags=re.DOTALL)
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
     lines = [ln.rstrip() for ln in text.splitlines() if not ln.lstrip().startswith("#")]
+    # A text field is a void pointer: PHP then gives a pointer, not a string read up to a zero byte.
+    lines = [ln.replace("const char*", "const void*") if ln[:1] == " " else ln for ln in lines]
     body = re.sub(r"\n{2,}", "\n", "\n".join(lines)).strip()
     return f"/* {NOTICE} */\n/* One declaration for each type and function. */\n{body}\n"
 

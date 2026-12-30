@@ -2,9 +2,9 @@
 /* One declaration for each type and function. */
 typedef struct rm_agn_detail {
     int32_t kind;
-    const char* argument;
+    const void* argument;
     size_t argument_len;
-    const char* reason;
+    const void* reason;
     size_t reason_len;
     uint32_t line;
     uint32_t start;
@@ -18,7 +18,7 @@ typedef struct rm_agn_uncertain {
     double value;
     double std_dev;
     int32_t warning_kind;
-    const char* warning_input;
+    const void* warning_input;
     size_t warning_input_len;
 } rm_agn_uncertain;
 typedef struct rm_agn_budget {
@@ -28,19 +28,19 @@ typedef struct rm_agn_budget {
     double scatter;
     double total;
     int32_t warning_kind;
-    const char* warning_input;
+    const void* warning_input;
     size_t warning_input_len;
 } rm_agn_budget;
 typedef struct rm_agn_setting_info {
-    const char* key;
+    const void* key;
     size_t key_len;
-    const char* unit;
+    const void* unit;
     size_t unit_len;
-    const char* citation;
+    const void* citation;
     size_t citation_len;
-    const char* locator;
+    const void* locator;
     size_t locator_len;
-    const char* text;
+    const void* text;
     size_t text_len;
     int32_t exact;
 } rm_agn_setting_info;

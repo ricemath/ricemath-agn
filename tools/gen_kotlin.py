@@ -13,7 +13,10 @@ import importlib.util
 import re
 import sys
 from pathlib import Path
-from types import ModuleType
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from types import ModuleType
 
 ROOT = Path(__file__).resolve().parent.parent
 JAVA_FILES = (
@@ -232,12 +235,12 @@ def words() -> dict[str, tuple[str, str]]:
     found: dict[str, tuple[str, str]] = {}
     for line in FUNCTIONS_MD.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("| `") and len(cells) >= 3:  # noqa: PLR2004
+        if line.startswith("| `") and len(cells) >= 3:
             found.setdefault(cells[0].strip("`").split("(")[0], (cells[1], cells[2]))
     return found
 
 
-def forms_of(name: str, methods: dict[str, dict], with_settings: bool) -> str:
+def forms_of(name: str, methods: dict[str, dict], *, with_settings: bool) -> str:
     """Return the other forms of a function, as text."""
     forms = ["settings"] if with_settings else []
     forms += [s[1:] for s in ("_u", "_propagate", "_budget") if name + s in methods]
@@ -260,7 +263,7 @@ def row(name: str, methods: dict[str, dict], said: dict[str, tuple[str, str]]) -
     unit = "class" if ret == "AgnClass" else unit_of(doc)
     result = said.get(name, (doc[0].rstrip("."), ""))[0].replace("|", "/")
     kind = {"double": "Double", "boolean": "Boolean"}.get(ret, ret)
-    forms = forms_of(name, methods, with_settings)
+    forms = forms_of(name, methods, with_settings=with_settings)
     return f"| `{name}({names})` | {unit} | {result} ({kind}) | {forms} |"
 
 

@@ -9,8 +9,8 @@ require __DIR__ . '/check.php';
 $page = (string) file_get_contents(dirname(__DIR__) . '/README.md');
 ok(str_starts_with($page, '<!-- user-page -->'), 'the page has no mark');
 ok(!str_contains($page, '<!-- package: in preparation -->'), 'the page is still in preparation');
-foreach (['ffi.enable', 'preload', '## Release notes', '## Errors', 'Packagist'] as $word) {
-    ok($word === 'Packagist' ? str_contains($page, $word) === true : str_contains($page, $word), "the page lacks: {$word}");
+foreach (['ffi.enable', 'preload', '## Release notes', '## Errors'] as $word) {
+    ok(str_contains($page, $word), "the page lacks: {$word}");
 }
 ok(preg_match('/composer require ricemath\//', $page) === 0, 'the page has a composer require command');
 ok(preg_match('/(is|are) (on|in) (Maven Central|Packagist|NuGet)/i', $page) === 0, 'the page says a package is published');

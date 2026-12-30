@@ -270,6 +270,19 @@ def cell(text: str) -> str:
     return text.replace("|", "/")
 
 
+SETTINGS_ROWS = (
+    ("settings_size", "Settings::defaults()", "the size of the block (used by `defaults`)"),
+    ("settings_align", "Settings::defaults()", "the alignment of the block (used by `defaults`)"),
+    ("settings_default", "Settings::defaults()", "the default settings (Settings)"),
+    ("settings_get", "get(key)", "the value and standard deviation of a key (Measured)"),
+    ("settings_set", "set(key, value, stdDev)", "sets a key to a number with a standard deviation"),
+    ("settings_set_fraction", "setFraction(key, num, den)", "sets a key to an exact fraction"),
+    ("settings_set_named", "setNamed(key, setKey)", "sets a key to the value of a calibration set"),
+    ("settings_apply_yaml", "applyYaml(yaml)", "applies YAML text (gives the number of keys set)"),
+    ("settings_validate", "validate()", "checks the settings; throws an error when not valid"),
+)
+
+
 def left_out() -> list[tuple[str, str]]:
     """Return the (function, reason) lines of php/not-in-this-package.tsv."""
     rows = NOT_HERE.read_text(encoding="utf-8").splitlines() if NOT_HERE.is_file() else []
@@ -303,6 +316,7 @@ def build_table(plans: dict[str, Plan]) -> list[str]:
     for name, plan in plans.items():
         if name.endswith("_batch"):
             rows.append(table_row(plan, said, "batch"))
+    rows += [f"| `{n}({c})` | - | {cell(r)} | - | settings |" for n, c, r in SETTINGS_ROWS]
     rows += [f"| `{n}` | - | not in this package: {cell(r)} | - | - |" for n, r in left_out()]
     return rows
 

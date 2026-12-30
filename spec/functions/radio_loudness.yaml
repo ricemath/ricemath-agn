@@ -1,0 +1,12 @@
+name: radio_loudness
+module: radio
+signature: pub fn radio_loudness(flux_density_radio_jy: f64, frequency_ghz: f64, redshift: f64, spectral_index: f64, flux_density_2500_jy: f64) -> Result<f64, Error>
+forms: radio_loudness, radio_loudness_with, radio_loudness_u, radio_loudness_propagate
+formula: R = S (nu_R / ((1+z) nu))^alpha / S_2500
+units: none
+range: S, nu, S_2500 above 0; z >= 0; alpha finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: radio_loudness_frequency_ghz
+derivatives: exact (checked against tools/oracle/xray_radio.py)
+citation: jiang07_radio_loudness (Jiang et al. 2007, arXiv:astro-ph/0611453); radio part derived (read: none)
+tests: tests/xray_radio.rs, tests/data/xray_radio.tsv (tools/oracle/xray_radio.py)

@@ -1,0 +1,11 @@
+name: accretion_rate_msun_yr
+module: eddington
+signature: pub fn accretion_rate_msun_yr(luminosity_bol_erg_s: f64) -> Result<f64, Error>
+forms: accretion_rate_msun_yr, accretion_rate_msun_yr_with, accretion_rate_msun_yr_u, accretion_rate_msun_yr_propagate
+unit: Msun/yr
+equation: L / (eta c^2), derived
+record: none (derived)
+settings: radiative_efficiency, constants
+valid: L > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

@@ -1,0 +1,12 @@
+name: single_epoch_log_mass_msun
+module: virial
+signature: pub fn single_epoch_log_mass_msun(line: BroadLine, line_width_km_s: f64, luminosity_erg_s: f64) -> Result<f64, Error>
+forms: single_epoch_log_mass_msun, single_epoch_log_mass_msun_with, single_epoch_log_mass_msun_u, single_epoch_log_mass_msun_propagate, single_epoch_log_mass_msun_budget
+formula: virial_log_mass_msun with the default set of the line
+units: dex (log10 solar masses)
+range: line_width_km_s > 0; luminosity_erg_s > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: virial_hbeta, virial_mgii, virial_civ, virial_halpha
+derivatives: as virial_log_mass_msun (exact)
+citation: the named sets of docs/pages/calibrations.md
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

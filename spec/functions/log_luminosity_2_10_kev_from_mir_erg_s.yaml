@@ -1,0 +1,12 @@
+name: log_luminosity_2_10_kev_from_mir_erg_s
+module: xray
+signature: pub fn log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s: f64) -> Result<f64, Error>
+forms: log_luminosity_2_10_kev_from_mir_erg_s, log_luminosity_2_10_kev_from_mir_erg_s_with, log_luminosity_2_10_kev_from_mir_erg_s_u, log_luminosity_2_10_kev_from_mir_erg_s_propagate
+formula: y = ry + a + b (x - rx), set asmus15_x_from_mir
+units: log10 erg/s
+range: argument finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: xray_mir
+derivatives: exact (checked against tools/oracle/xray_radio.py)
+citation: asmus15_x_from_mir (Asmus et al. 2015, arXiv:1508.05065, Eq. 2); read: direct
+tests: tests/xray_radio.rs, tests/data/xray_radio.tsv (tools/oracle/xray_radio.py)

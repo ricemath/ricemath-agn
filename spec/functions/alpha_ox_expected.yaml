@@ -1,0 +1,13 @@
+name: alpha_ox_expected
+module: bolometric
+signature: pub fn alpha_ox_expected(log_luminosity_2500_erg_s_hz: f64) -> Result<f64, Error>
+forms: alpha_ox_expected, _with, _u, _propagate
+formula: alpha_ox = log_reference_y + intercept + slope (x - log_reference_x), the sign of alpha_ox; alpha_ox minus this value is the X-ray excess
+units: dimensionless
+range: argument finite (any sign)
+errors: Error::OutOfRange for an argument outside its range or a bad setting; Error::NotFinite for a result that is not finite
+settings: alpha_ox_luv (default just07_alphaox_luv; scatter 0); coefficients treated as independent
+derivatives: slope; 1, (x - rx), -slope and 1 for the coefficients (exact)
+citation: just07_alphaox_luv (Just et al. 2007, arXiv:0705.3059, Eq. 3); read: direct
+work: just2007
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

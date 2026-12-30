@@ -1,0 +1,13 @@
+name: bolometric_luminosity_continuum_erg_s
+module: bolometric
+signature: pub fn bolometric_luminosity_continuum_erg_s(band: ContinuumBand, luminosity_erg_s: f64) -> Result<f64, Error>
+forms: bolometric_luminosity_continuum_erg_s, _with, _u, _propagate
+formula: L_bol = factor(band) * lambda L_lambda
+units: erg/s
+range: luminosity finite and > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting; Error::NotFinite for a result that is not finite
+settings: continuum_corrections (default shen11_bc_dr7)
+derivatives: factor(band) with respect to the luminosity; L for each factor (exact)
+citation: shen11_bc_dr7 (Shen et al. 2011, arXiv:1006.5178, Section 4); read: direct
+work: shen2011
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

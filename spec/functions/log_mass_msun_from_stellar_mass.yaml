@@ -1,0 +1,12 @@
+name: log_mass_msun_from_stellar_mass
+module: scaling
+signature: pub fn log_mass_msun_from_stellar_mass(stellar_mass_msun: f64) -> Result<f64, Error>
+forms: log_mass_msun_from_stellar_mass, log_mass_msun_from_stellar_mass_with, log_mass_msun_from_stellar_mass_u, log_mass_msun_from_stellar_mass_propagate, log_mass_msun_from_stellar_mass_budget
+formula: host_log_mass_msun with Settings::scaling_stellar_mass
+units: dex (log10 solar masses)
+range: stellar_mass_msun > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: scaling_stellar_mass
+derivatives: exponent/(x ln 10) (exact)
+citation: rv15_mbh_mstar_agn (default; a choice)
+tests: tests/scaling.rs, tests/data/scaling.tsv (tools/oracle/scaling.py)

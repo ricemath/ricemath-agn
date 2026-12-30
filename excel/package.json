@@ -1,0 +1,10 @@
+{
+  "name": "@ricemath/agn-excel",
+  "version": "0.1.0",
+  "description": "Formulas for active galactic nuclei as Excel (Office.js) custom functions in the namespace RICEMATH.AGN.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "files": ["src", "generated", "README.md"],
+  "private": true
+}

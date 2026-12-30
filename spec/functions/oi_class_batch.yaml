@@ -1,0 +1,12 @@
+name: oi_class_batch
+module: batch
+signature: pub fn oi_class_batch(settings: &Settings, log_oi_ha: &[f64], log_oiii_hb: &[f64], out: &mut [Option<EmissionLineClass>]) -> Result<(), BatchError>
+forms: oi_class_batch (the only form; the plain function is in the module diagnostics)
+formula: out[i] = Some(oi_class_with(settings, log_oi_ha[i], log_oiii_hb[i])), None for an error; the same bits as the plain function
+units: log10 of line ratios in; class out
+range: each input slice has the length of out; each element finite
+errors: BatchError::Length for a slice with another length (nothing is written); BatchError::Element with the first index and the error of the plain function (that element is None)
+settings: oi_maximum_starburst, oi_seyfert_liner
+derivatives: none (use the forms with uncertainty of the plain function)
+citation: see oi_class.yaml
+tests: tests/batch.rs, on the rows of demarcation_excess_dex (the points) in tests/data/diagnostics.tsv (no new fixture: the plain function is the reference)

@@ -1,0 +1,11 @@
+name: gaussian_sum_velocities
+module: outflow
+signature: pub fn gaussian_sum_velocities(components: &[GaussianComponent]) -> Result<LineVelocities, Error>
+forms: gaussian_sum_velocities, gaussian_sum_velocities_u
+unit: km/s
+equation: sum_i flux_i Phi((v - velocity_i) / sigma_i) = p sum_i flux_i, bracketed iteration
+record: none (derived)
+settings: none
+valid: at least 1 component, flux > 0, sigma > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

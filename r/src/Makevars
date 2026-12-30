@@ -1,0 +1,4 @@
+# The C library is built first (cargo build -p ricemath-agn-capi). RMR_CAPI_DIR names the folder of
+# libricemath_agn_capi.a (default: ../../target/debug).
+RMR_CAPI_DIR ?= ../../target/debug
+PKG_LIBS = $(RMR_CAPI_DIR)/libricemath_agn_capi.a -lm -ldl -lpthread

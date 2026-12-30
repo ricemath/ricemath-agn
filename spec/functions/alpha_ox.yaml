@@ -1,0 +1,12 @@
+name: alpha_ox
+module: bolometric
+signature: pub fn alpha_ox(luminosity_2500_erg_s_hz: f64, luminosity_2_kev_erg_s_hz: f64) -> Result<f64, Error>
+forms: alpha_ox, alpha_ox_with, alpha_ox_u, alpha_ox_propagate
+formula: alpha_ox = log10(L_2keV / L_2500) / log10(nu_2keV / nu_2500), nu_2keV = 2000 e / h, nu_2500 = c / (2500 Angstrom)
+units: dimensionless; luminosities in erg/s/Hz
+range: both luminosities finite and > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+settings: constants.elementary_charge, constants.planck_constant, constants.speed_of_light
+derivatives: -1 / (L_2500 ln 10 D) and 1 / (L_2keV ln 10 D) with D = log10(nu_2keV / nu_2500) (exact); with respect to e, h and c
+citation: alpha_ox_definition (the definition of the optical to X-ray slope; derived); read: none, locator: missing
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

@@ -1,0 +1,11 @@
+name: eddington_ratio
+module: eddington
+signature: pub fn eddington_ratio(luminosity_bol_erg_s: f64, mass_msun: f64) -> Result<f64, Error>
+forms: eddington_ratio, eddington_ratio_with, eddington_ratio_u, eddington_ratio_propagate
+unit: 1
+equation: L / eddington_luminosity_erg_s(M)
+record: eddington_pure_h
+settings: electron_mean_molecular_weight, constants
+valid: both > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

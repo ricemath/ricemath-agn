@@ -1,0 +1,11 @@
+name: mass_outflow_rate_msun_yr
+module: outflow
+signature: pub fn mass_outflow_rate_msun_yr(mass_msun: f64, velocity_km_s: f64, radius_kpc: f64) -> Result<f64, Error>
+forms: mass_outflow_rate_msun_yr, mass_outflow_rate_msun_yr_with, mass_outflow_rate_msun_yr_u, mass_outflow_rate_msun_yr_propagate
+unit: Msun/yr
+equation: B M v / R with B = outflow_geometry_factor
+record: fiore17_rate, carniani15_rate_thin
+settings: outflow_geometry_factor, constants
+valid: M >= 0, v >= 0, R > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

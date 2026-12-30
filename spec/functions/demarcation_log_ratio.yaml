@@ -1,0 +1,12 @@
+name: demarcation_log_ratio
+module: diagnostics
+signature: pub fn demarcation_log_ratio(curve: &Demarcation, log_x: f64) -> Result<f64, Error>
+forms: demarcation_log_ratio, demarcation_log_ratio_u, demarcation_log_ratio_propagate
+formula: y = a/(x+b) + c (hyperbola) or y = slope x + intercept (line)
+units: dex (log10 line ratio)
+range: log_x finite and, for a hyperbola, log_x < -b
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: none (the curve is an argument)
+derivatives: dy/dx = -a/(x+b)^2 or slope; dy/da = 1/(x+b); dy/db = -a/(x+b)^2; dy/dc = 1 (exact)
+citation: k01_maxsb_nii, k01_maxsb_sii, k01_maxsb_oi, ka03_sf_nii, schawinski07_nii, ke06_seyfert_liner_sii, ke06_seyfert_liner_oi
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

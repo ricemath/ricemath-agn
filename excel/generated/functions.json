@@ -1,0 +1,3862 @@
+{
+  "functions": [
+    {
+      "id": "ACCRETION_RATE_MSUN_YR",
+      "name": "ACCRETION_RATE_MSUN_YR",
+      "description": "The accretion rate in Msun/yr of a bolometric luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ACCRETION_RATE_MSUN_YR_U",
+      "name": "ACCRETION_RATE_MSUN_YR_U",
+      "description": "The accretion rate in Msun/yr of a bolometric luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_bol_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ACCRETION_RATE_THIN_DISC_MSUN_YR",
+      "name": "ACCRETION_RATE_THIN_DISC_MSUN_YR",
+      "description": "The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the cosine of the inclination.",
+      "parameters": [
+        {
+          "name": "luminosity_opt_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ACCRETION_RATE_THIN_DISC_MSUN_YR_U",
+      "name": "ACCRETION_RATE_THIN_DISC_MSUN_YR_U",
+      "description": "The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the cosine of the inclination.",
+      "parameters": [
+        {
+          "name": "luminosity_opt_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_opt_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ALPHA_OX",
+      "name": "ALPHA_OX",
+      "description": "The optical to X-ray spectral index from the luminosities at 2500 Angstrom and 2 keV in erg/s/Hz.",
+      "parameters": [
+        {
+          "name": "luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2_kev_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ALPHA_OX_U",
+      "name": "ALPHA_OX_U",
+      "description": "The optical to X-ray spectral index from the luminosities at 2500 Angstrom and 2 keV in erg/s/Hz.",
+      "parameters": [
+        {
+          "name": "luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2_kev_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2500_erg_s_hz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2_kev_erg_s_hz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ALPHA_OX_EXPECTED",
+      "name": "ALPHA_OX_EXPECTED",
+      "description": "The expected optical to X-ray index from the log luminosity at 2500 Angstrom.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ALPHA_OX_EXPECTED_U",
+      "name": "ALPHA_OX_EXPECTED_U",
+      "description": "The expected optical to X-ray index from the log luminosity at 2500 Angstrom.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2500_erg_s_hz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BINNED_DENSITY",
+      "name": "BINNED_DENSITY",
+      "description": "The density of a count in a bin from the nodes and the accessible volumes in Mpc^3.",
+      "parameters": [
+        {
+          "name": "count",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "nodes",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "accessible_volumes_mpc3",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LF_PER_DEX_MPC3",
+      "name": "BOLOMETRIC_LF_PER_DEX_MPC3",
+      "description": "The bolometric luminosity function per dex per Mpc^3 of a log luminosity in erg/s and a redshift.",
+      "parameters": [
+        {
+          "name": "log_luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LF_PER_DEX_MPC3_U",
+      "name": "BOLOMETRIC_LF_PER_DEX_MPC3_U",
+      "description": "The bolometric luminosity function per dex per Mpc^3 of a log luminosity in erg/s and a redshift.",
+      "parameters": [
+        {
+          "name": "log_luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_bol_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S",
+      "name": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S",
+      "description": "The bolometric luminosity in erg/s with a constant correction set (key, for example 'heckman04_oiii').",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_U",
+      "name": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_U",
+      "description": "The bolometric luminosity in erg/s with a constant correction set (key, for example 'heckman04_oiii').",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S",
+      "name": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S",
+      "description": "The bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').",
+      "parameters": [
+        {
+          "name": "band",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_U",
+      "name": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_U",
+      "description": "The bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').",
+      "parameters": [
+        {
+          "name": "band",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_POWER_LAW_ERG_S",
+      "name": "BOLOMETRIC_LUMINOSITY_POWER_LAW_ERG_S",
+      "description": "The bolometric luminosity in erg/s with a power law correction set (key, for example 'netzer19_5100').",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_POWER_LAW_ERG_S_U",
+      "name": "BOLOMETRIC_LUMINOSITY_POWER_LAW_ERG_S_U",
+      "description": "The bolometric luminosity in erg/s with a power law correction set (key, for example 'netzer19_5100').",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S",
+      "name": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S",
+      "description": "The bolometric luminosity in erg/s from the 2-10 keV luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_U",
+      "name": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_U",
+      "description": "The bolometric luminosity in erg/s from the 2-10 keV luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "COMBINED_CLASS",
+      "name": "COMBINED_CLASS",
+      "description": "The class ('RM_AGN_CLASS_*') of the three diagrams together.",
+      "parameters": [
+        {
+          "name": "log_nii_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_sii_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oi_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DEMARCATION_EXCESS_DEX",
+      "name": "DEMARCATION_EXCESS_DEX",
+      "description": "The excess in dex of a point above a demarcation curve (key, for example 'ka03_sf_nii').",
+      "parameters": [
+        {
+          "name": "curve_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_x",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_y",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DEMARCATION_EXCESS_DEX_U",
+      "name": "DEMARCATION_EXCESS_DEX_U",
+      "description": "The excess in dex of a point above a demarcation curve (key, for example 'ka03_sf_nii').",
+      "parameters": [
+        {
+          "name": "curve_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_x",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_y",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_x_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_y_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DEMARCATION_LOG_RATIO",
+      "name": "DEMARCATION_LOG_RATIO",
+      "description": "The log line ratio 'y' on a demarcation curve (key, for example 'ka03_sf_nii') at 'log_x'.",
+      "parameters": [
+        {
+          "name": "curve_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_x",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DEMARCATION_LOG_RATIO_U",
+      "name": "DEMARCATION_LOG_RATIO_U",
+      "description": "The log line ratio 'y' on a demarcation curve (key, for example 'ka03_sf_nii') at 'log_x'.",
+      "parameters": [
+        {
+          "name": "curve_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_x",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_x_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC",
+      "name": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC",
+      "description": "The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_U",
+      "name": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_U",
+      "description": "The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_5100_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_MAG_PARAMETERS",
+      "name": "DOUBLE_POWER_LAW_MAG_PARAMETERS",
+      "description": "The parameters of the magnitude form from those of the dex form.",
+      "parameters": [
+        {
+          "name": "phi_star_per_dex",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_1",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_DEX",
+      "name": "DOUBLE_POWER_LAW_PER_DEX",
+      "description": "The double power law per dex of the log luminosity.",
+      "parameters": [
+        {
+          "name": "log_luminosity",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_1",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_DEX_U",
+      "name": "DOUBLE_POWER_LAW_PER_DEX_U",
+      "description": "The double power law per dex of the log luminosity.",
+      "parameters": [
+        {
+          "name": "log_luminosity",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_1",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_star_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "phi_star_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "gamma_1_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "gamma_2_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_MAG",
+      "name": "DOUBLE_POWER_LAW_PER_MAG",
+      "description": "The double power law per magnitude of the absolute magnitude.",
+      "parameters": [
+        {
+          "name": "absolute_magnitude",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "magnitude_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star_per_mag",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "alpha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "beta",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_MAG_U",
+      "name": "DOUBLE_POWER_LAW_PER_MAG_U",
+      "description": "The double power law per magnitude of the absolute magnitude.",
+      "parameters": [
+        {
+          "name": "absolute_magnitude",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "magnitude_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star_per_mag",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "alpha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "beta",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "absolute_magnitude_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "magnitude_star_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "phi_star_per_mag_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "alpha_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "beta_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_ACCRETION_RATE_MSUN_YR",
+      "name": "EDDINGTON_ACCRETION_RATE_MSUN_YR",
+      "description": "The Eddington accretion rate in Msun/yr of a mass in solar masses.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_ACCRETION_RATE_MSUN_YR_U",
+      "name": "EDDINGTON_ACCRETION_RATE_MSUN_YR_U",
+      "description": "The Eddington accretion rate in Msun/yr of a mass in solar masses.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_LUMINOSITY_ERG_S",
+      "name": "EDDINGTON_LUMINOSITY_ERG_S",
+      "description": "The Eddington luminosity in erg/s of a mass in solar masses (default settings).",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_LUMINOSITY_ERG_S_U",
+      "name": "EDDINGTON_LUMINOSITY_ERG_S_U",
+      "description": "The Eddington luminosity in erg/s of a mass in solar masses (default settings).",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_LUMINOSITY_OPACITY_ERG_S",
+      "name": "EDDINGTON_LUMINOSITY_OPACITY_ERG_S",
+      "description": "The Eddington luminosity in erg/s for a given opacity in cm^2/g.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "opacity_cm2_g",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_LUMINOSITY_OPACITY_ERG_S_U",
+      "name": "EDDINGTON_LUMINOSITY_OPACITY_ERG_S_U",
+      "description": "The Eddington luminosity in erg/s for a given opacity in cm^2/g.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "opacity_cm2_g",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "opacity_cm2_g_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_RATIO",
+      "name": "EDDINGTON_RATIO",
+      "description": "The Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_RATIO_U",
+      "name": "EDDINGTON_RATIO_U",
+      "description": "The Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_bol_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_DENSITY_CM3",
+      "name": "ELECTRON_DENSITY_CM3",
+      "description": "The electron density in cm^-3 of a doublet ('RM_AGN_DOUBLET_*') and its line ratio.",
+      "parameters": [
+        {
+          "name": "doublet",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_DENSITY_CM3_U",
+      "name": "ELECTRON_DENSITY_CM3_U",
+      "description": "The electron density in cm^-3 of a doublet ('RM_AGN_DOUBLET_*') and its line ratio.",
+      "parameters": [
+        {
+          "name": "doublet",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "ratio_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_SCATTERING_OPACITY_CM2_G",
+      "name": "ELECTRON_SCATTERING_OPACITY_CM2_G",
+      "description": "The electron scattering opacity in cm^2/g of a hydrogen mass fraction.",
+      "parameters": [
+        {
+          "name": "hydrogen_mass_fraction",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_SCATTERING_OPACITY_CM2_G_U",
+      "name": "ELECTRON_SCATTERING_OPACITY_CM2_G_U",
+      "description": "The electron scattering opacity in cm^2/g of a hydrogen mass fraction.",
+      "parameters": [
+        {
+          "name": "hydrogen_mass_fraction",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "hydrogen_mass_fraction_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_TEMPERATURE_OIII_K",
+      "name": "ELECTRON_TEMPERATURE_OIII_K",
+      "description": "The [O III] electron temperature in K of the line ratio.",
+      "parameters": [
+        {
+          "name": "ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ELECTRON_TEMPERATURE_OIII_K_U",
+      "name": "ELECTRON_TEMPERATURE_OIII_K_U",
+      "description": "The [O III] electron temperature in K of the line ratio.",
+      "parameters": [
+        {
+          "name": "ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "ratio_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "HBETA_LOG_RADIUS_LIGHT_DAYS",
+      "name": "HBETA_LOG_RADIUS_LIGHT_DAYS",
+      "description": "The log radius in light days of the H-beta region from the luminosity at 5100 Angstrom in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "HBETA_LOG_RADIUS_LIGHT_DAYS_U",
+      "name": "HBETA_LOG_RADIUS_LIGHT_DAYS_U",
+      "description": "The log radius in light days of the H-beta region from the luminosity at 5100 Angstrom in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_5100_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "HOST_LOG_MASS_MSUN",
+      "name": "HOST_LOG_MASS_MSUN",
+      "description": "The 'u' form of 'host_log_mass_msun' (scaling), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "host_property",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "HOST_LOG_MASS_MSUN_U",
+      "name": "HOST_LOG_MASS_MSUN_U",
+      "description": "The 'u' form of 'host_log_mass_msun' (scaling), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "host_property",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "host_property_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "IONISED_GAS_MASS_BALMER_MSUN",
+      "name": "IONISED_GAS_MASS_BALMER_MSUN",
+      "description": "The ionised gas mass in solar masses from a Balmer line ('RM_AGN_GAS_LINE_*'), a luminosity in erg/s and a density in cm^-3.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "IONISED_GAS_MASS_BALMER_MSUN_U",
+      "name": "IONISED_GAS_MASS_BALMER_MSUN_U",
+      "description": "The ionised gas mass in solar masses from a Balmer line ('RM_AGN_GAS_LINE_*'), a luminosity in erg/s and a density in cm^-3.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "IONISED_GAS_MASS_OIII_MSUN",
+      "name": "IONISED_GAS_MASS_OIII_MSUN",
+      "description": "The ionised gas mass in solar masses from [O III], a luminosity in erg/s, a density in cm^-3 and the log oxygen abundance to solar.",
+      "parameters": [
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oxygen_to_solar",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "IONISED_GAS_MASS_OIII_MSUN_U",
+      "name": "IONISED_GAS_MASS_OIII_MSUN_U",
+      "description": "The ionised gas mass in solar masses from [O III], a luminosity in erg/s, a density in cm^-3 and the log oxygen abundance to solar.",
+      "parameters": [
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oxygen_to_solar",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "density_cm3_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_oxygen_to_solar_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "IRAC_AGN_SELECTED",
+      "name": "IRAC_AGN_SELECTED",
+      "description": "1 when the four IRAC flux densities pass the AGN selection, else 0.",
+      "parameters": [
+        {
+          "name": "flux_density_ch1",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_ch2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_ch3",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_ch4",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_CAVITY_POWER_ERG_S",
+      "name": "LOG_CAVITY_POWER_ERG_S",
+      "description": "The 'u' form of 'log_cavity_power_erg_s' (radio), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_radio_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_CAVITY_POWER_ERG_S_U",
+      "name": "LOG_CAVITY_POWER_ERG_S_U",
+      "description": "The 'u' form of 'log_cavity_power_erg_s' (radio), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_radio_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_radio_luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_LUMINOSITY_2_10_KEV_FROM_MIR_ERG_S",
+      "name": "LOG_LUMINOSITY_2_10_KEV_FROM_MIR_ERG_S",
+      "description": "The log 2-10 keV luminosity in erg/s from the log luminosity at 12 um in erg/s.",
+      "parameters": [
+        {
+          "name": "log_luminosity_12um_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_LUMINOSITY_2_10_KEV_FROM_MIR_ERG_S_U",
+      "name": "LOG_LUMINOSITY_2_10_KEV_FROM_MIR_ERG_S_U",
+      "description": "The log 2-10 keV luminosity in erg/s from the log luminosity at 12 um in erg/s.",
+      "parameters": [
+        {
+          "name": "log_luminosity_12um_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_12um_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ",
+      "name": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ",
+      "description": "The log luminosity at 2 keV in erg/s/Hz from the log luminosity at 2500 Angstrom.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ_U",
+      "name": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ_U",
+      "description": "The log luminosity at 2 keV in erg/s/Hz from the log luminosity at 2500 Angstrom.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2500_erg_s_hz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_BULGE_LUMINOSITY_K",
+      "name": "LOG_MASS_MSUN_FROM_BULGE_LUMINOSITY_K",
+      "description": "The log mass in solar masses from the K band bulge luminosity in solar luminosities (default relation).",
+      "parameters": [
+        {
+          "name": "bulge_luminosity_k_lsun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_BULGE_LUMINOSITY_V",
+      "name": "LOG_MASS_MSUN_FROM_BULGE_LUMINOSITY_V",
+      "description": "The log mass in solar masses from the V band bulge luminosity in solar luminosities (default relation).",
+      "parameters": [
+        {
+          "name": "bulge_luminosity_v_lsun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_BULGE_MASS",
+      "name": "LOG_MASS_MSUN_FROM_BULGE_MASS",
+      "description": "The log mass in solar masses from the bulge mass in solar masses (default relation).",
+      "parameters": [
+        {
+          "name": "bulge_mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE",
+      "name": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE",
+      "description": "The log mass in solar masses from the fundamental plane.",
+      "parameters": [
+        {
+          "name": "log_radio_core_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_U",
+      "name": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_U",
+      "description": "The log mass in solar masses from the fundamental plane.",
+      "parameters": [
+        {
+          "name": "log_radio_core_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_radio_core_luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_STELLAR_MASS",
+      "name": "LOG_MASS_MSUN_FROM_STELLAR_MASS",
+      "description": "The log mass in solar masses from the stellar mass in solar masses (default relation).",
+      "parameters": [
+        {
+          "name": "stellar_mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_VELOCITY_DISPERSION",
+      "name": "LOG_MASS_MSUN_FROM_VELOCITY_DISPERSION",
+      "description": "The log mass in solar masses from the velocity dispersion in km/s (default relation).",
+      "parameters": [
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_RADIO_CORE_LUMINOSITY_ERG_S",
+      "name": "LOG_RADIO_CORE_LUMINOSITY_ERG_S",
+      "description": "The log radio core luminosity in erg/s from the log 2-10 keV luminosity in erg/s and the log mass in solar masses.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_RADIO_CORE_LUMINOSITY_ERG_S_U",
+      "name": "LOG_RADIO_CORE_LUMINOSITY_ERG_S_U",
+      "description": "The log radio core luminosity in erg/s from the log 2-10 keV luminosity in erg/s and the log mass in solar masses.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "MASS_AFTER_GROWTH_MSUN",
+      "name": "MASS_AFTER_GROWTH_MSUN",
+      "description": "The mass in solar masses after growth at a constant Eddington ratio for a time in years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "time_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "MASS_AFTER_GROWTH_MSUN_U",
+      "name": "MASS_AFTER_GROWTH_MSUN_U",
+      "description": "The mass in solar masses after growth at a constant Eddington ratio for a time in years.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "eddington_ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "time_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "eddington_ratio_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "time_yr_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "MASS_OUTFLOW_RATE_MSUN_YR",
+      "name": "MASS_OUTFLOW_RATE_MSUN_YR",
+      "description": "The mass outflow rate in Msun/yr of a mass in solar masses, a velocity in km/s and a radius in kpc.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "radius_kpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "MASS_OUTFLOW_RATE_MSUN_YR_U",
+      "name": "MASS_OUTFLOW_RATE_MSUN_YR_U",
+      "description": "The mass outflow rate in Msun/yr of a mass in solar masses, a velocity in km/s and a radius in kpc.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "radius_kpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "radius_kpc_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "NII_CLASS",
+      "name": "NII_CLASS",
+      "description": "The class ('RM_AGN_CLASS_*') in the [N II] diagram.",
+      "parameters": [
+        {
+          "name": "log_nii_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "OI_CLASS",
+      "name": "OI_CLASS",
+      "description": "The class ('RM_AGN_CLASS_*') in the [O I] diagram.",
+      "parameters": [
+        {
+          "name": "log_oi_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "ONE_OVER_VA_DENSITY",
+      "name": "ONE_OVER_VA_DENSITY",
+      "description": "The 1/Vmax density of the accessible volumes in Mpc^3 of the sources of a bin and the bin width.",
+      "parameters": [
+        {
+          "name": "accessible_volumes_mpc3",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "bin_width",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_KINETIC_POWER_ERG_S",
+      "name": "OUTFLOW_KINETIC_POWER_ERG_S",
+      "description": "The kinetic power in erg/s of an outflow of a rate in Msun/yr, a velocity and a width in km/s.",
+      "parameters": [
+        {
+          "name": "mass_rate_msun_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_KINETIC_POWER_ERG_S_U",
+      "name": "OUTFLOW_KINETIC_POWER_ERG_S_U",
+      "description": "The kinetic power in erg/s of an outflow of a rate in Msun/yr, a velocity and a width in km/s.",
+      "parameters": [
+        {
+          "name": "mass_rate_msun_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_rate_msun_yr_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_MAX_VELOCITY_KM_S",
+      "name": "OUTFLOW_MAX_VELOCITY_KM_S",
+      "description": "The maximum outflow velocity in km/s of a shift and a width in km/s.",
+      "parameters": [
+        {
+          "name": "velocity_shift_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_MAX_VELOCITY_KM_S_U",
+      "name": "OUTFLOW_MAX_VELOCITY_KM_S_U",
+      "description": "The maximum outflow velocity in km/s of a shift and a width in km/s.",
+      "parameters": [
+        {
+          "name": "velocity_shift_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_shift_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "sigma_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_MOMENTUM_RATE_DYN",
+      "name": "OUTFLOW_MOMENTUM_RATE_DYN",
+      "description": "The momentum rate in dyn of an outflow of a rate in Msun/yr and a velocity in km/s.",
+      "parameters": [
+        {
+          "name": "mass_rate_msun_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "OUTFLOW_MOMENTUM_RATE_DYN_U",
+      "name": "OUTFLOW_MOMENTUM_RATE_DYN_U",
+      "description": "The momentum rate in dyn of an outflow of a rate in Msun/yr and a velocity in km/s.",
+      "parameters": [
+        {
+          "name": "mass_rate_msun_yr",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_rate_msun_yr_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "velocity_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "POWER_LAW_BAND_RATIO",
+      "name": "POWER_LAW_BAND_RATIO",
+      "description": "The ratio of the power law flux in a target band to that in a source band (energies in keV).",
+      "parameters": [
+        {
+          "name": "photon_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "from_low_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "from_high_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "to_low_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "to_high_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "POWER_LAW_BAND_RATIO_U",
+      "name": "POWER_LAW_BAND_RATIO_U",
+      "description": "The ratio of the power law flux in a target band to that in a source band (energies in keV).",
+      "parameters": [
+        {
+          "name": "photon_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "from_low_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "from_high_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "to_low_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "to_high_kev",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "photon_index_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "from_low_kev_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "from_high_kev_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "to_low_kev_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "to_high_kev_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "PROFILE_VELOCITIES",
+      "name": "PROFILE_VELOCITIES",
+      "description": "",
+      "parameters": [
+        {
+          "name": "velocity_km_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "flux",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIO_LOUDNESS",
+      "name": "RADIO_LOUDNESS",
+      "description": "The radio loudness from the radio flux density in Jy at a frequency in GHz and the flux density at 2500 Angstrom in Jy.",
+      "parameters": [
+        {
+          "name": "flux_density_radio_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "frequency_ghz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_2500_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIO_LOUDNESS_U",
+      "name": "RADIO_LOUDNESS_U",
+      "description": "The radio loudness from the radio flux density in Jy at a frequency in GHz and the flux density at 2500 Angstrom in Jy.",
+      "parameters": [
+        {
+          "name": "flux_density_radio_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "frequency_ghz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_2500_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_radio_jy_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "frequency_ghz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_2500_jy_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIO_LUMINOSITY_W_HZ",
+      "name": "RADIO_LUMINOSITY_W_HZ",
+      "description": "The radio luminosity in W/Hz from a flux density in Jy, a distance in Mpc, a redshift and a spectral index.",
+      "parameters": [
+        {
+          "name": "flux_density_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIO_LUMINOSITY_W_HZ_U",
+      "name": "RADIO_LUMINOSITY_W_HZ_U",
+      "description": "The radio luminosity in W/Hz from a flux density in Jy, a distance in Mpc, a redshift and a spectral index.",
+      "parameters": [
+        {
+          "name": "flux_density_jy",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_density_jy_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "spectral_index_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS",
+      "name": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS",
+      "description": "The 'u' form of 'radius_luminosity_log_radius_light_days' (virial), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_U",
+      "name": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_U",
+      "description": "The 'u' form of 'radius_luminosity_log_radius_light_days' (virial), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "REST_FRAME_LAG_DAYS",
+      "name": "REST_FRAME_LAG_DAYS",
+      "description": "The rest frame lag in days of an observed lag in days at a redshift.",
+      "parameters": [
+        {
+          "name": "lag_observed_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "REST_FRAME_LAG_DAYS_U",
+      "name": "REST_FRAME_LAG_DAYS_U",
+      "description": "The rest frame lag in days of an observed lag in days at a redshift.",
+      "parameters": [
+        {
+          "name": "lag_observed_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "lag_observed_days_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "REVERBERATION_LOG_MASS_MSUN",
+      "name": "REVERBERATION_LOG_MASS_MSUN",
+      "description": "The log mass in solar masses from a lag; 'width_kind' is 'RM_AGN_WIDTH_*'.",
+      "parameters": [
+        {
+          "name": "width_kind",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "lag_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "REVERBERATION_LOG_MASS_MSUN_U",
+      "name": "REVERBERATION_LOG_MASS_MSUN_U",
+      "description": "The log mass in solar masses from a lag; 'width_kind' is 'RM_AGN_WIDTH_*'.",
+      "parameters": [
+        {
+          "name": "width_kind",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "lag_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "lag_days_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SALPETER_TIME_YR",
+      "name": "SALPETER_TIME_YR",
+      "description": "The Salpeter time in years of an Eddington ratio.",
+      "parameters": [
+        {
+          "name": "eddington_ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "SALPETER_TIME_YR_U",
+      "name": "SALPETER_TIME_YR_U",
+      "description": "The Salpeter time in years of an Eddington ratio.",
+      "parameters": [
+        {
+          "name": "eddington_ratio",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "eddington_ratio_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SII_CLASS",
+      "name": "SII_CLASS",
+      "description": "The class ('RM_AGN_CLASS_*') in the [S II] diagram.",
+      "parameters": [
+        {
+          "name": "log_sii_ha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "SINGLE_EPOCH_LOG_MASS_MSUN",
+      "name": "SINGLE_EPOCH_LOG_MASS_MSUN",
+      "description": "The single epoch log mass in solar masses of a line ('RM_AGN_LINE_*'), a width in km/s and a luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "SINGLE_EPOCH_LOG_MASS_MSUN_U",
+      "name": "SINGLE_EPOCH_LOG_MASS_MSUN_U",
+      "description": "The single epoch log mass in solar masses of a line ('RM_AGN_LINE_*'), a width in km/s and a luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SPHERE_OF_INFLUENCE_ANGLE_ARCSEC",
+      "name": "SPHERE_OF_INFLUENCE_ANGLE_ARCSEC",
+      "description": "The angle in arcsec of the sphere of influence at a distance in Mpc.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "SPHERE_OF_INFLUENCE_ANGLE_ARCSEC_U",
+      "name": "SPHERE_OF_INFLUENCE_ANGLE_ARCSEC_U",
+      "description": "The angle in arcsec of the sphere of influence at a distance in Mpc.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "distance_mpc_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SPHERE_OF_INFLUENCE_RADIUS_PC",
+      "name": "SPHERE_OF_INFLUENCE_RADIUS_PC",
+      "description": "The radius in pc of the sphere of influence of a mass in solar masses and a dispersion in km/s.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "SPHERE_OF_INFLUENCE_RADIUS_PC_U",
+      "name": "SPHERE_OF_INFLUENCE_RADIUS_PC_U",
+      "description": "The radius in pc of the sphere of influence of a mass in solar masses and a dispersion in km/s.",
+      "parameters": [
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "velocity_dispersion_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_LOG_MASS_MSUN",
+      "name": "VIRIAL_LOG_MASS_MSUN",
+      "description": "The 'u' form of 'virial_log_mass_msun' (virial), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_LOG_MASS_MSUN_U",
+      "name": "VIRIAL_LOG_MASS_MSUN_U",
+      "description": "The 'u' form of 'virial_log_mass_msun' (virial), with the standard deviation and the warning. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_PRODUCT_MSUN",
+      "name": "VIRIAL_PRODUCT_MSUN",
+      "description": "The virial product in solar masses of a lag in days and a line width in km/s.",
+      "parameters": [
+        {
+          "name": "lag_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_PRODUCT_MSUN_U",
+      "name": "VIRIAL_PRODUCT_MSUN_U",
+      "description": "The virial product in solar masses of a lag in days and a line width in km/s.",
+      "parameters": [
+        {
+          "name": "lag_days",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "lag_days_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_BOLOMETRIC_CORRECTION",
+      "name": "XRAY_BOLOMETRIC_CORRECTION",
+      "description": "The X-ray bolometric correction of a bolometric luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_BOLOMETRIC_CORRECTION_U",
+      "name": "XRAY_BOLOMETRIC_CORRECTION_U",
+      "description": "The X-ray bolometric correction of a bolometric luminosity in erg/s.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_bol_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_LF_PER_DEX_MPC3",
+      "name": "XRAY_LF_PER_DEX_MPC3",
+      "description": "The X-ray luminosity function per dex per Mpc^3 of a log 2-10 keV luminosity in erg/s and a redshift.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_LF_PER_DEX_MPC3_U",
+      "name": "XRAY_LF_PER_DEX_MPC3_U",
+      "description": "The X-ray luminosity function per dex per Mpc^3 of a log 2-10 keV luminosity in erg/s and a redshift.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_LUMINOSITY_ERG_S",
+      "name": "XRAY_LUMINOSITY_ERG_S",
+      "description": "The 2-10 keV luminosity in erg/s from a flux in erg/s/cm^2, a distance in Mpc, a redshift and a photon index.",
+      "parameters": [
+        {
+          "name": "flux_erg_s_cm2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "photon_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "scalar"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_LUMINOSITY_ERG_S_U",
+      "name": "XRAY_LUMINOSITY_ERG_S_U",
+      "description": "The 2-10 keV luminosity in erg/s from a flux in erg/s/cm^2, a distance in Mpc, a redshift and a photon index.",
+      "parameters": [
+        {
+          "name": "flux_erg_s_cm2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "redshift",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "photon_index",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "flux_erg_s_cm2_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_distance_mpc_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "redshift_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "photon_index_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_DEFAULT",
+      "name": "SETTINGS_DEFAULT",
+      "description": "The settings of the library as YAML text, with no change.",
+      "parameters": [],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_FROM_YAML",
+      "name": "SETTINGS_FROM_YAML",
+      "description": "The settings after config text in YAML, as YAML text.",
+      "parameters": [
+        {
+          "name": "config_text",
+          "description": "text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_FROM_ENV",
+      "name": "SETTINGS_FROM_ENV",
+      "description": "The settings after environment lines NAME=value (RICEMATH_AGN_*), as YAML text.",
+      "parameters": [
+        {
+          "name": "env_text",
+          "description": "text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_SET_DEFAULT",
+      "name": "SETTINGS_SET_DEFAULT",
+      "description": "Sets the settings that each function uses when it has no settings argument.",
+      "parameters": [
+        {
+          "name": "config_text",
+          "description": "text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_YAML",
+      "name": "SETTINGS_YAML",
+      "description": "Writes the settings (the given config text, or the set default) as YAML text.",
+      "parameters": [
+        {
+          "name": "config_text",
+          "description": "text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_DESCRIBE",
+      "name": "SETTINGS_DESCRIBE",
+      "description": "Lists key, value and standard deviation of each setting.",
+      "parameters": [
+        {
+          "name": "config_text",
+          "description": "text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    }
+  ]
+}

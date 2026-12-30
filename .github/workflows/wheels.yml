@@ -1,0 +1,20 @@
+# Wheels of pyrmathagn: this repository's own workflow. It builds and tests; it publishes nothing.
+name: wheels
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheels:
+    uses: ./.github/workflows/platform-wheels.yml
+    with:
+      python-package: pyrmathagn
+      package-kind: ctypes
+      library-stem: ricemath_agn_capi
+      c-library-package: ricemath-agn-capi
+      c-library-dir: capi
+      replay-package: ricemath-agn
+      replay-results-variable: RM_AGN_FIXTURE_RESULTS
+      test-command: python -m unittest discover -s python/tests -v

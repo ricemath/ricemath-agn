@@ -1,0 +1,12 @@
+name: virial_log_mass_msun
+module: virial
+signature: pub fn virial_log_mass_msun(set: &VirialCalibration, line_width_km_s: f64, luminosity_erg_s: f64) -> Result<f64, Error>
+forms: virial_log_mass_msun, virial_log_mass_msun_u, virial_log_mass_msun_propagate, virial_log_mass_msun_budget
+formula: log10(M/Msun) = zero_point + log10(coefficient) + log_virial_factor + luminosity_exponent log10(L/L0) + width_exponent log10(W/W0)
+units: dex (log10 solar masses)
+range: line_width_km_s > 0; luminosity_erg_s > 0; a set with each coefficient in its range
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: none (the coefficients of the set are the settings part)
+derivatives: width_exponent/(W ln 10) and luminosity_exponent/(L ln 10) (exact)
+citation: the named sets of docs/pages/calibrations.md
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

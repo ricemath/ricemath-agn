@@ -1,0 +1,19 @@
+name = "ricemath_agn"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+author = "Kevin J. Rice"
+description = "Fortran interface of the ricemath-agn library"
+
+[library]
+source-dir = "src"
+
+[build]
+auto-executables = false
+auto-examples = false
+auto-tests = true
+link = ["ricemath_agn_capi"]
+
+[[example]]
+name = "example"
+source-dir = "examples"
+main = "example.f90"

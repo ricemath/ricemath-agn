@@ -1,0 +1,11 @@
+name: outflow_max_velocity_km_s
+module: outflow
+signature: pub fn outflow_max_velocity_km_s(velocity_shift_km_s: f64, sigma_km_s: f64) -> Result<f64, Error>
+forms: outflow_max_velocity_km_s, outflow_max_velocity_km_s_with, outflow_max_velocity_km_s_u, outflow_max_velocity_km_s_propagate
+unit: km/s
+equation: |shift| + outflow_velocity_sigma_factor sigma
+record: fiore17_vmax
+settings: outflow_velocity_sigma_factor
+valid: shift finite, sigma >= 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

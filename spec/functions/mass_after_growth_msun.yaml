@@ -1,0 +1,11 @@
+name: mass_after_growth_msun
+module: eddington
+signature: pub fn mass_after_growth_msun(mass_msun: f64, eddington_ratio: f64, time_yr: f64) -> Result<f64, Error>
+forms: mass_after_growth_msun, mass_after_growth_msun_with, mass_after_growth_msun_u, mass_after_growth_msun_propagate
+unit: Msun
+equation: M exp(t / salpeter_time_yr(ratio)), derived
+record: yutremaine02_salpeter
+settings: radiative_efficiency, electron_mean_molecular_weight, constants
+valid: M > 0, ratio > 0, t >= 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

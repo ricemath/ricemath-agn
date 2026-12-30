@@ -1,0 +1,21 @@
+with "aunit.gpr";
+with "ricemath_agn.gpr";
+with "config/ricemath_agn_tests_config.gpr";
+project Ricemath_Agn_Tests is
+
+   for Source_Dirs use ("src/", "config/", ".");
+   for Object_Dir use "obj/" & Ricemath_Agn_Tests_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("test_settings.adb", "test_replay.adb", "test_replay_forms.adb", "test_replay_lf_outflow.adb", "test_replay_rest.adb", "test_replay_virial.adb", "test_coverage.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-O0", "-g", "-gnat2022", "-gnatwa", "-gnatwe");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");
+   end Binder;
+
+end Ricemath_Agn_Tests;

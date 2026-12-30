@@ -1,0 +1,12 @@
+name: electron_temperature_oiii_k
+module: diagnostics
+signature: pub fn electron_temperature_oiii_k(ratio: f64) -> Result<f64, Error>
+forms: electron_temperature_oiii_k, electron_temperature_oiii_k_with, electron_temperature_oiii_k_u, electron_temperature_oiii_k_propagate
+formula: T = a/(r - b) + c - d r + e r^2; r = log10(ratio)
+units: K
+range: ratio > 0, log10(ratio) > b and dT/dr < 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: temperature_oiii
+derivatives: dT/dratio = (-a/(r - b)^2 - d + 2 e r)/(ratio ln 10) (exact)
+citation: proxauf14_oiii_temperature
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

@@ -1,0 +1,11 @@
+name: eddington_luminosity_opacity_erg_s
+module: eddington
+signature: pub fn eddington_luminosity_opacity_erg_s(mass_msun: f64, opacity_cm2_g: f64) -> Result<f64, Error>
+forms: eddington_luminosity_opacity_erg_s, eddington_luminosity_opacity_erg_s_with, eddington_luminosity_opacity_erg_s_u, eddington_luminosity_opacity_erg_s_propagate
+unit: erg/s
+equation: 4 pi G M c / kappa
+record: eddington_kappa
+settings: constants
+valid: mass_msun > 0, opacity_cm2_g > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

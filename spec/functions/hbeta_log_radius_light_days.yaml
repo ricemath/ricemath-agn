@@ -1,0 +1,12 @@
+name: hbeta_log_radius_light_days
+module: virial
+signature: pub fn hbeta_log_radius_light_days(luminosity_5100_erg_s: f64) -> Result<f64, Error>
+forms: hbeta_log_radius_light_days, hbeta_log_radius_light_days_with, hbeta_log_radius_light_days_u, hbeta_log_radius_light_days_propagate, hbeta_log_radius_light_days_budget
+formula: radius_luminosity_log_radius_light_days with Settings::radius_luminosity_hbeta
+units: dex (log10 light-days)
+range: luminosity_5100_erg_s > 0 (lambda L_lambda at 5100 A without the host galaxy light)
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: radius_luminosity_hbeta
+derivatives: luminosity_exponent/(L ln 10) (exact)
+citation: bentz13_rl_all (default; a choice)
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

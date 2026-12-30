@@ -1,0 +1,13 @@
+["alpha"]
+kind = "published"
+method = "docs/methods/m.md#alpha"
+refs = [
+  { work = "smith2000", locator = "Eq. 1", read = "direct", role = "formula" },
+]
+
+["beta"]
+kind = "published"
+method = "docs/methods/m.md#beta"
+refs = [
+  { work = "smith2000", locator = "missing", read = "none", role = "formula" },
+]

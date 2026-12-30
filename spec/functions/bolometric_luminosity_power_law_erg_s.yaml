@@ -1,0 +1,13 @@
+name: bolometric_luminosity_power_law_erg_s
+module: bolometric
+signature: pub fn bolometric_luminosity_power_law_erg_s(set: &PowerLawCorrection, luminosity_erg_s: f64) -> Result<f64, Error>
+forms: bolometric_luminosity_power_law_erg_s, bolometric_luminosity_power_law_erg_s_u, bolometric_luminosity_power_law_erg_s_propagate
+formula: L_bol = coefficient * (L / reference_luminosity_erg_s)^exponent * L
+units: erg/s
+range: luminosity_erg_s finite and > 0; coefficient and reference > 0; exponent -10 to 10
+errors: Error::OutOfRange for an argument outside its range or a bad set
+settings: none (the set is an argument; the field power_law_correction holds a default set)
+derivatives: (1 + exponent) * result / L (exact); with respect to each coefficient (exact)
+citation: netzer19_5100, netzer19_1400, netzer19_xray, netzer19_hbeta (Netzer 2019, arXiv:1907.09534, Eq. 3, Table 1); read: direct
+work: netzer2019
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

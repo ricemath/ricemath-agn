@@ -1,0 +1,12 @@
+name: one_over_va_density
+module: lf
+signature: pub fn one_over_va_density(accessible_volumes_mpc3: &[f64], bin_width: f64) -> Result<Uncertain<f64>, Error>
+forms: one_over_va_density (the only form)
+formula: value = sum(1/Va) / bin_width; std_dev = sqrt(sum (1/Va)^2) / bin_width
+units: Mpc^-3 per dex or per mag
+range: at least one volume; volumes and bin_width finite and above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: none
+derivatives: none (the error is part of the result)
+citation: page2000_one_over_va (Eq. 7 of Page & Carrera 2000)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

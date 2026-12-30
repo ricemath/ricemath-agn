@@ -1,0 +1,11 @@
+name: salpeter_time_yr
+module: eddington
+signature: pub fn salpeter_time_yr(eddington_ratio: f64) -> Result<f64, Error>
+forms: salpeter_time_yr, salpeter_time_yr_with, salpeter_time_yr_u, salpeter_time_yr_propagate
+unit: yr
+equation: eta sigma_T c / ((1 - eta) 4 pi G m_p mu_e) / ratio
+record: yutremaine02_salpeter
+settings: radiative_efficiency, electron_mean_molecular_weight, constants
+valid: ratio > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

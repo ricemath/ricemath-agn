@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrmathagn"
+version = "0.1.0"
+description = "Python interface of ricemath-agn: formulas for active galactic nuclei with cited, settable constants."
+requires-python = ">=3.10"
+license = { text = "MIT OR Apache-2.0" }
+dependencies = []
+
+[tool.setuptools]
+packages = ["pyrmathagn"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+pyrmathagn = ["py.typed", "_lib/*"]

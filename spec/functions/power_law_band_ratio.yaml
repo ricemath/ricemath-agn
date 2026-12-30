@@ -1,0 +1,12 @@
+name: power_law_band_ratio
+module: xray
+signature: pub fn power_law_band_ratio(photon_index: f64, from_low_kev: f64, from_high_kev: f64, to_low_kev: f64, to_high_kev: f64) -> Result<f64, Error>
+forms: power_law_band_ratio, power_law_band_ratio_u, power_law_band_ratio_propagate
+formula: R = I(to) / I(from), I(E1,E2) = E1^s expm1(s ln(E2/E1)) / s, s = 2 - G; ln(E2/E1) at s = 0 (series for small s)
+units: none
+range: each energy finite and above 0, low below high, G finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: none
+derivatives: exact (checked against tools/oracle/xray_radio.py)
+citation: derived: energy flux of N(E) ~ E^-G (method named, read: none)
+tests: tests/xray_radio.rs, tests/data/xray_radio.tsv (tools/oracle/xray_radio.py)

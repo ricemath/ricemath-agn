@@ -1,0 +1,524 @@
+key	coefficient	value	sd	unit	source	locator
+davislaor11_mdot	coefficient	2.6	0	Msun/yr	Davis & Laor 2011, arXiv:1012.3213	Eq. 7
+davislaor11_mdot	luminosity_exponent	3/2	0	-	Davis & Laor 2011, arXiv:1012.3213	Eq. 7
+davislaor11_mdot	mass_exponent	-1	0	-	Davis & Laor 2011, arXiv:1012.3213	Eq. 7
+davislaor11_mdot	reference_luminosity	1e45	0	erg/s	Davis & Laor 2011, arXiv:1012.3213	Eq. 7 (L_opt,45)
+davislaor11_mdot	reference_mass	1e8	0	Msun	Davis & Laor 2011, arXiv:1012.3213	Eq. 7 (M_8)
+du16_dimensionless_mdot	coefficient	20.1	0	-	Du et al. 2016, arXiv:1604.06218	Eq. 3
+du16_dimensionless_mdot	luminosity_exponent	3/2	0	-	Du et al. 2016, arXiv:1604.06218	Eq. 3
+du16_dimensionless_mdot	mass_exponent	-2	0	-	Du et al. 2016, arXiv:1604.06218	Eq. 3
+du16_dimensionless_mdot	reference_luminosity	1e44	0	erg/s	Du et al. 2016, arXiv:1604.06218	Eq. 3 (l44)
+du16_dimensionless_mdot	reference_mass	1e7	0	Msun	Du et al. 2016, arXiv:1604.06218	Eq. 3 (m7)
+vp06_hbeta_fwhm_l5100	zero_point	6.91	0.02	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	coefficient	1	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	log_virial_factor	0	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	luminosity_exponent	0.5	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	width_exponent	2	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	reference_luminosity_erg_s	1e44	0	erg/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	reference_width_km_s	1000	0	km/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5
+vp06_hbeta_fwhm_l5100	scatter	0.43	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 5 (scatter of the zero point)
+vp06_hbeta_fwhm_lhbeta	zero_point	6.67	0.03	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	coefficient	1	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	log_virial_factor	0	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	luminosity_exponent	0.63	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	width_exponent	2	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	reference_luminosity_erg_s	1e42	0	erg/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	reference_width_km_s	1000	0	km/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6
+vp06_hbeta_fwhm_lhbeta	scatter	0.43	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 6 (scatter of the zero point)
+vp06_civ_fwhm_l1350	zero_point	6.66	0.01	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	coefficient	1	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	log_virial_factor	0	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	luminosity_exponent	0.53	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	width_exponent	2	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	reference_luminosity_erg_s	1e44	0	erg/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	reference_width_km_s	1000	0	km/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7
+vp06_civ_fwhm_l1350	scatter	0.36	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 7 (scatter of the zero point)
+vp06_civ_sigma_l1350	zero_point	6.73	0.01	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	coefficient	1	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	log_virial_factor	0	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	luminosity_exponent	0.53	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	width_exponent	2	0	-	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	reference_luminosity_erg_s	1e44	0	erg/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	reference_width_km_s	1000	0	km/s	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8
+vp06_civ_sigma_l1350	scatter	0.33	0	dex	Vestergaard & Peterson 2006, arXiv:astro-ph/0601303	Eq. 8 (scatter of the zero point)
+vo09_mgii_fwhm_l3000	zero_point	6.86	0	dex	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	coefficient	1	0	-	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	log_virial_factor	0	0	dex	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	luminosity_exponent	0.5	0	-	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	width_exponent	2	0	-	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	reference_luminosity_erg_s	1e44	0	erg/s	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	reference_width_km_s	1000	0	km/s	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1
+vo09_mgii_fwhm_l3000	scatter	0.55	0	dex	Vestergaard & Osmer 2009, arXiv:0904.3348	Eq. 1 (scatter of the zero point)
+shen11_mgii	zero_point	0.740	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	coefficient	1	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	log_virial_factor	0	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	luminosity_exponent	0.62	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	width_exponent	2	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	reference_luminosity_erg_s	1e44	0	erg/s	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	reference_width_km_s	1	0	km/s	Shen et al. 2011, arXiv:1006.5178	Eq. 8
+shen11_mgii	scatter	0	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 8 (no intrinsic scatter given; 0)
+shen11_eq10_halpha	zero_point	0.379	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	coefficient	1	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	log_virial_factor	0	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	luminosity_exponent	0.43	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	width_exponent	2.1	0	-	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	reference_luminosity_erg_s	1e42	0	erg/s	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	reference_width_km_s	1	0	km/s	Shen et al. 2011, arXiv:1006.5178	Eq. 10
+shen11_eq10_halpha	scatter	0	0	dex	Shen et al. 2011, arXiv:1006.5178	Eq. 10 (no intrinsic scatter given; 0)
+woo15_halpha_fwhm	zero_point	6.544	0	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	coefficient	1	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	log_virial_factor	0.05	0.12	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	luminosity_exponent	0.46	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	width_exponent	2.06	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	reference_luminosity_erg_s	1e42	0	erg/s	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	reference_width_km_s	1000	0	km/s	Woo et al. 2015, arXiv:1412.7225	Eq. 5
+woo15_halpha_fwhm	scatter	0	0	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 5 (no intrinsic scatter given; 0)
+woo15_halpha_sigma	zero_point	6.561	0	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	coefficient	1	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	log_virial_factor	0.65	0.12	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	luminosity_exponent	0.46	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	width_exponent	2.06	0	-	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	reference_luminosity_erg_s	1e42	0	erg/s	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	reference_width_km_s	1000	0	km/s	Woo et al. 2015, arXiv:1412.7225	Eq. 6
+woo15_halpha_sigma	scatter	0	0	dex	Woo et al. 2015, arXiv:1412.7225	Eq. 6 (no intrinsic scatter given; 0)
+bentz13_rl_all	zero_point	1.527	0.031	dex	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All
+bentz13_rl_all	coefficient	1	0	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All
+bentz13_rl_all	luminosity_exponent	0.533	0.035	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All
+bentz13_rl_all	reference_luminosity_erg_s	1e44	0	erg/s	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All
+bentz13_rl_all	radius_unit_light_days	1	0	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All
+bentz13_rl_all	scatter	0.18973665961010275	0	dex	Bentz et al. 2013, arXiv:1303.1742	Table 14, row All (printed variance 0.036; value is its square root)
+bentz13_rl_clean	zero_point	1.555	0.024	dex	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean
+bentz13_rl_clean	coefficient	1	0	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean
+bentz13_rl_clean	luminosity_exponent	0.542	0.027	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean
+bentz13_rl_clean	reference_luminosity_erg_s	1e44	0	erg/s	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean
+bentz13_rl_clean	radius_unit_light_days	1	0	-	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean
+bentz13_rl_clean	scatter	0.1341640786499874	0	dex	Bentz et al. 2013, arXiv:1303.1742	Table 14, row Clean (printed variance 0.018; value is its square root)
+heckman04_oiii	factor	3500	0	-	Heckman et al. 2004, arXiv:astro-ph/0406218	Section 2.3.2 (L_Bol/L_O3 about 3500)
+heckman04_oiii	scatter	0.38	0	dex	Heckman et al. 2004, arXiv:astro-ph/0406218	Section 2.3.2 (variance printed as 0.38 dex)
+netzer19_5100	coefficient	40	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(5100A)
+netzer19_5100	exponent	-0.2	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(5100A)
+netzer19_5100	reference_luminosity_erg_s	1e42	0	erg/s	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(5100A)
+netzer19_1400	coefficient	7	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(1400A)
+netzer19_1400	exponent	-0.1	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(1400A)
+netzer19_1400	reference_luminosity_erg_s	1e42	0	erg/s	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(1400A)
+netzer19_xray	coefficient	7	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(2-10 keV)
+netzer19_xray	exponent	0.3	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(2-10 keV)
+netzer19_xray	reference_luminosity_erg_s	1e42	0	erg/s	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(2-10 keV)
+netzer19_hbeta	coefficient	4580	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(narrow H-beta)
+netzer19_hbeta	exponent	0.18	0	-	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(narrow H-beta)
+netzer19_hbeta	reference_luminosity_erg_s	1e42	0	erg/s	Netzer 2019, arXiv:1907.09534	Eq. 3, Table 1, row L(narrow H-beta)
+duras20_kx_lbol_type1	a	12.76	0.13	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 1
+duras20_kx_lbol_type1	b	12.15	0.01	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 1
+duras20_kx_lbol_type1	c	18.78	0.14	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 1
+duras20_kx_lbol_type1	scatter	0.26	0	dex	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 1
+duras20_kx_lbol_type2	a	10.85	0.08	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 2
+duras20_kx_lbol_type2	b	11.90	0.01	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 2
+duras20_kx_lbol_type2	c	19.93	0.29	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 2
+duras20_kx_lbol_type2	scatter	0.27	0	dex	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), Type 2
+duras20_kx_lbol_general	a	10.96	0.06	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), General
+duras20_kx_lbol_general	b	11.93	0.01	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), General
+duras20_kx_lbol_general	c	17.79	0.10	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), General
+duras20_kx_lbol_general	scatter	0.27	0	dex	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_BOL), General
+duras20_kx_lx_general	a	15.33	0.06	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_X), General
+duras20_kx_lx_general	b	11.48	0.01	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_X), General
+duras20_kx_lx_general	c	16.20	0.16	-	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_X), General
+duras20_kx_lx_general	scatter	0.37	0	dex	Duras et al. 2020, arXiv:2001.09984	Table 1, K_X(L_X), General
+shen11_bc_dr7	factor_5100	9.26	0	-	Shen et al. 2011, arXiv:1006.5178	Section 4, BC5100
+shen11_bc_dr7	factor_3000	5.15	0	-	Shen et al. 2011, arXiv:1006.5178	Section 4, BC3000
+shen11_bc_dr7	factor_1350	3.81	0	-	Shen et al. 2011, arXiv:1006.5178	Section 4, BC1350
+duras20_ko_lbol	factor	5.13	0.10	-	Duras et al. 2020, arXiv:2001.09984	Table 2, K_O(L_BOL)
+duras20_ko_lbol	scatter	0.26	0	dex	Duras et al. 2020, arXiv:2001.09984	Table 2, K_O(L_BOL)
+just07_alphaox_luv	intercept	2.705	0.212	-	Just et al. 2007, arXiv:0705.3059	Eq. 3
+just07_alphaox_luv	slope	-0.140	0.007	-	Just et al. 2007, arXiv:0705.3059	Eq. 3
+just07_alphaox_luv	log_reference_x	0	0	-	Just et al. 2007, arXiv:0705.3059	Eq. 3 (reference 0)
+just07_alphaox_luv	log_reference_y	0	0	-	Just et al. 2007, arXiv:0705.3059	Eq. 3 (reference 0)
+just07_alphaox_luv	scatter	0	0	dex	Just et al. 2007, arXiv:0705.3059	Eq. 3 (none printed for the sample)
+lusso16_odr_g19	intercept	6.246	0.378	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.9<=Gamma_X<=2.8
+lusso16_odr_g19	slope	0.667	0.013	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.9<=Gamma_X<=2.8
+lusso16_odr_g19	log_reference_x	0	0	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.9<=Gamma_X<=2.8 (reference 0)
+lusso16_odr_g19	log_reference_y	0	0	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.9<=Gamma_X<=2.8 (reference 0)
+lusso16_odr_g19	scatter	0.24	0	dex	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.9<=Gamma_X<=2.8
+lusso16_odr_g16	intercept	7.332	0.365	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.6<=Gamma_X<=2.8
+lusso16_odr_g16	slope	0.634	0.012	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.6<=Gamma_X<=2.8
+lusso16_odr_g16	log_reference_x	0	0	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.6<=Gamma_X<=2.8 (reference 0)
+lusso16_odr_g16	log_reference_y	0	0	-	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.6<=Gamma_X<=2.8 (reference 0)
+lusso16_odr_g16	scatter	0.30	0	dex	Lusso & Risaliti 2016, arXiv:1602.01090	Table 4, ODR, 1.6<=Gamma_X<=2.8
+asmus15_x_from_mir	intercept	-0.32	0.03	-	Asmus et al. 2015, arXiv:1508.05065	Eq. 2
+asmus15_x_from_mir	slope	0.95	0.03	-	Asmus et al. 2015, arXiv:1508.05065	Eq. 2
+asmus15_x_from_mir	log_reference_x	43	0	-	Asmus et al. 2015, arXiv:1508.05065	Eq. 2 (reference 1e43 erg/s)
+asmus15_x_from_mir	log_reference_y	43	0	-	Asmus et al. 2015, arXiv:1508.05065	Eq. 2 (reference 1e43 erg/s)
+asmus15_x_from_mir	scatter	0	0	dex	Asmus et al. 2015, arXiv:1508.05065	Eq. 2
+cavagnolo10_14	intercept	1.91	0.18	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 1
+cavagnolo10_14	slope	0.75	0.14	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 1
+cavagnolo10_14	log_reference_x	40	0	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 1 (reference 1e40 erg/s)
+cavagnolo10_14	log_reference_y	42	0	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 1 (reference 1e42 erg/s)
+cavagnolo10_14	scatter	0.78	0	dex	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 1
+cavagnolo10_200_400	intercept	1.54	0.12	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 2
+cavagnolo10_200_400	slope	0.64	0.09	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 2
+cavagnolo10_200_400	log_reference_x	40	0	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 2 (reference 1e40 erg/s)
+cavagnolo10_200_400	log_reference_y	42	0	-	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 2 (reference 1e42 erg/s)
+cavagnolo10_200_400	scatter	0.61	0	dex	Cavagnolo et al. 2010, arXiv:1006.5699	Eq. 2
+merloni03_fundamental_plane	intercept	7.33	4.07	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	slope_1	0.60	0.11	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	slope_2	0.78	0.11	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	log_reference_1	0	0	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	log_reference_2	0	0	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	log_reference_y	0	0	-	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+merloni03_fundamental_plane	scatter	0.88	0	dex	Merloni et al. 2003, arXiv:astro-ph/0305261	Eq. 5
+gultekin19_mass_predictor	intercept	0.55	0.22	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	slope_1	1.09	0.10	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	slope_2	-0.59	0.16	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	log_reference_1	38	0	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	log_reference_2	40	0	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	log_reference_y	8	0	-	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+gultekin19_mass_predictor	scatter	0.9607894391523232	0	dex	Gultekin et al. 2019, arXiv:1901.02530	Eq. 8
+kh13_msigma	zero_point	-0.510	0.049	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	coefficient	1	0	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	mass_unit_msun	1e9	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	exponent	4.377	0.290	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	reference	200	0	km/s	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	scatter	0.29	0	dex	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	valid_min.log_host_property	-inf	0	km/s	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_msigma	valid_max.log_host_property	inf	0	km/s	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 3 (log form)
+kh13_mbulge	zero_point	0	0	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	coefficient	0.49	0.06	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	mass_unit_msun	1e9	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	exponent	1.16	0.08	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	reference	1e11	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	scatter	0.29	0	dex	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	valid_min.log_host_property	-inf	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mbulge	valid_max.log_host_property	inf	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6.1, Eq. 10 (linear form; A is +0.06/-0.05)
+kh13_mlk	zero_point	0	0	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	coefficient	0.542	0.069	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	mass_unit_msun	1e9	0	Msun	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	exponent	1.21	0.09	-	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	reference	1e11	0	Lsun(K)	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	scatter	0.31	0	dex	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	valid_min.log_host_property	-inf	0	Lsun(K)	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+kh13_mlk	valid_max.log_host_property	inf	0	Lsun(K)	Kormendy & Ho 2013, arXiv:1304.7762	Section 6.6, Eq. 6 (linear form; A is +0.069/-0.061)
+mm13_msigma_all	zero_point	8.32	0.05	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	coefficient	1	0	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	mass_unit_msun	1	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	exponent	5.64	0.32	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	reference	200	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	scatter	0.38	0	dex	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	valid_min.log_host_property	-inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_all	valid_max.log_host_property	inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, all galaxies
+mm13_msigma_early	zero_point	8.39	0.06	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	coefficient	1	0	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	mass_unit_msun	1	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	exponent	5.20	0.36	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	reference	200	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	scatter	0.34	0	dex	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	valid_min.log_host_property	-inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_early	valid_max.log_host_property	inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, early-type
+mm13_msigma_late	zero_point	8.07	0.21	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	coefficient	1	0	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	mass_unit_msun	1	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	exponent	5.06	1.16	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	reference	200	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	scatter	0.46	0	dex	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	valid_min.log_host_property	-inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_msigma_late	valid_max.log_host_property	inf	0	km/s	McConnell & Ma 2013, arXiv:1211.2816	Table 2, late-type
+mm13_ml_early	zero_point	9.23	0.10	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	coefficient	1	0	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	mass_unit_msun	1	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	exponent	1.11	0.13	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	reference	1e11	0	Lsun(V)	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	scatter	0.49	0	dex	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	valid_min.log_host_property	-inf	0	Lsun(V)	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_ml_early	valid_max.log_host_property	inf	0	Lsun(V)	McConnell & Ma 2013, arXiv:1211.2816	Table 2, M-L_V early-type
+mm13_mbulge_dyn	zero_point	8.46	0.08	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	coefficient	1	0	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	mass_unit_msun	1	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	exponent	1.05	0.11	-	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	reference	1e11	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	scatter	0.34	0	dex	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	valid_min.log_host_property	-inf	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+mm13_mbulge_dyn	valid_max.log_host_property	inf	0	Msun	McConnell & Ma 2013, arXiv:1211.2816	Table 2, dynamical bulge masses
+gultekin09_msigma_all	zero_point	8.12	0.08	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	coefficient	1	0	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	mass_unit_msun	1	0	Msun	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	exponent	4.24	0.41	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	reference	200	0	km/s	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	scatter	0.44	0	dex	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	valid_min.log_host_property	-inf	0	km/s	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_msigma_all	valid_max.log_host_property	inf	0	km/s	Gultekin et al. 2009, arXiv:0903.4897	Eq. 7 and the table of fits, full sample
+gultekin09_ml_v	zero_point	8.95	0.11	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	coefficient	1	0	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	mass_unit_msun	1	0	Msun	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	exponent	1.11	0.18	-	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	reference	1e11	0	Lsun(V)	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	scatter	0.38	0	dex	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	valid_min.log_host_property	-inf	0	Lsun(V)	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gultekin09_ml_v	valid_max.log_host_property	inf	0	Lsun(V)	Gultekin et al. 2009, arXiv:0903.4897	Eq. 8, early-type galaxies
+gsh20_msigma_all_lim	zero_point	7.87	0.06	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	exponent	4.55	0.23	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	reference	160	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	scatter	0.55	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	valid_min.log_host_property	-inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_all_lim	valid_max.log_host_property	inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, all, limits
+gsh20_msigma_early	zero_point	8.03	0.06	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	exponent	4.24	0.25	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	reference	160	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	scatter	0.43	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	valid_min.log_host_property	-inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_early	valid_max.log_host_property	inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, early
+gsh20_msigma_late_lim	zero_point	7.44	0.12	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	exponent	3.61	0.50	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	reference	160	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	scatter	0.58	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	valid_min.log_host_property	-inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_msigma_late_lim	valid_max.log_host_property	inf	0	km/s	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-sigma, late, limits
+gsh20_mstar_all_lim	zero_point	7.43	0.09	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	exponent	1.61	0.12	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	reference	3e10	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	scatter	0.81	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	valid_min.log_host_property	-inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_all_lim	valid_max.log_host_property	inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, all, limits
+gsh20_mstar_early	zero_point	7.89	0.09	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	exponent	1.33	0.12	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	reference	3e10	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	scatter	0.65	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	valid_min.log_host_property	-inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_early	valid_max.log_host_property	inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, early
+gsh20_mstar_late_lim	zero_point	6.70	0.13	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	coefficient	1	0	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	mass_unit_msun	1	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	exponent	1.61	0.24	-	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	reference	3e10	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	scatter	0.65	0	dex	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	valid_min.log_host_property	-inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+gsh20_mstar_late_lim	valid_max.log_host_property	inf	0	Msun	Greene, Strader & Ho 2020, arXiv:1911.09678	Table 9, M-M_star, late, limits
+rv15_mbh_mstar_agn	zero_point	7.45	0.08	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	coefficient	1	0	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	mass_unit_msun	1	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	exponent	1.05	0.11	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	reference	1e11	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	scatter	0.24	0	dex	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	valid_min.log_host_property	-inf	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_agn	valid_max.log_host_property	inf	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 5
+rv15_mbh_mstar_ellipticals	zero_point	8.95	0.09	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	coefficient	1	0	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	mass_unit_msun	1	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	exponent	1.40	0.21	-	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	reference	1e11	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	scatter	0.47	0	dex	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	valid_min.log_host_property	-inf	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+rv15_mbh_mstar_ellipticals	valid_max.log_host_property	inf	0	Msun	Reines & Volonteri 2015, arXiv:1508.06274	Eqs. 4 and 6
+vdbosch16_msigma	zero_point	8.32	0.04	-	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	coefficient	1	0	-	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	mass_unit_msun	1	0	Msun	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	exponent	5.35	0.23	-	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	reference	200	0	km/s	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	scatter	0.49	0	dex	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	valid_min.log_host_property	-inf	0	km/s	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+vdbosch16_msigma	valid_max.log_host_property	inf	0	km/s	van den Bosch 2016, arXiv:1606.01246	Eq. 2
+k01_maxsb_nii	a	0.61	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5
+k01_maxsb_nii	b	-0.47	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5
+k01_maxsb_nii	c	1.19	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5
+k01_maxsb_nii	scatter	0	0	dex	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5; the paper gives a model error range of +/-0.1 dex (Fig. 16), not a scatter
+k01_maxsb_nii	valid_min.log_x	-inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5
+k01_maxsb_nii	valid_max.log_x	inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 5
+k01_maxsb_sii	a	0.72	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6
+k01_maxsb_sii	b	-0.32	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6
+k01_maxsb_sii	c	1.30	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6
+k01_maxsb_sii	scatter	0	0	dex	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6; the paper gives a model error range of +/-0.1 dex (Fig. 16), not a scatter
+k01_maxsb_sii	valid_min.log_x	-inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6
+k01_maxsb_sii	valid_max.log_x	inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 6
+k01_maxsb_oi	a	0.73	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7
+k01_maxsb_oi	b	0.59	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7
+k01_maxsb_oi	c	1.33	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7
+k01_maxsb_oi	scatter	0	0	dex	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7; the paper gives a model error range of +/-0.1 dex (Fig. 16), not a scatter
+k01_maxsb_oi	valid_min.log_x	-inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7
+k01_maxsb_oi	valid_max.log_x	inf	0	-	Kewley et al. 2001, arXiv:astro-ph/0106324	Eq. 7
+ka03_sf_nii	a	0.61	0	-	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+ka03_sf_nii	b	-0.05	0	-	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+ka03_sf_nii	c	1.3	0	-	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+ka03_sf_nii	scatter	0	0	dex	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+ka03_sf_nii	valid_min.log_x	-inf	0	-	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+ka03_sf_nii	valid_max.log_x	inf	0	-	Kauffmann et al. 2003, arXiv:astro-ph/0304239	Eq. 1
+schawinski07_nii	slope	1.05	0	-	Schawinski et al. 2007, arXiv:0709.3015	Eq. 1
+schawinski07_nii	intercept	0.45	0	-	Schawinski et al. 2007, arXiv:0709.3015	Eq. 1
+schawinski07_nii	scatter	0	0	dex	Schawinski et al. 2007, arXiv:0709.3015	Eq. 1
+schawinski07_nii	valid_min.log_x	-inf	0	-	Schawinski et al. 2007, arXiv:0709.3015	Eq. 1
+schawinski07_nii	valid_max.log_x	inf	0	-	Schawinski et al. 2007, arXiv:0709.3015	Eq. 1
+ke06_seyfert_liner_sii	slope	1.89	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 10
+ke06_seyfert_liner_sii	intercept	0.76	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 10
+ke06_seyfert_liner_sii	scatter	0	0	dex	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 10
+ke06_seyfert_liner_sii	valid_min.log_x	-inf	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 10
+ke06_seyfert_liner_sii	valid_max.log_x	inf	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 10
+ke06_seyfert_liner_oi	slope	1.18	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 11
+ke06_seyfert_liner_oi	intercept	1.30	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 11
+ke06_seyfert_liner_oi	scatter	0	0	dex	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 11
+ke06_seyfert_liner_oi	valid_min.log_x	-inf	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 11
+ke06_seyfert_liner_oi	valid_max.log_x	inf	0	-	Kewley et al. 2006, arXiv:astro-ph/0605681	Eq. 11
+sanders16_sii	a	0.4315	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_sii	b	2107	0	cm^-3	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_sii	c	627.1	0	cm^-3	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_sii	ratio_min	0.4375	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_sii	ratio_max	1.4484	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_sii	scatter	0	0	dex	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	a	0.3771	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	b	2468	0	cm^-3	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	c	638.4	0	cm^-3	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	ratio_min	0.3839	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	ratio_max	1.4558	0	-	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+sanders16_oii	scatter	0	0	dex	Sanders et al. 2016, arXiv:1509.03636	Eq. 6, Table 1
+proxauf14_oiii_temperature	a	5294	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	b	0.848	0	-	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	c	19047	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	d	7769	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	e	944	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	scatter	0	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	valid_min.temperature_k	5000	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+proxauf14_oiii_temperature	valid_max.temperature_k	24000	0	K	Proxauf, Oettl & Kimeswenger 2014, arXiv:1311.5041	Eq. 1
+carniani15_mass_hbeta	mass_msun	1.7e9	0	Msun	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	luminosity_ref_erg_s	1e44	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	density_ref_cm3	500	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	scatter	0	0	dex	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	valid_min.luminosity_erg_s	-inf	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	valid_max.luminosity_erg_s	inf	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	valid_min.density_cm3	-inf	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+carniani15_mass_hbeta	valid_max.density_cm3	inf	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 7
+fiore17_mass_hbeta	mass_msun	7.8e8	0	Msun	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	luminosity_ref_erg_s	1e44	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	density_ref_cm3	1000	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	scatter	0	0	dex	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	valid_min.luminosity_erg_s	-inf	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	valid_max.luminosity_erg_s	inf	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	valid_min.density_cm3	-inf	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+fiore17_mass_hbeta	valid_max.density_cm3	inf	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.4
+nesvadba17_mass_hbeta	mass_msun	9.5e8	0	Msun	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	luminosity_ref_erg_s	1e43	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	density_ref_cm3	100	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	scatter	0	0	dex	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	valid_min.luminosity_erg_s	-inf	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	valid_max.luminosity_erg_s	inf	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	valid_min.density_cm3	-inf	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_hbeta	valid_max.density_cm3	inf	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 2
+nesvadba17_mass_halpha	mass_msun	3.3e8	0	Msun	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	luminosity_ref_erg_s	1e43	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	density_ref_cm3	100	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	scatter	0	0	dex	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	valid_min.luminosity_erg_s	-inf	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	valid_max.luminosity_erg_s	inf	0	erg/s	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	valid_min.density_cm3	-inf	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+nesvadba17_mass_halpha	valid_max.density_cm3	inf	0	cm^-3	Nesvadba et al. 2017, arXiv:1610.02057	Eq. 1
+carniani15_mass_oiii	mass_msun	0.8e8	0	Msun	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	luminosity_ref_erg_s	1e44	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	density_ref_cm3	500	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	scatter	0	0	dex	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	valid_min.luminosity_erg_s	-inf	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	valid_max.luminosity_erg_s	inf	0	erg/s	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	valid_min.density_cm3	-inf	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+carniani15_mass_oiii	valid_max.density_cm3	inf	0	cm^-3	Carniani et al. 2015, arXiv:1506.03096	Eq. 5
+fiore17_mass_oiii	mass_msun	4.0e7	0	Msun	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	luminosity_ref_erg_s	1e44	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	density_ref_cm3	1000	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	scatter	0	0	dex	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	valid_min.luminosity_erg_s	-inf	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	valid_max.luminosity_erg_s	inf	0	erg/s	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	valid_min.density_cm3	-inf	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+fiore17_mass_oiii	valid_max.density_cm3	inf	0	cm^-3	Fiore et al. 2017, arXiv:1702.04507	Eq. B.3
+canodiaz12_mass_oiii	mass_msun	5.33e7	0	Msun	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	luminosity_ref_erg_s	1e44	0	erg/s	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	density_ref_cm3	1000	0	cm^-3	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	scatter	0	0	dex	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	valid_min.luminosity_erg_s	-inf	0	erg/s	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	valid_max.luminosity_erg_s	inf	0	erg/s	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	valid_min.density_cm3	-inf	0	cm^-3	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+canodiaz12_mass_oiii	valid_max.density_cm3	inf	0	cm^-3	Cano-Diaz et al. 2012, arXiv:1112.3071	Eq. B.5
+hopkins2007_full_fit_parameters	log_phi_star	-4.825	0.060	log10(Mpc^-3)	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	log_luminosity_star_0	13.036	0.043	log10(Lsun)	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_l1	0.632	0.077	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_l2	-11.76	0.38	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_l3	-14.25	0.80	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	gamma_1_0	0.417	0.055	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_gamma_1	-0.623	0.132	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	gamma_2_0	2.174	0.055	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_gamma_2_1	1.460	0.096	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	k_gamma_2_2	-0.793	0.057	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+hopkins2007_full_fit_parameters	reference_redshift	2	0	-	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Sections 4, 5 (z_ref = 2)
+hopkins2007_full_fit_parameters	luminosity_unit_erg_s	3.9e33	0	erg/s	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 note (Lsun = 3.9e33 erg/s)
+hopkins2007_full_fit_parameters	scatter	0	0	dex	Hopkins, Richards & Hernquist 2007, arXiv:astro-ph/0605678	Table 3 (Full)
+ueda2014_parameters	density	2.91e-6	7e-8	Mpc^-3	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV), h70^3
+ueda2014_parameters	log_luminosity_star	43.97	0.06	log10(erg/s)	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	gamma_1	0.96	0.04	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	gamma_2	2.71	0.09	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	p1	4.78	0.16	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	beta_1	0.84	0.18	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	p2	-1.5	0	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 16
+ueda2014_parameters	p3	-6.2	0	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 16
+ueda2014_parameters	log_luminosity_p	44	0	log10(erg/s)	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 17
+ueda2014_parameters	redshift_1	1.86	0.07	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	log_luminosity_a1	44.61	0.07	log10(erg/s)	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	alpha_1	0.29	0.02	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV)
+ueda2014_parameters	redshift_2	3	0	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 19
+ueda2014_parameters	log_luminosity_a2	44	0	log10(erg/s)	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 19
+ueda2014_parameters	alpha_2	-0.1	0	-	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 note, Eq. 19
+ueda2014_parameters	scatter	0	0	dex	Ueda, Akiyama, Hasinger, Miyaji & Watson 2014, arXiv:1402.1836	Table 4 (2-10 keV), h70^3
+donley2012_irac_wedge	x_min	0.08	0	-	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+donley2012_irac_wedge	y_min	0.15	0	-	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+donley2012_irac_wedge	slope	1.21	0	-	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+donley2012_irac_wedge	offset_lower	-0.27	0	-	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+donley2012_irac_wedge	offset_upper	0.27	0	-	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+donley2012_irac_wedge	scatter	0	0	dex	Donley et al. 2012, arXiv:1201.3899	Eq. 1, 2
+shen24_se_hbeta	zero_point	0.85	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	log_virial_factor	0	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	luminosity_exponent	0.5	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	width_exponent	2	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	reference_luminosity_erg_s	1e44	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	reference_width_km_s	1	0	km/s	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4 (MCMC C 0.75, sd 0.05)
+shen24_se_hbeta	scatter	0.45	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 3, Table 4; intrinsic scatter
+shen24_se_mgii	zero_point	-2.05	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	log_virial_factor	0	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	luminosity_exponent	0.6	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	width_exponent	3	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	reference_luminosity_erg_s	1e45	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	reference_width_km_s	1	0	km/s	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4 (MCMC C -1.97, sd 0.04)
+shen24_se_mgii	scatter	0.47	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 4, Table 4; intrinsic scatter
+shen24_se_civ	zero_point	1.40	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	log_virial_factor	0	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	luminosity_exponent	0.5	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	width_exponent	2	0	-	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	reference_luminosity_erg_s	1e45	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	reference_width_km_s	1	0	km/s	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4 (MCMC C 1.31, sd 0.06)
+shen24_se_civ	scatter	0.58	0	dex	Shen et al. 2024, arXiv:2305.01014	Eq. 5, Table 4; intrinsic scatter
+shen24_rl_hbeta	zero_point	1.458	0.038	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	luminosity_exponent	0.41	0.07	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	reference_luminosity_erg_s	1e44	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	radius_unit_light_days	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	scatter	0.32	0	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	valid_min.log_luminosity_erg_s	42.87	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_hbeta	valid_max.log_luminosity_erg_s	45.40	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.038/-0.038, b +0.07/-0.07; sd is the larger side)
+shen24_rl_mgii	zero_point	2.086	0.031	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	luminosity_exponent	0.31	0.06	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	reference_luminosity_erg_s	1e45	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	radius_unit_light_days	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	scatter	0.32	0	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	valid_min.log_luminosity_erg_s	43.58	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_mgii	valid_max.log_luminosity_erg_s	46.28	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.030/-0.031, b +0.06/-0.06; sd is the larger side)
+shen24_rl_civ	zero_point	1.840	0.075	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	coefficient	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	luminosity_exponent	0.32	0.11	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	reference_luminosity_erg_s	1e45	0	erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	radius_unit_light_days	1	0	-	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	scatter	0.51	0	dex	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	valid_min.log_luminosity_erg_s	44.22	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)
+shen24_rl_civ	valid_max.log_luminosity_erg_s	46.95	0	log10 erg/s	Shen et al. 2024, arXiv:2305.01014	Table 4, first row of the line (a +0.075/-0.073, b +0.11/-0.11; sd is the larger side)

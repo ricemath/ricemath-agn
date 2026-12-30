@@ -1,0 +1,17 @@
+settings default: ok
+settings yaml: ok
+lines applied: 1
+eddington ratio: ok
+ratio[0] = 7.955037e-02
+ratio[1] = 1.193256e-01
+ratio[2] = 3.182015e-01
+ratio[3] = 9.943796e-02
+nii class: ok
+class[0] = 0
+class[1] = 2
+class[2] = 1
+class[3] = 2
+bad mass: status 10 argument mass_msun
+first failed index: 2
+ratio[2] is NaN: 1, ratio[3] = 9.943796e-02
+length error: 1

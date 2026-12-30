@@ -1,0 +1,11 @@
+name: electron_scattering_opacity_cm2_g
+module: eddington
+signature: pub fn electron_scattering_opacity_cm2_g(hydrogen_mass_fraction: f64) -> Result<f64, Error>
+forms: electron_scattering_opacity_cm2_g, electron_scattering_opacity_cm2_g_with, electron_scattering_opacity_cm2_g_u, electron_scattering_opacity_cm2_g_propagate
+unit: cm^2/g
+equation: sigma_T (1 + X) / (2 m_u), derived
+record: none (derived)
+settings: constants
+valid: 0 <= X <= 1
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

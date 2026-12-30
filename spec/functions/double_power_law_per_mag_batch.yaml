@@ -1,0 +1,12 @@
+name: double_power_law_per_mag_batch
+module: batch
+signature: pub fn double_power_law_per_mag_batch(absolute_magnitude: &[f64], magnitude_star: f64, phi_star_per_mag: f64, alpha: f64, beta: f64, out: &mut [f64]) -> Result<(), BatchError>
+forms: double_power_law_per_mag_batch (the only form; the plain function is in the module lf)
+formula: out[i] = double_power_law_per_mag(absolute_magnitude[i], magnitude_star, phi_star_per_mag, alpha, beta); the same bits as the plain function
+units: the unit of phi_star_per_mag
+range: each input slice has the length of out; each element finite; the four parameters as the plain function, the same for the whole array
+errors: BatchError::Length for a slice with another length (nothing is written); BatchError::Element with the first index and the error of the plain function (that element is NaN)
+settings: none
+derivatives: none (use the forms with uncertainty of the plain function)
+citation: see double_power_law_per_mag.yaml
+tests: tests/batch.rs, on the rows of double_power_law_per_mag in tests/data/lf.tsv (no new fixture: the plain function is the reference)

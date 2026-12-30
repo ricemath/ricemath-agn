@@ -1,0 +1,31 @@
+with "config/ricemath_agn_config.gpr";
+project Ricemath_Agn is
+
+   for Library_Name use "ricemath_agn";
+   for Library_Version use Project'Library_Name & ".so." & Ricemath_Agn_Config.Crate_Version;
+
+   for Source_Dirs use ("src/", "config/");
+   for Object_Dir use "obj/" & Ricemath_Agn_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Library_Dir use "lib";
+
+   type Library_Type_Type is ("relocatable", "static", "static-pic");
+   Library_Type : Library_Type_Type :=
+     external ("RICEMATH_AGN_LIBRARY_TYPE", external ("LIBRARY_TYPE", "static"));
+   for Library_Kind use Library_Type;
+
+   package Compiler is
+      --  All warnings are errors.
+      for Default_Switches ("Ada") use
+        Ricemath_Agn_Config.Ada_Compiler_Switches & ("-gnatwa", "-gnatwe", "-gnat2022", "-gnatVn");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");
+   end Binder;
+
+   package Install is
+      for Active use "false";
+   end Install;
+
+end Ricemath_Agn;

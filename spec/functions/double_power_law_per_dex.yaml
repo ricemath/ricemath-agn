@@ -1,0 +1,12 @@
+name: double_power_law_per_dex
+module: lf
+signature: pub fn double_power_law_per_dex(log_luminosity: f64, log_luminosity_star: f64, phi_star: f64, gamma_1: f64, gamma_2: f64) -> Result<f64, Error>
+forms: double_power_law_per_dex, double_power_law_per_dex_u, double_power_law_per_dex_propagate
+formula: phi_star / (r^gamma_1 + r^gamma_2), r = 10^(log_luminosity - log_luminosity_star)
+units: unit of phi_star (per dex)
+range: all arguments finite; phi_star above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: none
+derivatives: exact: d/dx = -value (g1 w1 + g2 w2) ln 10 with w the weights of the two terms
+citation: Eq. 11 of Shen et al. 2020 (double_power_law_conventions); read: none, locator: missing (derived)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

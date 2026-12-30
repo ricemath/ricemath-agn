@@ -1,0 +1,12 @@
+name: double_power_law_per_mag
+module: lf
+signature: pub fn double_power_law_per_mag(absolute_magnitude: f64, magnitude_star: f64, phi_star_per_mag: f64, alpha: f64, beta: f64) -> Result<f64, Error>
+forms: double_power_law_per_mag, double_power_law_per_mag_u, double_power_law_per_mag_propagate
+formula: phi_star_per_mag / (10^(0.4 (alpha+1) d) + 10^(0.4 (beta+1) d)), d = absolute_magnitude - magnitude_star
+units: unit of phi_star_per_mag (per mag)
+range: all arguments finite; phi_star_per_mag above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: none
+derivatives: exact
+citation: Eq. 13 of Shen et al. 2020 (double_power_law_conventions); read: none, locator: missing (derived)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

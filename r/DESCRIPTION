@@ -1,0 +1,14 @@
+Package: ricemathagn
+Type: Package
+Title: Formulas for Active Galactic Nuclei with Cited, Settable Constants
+Version: 0.1.0
+Authors@R: person("Kevin J.", "Rice", role = c("aut", "cre"), email = "noreply@example.invalid")
+Description: R interface of the ricemath-agn library. Eddington quantities, black hole masses, bolometric
+    corrections, X-ray and radio relations, host scaling relations, emission-line diagnostics, outflow
+    energetics and luminosity functions. Each function takes vectors, reads its constants from a settings
+    object and can give the standard deviation of the result. The mathematics is in the C library.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+NeedsCompilation: yes

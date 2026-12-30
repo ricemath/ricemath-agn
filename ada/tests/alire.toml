@@ -1,0 +1,22 @@
+name = "ricemath_agn_tests"
+description = "AUnit tests of the Ada library ricemath_agn"
+version = "0.1.0-dev"
+authors = ["Kevin J. Rice"]
+maintainers = ["Kevin J. Rice <noreply@example.invalid>"]
+maintainers-logins = ["ricemath"]
+licenses = "MIT OR Apache-2.0"
+
+executables = ["test_settings", "test_replay", "test_coverage"]
+
+[[depends-on]]
+# AUnit 27.0.0 crashes in its text reporter after the tests pass.
+aunit = "^26.0.0"
+ricemath_agn = "*"
+
+[[pins]]
+ricemath_agn = { path = ".." }
+
+[build-switches]
+"*".ada_version = "Ada2022"
+"*".style_checks = "No"
+"*".compile_checks = "Warnings"

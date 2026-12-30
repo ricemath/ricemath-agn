@@ -1,0 +1,12 @@
+name: single_epoch_log_mass_msun_batch
+module: batch
+signature: pub fn single_epoch_log_mass_msun_batch(settings: &Settings, line: BroadLine, line_width_km_s: &[f64], luminosity_erg_s: &[f64], out: &mut [f64]) -> Result<(), BatchError>
+forms: single_epoch_log_mass_msun_batch (the only form; the plain function is in the module virial)
+formula: out[i] = single_epoch_log_mass_msun_with(settings, line, line_width_km_s[i], luminosity_erg_s[i]); the same bits as the plain function
+units: km/s and erg/s in; log10 of solar masses out
+range: each input slice has the length of out; each element as the plain function (both above 0); one line for the whole array
+errors: BatchError::Length for a slice with another length (nothing is written); BatchError::Element with the first index and the error of the plain function (that element is NaN)
+settings: virial_halpha, virial_hbeta, virial_mgii, virial_civ
+derivatives: none (use the forms with uncertainty of the plain function)
+citation: see single_epoch_log_mass_msun.yaml
+tests: tests/batch.rs, on the rows of virial_log_mass_msun (the argument columns) in tests/data/virial.tsv (no new fixture: the plain function is the reference)

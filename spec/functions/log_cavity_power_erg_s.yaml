@@ -1,0 +1,12 @@
+name: log_cavity_power_erg_s
+module: radio
+signature: pub fn log_cavity_power_erg_s(set: &LogLinearRelation, log_radio_luminosity_erg_s: f64) -> Result<f64, Error>
+forms: log_cavity_power_erg_s, log_cavity_power_erg_s_u, log_cavity_power_erg_s_propagate, log_cavity_power_erg_s_budget
+formula: y = ry + a + b (x - rx); nu P_nu of the total source at 1.4 GHz or 200-400 MHz
+units: log10 erg/s
+range: argument finite; set valid
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: none (the set is an argument; no _with)
+derivatives: exact (checked against tools/oracle/xray_radio.py)
+citation: cavagnolo10_14, cavagnolo10_200_400 (Cavagnolo et al. 2010, arXiv:1006.5699, Eq. 1, 2); read: direct
+tests: tests/xray_radio.rs, tests/data/xray_radio.tsv (tools/oracle/xray_radio.py)

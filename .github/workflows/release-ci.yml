@@ -1,0 +1,15 @@
+# Platform tests of ricemath-agn: this repository's own workflow, no other repository.
+name: release-ci
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  platform-tests:
+    uses: ./.github/workflows/platform-tests.yml
+    with:
+      crate-name: ricemath-agn
+      c-library-package: ricemath-agn-capi
+      wasm-package: ricemath-agn-wasm

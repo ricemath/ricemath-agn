@@ -1,0 +1,12 @@
+name: sphere_of_influence_radius_pc
+module: scaling
+signature: pub fn sphere_of_influence_radius_pc(mass_msun: f64, velocity_dispersion_km_s: f64) -> Result<f64, Error>
+forms: sphere_of_influence_radius_pc, sphere_of_influence_radius_pc_with, sphere_of_influence_radius_pc_u, sphere_of_influence_radius_pc_propagate
+formula: G M / sigma^2 with G M = constants.solar_mass_parameter times the mass, in parsec (constants.parsec)
+units: parsec
+range: mass_msun > 0, velocity_dispersion_km_s > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+settings: constants.solar_mass_parameter, constants.parsec
+derivatives: r/M and -2 r/sigma (exact)
+citation: derived from the definition; method name only (read: none, locator: missing)
+tests: tests/scaling.rs, tests/data/scaling.tsv (tools/oracle/scaling.py)

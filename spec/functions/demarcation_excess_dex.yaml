@@ -1,0 +1,12 @@
+name: demarcation_excess_dex
+module: diagnostics
+signature: pub fn demarcation_excess_dex(curve: &Demarcation, log_x: f64, log_y: f64) -> Result<f64, Error>
+forms: demarcation_excess_dex, demarcation_excess_dex_u, demarcation_excess_dex_propagate
+formula: excess = log_y - curve(log_x)
+units: dex
+range: log_x and log_y finite; log_x < -b for a hyperbola
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: none (the curve is an argument)
+derivatives: d/dlog_y = 1; d/dlog_x = -dcurve/dx; d/dcoefficient = -dcurve/dcoefficient (exact)
+citation: derived (definition); read: none, locator: missing
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

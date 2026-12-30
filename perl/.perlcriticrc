@@ -1,0 +1,7 @@
+severity = 4
+verbose = 8
+
+[-ValuesAndExpressions::ProhibitMagicNumbers]
+[-InputOutput::RequireBriefOpen]
+[-Subroutines::RequireArgUnpacking]
+[-ValuesAndExpressions::ProhibitNoisyQuotes]

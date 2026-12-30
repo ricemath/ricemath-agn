@@ -1,0 +1,246 @@
+[duras2020]
+kind = "paper"
+authors = ["Duras, F.", "Bongiorno, A.", "Ricci, F.", "Piconcelli, E."]
+title = "Universal bolometric corrections for active galactic nuclei over seven luminosity decades"
+year = 2020
+container = "Astronomy & Astrophysics"
+volume = "636"
+pages = "A73"
+doi = "10.1051/0004-6361/201936817"
+url = "https://arxiv.org/abs/2001.09984"
+checked = "Crossref register, 2026-12-25"
+
+[heckman2004]
+kind = "paper"
+authors = ["Heckman, T. M.", "Kauffmann, G.", "Brinchmann, J.", "Charlot, S."]
+title = "Present-Day Growth of Black Holes and Bulges: The Sloan Digital Sky Survey Perspective"
+year = 2004
+container = "The Astrophysical Journal"
+volume = "613"
+issue = "1"
+pages = "109-118"
+doi = "10.1086/422872"
+url = "https://arxiv.org/abs/astro-ph/0406218"
+checked = "Crossref register, 2026-12-25"
+
+[just2007]
+kind = "paper"
+authors = ["Just, D. W.", "Brandt, W. N.", "Shemmer, O.", "Steffen, A. T."]
+title = "The X-Ray Properties of the Most Luminous Quasars from the Sloan Digital Sky Survey"
+year = 2007
+container = "The Astrophysical Journal"
+volume = "665"
+issue = "2"
+pages = "1004-1022"
+doi = "10.1086/519990"
+url = "https://arxiv.org/abs/0705.3059"
+checked = "Crossref register, 2026-12-25"
+
+[lusso2016]
+kind = "paper"
+authors = ["Lusso, E.", "Risaliti, G."]
+title = "The Tight Relation between X-Ray and Ultraviolet Luminosity of Quasars"
+year = 2016
+container = "The Astrophysical Journal"
+volume = "819"
+issue = "2"
+pages = "154"
+doi = "10.3847/0004-637x/819/2/154"
+url = "https://arxiv.org/abs/1602.01090"
+checked = "Crossref register, 2026-12-25"
+
+[netzer2019]
+kind = "paper"
+authors = ["Netzer, H."]
+title = "Bolometric correction factors for active galactic nuclei"
+year = 2019
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "488"
+issue = "4"
+pages = "5185-5191"
+doi = "10.1093/mnras/stz2016"
+url = "https://arxiv.org/abs/1907.09534"
+checked = "Crossref register, 2026-12-25"
+
+[shen2011]
+kind = "paper"
+authors = ["Shen, Y.", "Richards, G. T.", "Strauss, M. A.", "Hall, P. B."]
+title = "A Catalog of Quasar Properties from Sloan Digital Sky Survey Data Release 7"
+year = 2011
+container = "The Astrophysical Journal Supplement Series"
+volume = "194"
+issue = "2"
+pages = "45"
+doi = "10.1088/0067-0049/194/2/45"
+url = "https://arxiv.org/abs/1006.5178"
+checked = "Crossref register, 2026-12-25"
+
+[shen2020]
+kind = "paper"
+authors = ["Shen, X.", "Hopkins, P. F.", "Faucher-Giguere, C. A.", "Alexander, D. M."]
+title = "The bolometric quasar luminosity function at z = 0-7"
+year = 2020
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "495"
+issue = "3"
+pages = "3252-3275"
+doi = "10.1093/mnras/staa1381"
+url = "https://arxiv.org/abs/2001.02696"
+checked = "Crossref register, 2026-12-25"
+
+[donley2012]
+kind = "paper"
+authors = ["Donley, J. L.", "Koekemoer, A. M.", "Brusa, M.", "Capak, P."]
+title = "Identifying Luminous Active Galactic Nuclei in Deep Surveys: Revised IRAC Selection Criteria"
+year = 2012
+container = "The Astrophysical Journal"
+volume = "748"
+issue = "2"
+pages = "142"
+doi = "10.1088/0004-637x/748/2/142"
+url = "https://arxiv.org/abs/1201.3899"
+checked = "Crossref register, 2026-12-25"
+
+[hopkins2007]
+kind = "paper"
+authors = ["Hopkins", "Richards", "Hernquist"]
+title = "An observational determination of the bolometric quasar luminosity function"
+year = 2007
+url = "https://arxiv.org/abs/astro-ph/0605678"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[ueda2014]
+kind = "paper"
+authors = ["Ueda", "Akiyama", "Hasinger", "Miyaji", "Watson"]
+title = "Toward the standard population synthesis model of the X-ray background"
+year = 2014
+url = "https://arxiv.org/abs/1402.1836"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[page2000]
+kind = "paper"
+authors = ["Page", "Carrera"]
+title = "An improved method of constructing binned luminosity functions"
+year = 2000
+url = "https://arxiv.org/abs/astro-ph/9909434"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[kewley2001]
+kind = "paper"
+authors = ["Kewley", "Dopita", "Sutherland", "Heisler", "Trevena"]
+title = "Theoretical modeling of starburst galaxies"
+year = 2001
+url = "https://arxiv.org/abs/astro-ph/0106324"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[kauffmann2003]
+kind = "paper"
+authors = ["Kauffmann"]
+title = "The host galaxies of AGN"
+year = 2003
+url = "https://arxiv.org/abs/astro-ph/0304239"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[schawinski2007]
+kind = "paper"
+authors = ["Schawinski"]
+title = "Observational evidence for AGN feedback in early-type galaxies"
+year = 2007
+url = "https://arxiv.org/abs/0709.3015"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[kewley2006]
+kind = "paper"
+authors = ["Kewley", "Groves", "Kauffmann", "Heckman"]
+title = "The host galaxies and classification of AGN"
+year = 2006
+url = "https://arxiv.org/abs/astro-ph/0605681"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[sanders2016]
+kind = "paper"
+authors = ["Sanders"]
+title = "MOSDEF survey: electron density and ISM pressure"
+year = 2016
+url = "https://arxiv.org/abs/1509.03636"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[proxauf2014]
+kind = "paper"
+authors = ["Proxauf", "Oettl", "Kimeswenger"]
+title = "New diagnostic equations for electron temperature and density"
+year = 2014
+url = "https://arxiv.org/abs/1311.5041"
+checked = "no (title and authors from the PROVENANCE.md row; no register check)"
+
+[cavagnolo2010]
+kind = "paper"
+authors = ["Cavagnolo, K. W.", "McNamara, B. R.", "Nulsen, P. E. J.", "Carilli, C. L. et al."]
+title = "A RELATIONSHIP BETWEEN AGN JET POWER AND RADIO POWER"
+year = 2010
+container = "The Astrophysical Journal"
+volume = "720"
+issue = "2"
+pages = "1066-1072"
+doi = "10.1088/0004-637x/720/2/1066"
+checked = "Crossref register, 2026-12-25"
+
+[gultekin2019]
+kind = "paper"
+authors = ["Gültekin, K.", "King, A. L.", "Cackett, E. M.", "Nyland, K. et al."]
+title = "The Fundamental Plane of Black Hole Accretion and Its Use as a Black Hole-Mass Estimator"
+year = 2019
+container = "The Astrophysical Journal"
+volume = "871"
+issue = "1"
+pages = "80"
+doi = "10.3847/1538-4357/aaf6b9"
+checked = "Crossref register, 2026-12-25"
+
+[jiang2007]
+kind = "paper"
+authors = ["Jiang, L.", "Fan, X.", "Ivezić, Ž.", "Richards, G. T. et al."]
+title = "The Radio‐Loud Fraction of Quasars is a Strong Function of Redshift and Optical Luminosity"
+year = 2007
+container = "The Astrophysical Journal"
+volume = "656"
+issue = "2"
+pages = "680-690"
+doi = "10.1086/510831"
+checked = "Crossref register, 2026-12-25"
+
+[merloni2003]
+kind = "paper"
+authors = ["Merloni, A.", "Heinz, S.", "Di Matteo, T."]
+title = "A Fundamental Plane of black hole activity"
+year = 2003
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "345"
+issue = "4"
+pages = "1057-1076"
+doi = "10.1046/j.1365-2966.2003.07017.x"
+checked = "Crossref register, 2026-12-25"
+
+[woo2015]
+kind = "paper"
+authors = ["Woo, J. H.", "Yoon, Y.", "Park, S.", "Park, D. et al."]
+title = "THE BLACK HOLE MASS–STELLAR VELOCITY DISPERSION RELATION OF NARROW-LINE SEYFERT 1 GALAXIES"
+year = 2015
+container = "The Astrophysical Journal"
+volume = "801"
+issue = "1"
+pages = "38"
+doi = "10.1088/0004-637x/801/1/38"
+checked = "Crossref register, 2026-12-25"
+
+[asmus2015]
+kind = "paper"
+authors = ["Asmus, D.", "Gandhi, P.", "Hönig, S. F.", "Smette, A. et al."]
+title = "The subarcsecond mid-infrared view of local active galactic nuclei – II. The mid-infrared–X-ray correlation"
+year = 2015
+container = "Monthly Notices of the Royal Astronomical Society"
+volume = "454"
+issue = "1"
+pages = "766-803"
+doi = "10.1093/mnras/stv1950"
+checked = "Crossref register, 2026-12-25"

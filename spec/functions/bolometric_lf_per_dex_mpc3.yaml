@@ -1,0 +1,12 @@
+name: bolometric_lf_per_dex_mpc3
+module: lf
+signature: pub fn bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s: f64, redshift: f64) -> Result<f64, Error>
+forms: bolometric_lf_per_dex_mpc3, bolometric_lf_per_dex_mpc3_with, bolometric_lf_per_dex_mpc3_u, bolometric_lf_per_dex_mpc3_propagate
+formula: double power law with 10^log_phi_star and L*(z), gamma_1(z), gamma_2(z) of Hopkins et al. 2007
+units: Mpc^-3 dex^-1; luminosity in log10 erg/s
+range: luminosity finite; redshift 0 or more
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: bolometric_lf
+derivatives: exact in the inputs and in every coefficient
+citation: hopkins2007_bolometric_qlf_form (Sections 4, 5) and hopkins2007_full_fit_parameters (Table 3)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

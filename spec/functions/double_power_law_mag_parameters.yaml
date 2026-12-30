@@ -1,0 +1,12 @@
+name: double_power_law_mag_parameters
+module: lf
+signature: pub fn double_power_law_mag_parameters(phi_star_per_dex: f64, gamma_1: f64, gamma_2: f64) -> Result<MagParameters, Error>
+forms: double_power_law_mag_parameters, double_power_law_mag_parameters_u
+formula: phi_star_per_mag = 0.4 phi_star_per_dex; alpha = -(gamma_1 + 1); beta = -(gamma_2 + 1)
+units: as the arguments
+range: phi_star_per_dex above 0; slopes finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: none
+derivatives: exact (0.4, 1, 1)
+citation: double_power_law_conventions; read: none, locator: missing (derived)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

@@ -1,0 +1,1142 @@
+["RadiusLuminosity::by_key"]
+kind = "definition"
+method = "docs/methods/calibration.md#RadiusLuminosity::by_key"
+
+["RadiusLuminosity::is_valid"]
+kind = "definition"
+method = "docs/methods/calibration.md#RadiusLuminosity::is_valid"
+
+["Settings::apply_env_text"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::apply_env_text"
+
+["Settings::apply_env_var"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::apply_env_var"
+
+["Settings::apply_yaml"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::apply_yaml"
+
+["Settings::fingerprint"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::fingerprint"
+
+["Settings::from_yaml"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::from_yaml"
+
+["Settings::yaml"]
+kind = "definition"
+method = "docs/methods/config.md#Settings::yaml"
+
+["VirialCalibration::by_key"]
+kind = "definition"
+method = "docs/methods/calibration.md#VirialCalibration::by_key"
+
+["VirialCalibration::is_valid"]
+kind = "definition"
+method = "docs/methods/calibration.md#VirialCalibration::is_valid"
+
+["accretion_rate_msun_yr"]
+kind = "derived"
+method = "docs/methods/eddington.md#accretion_rate_msun_yr"
+
+["accretion_rate_msun_yr_propagate"]
+kind = "same-as"
+of = "accretion_rate_msun_yr"
+
+["accretion_rate_msun_yr_u"]
+kind = "same-as"
+of = "accretion_rate_msun_yr"
+
+["accretion_rate_msun_yr_with"]
+kind = "same-as"
+of = "accretion_rate_msun_yr"
+
+["alpha_ox"]
+kind = "derived"
+method = "docs/methods/bolometric.md#alpha_ox"
+
+["alpha_ox_expected"]
+kind = "published"
+method = "docs/methods/bolometric.md#alpha_ox_expected"
+refs = [
+  { work = "just2007", locator = "Eq. 3", read = "direct", role = "formula" },
+]
+
+["alpha_ox_expected_propagate"]
+kind = "same-as"
+of = "alpha_ox_expected"
+
+["alpha_ox_expected_u"]
+kind = "same-as"
+of = "alpha_ox_expected"
+
+["alpha_ox_expected_with"]
+kind = "same-as"
+of = "alpha_ox_expected"
+
+["alpha_ox_propagate"]
+kind = "same-as"
+of = "alpha_ox"
+
+["alpha_ox_u"]
+kind = "same-as"
+of = "alpha_ox"
+
+["alpha_ox_with"]
+kind = "same-as"
+of = "alpha_ox"
+
+["batch_kernel"]
+kind = "definition"
+method = "docs/methods/batch.md#batch_kernel"
+
+["binned_density"]
+kind = "published"
+method = "docs/methods/lf.md#binned_density"
+refs = [
+  { work = "page2000", locator = "Eq. 5, 6", read = "direct", role = "formula" },
+]
+
+["bolometric_lf_per_dex_mpc3"]
+kind = "published"
+method = "docs/methods/lf.md#bolometric_lf_per_dex_mpc3"
+refs = [
+  { work = "hopkins2007", locator = "Sections 4, 5 (form); Table 3 (parameters)", read = "direct", role = "formula" },
+]
+
+["bolometric_lf_per_dex_mpc3_batch"]
+kind = "same-as"
+of = "bolometric_lf_per_dex_mpc3"
+
+["bolometric_lf_per_dex_mpc3_propagate"]
+kind = "same-as"
+of = "bolometric_lf_per_dex_mpc3"
+
+["bolometric_lf_per_dex_mpc3_u"]
+kind = "same-as"
+of = "bolometric_lf_per_dex_mpc3"
+
+["bolometric_lf_per_dex_mpc3_with"]
+kind = "same-as"
+of = "bolometric_lf_per_dex_mpc3"
+
+["bolometric_luminosity_constant_erg_s"]
+kind = "published"
+method = "docs/methods/bolometric.md#bolometric_luminosity_constant_erg_s"
+refs = [
+  { work = "heckman2004", locator = "Section 2.3.2", read = "direct", role = "formula" },
+]
+
+["bolometric_luminosity_constant_erg_s_budget"]
+kind = "same-as"
+of = "bolometric_luminosity_constant_erg_s"
+
+["bolometric_luminosity_constant_erg_s_propagate"]
+kind = "same-as"
+of = "bolometric_luminosity_constant_erg_s"
+
+["bolometric_luminosity_constant_erg_s_u"]
+kind = "same-as"
+of = "bolometric_luminosity_constant_erg_s"
+
+["bolometric_luminosity_continuum_erg_s"]
+kind = "published"
+method = "docs/methods/bolometric.md#bolometric_luminosity_continuum_erg_s"
+refs = [
+  { work = "shen2011", locator = "Section 4", read = "direct", role = "formula" },
+]
+
+["bolometric_luminosity_continuum_erg_s_batch"]
+kind = "same-as"
+of = "bolometric_luminosity_continuum_erg_s"
+
+["bolometric_luminosity_continuum_erg_s_propagate"]
+kind = "same-as"
+of = "bolometric_luminosity_continuum_erg_s"
+
+["bolometric_luminosity_continuum_erg_s_u"]
+kind = "same-as"
+of = "bolometric_luminosity_continuum_erg_s"
+
+["bolometric_luminosity_continuum_erg_s_with"]
+kind = "same-as"
+of = "bolometric_luminosity_continuum_erg_s"
+
+["bolometric_luminosity_power_law_erg_s"]
+kind = "published"
+method = "docs/methods/bolometric.md#bolometric_luminosity_power_law_erg_s"
+refs = [
+  { work = "netzer2019", locator = "Eq. 3, Table 1", read = "direct", role = "formula" },
+]
+
+["bolometric_luminosity_power_law_erg_s_propagate"]
+kind = "same-as"
+of = "bolometric_luminosity_power_law_erg_s"
+
+["bolometric_luminosity_power_law_erg_s_u"]
+kind = "same-as"
+of = "bolometric_luminosity_power_law_erg_s"
+
+["bolometric_luminosity_xray_erg_s"]
+kind = "published"
+method = "docs/methods/bolometric.md#bolometric_luminosity_xray_erg_s"
+refs = [
+  { work = "duras2020", locator = "Table 1, Eq. 3", read = "direct", role = "formula" },
+]
+
+["bolometric_luminosity_xray_erg_s_budget"]
+kind = "same-as"
+of = "bolometric_luminosity_xray_erg_s"
+
+["bolometric_luminosity_xray_erg_s_propagate"]
+kind = "same-as"
+of = "bolometric_luminosity_xray_erg_s"
+
+["bolometric_luminosity_xray_erg_s_u"]
+kind = "same-as"
+of = "bolometric_luminosity_xray_erg_s"
+
+["bolometric_luminosity_xray_erg_s_with"]
+kind = "same-as"
+of = "bolometric_luminosity_xray_erg_s"
+
+["combined_class"]
+kind = "published"
+method = "docs/methods/diagnostics.md#combined_class"
+refs = [
+  { work = "kewley2006", locator = "Section 3.1, Eq. 1-5", read = "direct", role = "formula" },
+]
+
+["combined_class_with"]
+kind = "same-as"
+of = "combined_class"
+
+["demarcation_excess_dex"]
+kind = "derived"
+method = "docs/methods/diagnostics.md#demarcation_excess_dex"
+
+["demarcation_excess_dex_propagate"]
+kind = "same-as"
+of = "demarcation_excess_dex"
+
+["demarcation_excess_dex_u"]
+kind = "same-as"
+of = "demarcation_excess_dex"
+
+["demarcation_log_ratio"]
+kind = "published"
+method = "docs/methods/diagnostics.md#demarcation_log_ratio"
+refs = [
+  { work = "kewley2001", locator = "Eq. 5, 6, 7", read = "direct", role = "formula" },
+  { work = "kauffmann2003", locator = "Eq. 1", read = "direct", role = "formula" },
+  { work = "schawinski2007", locator = "Eq. 1", read = "direct", role = "formula" },
+  { work = "kewley2006", locator = "Eq. 8-11", read = "direct", role = "formula" },
+]
+
+["demarcation_log_ratio_propagate"]
+kind = "same-as"
+of = "demarcation_log_ratio"
+
+["demarcation_log_ratio_u"]
+kind = "same-as"
+of = "demarcation_log_ratio"
+
+["double_power_law_mag_parameters"]
+kind = "derived"
+method = "docs/methods/lf.md#double_power_law_mag_parameters"
+
+["double_power_law_mag_parameters_u"]
+kind = "same-as"
+of = "double_power_law_mag_parameters"
+
+["double_power_law_per_dex"]
+kind = "definition"
+method = "docs/methods/lf.md#double_power_law_per_dex"
+refs = [
+  { work = "shen2020", locator = "missing", read = "none", role = "see-also" },
+]
+
+["double_power_law_per_dex_batch"]
+kind = "same-as"
+of = "double_power_law_per_dex"
+
+["double_power_law_per_dex_propagate"]
+kind = "same-as"
+of = "double_power_law_per_dex"
+
+["double_power_law_per_dex_u"]
+kind = "same-as"
+of = "double_power_law_per_dex"
+
+["double_power_law_per_mag"]
+kind = "derived"
+method = "docs/methods/lf.md#double_power_law_per_mag"
+refs = [
+  { work = "shen2020", locator = "missing", read = "none", role = "see-also" },
+]
+
+["double_power_law_per_mag_batch"]
+kind = "same-as"
+of = "double_power_law_per_mag"
+
+["double_power_law_per_mag_propagate"]
+kind = "same-as"
+of = "double_power_law_per_mag"
+
+["double_power_law_per_mag_u"]
+kind = "same-as"
+of = "double_power_law_per_mag"
+
+["eddington_accretion_rate_msun_yr"]
+kind = "derived"
+method = "docs/methods/eddington.md#eddington_accretion_rate_msun_yr"
+
+["eddington_accretion_rate_msun_yr_propagate"]
+kind = "same-as"
+of = "eddington_accretion_rate_msun_yr"
+
+["eddington_accretion_rate_msun_yr_u"]
+kind = "same-as"
+of = "eddington_accretion_rate_msun_yr"
+
+["eddington_accretion_rate_msun_yr_with"]
+kind = "same-as"
+of = "eddington_accretion_rate_msun_yr"
+
+["eddington_luminosity_erg_s"]
+kind = "derived"
+method = "docs/methods/eddington.md#eddington_luminosity_erg_s"
+
+["eddington_luminosity_erg_s_propagate"]
+kind = "same-as"
+of = "eddington_luminosity_erg_s"
+
+["eddington_luminosity_erg_s_u"]
+kind = "same-as"
+of = "eddington_luminosity_erg_s"
+
+["eddington_luminosity_erg_s_with"]
+kind = "same-as"
+of = "eddington_luminosity_erg_s"
+
+["eddington_luminosity_opacity_erg_s"]
+kind = "derived"
+method = "docs/methods/eddington.md#eddington_luminosity_opacity_erg_s"
+
+["eddington_luminosity_opacity_erg_s_propagate"]
+kind = "same-as"
+of = "eddington_luminosity_opacity_erg_s"
+
+["eddington_luminosity_opacity_erg_s_u"]
+kind = "same-as"
+of = "eddington_luminosity_opacity_erg_s"
+
+["eddington_luminosity_opacity_erg_s_with"]
+kind = "same-as"
+of = "eddington_luminosity_opacity_erg_s"
+
+["eddington_ratio"]
+kind = "definition"
+method = "docs/methods/eddington.md#eddington_ratio"
+
+["eddington_ratio_batch"]
+kind = "same-as"
+of = "eddington_ratio"
+
+["eddington_ratio_propagate"]
+kind = "same-as"
+of = "eddington_ratio"
+
+["eddington_ratio_u"]
+kind = "same-as"
+of = "eddington_ratio"
+
+["eddington_ratio_with"]
+kind = "same-as"
+of = "eddington_ratio"
+
+["electron_density_cm3"]
+kind = "published"
+method = "docs/methods/diagnostics.md#electron_density_cm3"
+refs = [
+  { work = "sanders2016", locator = "Eq. 6, Table 1", read = "direct", role = "formula" },
+]
+
+["electron_density_cm3_propagate"]
+kind = "same-as"
+of = "electron_density_cm3"
+
+["electron_density_cm3_u"]
+kind = "same-as"
+of = "electron_density_cm3"
+
+["electron_density_cm3_with"]
+kind = "same-as"
+of = "electron_density_cm3"
+
+["electron_scattering_opacity_cm2_g"]
+kind = "derived"
+method = "docs/methods/eddington.md#electron_scattering_opacity_cm2_g"
+
+["electron_scattering_opacity_cm2_g_propagate"]
+kind = "same-as"
+of = "electron_scattering_opacity_cm2_g"
+
+["electron_scattering_opacity_cm2_g_u"]
+kind = "same-as"
+of = "electron_scattering_opacity_cm2_g"
+
+["electron_scattering_opacity_cm2_g_with"]
+kind = "same-as"
+of = "electron_scattering_opacity_cm2_g"
+
+["electron_temperature_oiii_k"]
+kind = "published"
+method = "docs/methods/diagnostics.md#electron_temperature_oiii_k"
+refs = [
+  { work = "proxauf2014", locator = "Eq. 1", read = "direct", role = "formula" },
+]
+
+["electron_temperature_oiii_k_propagate"]
+kind = "same-as"
+of = "electron_temperature_oiii_k"
+
+["electron_temperature_oiii_k_u"]
+kind = "same-as"
+of = "electron_temperature_oiii_k"
+
+["electron_temperature_oiii_k_with"]
+kind = "same-as"
+of = "electron_temperature_oiii_k"
+
+["force_scalar_kernel"]
+kind = "definition"
+method = "docs/methods/batch.md#force_scalar_kernel"
+
+["fraction"]
+kind = "definition"
+method = "docs/methods/exact.md#fraction"
+
+["irac_agn_selected"]
+kind = "published"
+method = "docs/methods/lf.md#irac_agn_selected"
+refs = [
+  { work = "donley2012", locator = "Eq. 1, 2", read = "direct", role = "formula" },
+]
+
+["irac_agn_selected_with"]
+kind = "same-as"
+of = "irac_agn_selected"
+
+["log_luminosity_2_kev_erg_s_hz"]
+kind = "published"
+method = "docs/methods/bolometric.md#log_luminosity_2_kev_erg_s_hz"
+refs = [
+  { work = "lusso2016", locator = "Table 4", read = "direct", role = "formula" },
+]
+
+["log_luminosity_2_kev_erg_s_hz_budget"]
+kind = "same-as"
+of = "log_luminosity_2_kev_erg_s_hz"
+
+["log_luminosity_2_kev_erg_s_hz_propagate"]
+kind = "same-as"
+of = "log_luminosity_2_kev_erg_s_hz"
+
+["log_luminosity_2_kev_erg_s_hz_u"]
+kind = "same-as"
+of = "log_luminosity_2_kev_erg_s_hz"
+
+["log_luminosity_2_kev_erg_s_hz_with"]
+kind = "same-as"
+of = "log_luminosity_2_kev_erg_s_hz"
+
+["mass_after_growth_msun"]
+kind = "derived"
+method = "docs/methods/eddington.md#mass_after_growth_msun"
+
+["mass_after_growth_msun_propagate"]
+kind = "same-as"
+of = "mass_after_growth_msun"
+
+["mass_after_growth_msun_u"]
+kind = "same-as"
+of = "mass_after_growth_msun"
+
+["mass_after_growth_msun_with"]
+kind = "same-as"
+of = "mass_after_growth_msun"
+
+["nii_class"]
+kind = "published"
+method = "docs/methods/diagnostics.md#nii_class"
+refs = [
+  { work = "kauffmann2003", locator = "Eq. 1", read = "direct", role = "formula" },
+  { work = "kewley2001", locator = "Eq. 5", read = "direct", role = "formula" },
+  { work = "schawinski2007", locator = "Eq. 1", read = "direct", role = "formula" },
+]
+
+["nii_class_batch"]
+kind = "same-as"
+of = "nii_class"
+
+["nii_class_with"]
+kind = "same-as"
+of = "nii_class"
+
+["oi_class"]
+kind = "published"
+method = "docs/methods/diagnostics.md#oi_class"
+refs = [
+  { work = "kewley2001", locator = "Eq. 7", read = "direct", role = "formula" },
+  { work = "kewley2006", locator = "Eq. 8-11", read = "direct", role = "formula" },
+]
+
+["oi_class_batch"]
+kind = "same-as"
+of = "oi_class"
+
+["oi_class_with"]
+kind = "same-as"
+of = "oi_class"
+
+["one_over_va_density"]
+kind = "published"
+method = "docs/methods/lf.md#one_over_va_density"
+refs = [
+  { work = "page2000", locator = "Section 2.2, Eq. 7", read = "direct", role = "formula" },
+]
+
+["outflow_kinetic_power_erg_s"]
+kind = "derived"
+method = "docs/methods/outflow.md#outflow_kinetic_power_erg_s"
+
+["outflow_kinetic_power_erg_s_propagate"]
+kind = "same-as"
+of = "outflow_kinetic_power_erg_s"
+
+["outflow_kinetic_power_erg_s_u"]
+kind = "same-as"
+of = "outflow_kinetic_power_erg_s"
+
+["outflow_kinetic_power_erg_s_with"]
+kind = "same-as"
+of = "outflow_kinetic_power_erg_s"
+
+["outflow_momentum_rate_dyn"]
+kind = "definition"
+method = "docs/methods/outflow.md#outflow_momentum_rate_dyn"
+
+["outflow_momentum_rate_dyn_propagate"]
+kind = "same-as"
+of = "outflow_momentum_rate_dyn"
+
+["outflow_momentum_rate_dyn_u"]
+kind = "same-as"
+of = "outflow_momentum_rate_dyn"
+
+["outflow_momentum_rate_dyn_with"]
+kind = "same-as"
+of = "outflow_momentum_rate_dyn"
+
+["salpeter_time_yr"]
+kind = "derived"
+method = "docs/methods/eddington.md#salpeter_time_yr"
+
+["salpeter_time_yr_propagate"]
+kind = "same-as"
+of = "salpeter_time_yr"
+
+["salpeter_time_yr_u"]
+kind = "same-as"
+of = "salpeter_time_yr"
+
+["salpeter_time_yr_with"]
+kind = "same-as"
+of = "salpeter_time_yr"
+
+["sii_class"]
+kind = "published"
+method = "docs/methods/diagnostics.md#sii_class"
+refs = [
+  { work = "kewley2001", locator = "Eq. 6", read = "direct", role = "formula" },
+  { work = "kewley2006", locator = "Eq. 10 (scheme)", read = "direct", role = "formula" },
+]
+
+["sii_class_batch"]
+kind = "same-as"
+of = "sii_class"
+
+["sii_class_with"]
+kind = "same-as"
+of = "sii_class"
+
+["xray_bolometric_correction"]
+kind = "published"
+method = "docs/methods/bolometric.md#xray_bolometric_correction"
+refs = [
+  { work = "duras2020", locator = "Table 1, Eq. 2", read = "direct", role = "formula" },
+]
+
+["xray_bolometric_correction_budget"]
+kind = "same-as"
+of = "xray_bolometric_correction"
+
+["xray_bolometric_correction_propagate"]
+kind = "same-as"
+of = "xray_bolometric_correction"
+
+["xray_bolometric_correction_u"]
+kind = "same-as"
+of = "xray_bolometric_correction"
+
+["xray_bolometric_correction_with"]
+kind = "same-as"
+of = "xray_bolometric_correction"
+
+["xray_lf_per_dex_mpc3"]
+kind = "published"
+method = "docs/methods/lf.md#xray_lf_per_dex_mpc3"
+refs = [
+  { work = "ueda2014", locator = "Eq. 14-19, Eq. 16; Table 4", read = "direct", role = "formula" },
+]
+
+["xray_lf_per_dex_mpc3_propagate"]
+kind = "same-as"
+of = "xray_lf_per_dex_mpc3"
+
+["xray_lf_per_dex_mpc3_u"]
+kind = "same-as"
+of = "xray_lf_per_dex_mpc3"
+
+["xray_lf_per_dex_mpc3_with"]
+kind = "same-as"
+of = "xray_lf_per_dex_mpc3"
+
+["log_radio_core_luminosity_erg_s"]
+kind = "published"
+method = "docs/methods/radio.md#log_radio_core_luminosity_erg_s"
+[["log_radio_core_luminosity_erg_s".refs]]
+work = "merloni2003"
+locator = "Eq. 5"
+read = "direct"
+role = "formula"
+
+["log_radio_core_luminosity_erg_s_with"]
+kind = "same-as"
+of = "log_radio_core_luminosity_erg_s"
+
+["log_radio_core_luminosity_erg_s_u"]
+kind = "same-as"
+of = "log_radio_core_luminosity_erg_s"
+
+["log_radio_core_luminosity_erg_s_propagate"]
+kind = "same-as"
+of = "log_radio_core_luminosity_erg_s"
+
+["log_radio_core_luminosity_erg_s_budget"]
+kind = "same-as"
+of = "log_radio_core_luminosity_erg_s"
+
+["log_mass_msun_from_fundamental_plane"]
+kind = "published"
+method = "docs/methods/radio.md#log_mass_msun_from_fundamental_plane"
+[["log_mass_msun_from_fundamental_plane".refs]]
+work = "gultekin2019"
+locator = "Eq. 8"
+read = "direct"
+role = "formula"
+
+["log_mass_msun_from_fundamental_plane_with"]
+kind = "same-as"
+of = "log_mass_msun_from_fundamental_plane"
+
+["log_mass_msun_from_fundamental_plane_u"]
+kind = "same-as"
+of = "log_mass_msun_from_fundamental_plane"
+
+["log_mass_msun_from_fundamental_plane_propagate"]
+kind = "same-as"
+of = "log_mass_msun_from_fundamental_plane"
+
+["log_mass_msun_from_fundamental_plane_budget"]
+kind = "same-as"
+of = "log_mass_msun_from_fundamental_plane"
+
+["log_cavity_power_erg_s"]
+kind = "published"
+method = "docs/methods/radio.md#log_cavity_power_erg_s"
+[["log_cavity_power_erg_s".refs]]
+work = "cavagnolo2010"
+locator = "Eq. 1, 2"
+read = "direct"
+role = "formula"
+
+["log_cavity_power_erg_s_u"]
+kind = "same-as"
+of = "log_cavity_power_erg_s"
+
+["log_cavity_power_erg_s_propagate"]
+kind = "same-as"
+of = "log_cavity_power_erg_s"
+
+["log_cavity_power_erg_s_budget"]
+kind = "same-as"
+of = "log_cavity_power_erg_s"
+
+["radio_luminosity_w_hz"]
+kind = "derived"
+method = "docs/methods/radio.md#radio_luminosity_w_hz"
+
+["radio_luminosity_w_hz_with"]
+kind = "same-as"
+of = "radio_luminosity_w_hz"
+
+["radio_luminosity_w_hz_u"]
+kind = "same-as"
+of = "radio_luminosity_w_hz"
+
+["radio_luminosity_w_hz_propagate"]
+kind = "same-as"
+of = "radio_luminosity_w_hz"
+
+["radio_loudness"]
+kind = "derived"
+method = "docs/methods/radio.md#radio_loudness"
+[["radio_loudness".refs]]
+work = "jiang2007"
+locator = "missing"
+read = "none"
+role = "see-also"
+
+["radio_loudness_with"]
+kind = "same-as"
+of = "radio_loudness"
+
+["radio_loudness_u"]
+kind = "same-as"
+of = "radio_loudness"
+
+["radio_loudness_propagate"]
+kind = "same-as"
+of = "radio_loudness"
+
+["power_law_band_ratio"]
+kind = "derived"
+method = "docs/methods/xray.md#power_law_band_ratio"
+
+["power_law_band_ratio_u"]
+kind = "same-as"
+of = "power_law_band_ratio"
+
+["power_law_band_ratio_propagate"]
+kind = "same-as"
+of = "power_law_band_ratio"
+
+["xray_luminosity_erg_s"]
+kind = "derived"
+method = "docs/methods/xray.md#xray_luminosity_erg_s"
+
+["xray_luminosity_erg_s_with"]
+kind = "same-as"
+of = "xray_luminosity_erg_s"
+
+["xray_luminosity_erg_s_u"]
+kind = "same-as"
+of = "xray_luminosity_erg_s"
+
+["xray_luminosity_erg_s_propagate"]
+kind = "same-as"
+of = "xray_luminosity_erg_s"
+
+["log_luminosity_2_10_kev_from_mir_erg_s"]
+kind = "published"
+method = "docs/methods/xray.md#log_luminosity_2_10_kev_from_mir_erg_s"
+[["log_luminosity_2_10_kev_from_mir_erg_s".refs]]
+work = "asmus2015"
+locator = "Eq. 2"
+read = "direct"
+role = "formula"
+
+["log_luminosity_2_10_kev_from_mir_erg_s_with"]
+kind = "same-as"
+of = "log_luminosity_2_10_kev_from_mir_erg_s"
+
+["log_luminosity_2_10_kev_from_mir_erg_s_u"]
+kind = "same-as"
+of = "log_luminosity_2_10_kev_from_mir_erg_s"
+
+["log_luminosity_2_10_kev_from_mir_erg_s_propagate"]
+kind = "same-as"
+of = "log_luminosity_2_10_kev_from_mir_erg_s"
+
+["host_log_mass_msun"]
+kind = "definition"
+method = "docs/methods/scaling.md#host_log_mass_msun"
+
+["host_log_mass_msun_u"]
+kind = "same-as"
+of = "host_log_mass_msun"
+
+["host_log_mass_msun_propagate"]
+kind = "same-as"
+of = "host_log_mass_msun"
+
+["host_log_mass_msun_budget"]
+kind = "same-as"
+of = "host_log_mass_msun"
+
+["log_mass_msun_from_velocity_dispersion"]
+kind = "constants"
+method = "docs/methods/scaling.md#log_mass_msun_from_velocity_dispersion"
+note = "The relation form is `host_log_mass_msun`; the work of the default set kh13_msigma is not in the register and was not read in this row."
+
+["log_mass_msun_from_bulge_mass"]
+kind = "constants"
+method = "docs/methods/scaling.md#log_mass_msun_from_bulge_mass"
+note = "The relation form is `host_log_mass_msun`; the work of the default set kh13_mbulge is not in the register and was not read in this row."
+
+["log_mass_msun_from_bulge_luminosity_k"]
+kind = "constants"
+method = "docs/methods/scaling.md#log_mass_msun_from_bulge_luminosity_k"
+note = "The relation form is `host_log_mass_msun`; the work of the default set kh13_mlk is not in the register and was not read in this row."
+
+["log_mass_msun_from_bulge_luminosity_v"]
+kind = "constants"
+method = "docs/methods/scaling.md#log_mass_msun_from_bulge_luminosity_v"
+note = "The relation form is `host_log_mass_msun`; the work of the default set mm13_ml_early is not in the register and was not read in this row."
+
+["log_mass_msun_from_stellar_mass"]
+kind = "constants"
+method = "docs/methods/scaling.md#log_mass_msun_from_stellar_mass"
+note = "The relation form is `host_log_mass_msun`; the work of the default set rv15_mbh_mstar_agn is not in the register and was not read in this row."
+
+["sphere_of_influence_radius_pc"]
+kind = "definition"
+method = "docs/methods/scaling.md#sphere_of_influence_radius_pc"
+
+["sphere_of_influence_radius_pc_with"]
+kind = "same-as"
+of = "sphere_of_influence_radius_pc"
+
+["sphere_of_influence_radius_pc_u"]
+kind = "same-as"
+of = "sphere_of_influence_radius_pc"
+
+["sphere_of_influence_radius_pc_propagate"]
+kind = "same-as"
+of = "sphere_of_influence_radius_pc"
+
+["sphere_of_influence_angle_arcsec"]
+kind = "derived"
+method = "docs/methods/scaling.md#sphere_of_influence_angle_arcsec"
+
+["sphere_of_influence_angle_arcsec_with"]
+kind = "same-as"
+of = "sphere_of_influence_angle_arcsec"
+
+["sphere_of_influence_angle_arcsec_u"]
+kind = "same-as"
+of = "sphere_of_influence_angle_arcsec"
+
+["sphere_of_influence_angle_arcsec_propagate"]
+kind = "same-as"
+of = "sphere_of_influence_angle_arcsec"
+
+["rest_frame_lag_days"]
+kind = "derived"
+method = "docs/methods/virial.md#rest_frame_lag_days"
+
+["rest_frame_lag_days_u"]
+kind = "same-as"
+of = "rest_frame_lag_days"
+
+["rest_frame_lag_days_propagate"]
+kind = "same-as"
+of = "rest_frame_lag_days"
+
+["virial_product_msun"]
+kind = "derived"
+method = "docs/methods/virial.md#virial_product_msun"
+
+["virial_product_msun_with"]
+kind = "same-as"
+of = "virial_product_msun"
+
+["virial_product_msun_u"]
+kind = "same-as"
+of = "virial_product_msun"
+
+["virial_product_msun_propagate"]
+kind = "same-as"
+of = "virial_product_msun"
+
+["reverberation_log_mass_msun"]
+kind = "published"
+method = "docs/methods/virial.md#reverberation_log_mass_msun"
+[["reverberation_log_mass_msun".refs]]
+work = "woo2015"
+locator = "missing"
+read = "none"
+role = "constants"
+
+["reverberation_log_mass_msun_with"]
+kind = "same-as"
+of = "reverberation_log_mass_msun"
+
+["reverberation_log_mass_msun_u"]
+kind = "same-as"
+of = "reverberation_log_mass_msun"
+
+["reverberation_log_mass_msun_propagate"]
+kind = "same-as"
+of = "reverberation_log_mass_msun"
+
+["virial_log_mass_msun"]
+kind = "definition"
+method = "docs/methods/virial.md#virial_log_mass_msun"
+
+["virial_log_mass_msun_u"]
+kind = "same-as"
+of = "virial_log_mass_msun"
+
+["virial_log_mass_msun_propagate"]
+kind = "same-as"
+of = "virial_log_mass_msun"
+
+["virial_log_mass_msun_budget"]
+kind = "same-as"
+of = "virial_log_mass_msun"
+
+["virial_log_mass_msun_batch"]
+kind = "same-as"
+of = "virial_log_mass_msun"
+
+["single_epoch_log_mass_msun"]
+kind = "constants"
+method = "docs/methods/virial.md#single_epoch_log_mass_msun"
+note = "The relation form is `virial_log_mass_msun`; the works of the default sets are not in the register and were not read in this row."
+
+["single_epoch_log_mass_msun_with"]
+kind = "same-as"
+of = "single_epoch_log_mass_msun"
+
+["single_epoch_log_mass_msun_u"]
+kind = "same-as"
+of = "single_epoch_log_mass_msun"
+
+["single_epoch_log_mass_msun_propagate"]
+kind = "same-as"
+of = "single_epoch_log_mass_msun"
+
+["single_epoch_log_mass_msun_budget"]
+kind = "same-as"
+of = "single_epoch_log_mass_msun"
+
+["single_epoch_log_mass_msun_batch"]
+kind = "same-as"
+of = "single_epoch_log_mass_msun"
+
+["radius_luminosity_log_radius_light_days"]
+kind = "definition"
+method = "docs/methods/virial.md#radius_luminosity_log_radius_light_days"
+
+["radius_luminosity_log_radius_light_days_u"]
+kind = "same-as"
+of = "radius_luminosity_log_radius_light_days"
+
+["radius_luminosity_log_radius_light_days_propagate"]
+kind = "same-as"
+of = "radius_luminosity_log_radius_light_days"
+
+["radius_luminosity_log_radius_light_days_budget"]
+kind = "same-as"
+of = "radius_luminosity_log_radius_light_days"
+
+["hbeta_log_radius_light_days"]
+kind = "constants"
+method = "docs/methods/virial.md#hbeta_log_radius_light_days"
+note = "The relation form is `radius_luminosity_log_radius_light_days`; the work of bentz13_rl_all is not in the register and was not read in this row."
+
+["hbeta_log_radius_light_days_with"]
+kind = "same-as"
+of = "hbeta_log_radius_light_days"
+
+["hbeta_log_radius_light_days_u"]
+kind = "same-as"
+of = "hbeta_log_radius_light_days"
+
+["hbeta_log_radius_light_days_propagate"]
+kind = "same-as"
+of = "hbeta_log_radius_light_days"
+
+["hbeta_log_radius_light_days_budget"]
+kind = "same-as"
+of = "hbeta_log_radius_light_days"
+
+["linear_from_log10"]
+kind = "derived"
+method = "docs/methods/uncertain.md#linear_from_log10"
+
+["log10_from_linear"]
+kind = "derived"
+method = "docs/methods/uncertain.md#log10_from_linear"
+
+["BolometricLf::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#BolometricLf::by_key"
+
+["BolometricLf::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#BolometricLf::is_valid"
+
+["ConstantCorrection::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#ConstantCorrection::by_key"
+
+["ConstantCorrection::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#ConstantCorrection::is_valid"
+
+["Constants::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#Constants::by_key"
+
+["ContinuumCorrections::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#ContinuumCorrections::by_key"
+
+["ContinuumCorrections::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#ContinuumCorrections::is_valid"
+
+["DemarcationHyperbola::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#DemarcationHyperbola::by_key"
+
+["DemarcationHyperbola::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#DemarcationHyperbola::is_valid"
+
+["DemarcationLine::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#DemarcationLine::by_key"
+
+["DemarcationLine::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#DemarcationLine::is_valid"
+
+["DoubletDensity::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#DoubletDensity::by_key"
+
+["DoubletDensity::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#DoubletDensity::is_valid"
+
+["HostScaling::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#HostScaling::by_key"
+
+["HostScaling::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#HostScaling::is_valid"
+
+["IracWedge::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#IracWedge::by_key"
+
+["IracWedge::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#IracWedge::is_valid"
+
+["LddeLf::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#LddeLf::by_key"
+
+["LddeLf::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#LddeLf::is_valid"
+
+["LineGasMass::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#LineGasMass::by_key"
+
+["LogLinearRelation::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#LogLinearRelation::by_key"
+
+["LogLinearRelation::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#LogLinearRelation::is_valid"
+
+["LogPlaneRelation::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#LogPlaneRelation::by_key"
+
+["LogPlaneRelation::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#LogPlaneRelation::is_valid"
+
+["LogPowerCorrection::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#LogPowerCorrection::by_key"
+
+["LogPowerCorrection::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#LogPowerCorrection::is_valid"
+
+["OiiiTemperature::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#OiiiTemperature::by_key"
+
+["OiiiTemperature::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#OiiiTemperature::is_valid"
+
+["PowerLawCorrection::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#PowerLawCorrection::by_key"
+
+["PowerLawCorrection::is_valid"]
+kind = "definition"
+method = "docs/methods/settings.md#PowerLawCorrection::is_valid"
+
+["ThinDiscRate::by_key"]
+kind = "definition"
+method = "docs/methods/settings.md#ThinDiscRate::by_key"
+
+["Constants::solar_mass"]
+kind = "derived"
+method = "docs/methods/settings.md#Constants::solar_mass"
+
+["Settings::get"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::get"
+
+["Settings::info"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::info"
+
+["Settings::set"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::set"
+
+["Settings::set_fraction"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::set_fraction"
+
+["Settings::set_named"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::set_named"
+
+["Settings::validate"]
+kind = "definition"
+method = "docs/methods/settings.md#Settings::validate"
+
+["named_set_value"]
+kind = "definition"
+method = "docs/methods/settings.md#named_set_value"

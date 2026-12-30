@@ -1,0 +1,11 @@
+name: outflow_momentum_rate_dyn
+module: outflow
+signature: pub fn outflow_momentum_rate_dyn(mass_rate_msun_yr: f64, velocity_km_s: f64) -> Result<f64, Error>
+forms: outflow_momentum_rate_dyn, outflow_momentum_rate_dyn_with, outflow_momentum_rate_dyn_u, outflow_momentum_rate_dyn_propagate
+unit: dyn
+equation: Mdot v, derived
+record: none (derived)
+settings: constants
+valid: both arguments >= 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

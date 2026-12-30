@@ -1,0 +1,12 @@
+name: binned_density
+module: lf
+signature: pub fn binned_density(count: u64, nodes: &[f64], accessible_volumes_mpc3: &[f64]) -> Result<Uncertain<f64>, Error>
+forms: binned_density (the only form)
+formula: value = count / I; std_dev = sqrt(count) / I; I = trapezoid integral of V(L) over the nodes
+units: Mpc^-3 per dex or per mag
+range: count 1 or more; same length 2 or more; nodes strictly increasing; volumes 0 or more; I above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: none
+derivatives: none (the error is part of the result)
+citation: page2000_binned_lf (Eq. 5, 6 of Page & Carrera 2000)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

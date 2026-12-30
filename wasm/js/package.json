@@ -1,0 +1,27 @@
+{
+  "name": "@ricemath/agn",
+  "version": "0.1.0",
+  "description": "Formulas for active galactic nuclei with cited, settable constants and uncertainty, as WebAssembly with JavaScript and TypeScript.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./ricemath_agn.wasm": "./ricemath_agn.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "runtime.js",
+    "calls.js",
+    "ricemath_agn.wasm",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "keywords": ["astronomy", "astrophysics", "agn", "quasar", "black-hole", "webassembly"],
+  "private": true
+}

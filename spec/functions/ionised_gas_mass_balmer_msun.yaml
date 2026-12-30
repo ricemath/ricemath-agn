@@ -1,0 +1,11 @@
+name: ionised_gas_mass_balmer_msun
+module: outflow
+signature: pub fn ionised_gas_mass_balmer_msun(line: GasMassLine, luminosity_erg_s: f64, density_cm3: f64) -> Result<f64, Error>
+forms: ionised_gas_mass_balmer_msun, ionised_gas_mass_balmer_msun_with, ionised_gas_mass_balmer_msun_u, ionised_gas_mass_balmer_msun_propagate
+unit: Msun
+equation: mass_msun C (L / luminosity_ref_erg_s) / (n / density_ref_cm3)
+record: carniani15_mass_hbeta, fiore17_mass_hbeta, nesvadba17_mass_hbeta, nesvadba17_mass_halpha
+settings: gas_mass_hbeta, gas_mass_halpha, density_condensation_factor
+valid: L > 0, n > 0, line Hbeta or Halpha
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

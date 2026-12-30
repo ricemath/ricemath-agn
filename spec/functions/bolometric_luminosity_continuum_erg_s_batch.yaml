@@ -1,0 +1,12 @@
+name: bolometric_luminosity_continuum_erg_s_batch
+module: batch
+signature: pub fn bolometric_luminosity_continuum_erg_s_batch(settings: &Settings, band: ContinuumBand, luminosity_erg_s: &[f64], out: &mut [f64]) -> Result<(), BatchError>
+forms: bolometric_luminosity_continuum_erg_s_batch (the only form; the plain function is in the module bolometric)
+formula: out[i] = bolometric_luminosity_continuum_erg_s_with(settings, band, luminosity_erg_s[i]); the same bits as the plain function
+units: erg/s
+range: each input slice has the length of out; each element as the plain function (above 0); one band for the whole array
+errors: BatchError::Length for a slice with another length (nothing is written); BatchError::Element with the first index and the error of the plain function (that element is NaN)
+settings: continuum_corrections
+derivatives: none (use the forms with uncertainty of the plain function)
+citation: see bolometric_luminosity_continuum_erg_s.yaml
+tests: tests/batch.rs, on the rows of bolometric_luminosity_continuum_erg_s in tests/data/bolometric.tsv (no new fixture: the plain function is the reference)

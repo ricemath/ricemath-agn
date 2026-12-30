@@ -1,0 +1,13 @@
+name: xray_bolometric_correction
+module: bolometric
+signature: pub fn xray_bolometric_correction(luminosity_bol_erg_s: f64) -> Result<f64, Error>
+forms: xray_bolometric_correction, xray_bolometric_correction_with, xray_bolometric_correction_u, xray_bolometric_correction_propagate, xray_bolometric_correction_budget
+formula: K(L) = a * (1 + (log10(L / L_sun) / b)^c); L(2-10 keV) = L_bol / K
+units: dimensionless
+range: luminosity_bol_erg_s finite and above L_sun (1 W = 1e7 erg/s), so that the logarithm is above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: xray_correction_from_bol, constants.solar_luminosity
+derivatives: dK/dL = a c t / (x L ln 10) with x = log10(L / L_sun), t = (x / b)^c (exact); with respect to a, b, c and L_sun
+citation: duras20_kx_lbol_general, duras20_kx_lbol_type1, duras20_kx_lbol_type2 (Duras et al. 2020, arXiv:2001.09984, Table 1, Eq. 2); read: direct. Scatter in the budget form is ln(10) * result * scatter
+work: duras2020
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

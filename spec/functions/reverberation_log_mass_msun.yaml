@@ -1,0 +1,12 @@
+name: reverberation_log_mass_msun
+module: virial
+signature: pub fn reverberation_log_mass_msun(width_kind: LineWidthKind, lag_days: f64, line_width_km_s: f64) -> Result<f64, Error>
+forms: reverberation_log_mass_msun, reverberation_log_mass_msun_with, reverberation_log_mass_msun_u, reverberation_log_mass_msun_propagate
+formula: log10(M/Msun) = log10(VP) + log f(kind)
+units: dex (log10 solar masses)
+range: lag_days > 0; line_width_km_s > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: log_virial_factor_fwhm, log_virial_factor_line_dispersion, constants.speed_of_light, constants.solar_mass_parameter
+derivatives: 1/(tau ln 10) and 2/(W ln 10) (exact)
+citation: woo15_f_fwhm_sigma, Woo et al. 2015, arXiv:1412.7225, Section 3.2 and Appendix
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

@@ -1,0 +1,324 @@
+//! Settings: cited constants that the user can change (`spec/settings.md`).
+//!
+//! The values of this file are the lines of `spec/constants.tsv` and `spec/settings.tsv`
+//! (the test `tests/settings_data.rs` compares them). The constants block is written by
+//! `tools/oracle/gen_settings_rs.py`.
+
+use crate::config::{ConfigError, ConfigErrorKind};
+use crate::uncertain::Measured;
+
+/// The physical and astronomical constants, in SI units. Each is finite and above 0.
+///
+/// ```
+/// use ricemath_agn::settings::Constants;
+/// let c = Constants::CODATA2022_IAU2015;
+/// assert_eq!(c.speed_of_light.value(), 299_792_458.0);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Constants {
+    /// The key of the named set (or the key that the user gives a set of their own).
+    pub key: &'static str,
+    /// The citation of the set.
+    pub citation: &'static str,
+@FIELDS@
+}
+
+#[allow(clippy::unreadable_literal, clippy::excessive_precision)]
+impl Constants {
+@BLOCK@
+
+    /// The keys of the named sets of constants.
+    pub const KEYS: &'static [&'static str] = &["codata2022_iau2015"];
+
+    /// The named set with this key.
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Constants;
+    /// assert!(Constants::by_key("codata2022_iau2015").is_some());
+    /// assert!(Constants::by_key("codata1900").is_none());
+    /// ```
+    #[must_use]
+    pub fn by_key(key: &str) -> Option<Self> {
+        if key == Self::CODATA2022_IAU2015.key {
+            Some(Self::CODATA2022_IAU2015)
+        } else {
+            None
+        }
+    }
+
+    /// The solar mass in kilograms: `solar_mass_parameter / gravitational_constant`, with the
+    /// standard deviation that follows (independent inputs, first order).
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Constants;
+    /// let m = Constants::CODATA2022_IAU2015.solar_mass();
+    /// assert!((m.value() / 1.988e30 - 1.0).abs() < 1e-3);
+    /// ```
+    #[must_use]
+    pub fn solar_mass(&self) -> Measured<f64> {
+        let gm = self.solar_mass_parameter;
+        let g = self.gravitational_constant;
+        let value = gm.value() / g.value();
+        let rel_g = g.std_dev() / g.value();
+        let rel_gm = gm.std_dev() / gm.value();
+        Measured::raw(value, value * libm::sqrt(rel_g * rel_g + rel_gm * rel_gm))
+    }
+}
+
+/// One numeric key of the table of settings: the generic parser knows only this record.
+pub(crate) struct Entry {
+    pub(crate) name: &'static str,
+    pub(crate) get: fn(&Settings) -> Measured<f64>,
+    pub(crate) set: fn(&mut Settings, Measured<f64>),
+    /// Lower bound (exclusive when `min_open`).
+    pub(crate) min: f64,
+    pub(crate) min_open: bool,
+    /// Upper bound (inclusive).
+    pub(crate) max: f64,
+    pub(crate) cite: &'static str,
+}
+
+impl Entry {
+    pub(crate) fn in_range(&self, v: f64) -> bool {
+        v.is_finite() && (v > self.min || (!self.min_open && v >= self.min)) && v <= self.max
+    }
+}
+
+/// A field of `Settings` that selects a named set and has coefficients.
+pub(crate) struct SetField {
+    pub(crate) name: &'static str,
+    pub(crate) entries: &'static [Entry],
+    pub(crate) select: fn(&mut Settings, &str) -> bool,
+    pub(crate) selected: fn(&Settings) -> &'static str,
+    pub(crate) named: fn(&str) -> bool,
+}
+
+macro_rules! entry {
+    ($f:ident) => {
+        Entry {
+            name: stringify!($f),
+            get: |s| s.constants.$f,
+            set: |s, m| s.constants.$f = m,
+            min: 0.0,
+            min_open: true,
+            max: f64::MAX,
+            cite: "spec/constants.tsv",
+        }
+    };
+}
+
+static CONSTANT_ENTRIES: [Entry; @COUNT@] = [
+@ENTRIES@
+];
+
+/// The plain numeric fields of `Settings` (none yet; a task that adds one adds an entry here).
+pub(crate) static NUMBERS: [Entry; 0] = [];
+
+/// The fields that select a named set (a task that adds one adds an entry here).
+pub(crate) static SET_FIELDS: [SetField; 1] = [SetField {
+    name: "constants",
+    entries: &CONSTANT_ENTRIES,
+    select: |s, key| match Constants::by_key(key) {
+        Some(c) => {
+            s.constants = c;
+            true
+        }
+        None => false,
+    },
+    selected: |s| s.constants.key,
+    named: |key| Constants::by_key(key).is_some(),
+}];
+
+/// The description of one field of `Settings` (a line of `spec/settings.tsv`).
+///
+/// ```
+/// use ricemath_agn::settings::Settings;
+/// assert_eq!(Settings::info()[0].key, "constants");
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SettingInfo {
+    /// The key (the field name).
+    pub key: &'static str,
+    /// The unit, or `-`.
+    pub unit: &'static str,
+    /// The citation of the default.
+    pub citation: &'static str,
+    /// The locator in the citation, or `-`.
+    pub locator: &'static str,
+    /// True when the default is exact.
+    pub exact: bool,
+    /// A short description.
+    pub text: &'static str,
+}
+
+static INFO: [SettingInfo; 1] = [SettingInfo {
+    key: "constants",
+    unit: "-",
+    citation: "spec/constants.tsv",
+    locator: "-",
+    exact: false,
+    text: "The physical and astronomical constants. Each constant is finite and above 0.",
+}];
+
+/// The settings of the library: cited constants that the user can change.
+///
+/// ```
+/// use ricemath_agn::settings::Settings;
+/// let mut s = Settings::DEFAULT;
+/// s.constants.speed_of_light = ricemath_agn::uncertain::Measured::exact(3.0e8);
+/// assert_ne!(s, Settings::DEFAULT);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Settings {
+    /// The constants of physics and astronomy.
+    pub constants: Constants,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self::DEFAULT
+    }
+}
+
+fn cerr(kind: ConfigErrorKind) -> ConfigError {
+    ConfigError { kind, line: 0, start: 0, end: 0 }
+}
+
+/// Finds a numeric entry by the key of `Settings::get`: `(entry, is_std_dev)`.
+fn lookup(key: &str) -> Option<(&'static Entry, bool)> {
+    let (name, sd) = match key.strip_suffix("_sd") {
+        Some(n) => (n, true),
+        None => (key, false),
+    };
+    if let Some((field, coef)) = name.split_once('.') {
+        let f = SET_FIELDS.iter().find(|f| f.name == field)?;
+        return Some((f.entries.iter().find(|e| e.name == coef)?, sd));
+    }
+    Some((NUMBERS.iter().find(|e| e.name == name)?, sd))
+}
+
+impl Settings {
+    /// The built-in defaults.
+    pub const DEFAULT: Self = Self { constants: Constants::CODATA2022_IAU2015 };
+
+    /// One entry for each numeric field and each set field, in the order of `spec/settings.tsv`.
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Settings;
+    /// assert!(!Settings::info().is_empty());
+    /// ```
+    #[must_use]
+    pub fn info() -> &'static [SettingInfo] {
+        &INFO
+    }
+
+    /// Reads a value by key (`field`, `field.coefficient`, `constants.name`). The key `name_sd`
+    /// gives the standard deviation of `name` as `value`.
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Settings;
+    /// let g = Settings::DEFAULT.get("constants.gravitational_constant").unwrap();
+    /// assert_eq!(g.value(), 6.6743e-11);
+    /// ```
+    #[must_use]
+    pub fn get(&self, key: &str) -> Option<Measured<f64>> {
+        let (entry, sd) = lookup(key)?;
+        let m = (entry.get)(self);
+        Some(if sd { Measured::exact(m.std_dev()) } else { m })
+    }
+
+    /// Sets a value by key. With a key `name_sd` it sets the standard deviation to `value.value()`.
+    /// Nothing changes on error.
+    ///
+    /// # Errors
+    /// `UnknownKey`, `OutOfRange` or `NegativeStdDev` (line 0).
+    ///
+    /// ```
+    /// use ricemath_agn::{settings::Settings, uncertain::Measured};
+    /// let mut s = Settings::DEFAULT;
+    /// s.set("constants.speed_of_light", Measured::exact(3.0e8)).unwrap();
+    /// assert!(s.set("constants.speed_of_light", Measured::exact(-1.0)).is_err());
+    /// ```
+    pub fn set(&mut self, key: &str, value: Measured<f64>) -> Result<(), ConfigError> {
+        let (entry, sd) = lookup(key).ok_or_else(|| cerr(ConfigErrorKind::UnknownKey))?;
+        let m = if sd {
+            let v = value.value();
+            if !(v.is_finite() && v >= 0.0) {
+                return Err(cerr(ConfigErrorKind::NegativeStdDev));
+            }
+            Measured::raw((entry.get)(self).value(), v)
+        } else {
+            if !entry.in_range(value.value()) {
+                return Err(cerr(ConfigErrorKind::OutOfRange));
+            }
+            let s = value.std_dev();
+            if !(s.is_finite() && s >= 0.0) {
+                return Err(cerr(ConfigErrorKind::NegativeStdDev));
+            }
+            value
+        };
+        (entry.set)(self, m);
+        Ok(())
+    }
+
+    /// Selects a named set for a set field.
+    ///
+    /// # Errors
+    /// `UnknownKey` for a key that is not a set field; `UnknownSet` for a set that is not a named
+    /// set of that field.
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Settings;
+    /// let mut s = Settings::DEFAULT;
+    /// s.set_named("constants", "codata2022_iau2015").unwrap();
+    /// assert!(s.set_named("constants", "codata1900").is_err());
+    /// ```
+    pub fn set_named(&mut self, key: &str, set_key: &str) -> Result<(), ConfigError> {
+        let f = SET_FIELDS
+            .iter()
+            .find(|f| f.name == key)
+            .ok_or_else(|| cerr(ConfigErrorKind::UnknownKey))?;
+        if (f.select)(self, set_key) {
+            Ok(())
+        } else {
+            Err(cerr(ConfigErrorKind::UnknownSet))
+        }
+    }
+
+    /// Checks that each value is finite and in its range.
+    ///
+    /// # Errors
+    /// `OutOfRange` or `NegativeStdDev` (line 0).
+    ///
+    /// ```
+    /// use ricemath_agn::settings::Settings;
+    /// assert!(Settings::DEFAULT.validate().is_ok());
+    /// ```
+    pub fn validate(&self) -> Result<(), ConfigError> {
+        let all = NUMBERS.iter().chain(SET_FIELDS.iter().flat_map(|f| f.entries.iter()));
+        for e in all {
+            let m = (e.get)(self);
+            if !e.in_range(m.value()) {
+                return Err(cerr(ConfigErrorKind::OutOfRange));
+            }
+            if !(m.std_dev().is_finite() && m.std_dev() >= 0.0) {
+                return Err(cerr(ConfigErrorKind::NegativeStdDev));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// One coefficient of a named set of any kind.
+///
+/// ```
+/// use ricemath_agn::settings::named_set_value;
+/// assert!(named_set_value("codata2022_iau2015", "parsec").is_some());
+/// ```
+#[must_use]
+pub fn named_set_value(set_key: &str, coefficient: &str) -> Option<Measured<f64>> {
+    let c = Constants::by_key(set_key)?;
+    let probe = Settings { constants: c };
+    let e = CONSTANT_ENTRIES.iter().find(|e| e.name == coefficient)?;
+    Some((e.get)(&probe))
+}

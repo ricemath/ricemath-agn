@@ -1,0 +1,12 @@
+name: bolometric_lf_per_dex_mpc3_batch
+module: batch
+signature: pub fn bolometric_lf_per_dex_mpc3_batch(settings: &Settings, log_luminosity_bol_erg_s: &[f64], redshift: &[f64], out: &mut [f64]) -> Result<(), BatchError>
+forms: bolometric_lf_per_dex_mpc3_batch (the only form; the plain function is in the module lf)
+formula: out[i] = bolometric_lf_per_dex_mpc3_with(settings, log_luminosity_bol_erg_s[i], redshift[i]); the same bits as the plain function
+units: log10 of erg/s and redshift in; Mpc^-3 dex^-1 out
+range: each input slice has the length of out; each element as the plain function (luminosity finite, redshift 0 or more)
+errors: BatchError::Length for a slice with another length (nothing is written); BatchError::Element with the first index and the error of the plain function (that element is NaN)
+settings: bolometric_lf
+derivatives: none (use the forms with uncertainty of the plain function)
+citation: see bolometric_lf_per_dex_mpc3.yaml
+tests: tests/batch.rs, on the rows of bolometric_lf_per_dex_mpc3 in tests/data/lf.tsv (no new fixture: the plain function is the reference)

@@ -1,0 +1,12 @@
+name: log_mass_msun_from_bulge_luminosity_k
+module: scaling
+signature: pub fn log_mass_msun_from_bulge_luminosity_k(luminosity_k_lsun: f64) -> Result<f64, Error>
+forms: log_mass_msun_from_bulge_luminosity_k, log_mass_msun_from_bulge_luminosity_k_with, log_mass_msun_from_bulge_luminosity_k_u, log_mass_msun_from_bulge_luminosity_k_propagate, log_mass_msun_from_bulge_luminosity_k_budget
+formula: host_log_mass_msun with Settings::scaling_bulge_luminosity_k
+units: dex (log10 solar masses)
+range: luminosity_k_lsun > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: scaling_bulge_luminosity_k
+derivatives: exponent/(x ln 10) (exact)
+citation: kh13_mlk (default; a choice)
+tests: tests/scaling.rs, tests/data/scaling.tsv (tools/oracle/scaling.py)

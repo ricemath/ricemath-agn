@@ -1,0 +1,12 @@
+name: irac_agn_selected
+module: lf
+signature: pub fn irac_agn_selected(flux_density_ch1: f64, flux_density_ch2: f64, flux_density_ch3: f64, flux_density_ch4: f64) -> Result<bool, Error>
+forms: irac_agn_selected, irac_agn_selected_with
+formula: x = log10(f5.8/f3.6), y = log10(f8.0/f4.5): x >= x_min, y >= y_min, y >= slope x + offset_lower, y <= slope x + offset_upper, f4.5 > f3.6, f5.8 > f4.5, f8.0 > f5.8
+units: flux density, one common unit
+range: each flux density finite and above 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: irac_wedge
+derivatives: none (a class)
+citation: donley2012_irac_wedge (Eq. 1, 2 of Donley et al. 2012)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

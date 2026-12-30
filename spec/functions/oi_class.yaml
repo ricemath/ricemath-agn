@@ -1,0 +1,12 @@
+name: oi_class
+module: diagnostics
+signature: pub fn oi_class(log_oi_ha: f64, log_oiii_hb: f64) -> Result<EmissionLineClass, Error>
+forms: oi_class, oi_class_with
+formula: below oi_maximum_starburst: StarForming; above oi_seyfert_liner: Seyfert; else Liner
+units: class
+range: both arguments finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: oi_maximum_starburst, oi_seyfert_liner
+derivatives: none (a class)
+citation: k01_maxsb_oi, ke06_seyfert_liner_oi
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

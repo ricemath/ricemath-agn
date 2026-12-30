@@ -1,0 +1,11 @@
+name: profile_velocities
+module: outflow
+signature: pub fn profile_velocities(velocity_km_s: &[f64], flux: &[f64]) -> Result<LineVelocities, Error>
+forms: profile_velocities, profile_velocities_u
+unit: km/s
+equation: cumulative trapezium flux, quadratic inside an interval; percentile p is the smallest v with F(v) = p F(end)
+record: none (derived)
+settings: none
+valid: velocities strictly increasing, flux >= 0, total > 0, at least 2 samples
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/outflow.rs, tests/data/outflow.tsv (tools/oracle/outflow.py)

@@ -1,0 +1,12 @@
+name: nii_class
+module: diagnostics
+signature: pub fn nii_class(log_nii_ha: f64, log_oiii_hb: f64) -> Result<EmissionLineClass, Error>
+forms: nii_class, nii_class_with
+formula: below nii_star_forming_limit: StarForming; below nii_maximum_starburst: Composite; above nii_seyfert_liner: Seyfert; else Liner
+units: class
+range: both arguments finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: nii_star_forming_limit, nii_maximum_starburst, nii_seyfert_liner
+derivatives: none (a class)
+citation: ka03_sf_nii, k01_maxsb_nii, schawinski07_nii
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

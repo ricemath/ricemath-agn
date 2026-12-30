@@ -1,0 +1,17 @@
+lib/Math/RiceMath/Agn/Buffer.pm
+lib/Math/RiceMath/Agn/Error.pm
+lib/Math/RiceMath/Agn/Generated.pm
+lib/Math/RiceMath/Agn/Lib.pm
+lib/Math/RiceMath/Agn.pm
+lib/Math/RiceMath/Agn/Settings.pm
+lib/Math/RiceMath/Agn/Uncertain.pm
+Makefile.PL
+.perlcriticrc
+.perltidyrc
+README.md
+t/coverage.t
+t/errors.t
+t/lib/Support.pm
+t/readme.t
+t/replay.t
+t/settings.t

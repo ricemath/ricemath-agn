@@ -1,0 +1,13 @@
+name: bolometric_luminosity_constant_erg_s
+module: bolometric
+signature: pub fn bolometric_luminosity_constant_erg_s(set: &ConstantCorrection, luminosity_erg_s: f64) -> Result<f64, Error>
+forms: bolometric_luminosity_constant_erg_s, bolometric_luminosity_constant_erg_s_u, bolometric_luminosity_constant_erg_s_propagate, bolometric_luminosity_constant_erg_s_budget
+formula: L_bol = factor * L_band
+units: erg/s
+range: luminosity_erg_s finite and > 0; the set has factor > 0
+errors: Error::OutOfRange for an argument outside its range or a bad set
+settings: none (the set is an argument)
+derivatives: factor (exact); d/d factor = L
+citation: heckman04_oiii (Heckman et al. 2004, arXiv:astro-ph/0406218, Section 2.3.2); read: direct. Scatter in the budget form is ln(10) * result * scatter
+work: heckman2004
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

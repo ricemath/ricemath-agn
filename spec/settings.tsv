@@ -1,0 +1,50 @@
+key	kind	default	sd	unit	min	max	citation	locator	text
+continuum_corrections	set	shen11_bc_dr7	-	-	-	-	shen11_bc_dr7	Section 4	The calibration set of the continuum bolometric corrections at 5100, 3000 and 1350 Angstrom. A choice of the library.
+constant_correction	set	duras20_ko_lbol	-	-	-	-	duras20_ko_lbol	Table 2	The default calibration set of the constant bolometric correction. A choice of the library.
+lx_luv	set	lusso16_odr_g19	-	-	-	-	lusso16_odr_g19	Table 4	The calibration set of the relation of the 2 keV luminosity with the 2500 Angstrom luminosity. A choice of the library.
+alpha_ox_luv	set	just07_alphaox_luv	-	-	-	-	just07_alphaox_luv	Eq. 3	The calibration set of the relation of alpha_ox with the 2500 Angstrom luminosity. A choice of the library.
+power_law_correction	set	netzer19_5100	-	-	-	-	netzer19_5100	Eq. 3, Table 1	The calibration set of the power-law bolometric correction. A choice of the library.
+xray_correction_from_bol	set	duras20_kx_lbol_general	-	-	-	-	duras20_kx_lbol_general	Table 1, Eq. 2	The calibration set of the 2-10 keV correction K(L) as a function of the bolometric luminosity. A choice of the library.
+xray_correction_from_x	set	duras20_kx_lx_general	-	-	-	-	duras20_kx_lx_general	Table 1, Eq. 3	The calibration set of the 2-10 keV correction K(L) as a function of the 2-10 keV luminosity. A choice of the library.
+electron_mean_molecular_weight	number	1	0	-	1	2.5	eddington_pure_h	Section 2.2, Eq. 44	Mean molecular weight per electron: 1 for pure ionized hydrogen; 2/(1+X) for hydrogen mass fraction X.
+radiative_efficiency	number	1/10	0	-	0 (open)	1 (open)	yutremaine02_salpeter	Fig. caption	Radiative efficiency eta of accretion: L = eta Mdot c^2. A choice.
+eddington_rate_efficiency	number	1/10	0	-	0 (open)	1	eddington_kappa	Section 1, footnote 1	Efficiency in the definition of the Eddington accretion rate: Mdot_Edd = L_Edd/(efficiency c^2). A choice.
+thin_disc_rate	set	davislaor11_mdot	-	-	-	-	davislaor11_mdot	Eq. 7	The calibration set of the thin-disc accretion rate from the optical luminosity. A choice.
+thin_disc_dimensionless_rate	set	du16_dimensionless_mdot	-	-	-	-	du16_dimensionless_mdot	Eq. 3	The calibration set of the dimensionless thin-disc accretion rate from the 5100 A luminosity. A choice.
+constants	set	codata2022_iau2015	-	-	-	-	spec/constants.tsv	-	The physical and astronomical constants. Each constant is finite and above 0.
+log_virial_factor_line_dispersion	number	0.65	0.12	-	-3	3	woo15_f_fwhm_sigma	Section 3.2 and Appendix	log10 of the virial factor f in M = f VP when the width is the line dispersion (sd 0.12 dex).
+log_virial_factor_fwhm	number	0.05	0.12	-	-3	3	woo15_f_fwhm_sigma	Section 3.2 and Appendix	log10 of the virial factor f in M = f VP when the width is the FWHM (sd 0.12 dex).
+virial_hbeta	set	vp06_hbeta_fwhm_l5100	-	-	-	-	vp06_hbeta_fwhm_l5100	Eq. 5	The calibration set of the single-epoch mass from H-beta. A choice of the library.
+virial_mgii	set	vo09_mgii_fwhm_l3000	-	-	-	-	vo09_mgii_fwhm_l3000	Eq. 1	The calibration set of the single-epoch mass from Mg II. A choice of the library.
+virial_civ	set	vp06_civ_fwhm_l1350	-	-	-	-	vp06_civ_fwhm_l1350	Eq. 7	The calibration set of the single-epoch mass from C IV. A choice of the library.
+virial_halpha	set	woo15_halpha_fwhm	-	-	-	-	woo15_halpha_fwhm	Eq. 5	The calibration set of the single-epoch mass from H-alpha. A choice of the library.
+xray_mir	set	asmus15_x_from_mir	-	-	-	-	asmus15_x_from_mir	Eq. 2	The calibration set of the 2-10 keV luminosity from the nuclear 12 micrometre luminosity. A choice of the library.
+cavity_power_radio	set	cavagnolo10_14	-	-	-	-	cavagnolo10_14	Eq. 1	The calibration set of the cavity power from the radio luminosity. A choice of the library.
+fundamental_plane_radio	set	merloni03_fundamental_plane	-	-	-	-	merloni03_fundamental_plane	Eq. 5	The calibration set of the radio core luminosity from the X-ray luminosity and the mass. A choice of the library.
+fundamental_plane_mass	set	gultekin19_mass_predictor	-	-	-	-	gultekin19_mass_predictor	Eq. 8	The calibration set of the mass from the radio core and X-ray luminosities. A choice of the library.
+radio_loudness_frequency_ghz	number	5	0	GHz	0.1	100	jiang07_radio_loudness	Section 2	The rest-frame radio frequency in the definition of the radio loudness (6 cm is 5 GHz). A definition.
+radius_luminosity_hbeta	set	bentz13_rl_all	-	-	-	-	bentz13_rl_all	Table 14, row All	The calibration set of the H-beta radius from the 5100 A luminosity. A choice of the library.
+scaling_velocity_dispersion	set	kh13_msigma	-	-	-	-	kh13_msigma	Section 6.6, Eq. 3 (log form)	The calibration set of the black hole mass from the velocity dispersion of the host galaxy. A choice of the library.
+scaling_bulge_mass	set	kh13_mbulge	-	-	-	-	kh13_mbulge	Section 6.6.1, Eq. 10	The calibration set of the black hole mass from the bulge mass of the host galaxy. A choice of the library.
+scaling_bulge_luminosity_k	set	kh13_mlk	-	-	-	-	kh13_mlk	Section 6.6, Eq. 6	The calibration set of the black hole mass from the K-band bulge luminosity of the host galaxy. A choice of the library.
+scaling_bulge_luminosity_v	set	mm13_ml_early	-	-	-	-	mm13_ml_early	Table 2, M-L_V early-type	The calibration set of the black hole mass from the V-band bulge luminosity of the host galaxy. A choice of the library.
+scaling_stellar_mass	set	rv15_mbh_mstar_agn	-	-	-	-	rv15_mbh_mstar_agn	Eqs. 4 and 5	The calibration set of the black hole mass from the total stellar mass of the host galaxy. A choice of the library.
+nii_star_forming_limit	set	ka03_sf_nii	-	-	-	-	ka03_sf_nii	Eq. 1	The curve between the star-forming and the other galaxies on the [N II] diagram. A choice of the library.
+nii_maximum_starburst	set	k01_maxsb_nii	-	-	-	-	k01_maxsb_nii	Eq. 5	The maximum starburst curve on the [N II] diagram. A choice of the library.
+nii_seyfert_liner	set	schawinski07_nii	-	-	-	-	schawinski07_nii	Eq. 1	The line between the Seyfert and the LINER galaxies on the [N II] diagram. A choice of the library.
+sii_maximum_starburst	set	k01_maxsb_sii	-	-	-	-	k01_maxsb_sii	Eq. 6	The maximum starburst curve on the [S II] diagram. A choice of the library.
+sii_seyfert_liner	set	ke06_seyfert_liner_sii	-	-	-	-	ke06_seyfert_liner_sii	Eq. 10	The line between the Seyfert and the LINER galaxies on the [S II] diagram. A choice of the library.
+oi_maximum_starburst	set	k01_maxsb_oi	-	-	-	-	k01_maxsb_oi	Eq. 7	The maximum starburst curve on the [O I] diagram. A choice of the library.
+oi_seyfert_liner	set	ke06_seyfert_liner_oi	-	-	-	-	ke06_seyfert_liner_oi	Eq. 11	The line between the Seyfert and the LINER galaxies on the [O I] diagram. A choice of the library.
+density_sii	set	sanders16_sii	-	-	-	-	sanders16_sii	Eq. 6, Table 1	The calibration set of the electron density from the [S II] 6716/6731 ratio. A choice of the library.
+density_oii	set	sanders16_oii	-	-	-	-	sanders16_oii	Eq. 6, Table 1	The calibration set of the electron density from the [O II] 3729/3726 ratio. A choice of the library.
+temperature_oiii	set	proxauf14_oiii_temperature	-	-	-	-	proxauf14_oiii_temperature	Eq. 1	The calibration set of the electron temperature from the [O III] (4959+5007)/4363 ratio. A choice of the library.
+outflow_geometry_factor	number	3	0	-	0 (open)	-	fiore17_rate	Eq. B.1, B.2	The factor B of the outflow rate B M v / R: 3 for a filled sphere or cone of constant density (the local rate), 1 for the mass divided by the flow time (carniani15_rate_thin). A choice of the library.
+outflow_velocity_sigma_factor	number	2	0	-	0	-	fiore17_vmax	Appendix B	The number of sigma of the broad component that is added to its velocity shift in the maximum outflow velocity. A choice of the library.
+density_condensation_factor	number	1	0	-	0 (open)	1	carniani15_mass_oiii	Eq. 5	The factor C = <n>^2 / <n^2> of the ionised gas masses. The value 1 is a uniform density, by the definition.
+gas_mass_hbeta	set	carniani15_mass_hbeta	-	-	-	-	carniani15_mass_hbeta	Eq. 7	The calibration set of the ionised gas mass from the H-beta luminosity. A choice of the library.
+gas_mass_halpha	set	nesvadba17_mass_halpha	-	-	-	-	nesvadba17_mass_halpha	Eq. 1	The calibration set of the ionised gas mass from the H-alpha luminosity. A choice of the library.
+gas_mass_oiii	set	carniani15_mass_oiii	-	-	-	-	carniani15_mass_oiii	Eq. 5	The calibration set of the ionised gas mass from the [O III] 5007 luminosity. A choice of the library.
+bolometric_lf	set	hopkins2007_full_fit_parameters	-	-	-	-	hopkins2007_full_fit_parameters	Table 3, Sections 4, 5	The calibration set of the bolometric quasar luminosity function. A choice of the library.
+xray_lf	set	ueda2014_parameters	-	-	-	-	ueda2014_parameters	Table 4, Eq. 14-19	The calibration set of the 2-10 keV X-ray luminosity function. A choice of the library.
+irac_wedge	set	donley2012_irac_wedge	-	-	-	-	donley2012_irac_wedge	Eq. 1, 2	The calibration set of the IRAC AGN selection wedge. A choice of the library.

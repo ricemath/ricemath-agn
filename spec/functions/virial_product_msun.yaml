@@ -1,0 +1,12 @@
+name: virial_product_msun
+module: virial
+signature: pub fn virial_product_msun(lag_days: f64, line_width_km_s: f64) -> Result<f64, Error>
+forms: virial_product_msun, virial_product_msun_with, virial_product_msun_u, virial_product_msun_propagate
+formula: VP = c tau W^2 / (G Msun), tau in days (86400 s), W in km/s (1000 m/s)
+units: solar masses
+range: lag_days > 0 (rest frame); line_width_km_s > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: constants.speed_of_light, constants.solar_mass_parameter
+derivatives: VP/tau and 2 VP/W (exact)
+citation: virial_product_definition (Newtonian gravity; derived); read: none, locator: missing
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

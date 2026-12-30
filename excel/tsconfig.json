@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2022", "dom"],
+    "types": [],
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": false
+  },
+  "files": ["../wasm/js/index.d.ts", "test/node-shim.d.ts", "src/index.ts", "test/excel.test.ts", "test/readme.ts"]
+}

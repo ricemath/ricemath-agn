@@ -1,0 +1,11 @@
+name: eddington_accretion_rate_msun_yr
+module: eddington
+signature: pub fn eddington_accretion_rate_msun_yr(mass_msun: f64) -> Result<f64, Error>
+forms: eddington_accretion_rate_msun_yr, eddington_accretion_rate_msun_yr_with, eddington_accretion_rate_msun_yr_u, eddington_accretion_rate_msun_yr_propagate
+unit: Msun/yr
+equation: eddington_luminosity_erg_s(M) / (k c^2), derived
+record: eddington_kappa
+settings: eddington_rate_efficiency, electron_mean_molecular_weight, constants
+valid: mass_msun > 0
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/eddington.rs, tests/data/eddington.tsv (tools/oracle/eddington.py)

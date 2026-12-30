@@ -1,0 +1,12 @@
+name: xray_lf_per_dex_mpc3
+module: lf
+signature: pub fn xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s: f64, redshift: f64) -> Result<f64, Error>
+forms: xray_lf_per_dex_mpc3, xray_lf_per_dex_mpc3_with, xray_lf_per_dex_mpc3_u, xray_lf_per_dex_mpc3_propagate
+formula: LDDE of Ueda et al. 2014: double power law at z = 0 times e(z, L) with three branches
+units: Mpc^-3 dex^-1 for h70 (no conversion in the function)
+range: luminosity finite; redshift 0 or more; first cut-off redshift not above the second
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set; Error::NotFinite for a result that is not finite
+settings: xray_lf
+derivatives: exact on each side of a seam; a seam within 2 standard deviations gives near_limit and the side with the larger deviation
+citation: ueda2014_ldde_form, ueda2014_evolution_third_branch (Eq. 14-19), ueda2014_parameters (Table 4)
+tests: tests/lf.rs, tests/data/lf.tsv (tools/oracle/lf.py)

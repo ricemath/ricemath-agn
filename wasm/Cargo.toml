@@ -1,0 +1,21 @@
+[package]
+name = "ricemath-agn-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "WebAssembly build of ricemath-agn: named exports of the C interface and caller memory."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "ricemath_agn_wasm"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ricemath-agn-capi = { path = "../capi" }
+
+[dev-dependencies]
+ricemath-agn = { path = ".." }
+
+[lints]
+workspace = true

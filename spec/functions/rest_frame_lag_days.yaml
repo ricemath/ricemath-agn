@@ -1,0 +1,12 @@
+name: rest_frame_lag_days
+module: virial
+signature: pub fn rest_frame_lag_days(lag_observed_days: f64, redshift: f64) -> Result<f64, Error>
+forms: rest_frame_lag_days, rest_frame_lag_days_u, rest_frame_lag_days_propagate
+formula: tau_rest = tau_obs / (1 + z)
+units: days
+range: lag_observed_days > 0; redshift >= 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: -
+derivatives: d tau_rest / d tau_obs = 1/(1+z); d tau_rest / dz = -tau_obs/(1+z)^2 (exact)
+citation: derived (time dilation); read: none, locator: missing
+tests: tests/virial.rs, tests/data/virial.tsv (tools/oracle/virial.py)

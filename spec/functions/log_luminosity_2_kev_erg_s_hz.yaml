@@ -1,0 +1,13 @@
+name: log_luminosity_2_kev_erg_s_hz
+module: bolometric
+signature: pub fn log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz: f64) -> Result<f64, Error>
+forms: log_luminosity_2_kev_erg_s_hz, _with, _u, _propagate, _budget
+formula: y = log_reference_y + intercept + slope (x - log_reference_x)
+units: log10(erg/s/Hz)
+range: argument finite (any sign)
+errors: Error::OutOfRange for an argument outside its range or a bad setting; Error::NotFinite for a result that is not finite
+settings: lx_luv (default lusso16_odr_g19; also lusso16_odr_g16); coefficients treated as independent
+derivatives: slope; 1, (x - rx), -slope and 1 for the coefficients (exact)
+citation: lusso16_odr_g19, lusso16_odr_g16 (Lusso & Risaliti 2016, arXiv:1602.01090, Table 4); read: direct
+work: lusso2016
+tests: tests/bolometric.rs, tests/data/bolometric.tsv (tools/oracle/bolometric.py)

@@ -1,0 +1,11 @@
+name: accretion_rate_thin_disc_msun_yr
+module: eddington
+signature: pub fn accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s: f64, mass_msun: f64, cos_inclination: f64) -> Result<f64, Error>
+forms: accretion_rate_thin_disc_msun_yr, accretion_rate_thin_disc_msun_yr_with, accretion_rate_thin_disc_msun_yr_u, accretion_rate_thin_disc_msun_yr_propagate, accretion_rate_thin_disc_msun_yr_budget
+unit: Msun/yr
+equation: coefficient (L_opt / reference_luminosity / cos i)^luminosity_exponent (M / reference_mass)^mass_exponent
+record: davislaor11_mdot
+settings: thin_disc_rate
+valid: L_opt > 0 (nu L_nu at 4861 A, erg/s), M > 0, 0 < cos i <= 1
+errors: Error::OutOfRange for an argument outside its range or a bad setting
+tests: tests/thin_disc.rs, tests/data/thin_disc.tsv (tools/oracle/thin_disc.py)

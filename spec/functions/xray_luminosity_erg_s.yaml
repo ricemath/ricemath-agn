@@ -1,0 +1,12 @@
+name: xray_luminosity_erg_s
+module: xray
+signature: pub fn xray_luminosity_erg_s(flux_erg_s_cm2: f64, luminosity_distance_mpc: f64, redshift: f64, photon_index: f64) -> Result<f64, Error>
+forms: xray_luminosity_erg_s, xray_luminosity_erg_s_with, xray_luminosity_erg_s_u, xray_luminosity_erg_s_propagate
+formula: L = 4 pi D^2 F (1+z)^(G-2), D in cm
+units: erg/s
+range: F, D above 0; z >= 0; G finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: constants.parsec
+derivatives: exact (checked against tools/oracle/xray_radio.py)
+citation: derived (read: none)
+tests: tests/xray_radio.rs, tests/data/xray_radio.tsv (tools/oracle/xray_radio.py)

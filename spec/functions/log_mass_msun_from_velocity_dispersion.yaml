@@ -1,0 +1,12 @@
+name: log_mass_msun_from_velocity_dispersion
+module: scaling
+signature: pub fn log_mass_msun_from_velocity_dispersion(velocity_dispersion_km_s: f64) -> Result<f64, Error>
+forms: log_mass_msun_from_velocity_dispersion, log_mass_msun_from_velocity_dispersion_with, log_mass_msun_from_velocity_dispersion_u, log_mass_msun_from_velocity_dispersion_propagate, log_mass_msun_from_velocity_dispersion_budget
+formula: host_log_mass_msun with Settings::scaling_velocity_dispersion
+units: dex (log10 solar masses)
+range: velocity_dispersion_km_s > 0
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: scaling_velocity_dispersion
+derivatives: exponent/(x ln 10) (exact)
+citation: kh13_msigma (default; a choice)
+tests: tests/scaling.rs, tests/data/scaling.tsv (tools/oracle/scaling.py)

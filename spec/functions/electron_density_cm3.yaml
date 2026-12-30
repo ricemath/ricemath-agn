@@ -1,0 +1,12 @@
+name: electron_density_cm3
+module: diagnostics
+signature: pub fn electron_density_cm3(doublet: DensityDoublet, ratio: f64) -> Result<f64, Error>
+forms: electron_density_cm3, electron_density_cm3_with, electron_density_cm3_u, electron_density_cm3_propagate
+formula: n = (c ratio - a b)/(a - ratio)
+units: cm^-3
+range: ratio_min < ratio < ratio_max of the set
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: density_sii, density_oii
+derivatives: dn/dratio = a (c - b)/(a - ratio)^2; dn/da = ratio (b - c)/(a - ratio)^2; dn/db = -a/(a - ratio); dn/dc = ratio/(a - ratio) (exact)
+citation: sanders16_sii, sanders16_oii
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

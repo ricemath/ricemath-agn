@@ -1,0 +1,12 @@
+name: combined_class
+module: diagnostics
+signature: pub fn combined_class(log_nii_ha: f64, log_sii_ha: f64, log_oi_ha: f64, log_oiii_hb: f64) -> Result<EmissionLineClass, Error>
+forms: combined_class, combined_class_with
+formula: the three-diagram scheme: StarForming, Composite, Seyfert, Liner, Ambiguous
+units: class
+range: all arguments finite
+errors: Error::OutOfRange for an argument outside its range, a bad setting or a bad set
+settings: the seven curve settings
+derivatives: none (a class)
+citation: ke06_star_forming, ke06_composite (the form), and the sets of the curves
+tests: tests/diagnostics.rs, tests/data/diagnostics.tsv (tools/oracle/diagnostics.py)

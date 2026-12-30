@@ -118,7 +118,8 @@ def pick(entry: dict) -> tuple[str, list[tuple[str, str]], list[str], bool]:
 def kdoc(doc: list[str]) -> list[str]:
     """Return the KDoc lines of a Javadoc text."""
     out = ["/**"]
-    out += [f" * {line}".rstrip() for line in doc]
+    swap = "the settings, or null for the settings of the process"
+    out += [f" * {line}".replace(swap, "the settings").rstrip() for line in doc]
     out.append(" */")
     return out
 

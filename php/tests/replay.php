@@ -64,6 +64,7 @@ function run_row(array $f, int $fc, int $sc, int $ac, int $vc, string $where): b
 
 $replayed = 0;
 $unmatched = [];
+$done = [];
 foreach (data_files() as $file) {
     $lines = explode("\n", rtrim((string) file_get_contents($file), "\n"));
     $header = explode("\t", $lines[0]);
@@ -77,14 +78,18 @@ foreach (data_files() as $file) {
         $f = explode("\t", $line);
         if (count($f) > $vc && run_row($f, $fc, $sc, $ac, $vc, basename($file) . ':' . ($i + 2))) {
             $replayed++;
+            $done[$f[$fc]] = true;
         } elseif (count($f) > $vc) {
-            $unmatched[$f[$fc]] = 'no plain call for the row (not a call of numbers, or a set that is not a key)';
+            $unmatched[$f[$fc]] = 'no plain call for the row (the inputs are not all numbers, or the set is not a key)';
         }
     }
     ok($replayed > $before, basename($file) . ': no row replayed');
 }
 ok($replayed > 100, "only {$replayed} rows replayed");
 foreach ($unmatched as $name => $reason) {
+    if (isset($done[$name])) {
+        continue;
+    }
     echo "not replayed: {$name}: {$reason}\n";
 }
 echo "rows replayed: {$replayed}\n";

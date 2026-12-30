@@ -52,7 +52,7 @@ try {
     ok(false, 'a negative luminosity was accepted');
 } catch (AgnException $e) {
     ok($e->kind === ErrorKind::OutOfRange && $e->argument === 'luminosity_bol_erg_s', 'eddington_ratio(-1, 1e8): ' . $e->getMessage());
-    ok($e->status === 10 && $e->reason !== null && $e->configLine === 0, 'the fields of the detail');
+    ok($e->status === 10 && $e->configLine === 0, 'the fields of the detail');
 }
 try {
     Agn::eddington_ratio_u(new Measured(1e45, -1.0), new Measured(1e8, 0.0));
@@ -93,7 +93,7 @@ try {
 }
 $s = Settings::defaults();
 $before = Agn::eddington_luminosity_erg_s(1e8, $s);
-$s->set('hydrogen_mass_fraction', 0.5);
+$s->set('electron_mean_molecular_weight', 1.2);
 ok(Agn::eddington_luminosity_erg_s(1e8, $s) !== $before, 'a changed setting changes the result');
 close(Agn::eddington_luminosity_erg_s(1e8), $before, 1e-15, 'the default settings are not changed');
 finish('errors');

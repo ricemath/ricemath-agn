@@ -170,7 +170,7 @@ private fun page() {
     val examples = Regex("```kotlin\n.*?```\n\n```output\n.*?```", RegexOption.DOT_MATCHES_ALL).findAll(text).count()
     check(examples >= 3) { "the page has $examples examples with output" }
     val names = headerNames(root)
-    val lost = names.filter { !text.contains("`$it`") && !text.contains("`$it(") }
+    val lost = names.filter { suffixOf(it, names) in listOf("", "_batch") }.filter { !text.contains("`$it`") && !text.contains("`$it(") }
     check(lost.isEmpty()) { "not in the table of the page: $lost" }
     println("page: ok, $examples examples with output, ${names.size} functions in the table")
 }

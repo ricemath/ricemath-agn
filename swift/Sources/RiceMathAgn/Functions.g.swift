@@ -1430,13 +1430,13 @@ public func bolometricLuminosityConstantErgSPropagate(setKey: String, luminosity
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_bolometric_luminosity_constant_erg_s_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -1479,13 +1479,13 @@ public func bolometricLuminosityPowerLawErgSPropagate(setKey: String, luminosity
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_bolometric_luminosity_power_law_erg_s_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -1516,11 +1516,11 @@ public func xrayBolometricCorrectionPropagate(settings: Settings = .standard, lu
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_xray_bolometric_correction_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1559,11 +1559,11 @@ public func bolometricLuminosityXrayErgSPropagate(settings: Settings = .standard
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_bolometric_luminosity_xray_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1602,11 +1602,11 @@ public func alphaOxPropagate(settings: Settings = .standard, luminosity2500ErgSH
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_alpha_ox_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1636,11 +1636,11 @@ public func bolometricLuminosityContinuumErgSPropagate(settings: Settings = .sta
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_bolometric_luminosity_continuum_erg_s_propagate(settings.pointer, band.rawValue, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1670,11 +1670,11 @@ public func logLuminosity2KevErgSHzPropagate(settings: Settings = .standard, x: 
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_log_luminosity_2_kev_erg_s_hz_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1713,11 +1713,11 @@ public func alphaOxExpectedPropagate(settings: Settings = .standard, x: Measured
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_alpha_ox_expected_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1748,13 +1748,13 @@ public func demarcationLogRatioPropagate(setKey: String, logX: Measured, correla
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_demarcation_log_ratio_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -1786,13 +1786,13 @@ public func demarcationExcessDexPropagate(setKey: String, logX: Measured, logY: 
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_demarcation_excess_dex_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -1823,11 +1823,11 @@ public func electronDensityCm3Propagate(settings: Settings = .standard, doublet:
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_electron_density_cm3_propagate(settings.pointer, doublet.rawValue, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1857,11 +1857,11 @@ public func electronTemperatureOiiiKPropagate(settings: Settings = .standard, ra
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_electron_temperature_oiii_k_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1891,11 +1891,11 @@ public func eddingtonLuminosityErgSPropagate(settings: Settings = .standard, mas
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_eddington_luminosity_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1925,11 +1925,11 @@ public func eddingtonLuminosityOpacityErgSPropagate(settings: Settings = .standa
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_eddington_luminosity_opacity_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1959,11 +1959,11 @@ public func electronScatteringOpacityCm2GPropagate(settings: Settings = .standar
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_electron_scattering_opacity_cm2_g_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -1993,11 +1993,11 @@ public func eddingtonRatioPropagate(settings: Settings = .standard, luminosityBo
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_eddington_ratio_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2027,11 +2027,11 @@ public func accretionRateMsunYrPropagate(settings: Settings = .standard, luminos
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_accretion_rate_msun_yr_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2061,11 +2061,11 @@ public func eddingtonAccretionRateMsunYrPropagate(settings: Settings = .standard
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_eddington_accretion_rate_msun_yr_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2095,11 +2095,11 @@ public func salpeterTimeYrPropagate(settings: Settings = .standard, eddingtonRat
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_salpeter_time_yr_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2129,11 +2129,11 @@ public func massAfterGrowthMsunPropagate(settings: Settings = .standard, massMsu
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_mass_after_growth_msun_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2163,11 +2163,11 @@ public func accretionRateThinDiscMsunYrPropagate(settings: Settings = .standard,
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_accretion_rate_thin_disc_msun_yr_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2206,11 +2206,11 @@ public func dimensionlessAccretionRateThinDiscPropagate(settings: Settings = .st
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_dimensionless_accretion_rate_thin_disc_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2249,11 +2249,11 @@ public func doublePowerLawPerDexPropagate(logLuminosity: Measured, logLuminosity
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_double_power_law_per_dex_propagate(valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2283,11 +2283,11 @@ public func doublePowerLawPerMagPropagate(absoluteMagnitude: Measured, magnitude
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_double_power_law_per_mag_propagate(valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2317,11 +2317,11 @@ public func bolometricLfPerDexMpc3Propagate(settings: Settings = .standard, logL
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_bolometric_lf_per_dex_mpc3_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2351,11 +2351,11 @@ public func xrayLfPerDexMpc3Propagate(settings: Settings = .standard, logLuminos
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_xray_lf_per_dex_mpc3_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2385,11 +2385,11 @@ public func outflowMaxVelocityKmSPropagate(settings: Settings = .standard, veloc
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_outflow_max_velocity_km_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2419,11 +2419,11 @@ public func ionisedGasMassBalmerMsunPropagate(settings: Settings = .standard, li
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_ionised_gas_mass_balmer_msun_propagate(settings.pointer, line.rawValue, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2453,11 +2453,11 @@ public func ionisedGasMassOiiiMsunPropagate(settings: Settings = .standard, lumi
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_ionised_gas_mass_oiii_msun_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2487,11 +2487,11 @@ public func massOutflowRateMsunYrPropagate(settings: Settings = .standard, massM
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_mass_outflow_rate_msun_yr_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2521,11 +2521,11 @@ public func outflowKineticPowerErgSPropagate(settings: Settings = .standard, mas
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_outflow_kinetic_power_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2555,11 +2555,11 @@ public func outflowMomentumRateDynPropagate(settings: Settings = .standard, mass
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_outflow_momentum_rate_dyn_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2589,11 +2589,11 @@ public func radioLuminosityWHzPropagate(settings: Settings = .standard, fluxDens
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_radio_luminosity_w_hz_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2623,11 +2623,11 @@ public func radioLoudnessPropagate(settings: Settings = .standard, fluxDensityRa
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_radio_loudness_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2657,11 +2657,11 @@ public func logRadioCoreLuminosityErgSPropagate(settings: Settings = .standard, 
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_log_radio_core_luminosity_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2700,11 +2700,11 @@ public func logMassMsunFromFundamentalPlanePropagate(settings: Settings = .stand
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_log_mass_msun_from_fundamental_plane_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2744,13 +2744,13 @@ public func logCavityPowerErgSPropagate(setKey: String, logRadioLuminosityErgS: 
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_log_cavity_power_erg_s_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -2793,13 +2793,13 @@ public func hostLogMassMsunPropagate(setKey: String, hostProperty: Measured, cor
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_host_log_mass_msun_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -2841,11 +2841,11 @@ public func sphereOfInfluenceRadiusPcPropagate(settings: Settings = .standard, m
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_sphere_of_influence_radius_pc_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2875,11 +2875,11 @@ public func sphereOfInfluenceAngleArcsecPropagate(settings: Settings = .standard
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_sphere_of_influence_angle_arcsec_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2909,11 +2909,11 @@ public func restFrameLagDaysPropagate(lagObservedDays: Measured, redshift: Measu
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_rest_frame_lag_days_propagate(valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2943,11 +2943,11 @@ public func virialProductMsunPropagate(settings: Settings = .standard, lagDays: 
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_virial_product_msun_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -2977,11 +2977,11 @@ public func reverberationLogMassMsunPropagate(settings: Settings = .standard, wi
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_reverberation_log_mass_msun_propagate(settings.pointer, widthKind.rawValue, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3012,13 +3012,13 @@ public func virialLogMassMsunPropagate(setKey: String, lineWidthKmS: Measured, l
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_virial_log_mass_msun_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -3060,11 +3060,11 @@ public func singleEpochLogMassMsunPropagate(settings: Settings = .standard, line
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_single_epoch_log_mass_msun_propagate(settings.pointer, line.rawValue, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3104,13 +3104,13 @@ public func radiusLuminosityLogRadiusLightDaysPropagate(setKey: String, luminosi
     var out = rm_agn_uncertain()
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
+        return values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
             let valuesPointer = valuesBuffer.baseAddress
-            stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+            return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
                 let stdDevsPointer = stdDevsBuffer.baseAddress
-                flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+                return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                     let flatPointer = flatBuffer.baseAddress
-                    gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                    return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                         let gradientPointer = gradientBuffer.baseAddress
                         return rm_agn_radius_luminosity_log_radius_light_days_propagate(keyPointer, keyLength, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                     }
@@ -3152,11 +3152,11 @@ public func hbetaLogRadiusLightDaysPropagate(settings: Settings = .standard, lum
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_hbeta_log_radius_light_days_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3195,11 +3195,11 @@ public func powerLawBandRatioPropagate(photonIndex: Measured, fromLowKev: Measur
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_power_law_band_ratio_propagate(valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3229,11 +3229,11 @@ public func xrayLuminosityErgSPropagate(settings: Settings = .standard, fluxErgS
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_xray_luminosity_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3263,11 +3263,11 @@ public func logLuminosity210KevFromMirErgSPropagate(settings: Settings = .standa
     var detail = rm_agn_detail()
     let status: Int32 = values.withUnsafeBufferPointer { valuesBuffer -> Int32 in
         let valuesPointer = valuesBuffer.baseAddress
-        stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
+        return stdDevs.withUnsafeBufferPointer { stdDevsBuffer -> Int32 in
             let stdDevsPointer = stdDevsBuffer.baseAddress
-            flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
+            return flat.withUnsafeBufferPointer { flatBuffer -> Int32 in
                 let flatPointer = flatBuffer.baseAddress
-                gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
+                return gradient.withUnsafeMutableBufferPointer { gradientBuffer -> Int32 in
                     let gradientPointer = gradientBuffer.baseAddress
                     return rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_propagate(settings.pointer, valuesPointer, stdDevsPointer, flatPointer, &out, gradientPointer, &detail)
                 }
@@ -3286,11 +3286,11 @@ public func virialLogMassMsunBatch(setKey: String, lineWidthKmS: [Double], lumin
     var failed = 0
     var detail = rm_agn_detail()
     let status: Int32 = withKey(setKey) { keyPointer, keyLength -> Int32 in
-        lineWidthKmS.withUnsafeBufferPointer { lineWidthKmSBuffer -> Int32 in
+        return lineWidthKmS.withUnsafeBufferPointer { lineWidthKmSBuffer -> Int32 in
             let lineWidthKmSPointer = lineWidthKmSBuffer.baseAddress
-            luminosityErgS.withUnsafeBufferPointer { luminosityErgSBuffer -> Int32 in
+            return luminosityErgS.withUnsafeBufferPointer { luminosityErgSBuffer -> Int32 in
                 let luminosityErgSPointer = luminosityErgSBuffer.baseAddress
-                outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+                return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                     let outValuesPointer = outValuesBuffer.baseAddress
                     return rm_agn_virial_log_mass_msun_batch(keyPointer, keyLength, lineWidthKmSPointer, luminosityErgSPointer, count, outValuesPointer, &failed, &detail)
                 }
@@ -3310,9 +3310,9 @@ public func singleEpochLogMassMsunBatch(settings: Settings = .standard, line: Li
     var detail = rm_agn_detail()
     let status: Int32 = lineWidthKmS.withUnsafeBufferPointer { lineWidthKmSBuffer -> Int32 in
         let lineWidthKmSPointer = lineWidthKmSBuffer.baseAddress
-        luminosityErgS.withUnsafeBufferPointer { luminosityErgSBuffer -> Int32 in
+        return luminosityErgS.withUnsafeBufferPointer { luminosityErgSBuffer -> Int32 in
             let luminosityErgSPointer = luminosityErgSBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_single_epoch_log_mass_msun_batch(settings.pointer, line.rawValue, lineWidthKmSPointer, luminosityErgSPointer, count, outValuesPointer, &failed, &detail)
             }
@@ -3331,9 +3331,9 @@ public func eddingtonRatioBatch(settings: Settings = .standard, luminosityBolErg
     var detail = rm_agn_detail()
     let status: Int32 = luminosityBolErgS.withUnsafeBufferPointer { luminosityBolErgSBuffer -> Int32 in
         let luminosityBolErgSPointer = luminosityBolErgSBuffer.baseAddress
-        massMsun.withUnsafeBufferPointer { massMsunBuffer -> Int32 in
+        return massMsun.withUnsafeBufferPointer { massMsunBuffer -> Int32 in
             let massMsunPointer = massMsunBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_eddington_ratio_batch(settings.pointer, luminosityBolErgSPointer, massMsunPointer, count, outValuesPointer, &failed, &detail)
             }
@@ -3351,7 +3351,7 @@ public func bolometricLuminosityContinuumErgSBatch(settings: Settings = .standar
     var detail = rm_agn_detail()
     let status: Int32 = luminosityErgS.withUnsafeBufferPointer { luminosityErgSBuffer -> Int32 in
         let luminosityErgSPointer = luminosityErgSBuffer.baseAddress
-        outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+        return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
             let outValuesPointer = outValuesBuffer.baseAddress
             return rm_agn_bolometric_luminosity_continuum_erg_s_batch(settings.pointer, band.rawValue, luminosityErgSPointer, count, outValuesPointer, &failed, &detail)
         }
@@ -3369,9 +3369,9 @@ public func niiClassBatch(settings: Settings = .standard, logNiiHa: [Double], lo
     var detail = rm_agn_detail()
     let status: Int32 = logNiiHa.withUnsafeBufferPointer { logNiiHaBuffer -> Int32 in
         let logNiiHaPointer = logNiiHaBuffer.baseAddress
-        logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
+        return logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
             let logOiiiHbPointer = logOiiiHbBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_nii_class_batch(settings.pointer, logNiiHaPointer, logOiiiHbPointer, count, outValuesPointer, &failed, &detail)
             }
@@ -3390,9 +3390,9 @@ public func siiClassBatch(settings: Settings = .standard, logSiiHa: [Double], lo
     var detail = rm_agn_detail()
     let status: Int32 = logSiiHa.withUnsafeBufferPointer { logSiiHaBuffer -> Int32 in
         let logSiiHaPointer = logSiiHaBuffer.baseAddress
-        logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
+        return logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
             let logOiiiHbPointer = logOiiiHbBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_sii_class_batch(settings.pointer, logSiiHaPointer, logOiiiHbPointer, count, outValuesPointer, &failed, &detail)
             }
@@ -3411,9 +3411,9 @@ public func oiClassBatch(settings: Settings = .standard, logOiHa: [Double], logO
     var detail = rm_agn_detail()
     let status: Int32 = logOiHa.withUnsafeBufferPointer { logOiHaBuffer -> Int32 in
         let logOiHaPointer = logOiHaBuffer.baseAddress
-        logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
+        return logOiiiHb.withUnsafeBufferPointer { logOiiiHbBuffer -> Int32 in
             let logOiiiHbPointer = logOiiiHbBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_oi_class_batch(settings.pointer, logOiHaPointer, logOiiiHbPointer, count, outValuesPointer, &failed, &detail)
             }
@@ -3431,7 +3431,7 @@ public func doublePowerLawPerDexBatch(logLuminosity: [Double], logLuminosityStar
     var detail = rm_agn_detail()
     let status: Int32 = logLuminosity.withUnsafeBufferPointer { logLuminosityBuffer -> Int32 in
         let logLuminosityPointer = logLuminosityBuffer.baseAddress
-        outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+        return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
             let outValuesPointer = outValuesBuffer.baseAddress
             return rm_agn_double_power_law_per_dex_batch(logLuminosityPointer, logLuminosityStar, phiStar, gamma1, gamma2, count, outValuesPointer, &failed, &detail)
         }
@@ -3448,7 +3448,7 @@ public func doublePowerLawPerMagBatch(absoluteMagnitude: [Double], magnitudeStar
     var detail = rm_agn_detail()
     let status: Int32 = absoluteMagnitude.withUnsafeBufferPointer { absoluteMagnitudeBuffer -> Int32 in
         let absoluteMagnitudePointer = absoluteMagnitudeBuffer.baseAddress
-        outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+        return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
             let outValuesPointer = outValuesBuffer.baseAddress
             return rm_agn_double_power_law_per_mag_batch(absoluteMagnitudePointer, magnitudeStar, phiStarPerMag, alpha, beta, count, outValuesPointer, &failed, &detail)
         }
@@ -3466,9 +3466,9 @@ public func bolometricLfPerDexMpc3Batch(settings: Settings = .standard, logLumin
     var detail = rm_agn_detail()
     let status: Int32 = logLuminosityBolErgS.withUnsafeBufferPointer { logLuminosityBolErgSBuffer -> Int32 in
         let logLuminosityBolErgSPointer = logLuminosityBolErgSBuffer.baseAddress
-        redshift.withUnsafeBufferPointer { redshiftBuffer -> Int32 in
+        return redshift.withUnsafeBufferPointer { redshiftBuffer -> Int32 in
             let redshiftPointer = redshiftBuffer.baseAddress
-            outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
+            return outValues.withUnsafeMutableBufferPointer { outValuesBuffer -> Int32 in
                 let outValuesPointer = outValuesBuffer.baseAddress
                 return rm_agn_bolometric_lf_per_dex_mpc3_batch(settings.pointer, logLuminosityBolErgSPointer, redshiftPointer, count, outValuesPointer, &failed, &detail)
             }

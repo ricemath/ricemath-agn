@@ -5,7 +5,7 @@ public enum AgnErrorKind: Int32, Sendable {
     /// A pointer argument is null.
     case nullPointer = 1
     /// An internal error (a panic that the boundary caught, or an error kind that this version does not know).
-    case internal = 2
+    case `internal` = 2
     /// A text argument is not valid UTF-8.
     case badUtf8 = 3
     /// The settings block is not aligned as 'rm_agn_settings_align' says.

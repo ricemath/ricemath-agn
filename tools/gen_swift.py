@@ -117,11 +117,16 @@ def error_kinds(defines: list[tuple[str, int, str]]) -> list[tuple[str, int, str
     return kinds
 
 
+def escape(word: str) -> str:
+    """Return the word, in backticks when Swift reserves it."""
+    return f"`{word}`" if word in ("internal", "class", "default") else word
+
+
 def enum_source(defines: list[tuple[str, int, str]]) -> list[str]:
     """Return the lines of the enums."""
     lines = [FIRST, "", "/// The kind of an error of the C library.", "public enum AgnErrorKind: Int32, Sendable {"]
     for name, value, comment in error_kinds(defines):
-        lines += [f"    /// {comment}", f"    case {camel(name.lower())} = {value}"]
+        lines += [f"    /// {comment}", f"    case {escape(camel(name.lower()))} = {value}"]
     lines += ["    /// A shape error of the Swift package (for example arrays of different lengths).",
               "    case badShape = -1", "    /// A status that this version does not know.",
               "    case unknown = -2", "}", ""]
@@ -346,6 +351,8 @@ def wrap_arrays(arrays: list[str], inner: list[str]) -> list[str]:
     """Return lines that nest `withUnsafeBufferPointer` for each array."""
     lines = list(inner)
     for arr in reversed(arrays):
+        if not lines[0].startswith("return"):
+            lines[0] = "return " + lines[0]
         pointer = f"{arr}Pointer"
         mutable = arr.startswith("out") or arr == "gradient"
         call = "withUnsafeMutableBufferPointer" if mutable else "withUnsafeBufferPointer"
@@ -386,6 +393,8 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
     inner = wrap_arrays(["values", "stdDevs", "flat", "gradient"], call)
     key = next((n for n in ("set_key", "curve_key") if n in types_of(func)), "")
     if key:
+        if not inner[0].startswith("return"):
+            inner[0] = "return " + inner[0]
         inner = [f"withKey({camel(key)}) {{ keyPointer, keyLength -> Int32 in",
                  *["    " + x for x in inner], "}"]
     body = ["    let status: Int32 = " + inner[0], *["    " + x for x in inner[1:]]]
@@ -433,6 +442,8 @@ def batch_function(plan: Plan) -> list[str]:
     inner = wrap_arrays([*named, "outValues"], call)
     key = next((n for n in ("set_key", "curve_key") if n in types), "")
     if key:
+        if not inner[0].startswith("return"):
+            inner[0] = "return " + inner[0]
         inner = [f"withKey({camel(key)}) {{ keyPointer, keyLength -> Int32 in",
                  *["    " + x for x in inner], "}"]
     body = ["    let status: Int32 = " + inner[0], *["    " + x for x in inner[1:]]]

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Ricemath.Agn.Vb.Tests</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <StartupObject>Tests.Program</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.vb;../example/Program.vb" />
+    <ProjectReference Include="../../csharp/Ricemath.Agn.csproj" />
+  </ItemGroup>
+</Project>

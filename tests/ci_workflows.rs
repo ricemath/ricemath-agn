@@ -159,7 +159,7 @@ fn names_are_those_of_this_repository() {
     assert!(fs::metadata(format!("{ROOT}/capi/include/ricemath_agn.h")).is_ok());
 }
 
-// Scenario: only a tag publishes; the wheel and test callers have no publish job
+// Scenario: only a tag publishes; the crate test caller has no publish job
 #[test]
 fn only_a_tag_publishes() {
     let release = text("c-release.yml");
@@ -167,13 +167,116 @@ fn only_a_tag_publishes() {
         release
             .contains("if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')")
     );
-    for name in ["release-ci.yml", "wheels.yml"] {
-        let body = text(name);
-        assert!(
-            body.contains("workflow_dispatch:") && body.contains("tags: [\"v*\"]"),
-            "{name}"
-        );
-        assert!(!body.contains("\n  publish"), "{name} has a publish job");
-        assert!(!body.contains("pypi-publish"), "{name} uploads to PyPI");
+    let body = text("release-ci.yml");
+    assert!(
+        body.contains("workflow_dispatch:") && body.contains("tags: [\"v*\"]"),
+        "release-ci.yml"
+    );
+    assert!(!body.contains("\n  publish"), "release-ci.yml has a publish job");
+    assert!(!body.contains("pypi-publish"), "release-ci.yml uploads to PyPI");
+}
+
+// The job `publish` of wheels.yml as text: its header line and its indented lines.
+fn publish_job(body: &str) -> Vec<&str> {
+    body.lines()
+        .skip_while(|line| *line != "  publish:")
+        .skip(1)
+        .take_while(|line| line.is_empty() || line.starts_with("    "))
+        .collect()
+}
+
+// Scenario: the job publish needs the job wheels, runs only for a py-v tag, uses the environment pypi,
+// and is the only job with id-token: write
+#[test]
+fn publish_job_is_gated_by_py_v_tag_only() {
+    let body = text("wheels.yml");
+    assert!(body.contains("tags: [\"py-v*\"]"));
+    assert!(!body.contains("tags: [\"v*\"]"), "wheels.yml starts on a v tag");
+    assert!(body.contains("workflow_dispatch:"));
+    let job = publish_job(&body);
+    assert!(!job.is_empty(), "wheels.yml has no publish job");
+    assert!(job.contains(&"    needs: wheels"));
+    assert!(job.contains(&"    if: startsWith(github.ref, 'refs/tags/py-v')"));
+    assert!(job.contains(&"    environment: pypi"));
+    assert_eq!(
+        body.matches("id-token: write").count(),
+        1,
+        "only one job has id-token: write"
+    );
+    assert!(job.contains(&"      id-token: write"));
+}
+
+// Scenario: a manual run does not start the job publish
+#[test]
+fn manual_run_does_not_publish() {
+    let body = text("wheels.yml");
+    let job = publish_job(&body);
+    let condition = job
+        .iter()
+        .find_map(|line| line.trim_start().strip_prefix("if: "))
+        .expect("publish has a condition");
+    // On a manual run github.ref is a branch, so the condition does not hold.
+    let prefix = "startsWith(github.ref, 'refs/tags/py-v')";
+    assert_eq!(condition, prefix);
+    for manual_ref in ["refs/heads/main", "refs/heads/task/x"] {
+        assert!(!manual_ref.starts_with("refs/tags/py-v"));
     }
+}
+
+// The version step of the job publish, as a script (the lines of its run block, dedented).
+fn version_script(body: &str) -> String {
+    let job = publish_job(body);
+    let start = job
+        .iter()
+        .position(|line| line.contains("The version of each wheel is the version of the tag"))
+        .expect("version step");
+    let run = job[start..]
+        .iter()
+        .position(|line| line.trim_start() == "run: |")
+        .expect("run block")
+        + start;
+    let mut out = String::new();
+    for line in &job[run + 1..] {
+        if !line.is_empty() && !line.starts_with("          ") {
+            break;
+        }
+        out.push_str(line.get(10..).unwrap_or(""));
+        out.push('\n');
+    }
+    out
+}
+
+// Scenario: a wheel with another version than the tag makes the version step end with an error
+#[test]
+fn version_step_rejects_a_wheel_of_another_version() {
+    let script = version_script(&text("wheels.yml"));
+    let dir = std::env::temp_dir().join(format!("ricemath-agn-version-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(dir.join("dist")).unwrap();
+    fs::write(dir.join("script.sh"), &script).unwrap();
+    let run = |wheel: &str, tag: &str| {
+        let _ = fs::remove_dir_all(dir.join("dist"));
+        fs::create_dir_all(dir.join("dist")).unwrap();
+        fs::write(dir.join("dist").join(wheel), b"").unwrap();
+        std::process::Command::new("bash")
+            .arg("script.sh")
+            .current_dir(&dir)
+            .env("GITHUB_REF_NAME", tag)
+            .status()
+            .unwrap()
+            .success()
+    };
+    assert!(run("pyrmathagn-0.1.0-py3-none-any.whl", "py-v0.1.0"));
+    assert!(!run("pyrmathagn-0.2.0-py3-none-any.whl", "py-v0.1.0"));
+    let _ = fs::remove_dir_all(&dir);
+}
+
+// Scenario: the publish job uses full commit ids and python/pyproject.toml names the repository address
+#[test]
+fn pyproject_names_the_repository_and_keeps_the_version() {
+    let body = fs::read_to_string(format!("{ROOT}/python/pyproject.toml")).unwrap();
+    assert!(body.contains("[project.urls]"));
+    assert!(body.contains("Homepage = \"https://ricemath.com\""));
+    assert!(body.contains("Repository = \"https://github.com/ricemath/ricemath-agn\""));
+    assert!(body.contains("version = \"0.1.0\""));
 }

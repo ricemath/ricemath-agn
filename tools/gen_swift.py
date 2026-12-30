@@ -64,6 +64,11 @@ class Plan:
     out: str
 
 
+def types_of(func: Func) -> dict[str, str]:
+    """Return the C type of each parameter by name."""
+    return {n: t for t, n in func.params}
+
+
 def camel(name: str) -> str:
     """Return lowerCamelCase of a snake case name."""
     parts = [p for p in name.split("_") if p]
@@ -136,31 +141,45 @@ def enum_source(defines: list[tuple[str, int, str]]) -> list[str]:
     return lines
 
 
+OUT_KINDS = {
+    "double*": "plain",
+    "int32_t*": "plain",
+    "rm_agn_uncertain*": "u",
+    "rm_agn_budget*": "budget",
+}
+SCALAR_TYPES = ("double", "int32_t", "rm_agn_measured")
+ARRAY_NAMES = ("values", "std_devs", "correlation", "out_gradient")
+
+
+def known_param(t: str, n: str, kind: str) -> bool:
+    """Return True when a parameter fits the generated form of a kind."""
+    if n in ("settings", "set_key", "curve_key", "detail") or n.endswith("_len"):
+        return True
+    if n.startswith("out_") and kind != "batch":
+        return t in OUT_KINDS or n == "out_gradient"
+    if kind == "propagate":
+        return n in ARRAY_NAMES or t == "int32_t"
+    if kind == "batch":
+        return t in ("double", "int32_t", "double*", "size_t", "double*", "int32_t*", "size_t*")
+    return t in SCALAR_TYPES
+
+
 def classify(func: Func) -> Plan | None:
     """Return the plan of a function, or None when it is not a generated form."""
     names = [n for _t, n in func.params]
     types = {n: t for t, n in func.params}
     lead = [n for n in names if n in ("settings", "set_key", "curve_key")]
     out = next((n for n in names if n.startswith("out_")), "")
-    if out == "out_value" and types[out] in ("double*", "int32_t*", "rm_agn_uncertain*",
-                                              "rm_agn_budget*"):
-        kind = {"double*": "plain", "int32_t*": "plain", "rm_agn_uncertain*": "u",
-                "rm_agn_budget*": "budget"}[types[out]]
-        scalars = []
-        for t, n in func.params:
-            if t in ("double", "int32_t", "rm_agn_measured"):
-                scalars.append((t, n))
-        if "values" in names:
-            kind = "propagate"
-        ok = all(n in lead or n in {s for _t, s in scalars} or n.startswith("out_")
-                 or n.endswith("_len") or n == "detail" or kind == "propagate"
-                 for n in names)
-        return Plan(kind, func, lead, scalars, out) if ok and kind != "propagate" else (
-            Plan(kind, func, lead, scalars, out) if kind == "propagate" else None)
-    if out == "out_values" and "n" in names:
-        scalars = [(t, n) for t, n in func.params if t in ("double", "int32_t", "const double*")]
-        return Plan("batch", func, lead, scalars, out)
-    return None
+    kind = ""
+    if out == "out_value" and types[out] in OUT_KINDS:
+        kind = "propagate" if "values" in names else OUT_KINDS[types[out]]
+    elif out == "out_values" and "n" in names:
+        kind = "batch"
+    if not kind or not all(known_param(t, n, kind) for t, n in func.params):
+        return None
+    scalars = [(t, n) for t, n in func.params if t in (*SCALAR_TYPES, "double*")
+               and n not in ARRAY_NAMES and not n.startswith("out_")]
+    return Plan(kind, func, lead, scalars, out)
 
 
 def split_name(name: str) -> tuple[str, str]:
@@ -175,7 +194,7 @@ def swift_type(c_type: str, name: str, kind: str = "") -> str:
     """Return the Swift type of a scalar parameter."""
     if c_type == "rm_agn_measured":
         return "Measured"
-    if c_type == "const double*":
+    if c_type == "double*":
         return "[Double]"
     if c_type == "int32_t":
         return enum_for(name)
@@ -193,7 +212,7 @@ def enum_for(name: str, func_name: str = "") -> str:
 def out_swift(plan: Plan) -> str:
     """Return the Swift result type of a plan."""
     name = plan.func.name
-    kind = dict(plan.func.params)[plan.out]
+    kind = types_of(plan.func)[plan.out]
     base = {"double*": "Double", "int32_t*": "Int32", "rm_agn_uncertain*": "Uncertain",
             "rm_agn_budget*": "Budget"}[kind]
     if base == "Int32" and "class" in name:
@@ -206,7 +225,7 @@ def out_swift(plan: Plan) -> str:
 def arg_decl(plan: Plan, float_form: bool) -> list[str]:
     """Return the Swift parameter declarations."""
     decl = []
-    types = dict(plan.func.params)
+    types = types_of(plan.func)
     for n in [n for _t, n in plan.func.params]:
         label = camel(n)
         if n == "settings":
@@ -219,7 +238,7 @@ def arg_decl(plan: Plan, float_form: bool) -> list[str]:
                 t = enum_for(n, plan.func.name)
             decl.append(f"{label}: {t}")
         elif n in {s for _t, s in plan.scalars}:
-            t = "[Double]" if types[n] == "const double*" else "Double"
+            t = "[Double]" if types[n] == "double*" else "Double"
             t = enum_for(n, plan.func.name) if types[n] == "int32_t" else t
             decl.append(f"{label}: {t}")
     return decl
@@ -254,7 +273,7 @@ def call_expr(plan: Plan) -> list[str]:
 
 def out_decl(plan: Plan) -> tuple[list[str], str]:
     """Return the lines that declare the result and the expression that returns it."""
-    kind = dict(plan.func.params)[plan.out]
+    kind = types_of(plan.func)[plan.out]
     if kind == "double*":
         return ["var out = 0.0"], "out"
     if kind == "int32_t*":
@@ -280,7 +299,7 @@ def plain_function(plan: Plan, float_form: bool) -> list[str]:
     decl, ret = out_decl(plan)
     call = f"rm_agn_{func.name}({', '.join(call_expr(plan))})"
     body = ["    " + x for x in decl] + ["    var detail = rm_agn_detail()"]
-    key = next((n for n in ("set_key", "curve_key") if n in dict((n, t) for t, n in func.params)), "")
+    key = next((n for n in ("set_key", "curve_key") if n in types_of(func)), "")
     if key:
         body += [f"    let status = withKey({camel(key)}) {{ keyPointer, keyLength in",
                  f"        {call}", "    }"]
@@ -293,7 +312,7 @@ def plain_function(plan: Plan, float_form: bool) -> list[str]:
 def float_body(plan: Plan) -> list[str]:
     """Return the body of a Float overload."""
     labels = []
-    types = dict(plan.func.params)
+    types = types_of(plan.func)
     for _t, n in plan.func.params:
         if n in ("settings", "set_key", "curve_key") or n == "detail" or n.startswith("out_"):
             if n in ("settings", "set_key", "curve_key"):
@@ -307,7 +326,7 @@ def float_body(plan: Plan) -> list[str]:
 
 def has_float(plan: Plan) -> bool:
     """Return True when a plan has a Float overload."""
-    types = dict(plan.func.params)
+    types = types_of(plan.func)
     only_double = all(types[n] != "rm_agn_measured" for _t, n in plan.scalars)
     return (plan.kind == "plain" and only_double
             and types[plan.out] == "double*" and bool(plan.scalars))
@@ -365,7 +384,7 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
     args += ["valuesPointer", "stdDevsPointer", "flatPointer", "&out", "gradientPointer", "&detail"]
     call = [f"return rm_agn_{func.name}({', '.join(args)})"]
     inner = wrap_arrays(["values", "stdDevs", "flat", "gradient"], call)
-    key = next((n for n in ("set_key", "curve_key") if n in dict((n, t) for t, n in func.params)), "")
+    key = next((n for n in ("set_key", "curve_key") if n in types_of(func)), "")
     if key:
         inner = [f"withKey({camel(key)}) {{ keyPointer, keyLength -> Int32 in",
                  *["    " + x for x in inner], "}"]
@@ -377,9 +396,8 @@ def propagate_function(plan: Plan, plans: dict[str, Plan]) -> list[str]:
 def batch_function(plan: Plan) -> list[str]:
     """Return the lines of a batch wrapper."""
     func = plan.func
-    types = dict(func.params)
-    arrays = [n for t, n in func.params if t == "double*" and False]
-    arrays = [n for t, n in func.params if t == "const double*"]
+    types = types_of(func)
+    arrays = [n for t, n in func.params if t == "double*" and not n.startswith("out_")]
     decl = [d for d in arg_decl(plan, False)]
     result = "[ActivityClass]" if "class" in func.name else "[Double]"
     out = [f"/// {func.comment.replace('rm_agn_', '')}",
@@ -396,7 +414,7 @@ def batch_function(plan: Plan) -> list[str]:
             args.append("settings.pointer")
         elif n in ("set_key", "curve_key"):
             args += ["keyPointer", "keyLength"]
-        elif t == "const double*":
+        elif t == "double*" and not n.startswith("out_"):
             args.append(f"{camel(n)}Pointer")
         elif t == "int32_t":
             args.append(f"{camel(n)}.rawValue")
@@ -444,7 +462,7 @@ def replay_source(plans: dict[str, Plan]) -> list[str]:
     rows = []
     for plan in plans.values():
         names = [n for _t, n in plan.func.params]
-        types = dict(plan.func.params)
+        types = types_of(plan.func)
         ok = plan.kind == "plain" and types[plan.out] == "double*" and plan.scalars
         ok = ok and all(t == "double" for t, _n in plan.scalars) and "settings" not in names
         if not ok:
@@ -466,9 +484,8 @@ def replay_source(plans: dict[str, Plan]) -> list[str]:
              "/// The functions with plain numbers and no settings argument.",
              "public let replayTable: [ReplayEntry] = ["]
     for name, keyed, count, expr in rows:
-        lines.append(f'    ReplayEntry(name: "{name}", keyed: {str(keyed).lower()}, count: {count}) '
-                     f"{{ key, a in {expr} }},".replace(f"count: {count}) {{", f"count: {count}, call: {{")
-                     .replace(" },", " }),"))
+        lines.append(f'    ReplayEntry(name: "{name}", keyed: {str(keyed).lower()}, count: {count}, '
+                     f"call: {{ key, a in {expr} }}),")
     lines += ["]", ""]
     return lines
 
@@ -484,7 +501,7 @@ def table_rows(funcs: list[Func], plans: dict[str, Plan], not_here: dict[str, st
             continue
         forms = [x for x in ("with", "u", "budget", "propagate", "batch") if f"{func.name}_{x}" in names]
         ins = [camel(n) for t, n in func.params
-               if t in ("double", "rm_agn_measured", "int32_t", "const double*", "int64_t")]
+               if t in ("double", "rm_agn_measured", "int32_t", "double*", "int64_t")]
         plan = plans.get(func.name)
         extra = ["Float"] if plan is not None and has_float(plan) else []
         listed = ", ".join(extra + [pascal(x) if x != "with" else "settings" for x in forms])

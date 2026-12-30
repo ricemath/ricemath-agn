@@ -1,0 +1,11 @@
+profile_velocities	it takes two arrays and gives a record of nine velocities; call the C function with FFI
+gaussian_sum_velocities	it takes an array of records; call the C function with FFI
+double_power_law_mag_parameters	it gives a record of three numbers for the magnitude form; call the C function with FFI
+one_over_va_density	it takes an array of volumes and a bin width; call the C function with FFI
+binned_density	it takes a count and two arrays; call the C function with FFI
+settings_apply_env_text	the settings of a PHP program come from set, setNamed and applyYaml; the environment text form is not needed
+settings_apply_env_var	the settings of a PHP program come from set, setNamed and applyYaml; the environment variable form is not needed
+settings_yaml	it fills a buffer of the caller with text; a PHP program reads one key with get
+settings_fingerprint	it gives a 64-bit fingerprint that PHP integers cannot hold without sign change; not needed
+settings_info_count	it lists the descriptions of settings with static text; see docs/pages/settings.md
+settings_info	it lists the descriptions of settings with static text; see docs/pages/settings.md

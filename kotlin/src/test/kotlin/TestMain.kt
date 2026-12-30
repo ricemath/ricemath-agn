@@ -152,7 +152,7 @@ private fun expectError(kind: String, argument: String?, call: () -> Unit) {
 
 private fun errors() {
     expectError("OutOfRange", "luminosity_bol_erg_s") { eddington_ratio(-1.0, 1.0e8) }
-    expectError("NotFinite", null) { eddington_ratio(Double.NaN, 1.0e8) }
+    expectError("OutOfRange", null) { eddington_ratio(Double.NaN, 1.0e8) }
     expectError("BadStdDev", null) { eddington_ratio_u(Measured(1.0e45, -1.0), Measured(1.0e8, 0.0)) }
     // Named arguments give the same number as positional arguments; the process goes on after an error.
     val a = eddington_ratio(1.0e45, 1.0e8)

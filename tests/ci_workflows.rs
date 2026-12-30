@@ -163,8 +163,10 @@ fn names_are_those_of_this_repository() {
 #[test]
 fn only_a_tag_publishes() {
     let release = text("c-release.yml");
-    assert!(release
-        .contains("if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')"));
+    assert!(
+        release
+            .contains("if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')")
+    );
     let body = text("release-ci.yml");
     assert!(
         body.contains("workflow_dispatch:") && body.contains("tags: [\"v*\"]"),

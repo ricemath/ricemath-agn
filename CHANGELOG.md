@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CI: the GitHub check runs in the shared tool image (`ghcr.io/ricemath/ricemath-gate`, pinned by digest) and fetches the crates with `.github/workflows/gate-setup.sh`.
 - Python wheels: the workflow `wheels.yml` has a publish job that uploads pyrmathagn to PyPI (trusted publishing, environment `pypi`) only for a tag `py-v<version>`; the version step rejects a wheel of another version than the tag.
 - CI: the GitHub gate job is skipped for a private repository and runs when it is public.
 - Rust no_std install example: `ricemath-agn = { version = "0.1", default-features = false }`; a temporary path-dependent crate built for `thumbv7em-none-eabihf` with this feature disabled.

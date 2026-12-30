@@ -289,3 +289,20 @@ fn pyproject_names_the_repository_and_keeps_the_version() {
     assert!(body.contains("Repository = \"https://github.com/ricemath/ricemath-agn\""));
     assert!(body.contains("version = \"0.1.0\""));
 }
+
+// Scenario: the gate job runs in the shared image by digest and the setup script fetches the locked crates
+#[test]
+fn gate_runs_in_the_shared_image() {
+    let body = text("ci.yml");
+    assert!(body.contains("\npermissions:\n  contents: read\n"));
+    assert!(body.contains(
+        "image: ghcr.io/ricemath/ricemath-gate@sha256:228e761ebd0252ddda32759ecacd9cf058e94b2e3def95fdd3ce17352bf61bed"
+    ));
+    assert!(body.contains("run: bash .github/workflows/gate-setup.sh"));
+    assert!(body.contains("run: tools/gate.sh"));
+    assert!(!body.contains("octave"));
+    assert!(!body.contains("dtolnay/rust-toolchain"));
+    let setup = fs::read_to_string(format!("{ROOT}/.github/workflows/gate-setup.sh")).unwrap();
+    assert!(setup.contains("cargo fetch --locked --manifest-path"));
+    assert!(setup.contains("git ls-files '*Cargo.lock'"));
+}

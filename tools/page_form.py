@@ -42,11 +42,8 @@ def exists(folder: str) -> bool:
 def languages_line() -> str:
     """Return the one-line language list."""
     parts = []
-    for name, page, folder, anchor in LANGS:
-        if exists(folder):
-            parts.append(f"[{name}]({B}{page})")
-        else:
-            parts.append(f"[{name} (under construction)]({B}docs/pages/under-construction.md#{anchor})")
+    for name, page, *_ in LANGS:
+        parts.append(f"[{name}]({B}{page})")
     return "**Languages:** " + " | ".join(parts)
 
 

@@ -157,6 +157,8 @@ package body Ricemath_Agn.Uncertain is
       end;
    end Plain;
 
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                    "The propagation checks and covariance accumulation retain their evaluation order.");
    function Propagate
      (S             : Ricemath_Agn.Settings.Settings;
       Limits        : Limit_Array;
@@ -251,6 +253,7 @@ package body Ricemath_Agn.Uncertain is
       end loop;
       return Res;
    end Propagate;
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    function Make_Budget
      (Full, Only_Inputs : Uncertain_Result; Scatter_Dex : Real)

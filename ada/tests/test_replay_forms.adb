@@ -77,6 +77,8 @@ procedure Test_Replay_Forms is
    end List;
 
    --  The plain call by name.
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                    "The plain replay dispatcher retains one branch for each supported function.");
    function Plain (Name : String; V : Unc.Real_Array; S : Cfg.Settings)
       return Result is
      (if Name = "eddington_luminosity_erg_s" then
@@ -128,8 +130,11 @@ procedure Test_Replay_Forms is
       elsif Name = "log_mass_msun_from_bulge_luminosity_v" then
          Sc.Log_Mass_Msun_From_Bulge_Luminosity_V (V (1), S)
       else Sc.Log_Mass_Msun_From_Stellar_Mass (V (1), S));
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    --  The _Propagate call by name.
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                    "The uncertainty replay dispatcher retains one branch for each supported function.");
    function Prop
      (Name : String; V, SD : Unc.Real_Array; S : Cfg.Settings)
       return Unc.Uncertain_Result is
@@ -184,6 +189,7 @@ procedure Test_Replay_Forms is
       elsif Name = "log_mass_msun_from_bulge_luminosity_v" then
          Scf.Log_Mass_Msun_From_Bulge_Luminosity_V_Propagate (V, SD, S => S)
       else Scf.Log_Mass_Msun_From_Stellar_Mass_Propagate (V, SD, S => S));
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    procedure Set_Num (S : in out Cfg.Settings; Key : String; V, SD : Real) is
       Dummy : constant Cfg.Config_Result := Cfg.Set (S, Key, (V, SD));

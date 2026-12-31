@@ -7,6 +7,8 @@ with Ricemath_Agn.Settings;
 
 --  Replays tests/data/eddington.tsv (read in place) for the ported functions
 --  at the tolerance of the finished languages (value 1e-12, relative).
+pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                 "The replay dispatch keeps each existing fixture case in one procedure.");
 procedure Test_Replay is
    use Ada.Strings.Fixed;
    package Cfg renames Ricemath_Agn.Settings;
@@ -143,3 +145,4 @@ begin
       Ada.Text_IO.Put_Line ("replay ok:" & Count'Image & " rows");
    end if;
 end Test_Replay;
+pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");

@@ -1,0 +1,1 @@
+- Rust: `ExactNumber` accepts 32-bit and 64-bit integers, exact `Fraction` values and integer pairs for ratio forms; `f32` forms have an explicit final rounding.

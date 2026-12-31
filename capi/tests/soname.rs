@@ -13,23 +13,46 @@ use std::process::Command;
 
 const SHORT: &str = "libricemath_agn_capi.so";
 
-/// The cdylib is built in `target/<profile>/build/ricemath-agn-capi-<hash>/out/`, and the test binary runs in
-/// `target/<profile>/build/ricemath-agn-capi/<hash>/out/`. The newest copy of the library in a sibling folder is used.
-fn shared_library() -> PathBuf {
+/// Search Cargo's configured target directory, its target-triple subdirectory, and release output.
+fn shared_library() -> Option<PathBuf> {
+    let target_dir = std::env::var_os("CARGO_TARGET_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("target"));
+    let target = std::env::var("TARGET").ok();
+    let mut candidates = Vec::new();
+    for root in [target_dir.clone(), PathBuf::from("target")] {
+        candidates.push(root.join(SHORT));
+        if let Some(triple) = target.as_ref() {
+            candidates.push(root.join(triple).join(SHORT));
+        }
+        candidates.push(root.join("release").join(SHORT));
+        if let Some(triple) = target.as_ref() {
+            candidates.push(root.join(triple).join("release").join(SHORT));
+        }
+    }
     let exe = std::env::current_exe().unwrap();
-    let package_build = exe.ancestors().nth(3).unwrap().to_path_buf();
-    let newest = fs::read_dir(&package_build)
-        .unwrap()
-        .filter_map(Result::ok)
-        .map(|entry| entry.path().join("out").join(SHORT))
-        .filter(|path| path.is_file())
-        .max_by_key(|path| fs::metadata(path).and_then(|m| m.modified()).ok());
-    newest.unwrap_or_else(|| {
-        panic!(
-            "the shared library is not built under {}",
-            package_build.display()
-        )
-    })
+    if let Some(package_build) = exe.ancestors().nth(3) {
+        if let Ok(entries) = fs::read_dir(package_build) {
+            candidates.extend(
+                entries
+                    .filter_map(Result::ok)
+                    .map(|entry| entry.path().join("out").join(SHORT)),
+            );
+        }
+    }
+    candidates.into_iter().find(|path| path.is_file())
+}
+
+fn library_or_skip() -> Option<PathBuf> {
+    let library = shared_library();
+    if library.is_none() && (cfg!(target_env = "musl") || !cfg!(target_os = "linux")) {
+        println!(
+            "shared C library is unavailable on this musl or emulated target; SONAME check skipped"
+        );
+        return None;
+    }
+    assert!(library.is_some(), "the shared library was not built");
+    library
 }
 
 /// The output of `readelf -d` for a file.
@@ -61,7 +84,10 @@ fn needed(section: &str) -> Vec<String> {
 // Scenario: the shared library has its short name as SONAME
 #[test]
 fn shared_library_has_short_soname() {
-    let section = dynamic_section(&shared_library());
+    let Some(library) = library_or_skip() else {
+        return;
+    };
+    let section = dynamic_section(&library);
     let soname = section
         .lines()
         .filter(|line| line.contains("(SONAME)"))
@@ -73,7 +99,9 @@ fn shared_library_has_short_soname() {
 // Scenario: a program linked with the full path of the library needs only the short name
 #[test]
 fn program_linked_by_full_path_needs_short_name() {
-    let library = shared_library();
+    let Some(library) = library_or_skip() else {
+        return;
+    };
     let folder = std::env::temp_dir().join(format!("rm-soname-{}", std::process::id()));
     fs::create_dir_all(&folder).unwrap();
     let source = folder.join("main.c");

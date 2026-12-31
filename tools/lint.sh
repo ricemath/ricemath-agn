@@ -64,7 +64,7 @@ project Lint is
     for Object_Dir use "$OUT";
 end Lint;
 RULES
-    gnatcheck -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
+    gnatcheck -aP/usr/share/gpr -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
 }
 
 lint_r() {
@@ -141,8 +141,11 @@ lint_excel() {
 }
 
 lint_xll() {
-    for c in $(files excel-xll 'src/core.c' 'generated/*.c' 'tests/*.c'); do
+    for c in $(files excel-xll 'src/core.c' 'generated/dispatch.c' 'tests/*.c'); do
         cc -std=c11 -fsyntax-only -Wall -Wextra -Wpedantic -Werror -D_POSIX_C_SOURCE=200809L -Icapi/include "$c" || return 1
+    done
+    for c in $(files excel-xll 'src/*.c' 'generated/*.c'); do
+        x86_64-w64-mingw32-gcc -std=c11 -O2 -Wall -Wextra -Werror -fsyntax-only -Icapi/include "$c" || return 1
     done
 }
 

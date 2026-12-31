@@ -4,7 +4,7 @@
 use std::fs;
 use std::io::Write;
 
-type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+type TestResult<T = ()> = Result<T, Box<dyn core::error::Error>>;
 static NEXT: AtomicUsize = AtomicUsize::new(0);
 use core::sync::atomic::{AtomicUsize, Ordering};
 use std::os::unix::fs::{PermissionsExt, symlink};

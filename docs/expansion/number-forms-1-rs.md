@@ -17,7 +17,7 @@ rational arithmetic of its parameters: physical settings, fitted coefficients,
 transcendental operations, cases or structured results prevent exact output.
 Formula cells are therefore empty; no exact `Fraction` result is promised.
 
-The 91 generated example tests pass. They compare rounded scalar results by
+The 90 generated example tests pass (91 tests pass under the forms filter). They compare rounded scalar results by
 bits and ratio results directly with the plain function, and reject integers
 that cannot be represented exactly as `f64`. No fixture values were changed.
 

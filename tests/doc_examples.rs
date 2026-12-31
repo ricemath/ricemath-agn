@@ -6,7 +6,8 @@ use std::process::Command;
 #[test]
 fn guides_have_complete_examples_and_an_index() {
     // Given the guide index, when followed, then at least four task guides have examples.
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifest = std::env::var_os("CARGO_MANIFEST_DIR").unwrap();
+    let root = Path::new(&manifest);
     if !root.join("docs/guide").is_dir() {
         eprintln!("Guide folder is absent from the unpacked crate; skipping repository check");
         return;
@@ -45,7 +46,8 @@ fn guides_have_complete_examples_and_an_index() {
 #[test]
 fn examples_run_and_wrong_results_fail() {
     // Given a wrong guide result, when the example check runs, then it rejects the result.
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifest = std::env::var_os("CARGO_MANIFEST_DIR").unwrap();
+    let root = Path::new(&manifest);
     if !root.join("tools").is_dir() {
         eprintln!("Tools folder is absent from the unpacked crate; skipping repository check");
         return;

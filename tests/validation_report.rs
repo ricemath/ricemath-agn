@@ -11,6 +11,15 @@ use std::process::{Command, Output};
 
 const ROOT: &str = env!("CARGO_MANIFEST_DIR");
 
+/// False in the unpacked crate package, which has no tools/ or spec/.
+fn available() -> bool {
+    std::path::Path::new(ROOT)
+        .join("tools/validation_report.py")
+        .is_file()
+        && std::path::Path::new(ROOT).join("spec/functions").is_dir()
+        && Command::new("python3").arg("--version").output().is_ok()
+}
+
 fn run(args: &[&str]) -> Output {
     Command::new("python3")
         .args(["-I", "tools/validation_report.py"])
@@ -50,6 +59,9 @@ fn copy_root(name: &str) -> PathBuf {
 
 #[test]
 fn a_function_in_neither_file_fails_the_check_and_is_named() {
+    if !available() {
+        return;
+    }
     let dir = copy_root("validation_missing");
     let diffs = diffs_file(&dir);
     let root = dir.to_str().unwrap();
@@ -73,6 +85,9 @@ fn a_function_in_neither_file_fails_the_check_and_is_named() {
 
 #[test]
 fn a_second_run_writes_the_same_bytes() {
+    if !available() {
+        return;
+    }
     let dir = copy_root("validation_same");
     let diffs = diffs_file(&dir);
     let root = dir.to_str().unwrap();

@@ -33,3 +33,5 @@ swift/.build/
 /tools/lint/baseline.txt
 /docs/bibliography/works.bib
 /docs/pages/bibliography.md
+# Source documents are cited and hashed in the register, never tracked.
+/docs/sources/**/*.[pP][dD][fF]

@@ -58,6 +58,7 @@ include = [
     "!/tests/cobol_coverage.rs",
     "!/tests/fortran_coverage.rs",
     "!/tests/gitattributes.rs",
+    "!/tests/library_rules.rs",
     "!/tests/guide_ratio_section.rs",
     "!/tests/guide_uncertainty.rs",
     "!/tests/lint_check.rs",

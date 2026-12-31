@@ -356,7 +356,11 @@ fn npm_workflow_publishes_only_for_a_tag_and_a_manual_run_is_a_dry_run() {
         1,
         "only the publish job has id-token: write"
     );
-    assert_eq!(body.matches("npm publish").count(), 2, "one dry run, one publish");
+    assert_eq!(
+        body.matches("npm publish").count(),
+        2,
+        "one dry run, one publish"
+    );
     assert!(body.contains("if: github.event_name == 'workflow_dispatch'"));
     assert!(body.contains("npm publish --dry-run --access public"));
     assert!(!job.iter().any(|l| l.contains("--dry-run")));

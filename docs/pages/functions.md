@@ -3,6 +3,117 @@
 **Languages:** [Rust](https://github.com/ricemath/ricemath-agn/blob/main/README.md) | [Go](https://github.com/ricemath/ricemath-agn/blob/main/go/README.md) | [Python](https://github.com/ricemath/ricemath-agn/blob/main/python/README.md) | [JavaScript and TypeScript](https://github.com/ricemath/ricemath-agn/blob/main/wasm/js/README.md) | [C](https://github.com/ricemath/ricemath-agn/blob/main/docs/c-api.md) | [R](https://github.com/ricemath/ricemath-agn/blob/main/r/README.md) | [Perl](https://github.com/ricemath/ricemath-agn/blob/main/perl/README.md) | [Java](https://github.com/ricemath/ricemath-agn/blob/main/java/README.md) | [Ada](https://github.com/ricemath/ricemath-agn/blob/main/ada/README.md) | [Kotlin](https://github.com/ricemath/ricemath-agn/blob/main/kotlin/README.md) | [Fortran](https://github.com/ricemath/ricemath-agn/blob/main/fortran/README.md) | [COBOL](https://github.com/ricemath/ricemath-agn/blob/main/cobol/README.md) | [MATLAB and Octave](https://github.com/ricemath/ricemath-agn/blob/main/matlab/README.md) | [C# and .NET](https://github.com/ricemath/ricemath-agn/blob/main/csharp/README.md) | [Excel](https://github.com/ricemath/ricemath-agn/blob/main/excel/README.md) | [PHP](https://github.com/ricemath/ricemath-agn/blob/main/php/README.md) | [Swift](https://github.com/ricemath/ricemath-agn/blob/main/swift/README.md) | [Visual Basic](https://github.com/ricemath/ricemath-agn/blob/main/vb/README.md)
 
 
+## In plain words
+
+This library turns measurements of light into estimates of mass, power and gas motion in [active galactic nuclei](https://en.wikipedia.org/wiki/Active_galactic_nucleus), the bright centres of active galaxies.
+It carries measurement [uncertainty](https://en.wikipedia.org/wiki/Measurement_uncertainty) through these calculations.
+
+**What you can do with it:**
+
+- Estimate a [black hole](https://en.wikipedia.org/wiki/Black_hole) mass from a broad line with [`single_epoch_log_mass_msun`](#module-virial).
+- Estimate total light output, or [bolometric luminosity](https://en.wikipedia.org/wiki/Luminosity), with [`bolometric_luminosity_continuum_erg_s`](#bolometric-corrections-module-bolometric).
+- Compare that output with the [Eddington limit](https://en.wikipedia.org/wiki/Eddington_luminosity) using [`eddington_ratio`](#module-eddington).
+- Convert received light, or [flux](https://en.wikipedia.org/wiki/Flux), to emitted power with [`xray_luminosity_erg_s`](#x-ray-and-radio-relations-modules-xray-and-radio) or [`radio_luminosity_w_hz`](#x-ray-and-radio-relations-modules-xray-and-radio).
+- Estimate mass from the surrounding galaxy with [`log_mass_msun_from_velocity_dispersion`](#host-galaxy-scaling-relations-module-scaling).
+- Classify gas [emission lines](https://en.wikipedia.org/wiki/Spectral_line) with [`combined_class`](#module-diagnostics).
+- Estimate the power of escaping gas with [`outflow_kinetic_power_erg_s`](#line-profiles-and-outflows-outflow).
+- Estimate how common objects are with [`one_over_va_density`](#luminosity-functions-and-estimators).
+
+**Who uses it:**
+
+- Observational astronomers estimate black hole masses from measured line widths and light output.
+- Galaxy researchers compare gas outflow power with the light output of a nucleus.
+- Survey astronomers estimate the number of active nuclei in a volume from a catalogue.
+
+**Main topics:**
+
+- [Eddington luminosity](https://en.wikipedia.org/wiki/Eddington_luminosity): compare light output with a mass-dependent limit.
+- [Reverberation mapping](https://en.wikipedia.org/wiki/Reverberation_mapping): use a light delay and a line width to estimate mass.
+- [Bolometric correction](https://en.wikipedia.org/wiki/Bolometric_correction): estimate total light output from a measured band.
+- [X-ray astronomy](https://en.wikipedia.org/wiki/X-ray_astronomy) and [radio astronomy](https://en.wikipedia.org/wiki/Radio_astronomy): connect fluxes and luminosities in these bands.
+- [Galaxy bulge](https://en.wikipedia.org/wiki/Galactic_bulge): use properties of the central stellar component to estimate black hole mass.
+- [BPT diagram](https://en.wikipedia.org/wiki/BPT_diagram): use line ratios to classify the source of gas emission.
+- [Spectral line shape](https://en.wikipedia.org/wiki/Spectral_line_shape): use a line profile and gas measurements to describe an outflow.
+- [Luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): describe the number of objects at each light output.
+
+## Words to know
+
+These links are reading aids, not sources for the formulas or calibration values.
+
+- [Active galactic nucleus (AGN)](https://en.wikipedia.org/wiki/Active_galactic_nucleus): a bright central region of a galaxy powered by gas falling towards a massive black hole.
+- [Accretion disc](https://en.wikipedia.org/wiki/Accretion_disk): gas orbits a central object while moving inward.
+- [Accretion rate](https://en.wikipedia.org/wiki/Accretion_(astrophysics)): the amount of matter supplied per unit time.
+- [Black hole](https://en.wikipedia.org/wiki/Black_hole): a region whose gravity prevents light from escaping.
+- [Bolometric luminosity](https://en.wikipedia.org/wiki/Luminosity): total emitted power over all wavelengths.
+- [Bolometric correction](https://en.wikipedia.org/wiki/Bolometric_correction): a conversion from the light in a band to the total light output.
+- [Calibration](https://en.wikipedia.org/wiki/Calibration): a relation tied to reference measurements, stored here as a named set of coefficients.
+- [Coefficient](https://en.wikipedia.org/wiki/Coefficient): a number that multiplies a term in a formula.
+- [Continuum](https://en.wikipedia.org/wiki/Continuous_spectrum): light spread across wavelengths rather than confined to emission lines.
+- [Correlation](https://en.wikipedia.org/wiki/Correlation): a measure of how quantities vary together.
+- [Covariance](https://en.wikipedia.org/wiki/Covariance): a measure of joint variation that keeps the scales of both quantities.
+- [Density](https://en.wikipedia.org/wiki/Number_density): the number of objects or particles per unit volume.
+- [Derivative](https://en.wikipedia.org/wiki/Derivative): the local rate at which an output changes with an input.
+- [Dex](https://en.wikipedia.org/wiki/Dex_(unit)): a unit for a difference between base-ten logarithms.
+- [Eddington limit](https://en.wikipedia.org/wiki/Eddington_luminosity): a luminosity at which radiation force balances gravity for the assumed opacity.
+- [Eddington ratio](https://en.wikipedia.org/wiki/Eddington_luminosity): total light output divided by the Eddington luminosity.
+- [Emission line](https://en.wikipedia.org/wiki/Spectral_line): a narrow part of a spectrum where gas emits extra light.
+- [Flux](https://en.wikipedia.org/wiki/Flux): the received energy per unit area and time in these light measurements.
+- [Flux density](https://en.wikipedia.org/wiki/Spectral_flux_density): flux per unit frequency or wavelength.
+- [Frequency](https://en.wikipedia.org/wiki/Frequency): the number of wave cycles per unit time.
+- [Full width at half maximum (FWHM)](https://en.wikipedia.org/wiki/Full_width_at_half_maximum): the width of a peak where it reaches half its maximum height.
+- [Galaxy bulge](https://en.wikipedia.org/wiki/Galactic_bulge): the central concentration of stars in a galaxy.
+- [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution): a symmetric bell-shaped profile used here to describe part of a line.
+- [Gradient](https://en.wikipedia.org/wiki/Gradient): the derivatives of a result with respect to its inputs.
+- [Hyperbola](https://en.wikipedia.org/wiki/Hyperbola): a curve with separate branches used here for some classification boundaries.
+- [Intrinsic scatter](https://en.wikipedia.org/wiki/Scatter_plot): the spread around a fitted relation beyond the stated measurement errors.
+- [Ionised gas](https://en.wikipedia.org/wiki/Ionization): gas with atoms that have lost or gained electrons.
+- [Kinetic power](https://en.wikipedia.org/wiki/Kinetic_energy): energy carried by motion per unit time.
+- [Line profile](https://en.wikipedia.org/wiki/Spectral_line_shape): the light in a spectral line as a function of wavelength or velocity.
+- [Logarithm](https://en.wikipedia.org/wiki/Logarithm): the exponent needed to express a value as a power of a chosen base.
+- [Luminosity](https://en.wikipedia.org/wiki/Luminosity): emitted energy per unit time.
+- [Luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): number density as a function of luminosity or magnitude.
+- [Magnitude](https://en.wikipedia.org/wiki/Absolute_magnitude): a logarithmic measure of brightness, with absolute magnitude describing intrinsic brightness.
+- [Momentum rate](https://en.wikipedia.org/wiki/Momentum): momentum carried away per unit time.
+- [Opacity](https://en.wikipedia.org/wiki/Opacity_(optics)): a measure of how strongly matter blocks radiation.
+- [Outflow](https://en.wikipedia.org/wiki/Galactic_wind): gas moving away from a galaxy or its central region.
+- [Percentile](https://en.wikipedia.org/wiki/Percentile): a position below which a stated fraction of the total lies.
+- [Poisson error](https://en.wikipedia.org/wiki/Poisson_distribution): counting uncertainty described by a distribution for independent events.
+- [Power law](https://en.wikipedia.org/wiki/Power_law): a relation in which one quantity is proportional to a fixed power of another.
+- [Redshift](https://en.wikipedia.org/wiki/Redshift): a shift of light towards longer wavelengths, used here to convert between observed and rest frames.
+- [Rest frame](https://en.wikipedia.org/wiki/Frame_of_reference): the frame moving with the source rather than the observer.
+- [Reverberation mapping](https://en.wikipedia.org/wiki/Reverberation_mapping): use the delayed response of emission lines to changes in the continuum to infer the size of the emitting region.
+- [Salpeter time](https://en.wikipedia.org/wiki/Eddington_luminosity): the mass growth time scale used by the Eddington growth model on this page.
+- [Solar mass](https://en.wikipedia.org/wiki/Solar_mass): a mass unit based on the Sun.
+- [Parsec](https://en.wikipedia.org/wiki/Parsec): a distance unit used here for galaxy distances and radii.
+- [Light-day](https://en.wikipedia.org/wiki/Light-day): the distance light travels in a day.
+- [Angstrom](https://en.wikipedia.org/wiki/Angstrom): a length unit used here for wavelengths.
+- [Erg](https://en.wikipedia.org/wiki/Erg): an energy unit used here in luminosities and powers.
+- [Jansky](https://en.wikipedia.org/wiki/Jansky): a unit of spectral flux density, abbreviated Jy.
+- [Electronvolt](https://en.wikipedia.org/wiki/Electronvolt): an energy unit used here to name X-ray bands.
+- [Sphere of influence](https://en.wikipedia.org/wiki/Sphere_of_influence_(black_hole)): the region where a black hole strongly affects stellar motions.
+- [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation): a measure of spread used here for measurement uncertainty.
+- [Trapezoid rule](https://en.wikipedia.org/wiki/Trapezoidal_rule): estimate an integral by adding the areas of trapezoids between samples.
+- [Uncertainty propagation](https://en.wikipedia.org/wiki/Propagation_of_uncertainty): carry input uncertainties through a calculation to describe uncertainty in its result.
+- [Velocity dispersion](https://en.wikipedia.org/wiki/Velocity_dispersion): the spread of velocities around their mean.
+- [Virial mass](https://en.wikipedia.org/wiki/Virial_theorem): a mass estimate that connects the size of a bound system with its internal motions.
+- [Wavelength](https://en.wikipedia.org/wiki/Wavelength): the distance between successive wave peaks.
+
+## How the parts fit together
+
+- **Mass and light:** start with [`single_epoch_log_mass_msun`](#module-virial) for a broad line, or a [host scaling function](#host-galaxy-scaling-relations-module-scaling) for galaxy measurements. Convert the logarithmic mass to a linear mass before passing it to [`eddington_ratio`](#module-eddington). Supply total luminosity from a [bolometric correction](#bolometric-corrections-module-bolometric).
+- **Delays and growth:** use [`rest_frame_lag_days`](#module-virial) before [`reverberation_log_mass_msun`](#module-virial) when a delay is observed. With mass and Eddington ratio, use [`salpeter_time_yr`](#module-eddington) and [`mass_after_growth_msun`](#module-eddington) to explore growth.
+- **Bands and jets:** use [`power_law_band_ratio`](#x-ray-and-radio-relations-modules-xray-and-radio) when a flux needs a different band. Then use [`xray_luminosity_erg_s`](#x-ray-and-radio-relations-modules-xray-and-radio); use [`radio_luminosity_w_hz`](#x-ray-and-radio-relations-modules-xray-and-radio) for radio flux density. Keep the units and logarithms of each radio relation explicit.
+- **Gas and outflows:** use [`combined_class`](#module-diagnostics) for emission-line classification. Use [`electron_density_cm3`](#module-diagnostics) for a density estimate, then a [gas mass function](#line-profiles-and-outflows-outflow), [`mass_outflow_rate_msun_yr`](#line-profiles-and-outflows-outflow) and the power or momentum function. Supply a radius and velocity measurements separately.
+- **Profiles:** choose [`profile_velocities`](#line-profiles-and-outflows-outflow) for sampled line data or [`gaussian_sum_velocities`](#line-profiles-and-outflows-outflow) for fitted Gaussian components. Neither replaces the gas mass calculation.
+- **Populations:** choose [`bolometric_lf_per_dex_mpc3`](#luminosity-functions-and-estimators) or [`xray_lf_per_dex_mpc3`](#luminosity-functions-and-estimators) for a supplied population model. Choose [`one_over_va_density`](#luminosity-functions-and-estimators) or [`binned_density`](#luminosity-functions-and-estimators) to estimate density from a sample with volumes supplied by the caller.
+- **Call forms:** use the plain call for a value, `_u` for measurement uncertainty and `_budget` for the uncertainty parts of a calibrated estimate where available. Use [batch calls](#batch-calls-module-batch) for catalogue columns in place of repeated plain calls.
+
+![Broad-line measurements give logarithmic mass; linear mass and corrected total luminosity feed the Eddington ratio](../images/agn-mass-light-flow.svg)
+
+![Gas density and line luminosity give gas mass; mass, speed and radius give a rate that feeds power and momentum calculations](../images/agn-outflow-flow.svg)
+
+## Calling forms and shared types
+
 The Fortran package (`fortran/README.md`) has each function below under the same name; it has `measured` and
 `uncertain` types for the uncertain forms.
 
@@ -66,6 +177,8 @@ let m = ed::accretion_rate_thin_disc_msun_yr(1.0e45, 1.0e8, 1.0).unwrap();   // 
 
 Not in this version: `dimensionless_accretion_rate_thin_disc` (see `docs/expansion/eddington-and-growth-rs.md`).
 
+**How it fits:** Use [`eddington_ratio`](#module-eddington) after a [mass estimate](#module-virial) and a [bolometric correction](#bolometric-corrections-module-bolometric). The [Eddington luminosity](https://en.wikipedia.org/wiki/Eddington_luminosity) method also offers `eddington_luminosity_opacity_erg_s` in place of `eddington_luminosity_erg_s` when you supply the opacity. Use `salpeter_time_yr` before exploring `mass_after_growth_msun`.
+
 ## Module virial
 
 Units: lags in days, line widths in km/s, luminosities in erg/s, masses in solar masses, radii in light-days.
@@ -111,6 +224,8 @@ let lambda_edd = eddington_ratio(4.0e45, mass).unwrap();
 `reverberation_log_mass_msun` uses the settings `log_virial_factor_line_dispersion` and `log_virial_factor_fwhm`.
 A single-epoch set has its own factor, inside its zero point or in its field `log_virial_factor`.
 `virial_product_msun(1.0, 1000.0)` is about 1.95e5. `rest_frame_lag_days(30.0, 0.5)` is 20.
+
+**How it fits:** For [reverberation mapping](https://en.wikipedia.org/wiki/Reverberation_mapping), call `rest_frame_lag_days` before `reverberation_log_mass_msun` when the lag is observed. Use `single_epoch_log_mass_msun` in place of a lag-based estimate when you have a broad-line width and the required luminosity; use `virial_log_mass_msun` to supply your own set. Convert the logarithmic mass to a linear mass before [`eddington_ratio`](#module-eddington).
 
 ## Bolometric corrections (module `bolometric`)
 
@@ -168,6 +283,8 @@ much too large. To make the coefficients exact, set `lx_luv.intercept_sd` and `l
 only. Errors: `Error::OutOfRange` for a luminosity that is not finite and above 0, `Error::NotFinite` for a logarithm
 that is not finite.
 
+**How it fits:** Choose a constant, continuum-band or power-law [bolometric correction](https://en.wikipedia.org/wiki/Bolometric_correction) to match your measured luminosity and calibration. Pass the total luminosity to [`eddington_ratio`](#module-eddington) or `accretion_rate_msun_yr`; use [`xray_luminosity_erg_s`](#x-ray-and-radio-relations-modules-xray-and-radio) first if the input is an X-ray flux. Compare `alpha_ox` with `alpha_ox_expected` to describe X-ray excess rather than to estimate total luminosity.
+
 ## X-ray and radio relations (modules `xray` and `radio`)
 
 Each function has the forms `name`, `name_with` (when it reads a setting), `name_u` and `name_propagate`. The estimates
@@ -211,6 +328,8 @@ let p = radio::log_cavity_power_erg_s(&s.cavity_power_radio, 40.0).unwrap();
 let p2 = radio::log_cavity_power_erg_s(&LogLinearRelation::CAVAGNOLO10_200_400, 40.0).unwrap();
 ```
 
+**How it fits:** Use the [power-law](https://en.wikipedia.org/wiki/Power_law) band conversion `power_law_band_ratio` before `xray_luminosity_erg_s` when the desired band differs from the measured band. A resulting band luminosity can feed an appropriate [bolometric correction](#bolometric-corrections-module-bolometric); radio luminosity can feed `log_cavity_power_erg_s` after conversion to the units of its set. Choose `log_mass_msun_from_fundamental_plane` for a mass prediction rather than inverting `log_radio_core_luminosity_erg_s`.
+
 ## Host galaxy scaling relations (module `scaling`)
 
 With x the property of the host galaxy, the form is `log10(M / Msun) = zero_point + log10(coefficient mass_unit_msun) +
@@ -251,6 +370,8 @@ let r = sphere_of_influence_radius_pc(1.0e8, 200.0).unwrap(); // about 10.7 pc
 
 The example `examples/host_scaling.rs` combines a mass with `linear_from_log10` and the angle of the sphere of influence.
 
+**How it fits:** A [velocity-dispersion](https://en.wikipedia.org/wiki/Velocity_dispersion) or other host estimate is an alternative to a [broad-line mass estimate](#module-virial). Use `host_log_mass_msun` in place of a default-set wrapper to choose a calibration explicitly. Convert the returned logarithmic mass before `sphere_of_influence_radius_pc`, `sphere_of_influence_angle_arcsec` or [`eddington_ratio`](#module-eddington).
+
 ## Module diagnostics
 
 Emission-line classification and density diagnostics. `log_nii_ha`, `log_sii_ha` and `log_oi_ha` are log10 of the line over H-alpha, and
@@ -275,6 +396,8 @@ let n = electron_density_cm3(DensityDoublet::Sii, 1.0).unwrap(); // a few hundre
 let t = electron_temperature_oiii_k(100.0).unwrap(); // about 11900 K
 ```
 
+
+**How it fits:** Use `nii_class`, `sii_class` or `oi_class` for one [BPT diagram](https://en.wikipedia.org/wiki/BPT_diagram), or `combined_class` to combine the classifications. Use `demarcation_excess_dex_u` when you need uncertainty relative to a boundary. A density from `electron_density_cm3` can feed the [ionised gas mass functions](#line-profiles-and-outflows-outflow); `electron_temperature_oiii_k` gives a separate temperature estimate.
 
 ## Line profiles and outflows (`outflow`)
 
@@ -309,6 +432,8 @@ let power = outflow_kinetic_power_erg_s(rate, vmax, 0.0).unwrap();
 let mom = outflow_momentum_rate_dyn(rate, vmax).unwrap();
 let _ = ionised_gas_mass_balmer_msun(GasMassLine::Hbeta, 1.0e43, 100.0).unwrap();
 ```
+
+**How it fits:** Choose `profile_velocities` for samples or `gaussian_sum_velocities` for a [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution) model of the line. Combine a [density estimate](#module-diagnostics) with the appropriate line luminosity in `ionised_gas_mass_balmer_msun` or `ionised_gas_mass_oiii_msun`, then supply mass, speed and radius to `mass_outflow_rate_msun_yr`. Pass that rate to `outflow_kinetic_power_erg_s` or `outflow_momentum_rate_dyn` to compare gas motion with [radiative output](#bolometric-corrections-module-bolometric).
 
 ## Luminosity functions and estimators
 
@@ -346,6 +471,8 @@ let est = binned_density(25, &[43.0, 43.5], &[1.0e8, 1.0e8]).unwrap();
 let agn = irac_agn_selected(1.0, 1.5, 2.5, 4.5).unwrap();
 ```
 
+**How it fits:** Choose the [luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)) for the luminosity band you have, using [bolometric corrections](#bolometric-corrections-module-bolometric) only when the model calls for total luminosity. Use `double_power_law_mag_parameters` before `double_power_law_per_mag` when converting the parameters of a per-dex model. Use `one_over_va_density` for individual accessible volumes or `binned_density` for a count and a volume curve integrated by the [trapezoid rule](https://en.wikipedia.org/wiki/Trapezoidal_rule).
+
 ## Batch calls (module `batch`)
 
 A batch call does the work of a plain function for each element of its slices and writes the results into a slice of the caller. Each result has the
@@ -382,6 +509,8 @@ let mass = [1.0e8, 2.0e9, 5.0e8];
 let mut ratio = [0.0; 3];
 eddington_ratio_batch(&s, &lbol, &mass, &mut ratio).unwrap();
 ```
+
+**How it fits:** Replace repeated [virial](#module-virial), [bolometric](#bolometric-corrections-module-bolometric), [diagnostic](#module-diagnostics) or [luminosity function](#luminosity-functions-and-estimators) calls with their batch forms for catalogue columns. For a column of [Eddington ratios](https://en.wikipedia.org/wiki/Eddington_luminosity), convert logarithmic masses from `single_epoch_log_mass_msun_batch` to linear masses before `eddington_ratio_batch`. Use the corresponding `_u` call for a row that needs uncertainty.
 
 ## Java
 

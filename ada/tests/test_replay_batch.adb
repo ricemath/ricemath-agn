@@ -18,6 +18,7 @@ procedure Test_Replay_Batch is
    package V renames Ricemath_Agn.Virial;
    package D renames Ricemath_Agn.Diagnostics;
    use type Interfaces.Unsigned_64;
+   use type Interfaces.Integer_64;
    use type Cfg.Error_Kind;
    use type D.Emission_Line_Class;
    Failed : Boolean := False;

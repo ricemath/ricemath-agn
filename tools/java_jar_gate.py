@@ -59,6 +59,8 @@ def main() -> None:
         run(*command[:2], f"-Dricemath.agn.library={library}", *command[2:], "com.ricemath.agn.LoaderTest",
             cwd=work, env=env | {"RMJ_LIBRARY": str(work / "absent")})
         run(*command, "com.ricemath.agn.LoaderTest", cwd=work, env=env | {"RMJ_LIBRARY": str(library)})
+        run(*command[:2], f"-Dricemath.agn.library={work / 'absent'}", *command[2:],
+            "com.ricemath.agn.LoaderTest", "invalid", cwd=work, env=env | {"RMJ_LIBRARY": str(library)})
         if any(scratch.iterdir()):
             raise AssertionError("native extraction was not cleaned up at JVM shutdown")
     print("Java jar gate: PASS (jar replay, version, overrides, unsupported platform, cleanup)")

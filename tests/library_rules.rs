@@ -14,7 +14,9 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
                 folders.push(path);
             } else {
                 assert!(
-                    !path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("pdf")),
+                    !path
+                        .extension()
+                        .is_some_and(|ext| ext.eq_ignore_ascii_case("pdf")),
                     "source PDFs must stay outside the repository: {}",
                     path.display()
                 );
@@ -23,12 +25,20 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
     }
     let register = fs::read_to_string(root.join("PROVENANCE.d/library-rules.md"))?;
     for id in ["2305.01014", "2409.03787"] {
-        let record = register.lines().find(|line| line.contains(&format!("https://arxiv.org/pdf/{id}")));
-        assert!(record.is_some(), "retired source needs a register row: {id}");
+        let record = register
+            .lines()
+            .find(|line| line.contains(&format!("https://arxiv.org/pdf/{id}")));
+        assert!(
+            record.is_some(),
+            "retired source needs a register row: {id}"
+        );
         if let Some(record) = record {
-            assert!(record.split('|').map(str::trim).any(|field| {
-                field.len() == 64 && field.bytes().all(|byte| byte.is_ascii_hexdigit())
-            }), "retired source needs its SHA-256: {id}");
+            assert!(
+                record.split('|').map(str::trim).any(|field| {
+                    field.len() == 64 && field.bytes().all(|byte| byte.is_ascii_hexdigit())
+                }),
+                "retired source needs its SHA-256: {id}"
+            );
             assert!(record.contains("not in this repository"));
         }
     }
@@ -37,10 +47,39 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
 
 #[test]
 fn daily_work_examples_run_and_match_the_page() -> Result<(), Box<dyn Error>> {
-    let run = Command::new("python3")
-        .args(["-I", "tools/oracle/daily_examples.py", "--check"])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .output()?;
-    assert!(run.status.success(), "{}{}", String::from_utf8_lossy(&run.stdout), String::from_utf8_lossy(&run.stderr));
+    let root = env!("CARGO_MANIFEST_DIR");
+    let mut check = Command::new("python3");
+    check.args(["-I", "tools/oracle/daily_examples.py", "--check"]);
+    for name in ["virial_mass", "host_scaling", "guide_ratio_section"] {
+        let run = Command::new("nice")
+            .args([
+                "-n",
+                "10",
+                "cargo",
+                "run",
+                "--quiet",
+                "--offline",
+                "--locked",
+                "-j",
+                "2",
+                "--example",
+                name,
+            ])
+            .current_dir(root)
+            .output()?;
+        assert!(
+            run.status.success(),
+            "{name}: {}",
+            String::from_utf8_lossy(&run.stderr)
+        );
+        check.arg(String::from_utf8(run.stdout)?);
+    }
+    let run = check.current_dir(root).output()?;
+    assert!(
+        run.status.success(),
+        "{}{}",
+        String::from_utf8_lossy(&run.stdout),
+        String::from_utf8_lossy(&run.stderr)
+    );
     Ok(())
 }

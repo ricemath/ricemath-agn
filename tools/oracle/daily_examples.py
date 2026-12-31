@@ -1,19 +1,17 @@
-"""Generate or check the daily-work page by running the existing Rust examples.
+"""Generate or check the daily-work page using stdout of the three Rust examples.
 
 The output blocks are generated observations of executable examples, not independent
 numerical reference fixtures. Formula accuracy is checked by the module oracle tests.
 """
 
 import argparse
-import subprocess
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "docs/pages/examples.md"
 
 
-def build_page() -> str:
+def build_page(outputs: list[str]) -> str:
     """Render complete programs and their observed output with units and context."""
     examples = (
         (
@@ -59,23 +57,14 @@ def build_page() -> str:
         "The commands below run the same programs from this repository. "
         "All three use the default settings.\n\n"),
     ]
-    nice = shutil.which("nice")
-    cargo = shutil.which("cargo")
-    if nice is None or cargo is None:
-        raise FileNotFoundError("daily examples require nice and cargo")
-    for name, title, explanation in examples:
-        run = subprocess.run(
-            [nice, "-n", "10", cargo, "run", "--quiet",
-             "--offline", "--locked", "-j", "2", "--example", name],
-            cwd=ROOT, capture_output=True, text=True, check=True, timeout=45,
-        )
+    for (name, title, explanation), output in zip(examples, outputs, strict=True):
         # The first paragraph holds repository-only lint attributes and a module comment.
         code = (ROOT / "examples" / f"{name}.rs").read_text().split("\n\n", 1)[1]
         chunks.extend([
             f"## {title}\n\n{explanation}\n\n",
             f"```rust\n{code.rstrip()}\n```\n\n",
             f"Run from the repository: `cargo run --offline --locked --example {name}`.\n\n",
-            f"Output:\n\n```text\n{run.stdout.rstrip()}\n```\n\n",
+            f"Output:\n\n```text\n{output.rstrip()}\n```\n\n",
         ])
     return "".join(chunks)
 
@@ -86,8 +75,11 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "outputs", nargs=3, help="stdout of virial_mass, host_scaling, guide_ratio_section",
+    )
     args = parser.parse_args()
-    expected = build_page()
+    expected = build_page(args.outputs)
     if args.write:
         PAGE.write_text(expected)
     elif not PAGE.is_file() or PAGE.read_text() != expected:

@@ -14,8 +14,8 @@ const SHORT: &str = "libricemath_agn_capi.so";
 
 /// Search Cargo's configured target directory, its target-triple subdirectory, and release output.
 fn shared_library() -> Option<PathBuf> {
-    let target_dir = std::env::var_os("CARGO_TARGET_DIR")
-        .map_or_else(|| PathBuf::from("target"), PathBuf::from);
+    let target_dir =
+        std::env::var_os("CARGO_TARGET_DIR").map_or_else(|| PathBuf::from("target"), PathBuf::from);
     let target = option_env!("TARGET");
     let mut candidates = Vec::new();
     for root in [target_dir, PathBuf::from("target")] {
@@ -50,7 +50,9 @@ fn library_or_skip() -> Option<PathBuf> {
         || cfg!(target_arch = "powerpc64") != (std::env::consts::ARCH == "powerpc64")
         || cfg!(target_arch = "s390x") != (std::env::consts::ARCH == "s390x")
         || cfg!(target_arch = "riscv64") != (std::env::consts::ARCH == "riscv64")
-        || cfg!(target_os = "linux") != (std::env::consts::OS == "linux");
+        || cfg!(target_os = "linux") != (std::env::consts::OS == "linux")
+        || cfg!(target_os = "macos") != (std::env::consts::OS == "macos")
+        || cfg!(target_os = "windows") != (std::env::consts::OS == "windows");
     if library.is_none() && (cfg!(target_env = "musl") || target_is_emulated) {
         use std::io::Write;
         let mut stderr = std::io::stderr().lock();

@@ -14,6 +14,10 @@ fn root() -> Option<PathBuf> {
 #[test]
 fn gate_rejects_mismatched_pom_version() {
     let Some(root) = root() else { return };
+    if !root.join("tools").is_dir() {
+        eprintln!("Tools folder is absent from the unpacked crate; skipping repository check");
+        return;
+    }
     let checker = root.join("tools/check_java_maven.py");
     assert!(checker.is_file(), "Java Maven gate checker is missing");
     let output = Command::new("python3")

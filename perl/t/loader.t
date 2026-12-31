@@ -7,7 +7,6 @@ use Math::RiceMath::Agn::Lib;
 # Given no library, loading the public module produces one actionable error.
 {
     local $ENV{RICEMATH_CAPI_LIB} = q{};
-    no warnings 'redefine';
     local *Math::RiceMath::Agn::Lib::_alien_candidates = sub { return };
     local *Math::RiceMath::Agn::Lib::_system_candidates = sub { return };
     local *Math::RiceMath::Agn::Lib::_repository_candidates = sub { return };
@@ -24,7 +23,6 @@ for my $winner (qw(variable alien system repository)) {
     my @called;
     my $path = "$Bin/loader.t";
     local $ENV{RICEMATH_CAPI_LIB} = $winner eq 'variable' ? $path : q{};
-    no warnings 'redefine';
     local *Math::RiceMath::Agn::Lib::_alien_candidates = sub {
         push @called, 'alien'; return $winner eq 'alien' ? $path : ();
     };

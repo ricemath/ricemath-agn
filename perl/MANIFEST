@@ -1,3 +1,4 @@
+MANIFEST
 lib/Math/RiceMath/Agn/Buffer.pm
 lib/Math/RiceMath/Agn/Error.pm
 lib/Math/RiceMath/Agn/Generated.pm

@@ -193,7 +193,8 @@ def build_readme(text, items):
 def main():
     text = gp.HEADER.read_text(encoding="utf-8")
     items = gp.parse(text)
-    outs = {GEN: build_module(text, items), README: form(build_readme(text, items))}
+    outs = {GEN: build_module(text, items), README: form(build_readme(text, items)),
+            ROOT / "docs/perl.md": form(build_readme(text, items))}
     for path in (ROOT / "perl/lib").rglob("*.pm"):
         if path != GEN:
             outs[path] = re.sub(r"our \$VERSION = '[^']+';", f"our $VERSION = '{VERSION}';",

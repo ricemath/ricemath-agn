@@ -112,7 +112,29 @@ def build(
             "limit": float(limit),
             "limit_kind": "relative difference of the value",
         })
+    listed = {e["function"] for e in entries} | {n for n, _ in gaps}
+    gaps.extend(auxiliary_gaps(root, listed))
+    gaps.sort()
     return entries, gaps
+
+
+def auxiliary_gaps(root: Path, listed: set[str]) -> list[tuple[str, str]]:
+    """Record metadata methods and C boundary aliases outside the numeric specifications."""
+    register = "".join(p.read_text(encoding="utf-8") for p in sorted(
+        (root / "docs/bibliography/functions.d").glob("*.toml")))
+    joined = root / "docs/bibliography/functions.toml"
+    if joined.is_file():
+        register += joined.read_text(encoding="utf-8")
+    header = "".join(p.read_text(encoding="utf-8") for p in sorted(
+        (root / "capi/include").glob("*.h")))
+    names = {n.rsplit("::", 1)[-1] for n in re.findall(r'^\["([^"\n]+)"\]', register, re.MULTILINE)}
+    names |= set(re.findall(r"rm_agn_(\w+)\s*\(", header))
+    forms = ("_u", "_propagate", "_f32", "_batch", "_exact", "_with", "_budget", "_u_with")
+    plain = {n for n in names if not any(n.endswith(f) and n[:-len(f)] in names for f in forms)}
+    return [(n, "C boundary alias; exercised in capi/tests/calls.rs" if n.startswith("settings_")
+             else "no independent numeric oracle rows; regression coverage is in "
+                  "tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs")
+            for n in sorted(plain - listed)]
 
 
 def render(entries: list[dict[str, object]], gaps: list[tuple[str, str]]) -> tuple[str, str, str]:
@@ -132,7 +154,7 @@ def render(entries: list[dict[str, object]], gaps: list[tuple[str, str]]) -> tup
         shown = "not measured" if diff is None else f"{diff:.1e}"
         lines.append(f"| `{e['function']}` | {e['points']} | {e['source']} | {shown} "
                      f"| {e['limit']:.0e} |")
-    tsv = "function\treason\n" + "".join(f"{n}\t{r}\n" for n, r in gaps)
+    tsv = "# function\treason\n" + "".join(f"{n}\t{r}\n" for n, r in gaps)
     return report, "\n".join(lines) + "\n", tsv
 
 

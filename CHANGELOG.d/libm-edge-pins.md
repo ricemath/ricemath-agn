@@ -1,0 +1,3 @@
+- Pin libm to exactly 0.2.16, preserve baseline plain-call results, and check plain API names, edge inputs and fixed-seed mathematical laws on native and ARM64 builds.
+- Reject NaN results from sampled and Gaussian line-profile velocities in Rust, Go and Ada: extreme finite inputs could collapse percentile widths and return a NaN asymmetry without an error.
+- Regenerate the Fortran replay file list after adding the plain-call pin data, keeping generated output consistent with tools/gen_fortran.py.

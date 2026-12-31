@@ -9,12 +9,13 @@ module ricemath_agn_replay
   private
   public :: replay_call, replay_files, invalid_all
 
-  character(len=40), parameter :: replay_files(10) = [character(len=40) :: &
+  character(len=40), parameter :: replay_files(11) = [character(len=40) :: &
     'bolometric.tsv', &
     'diagnostics.tsv', &
     'eddington.tsv', &
     'lf.tsv', &
     'outflow.tsv', &
+    'plain_api.tsv', &
     'scaling.tsv', &
     'thin_disc.tsv', &
     'thin_disc_dimensionless.tsv', &

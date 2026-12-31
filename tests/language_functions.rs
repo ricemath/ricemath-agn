@@ -9,6 +9,15 @@ fn python(script: &str) {
 }
 
 fn python_at(root: &Path, script: &str) -> bool {
+    // Cargo packages omit repository tools; do not require Python in that archive.
+    if !root.join("tools").exists() {
+        eprintln!("tools/ is absent from the crate package; skipping repository check");
+        return false;
+    }
+    assert!(
+        root.join("tools/check_language_functions.py").is_file(),
+        "the language checker must exist when repository tools are present"
+    );
     let load = "import runpy\nm = runpy.run_path('tools/check_language_functions.py')\n";
     let output = Command::new("python3")
         .args(["-I", "-c", &format!("{load}{script}")])

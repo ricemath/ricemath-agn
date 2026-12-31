@@ -1,0 +1,5 @@
+Revision history for Math-RiceMath-Agn
+
+0.1.0  2026-12-31
+    Complete CPAN archive, release metadata and portable library discovery.
+    Test the installed archive independently of the source checkout.

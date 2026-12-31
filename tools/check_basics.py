@@ -33,7 +33,7 @@ VERSIONS = {  # the version line of each package file
     "fortran/fpm.toml": r'^version\s*=\s*"([^"]+)"',
     "wasm/js/package.json": r'^\s*"version"\s*:\s*"([^"]+)"',
     "java/pom.xml": r"\A.*?<artifactId>ricemath[^<]*</artifactId>\s*<version>([^<]+)<",
-    "csharp/src/*.csproj": r"<Version>([^<]+)<",
+    "csharp/*.csproj": r"<Version>([^<]+)<",
     "r/DESCRIPTION": r"^Version:\s*(\S+)",
     "CITATION.cff": r"^version:\s*[\"']?([\w.+-]+)",
     ".zenodo.json": r'^\s*"version"\s*:\s*"([^"]+)"',

@@ -1,6 +1,6 @@
 // The runtime of @ricemath/agn: memory of the caller, the marshalling of a call and the classes
-// `Settings` and `AgnError`. The package reads no file and no environment: the caller gives the bytes of
-// the WebAssembly module to `init` and gives config text as a string.
+// `Settings` and `AgnError`. The package reads no environment. `init(bytes)` takes the bytes of the
+// WebAssembly module; `init()` with no argument loads ricemath_agn.wasm that is next to this package.
 import { CALLS } from "./calls.js";
 
 const KINDS = {
@@ -30,9 +30,25 @@ export class AgnError extends Error {
 
 let X = null;
 
-/** Starts the package with the bytes (or the compiled module) of ricemath_agn.wasm. */
+/** Reads ricemath_agn.wasm from the folder of the package (Node: node:fs/promises; browser: fetch). */
+async function loadDefault() {
+  const url = new URL("./ricemath_agn.wasm", import.meta.url);
+  if (url.protocol === "file:") {
+    const { readFile } = await import("node:fs/promises");
+    return readFile(url);
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new AgnError("Unavailable", 0, null, `cannot fetch ${url}: ${response.status}`);
+  return response.arrayBuffer();
+}
+
+/**
+ * Starts the package with the bytes (or the compiled module) of ricemath_agn.wasm. With no argument
+ * it loads the file next to the package.
+ */
 export async function init(source) {
-  const module = source instanceof WebAssembly.Module ? source : await WebAssembly.compile(source);
+  const given = source === undefined ? await loadDefault() : source;
+  const module = given instanceof WebAssembly.Module ? given : await WebAssembly.compile(given);
   X = (await WebAssembly.instantiate(module, {})).exports;
 }
 

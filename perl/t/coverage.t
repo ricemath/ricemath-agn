@@ -9,6 +9,8 @@ use FindBin qw($Bin);
 use lib "$Bin/lib";
 use Support qw(repo_root slurp header_names missing_functions);
 
+plan skip_all => 'repository capi/ is not in the CPAN archive' if !-d repo_root() . '/capi';
+
 my $perl_dir = repo_root() . '/perl';
 
 my @names = header_names();

@@ -12,15 +12,34 @@ ricemath-agn. It has no other dependency.
 
 ## Install
 
-You need Java 22 or later and the C library `libricemath_agn_capi` built from this source folder.
+You need Java 22 or later. The Maven artifact bundles the native libraries, so no separate C library
+installation is needed. Use `--enable-native-access=ALL-UNNAMED` when you run Java.
 
-1. Build the C library: `cargo build --release -p ricemath-agn-capi`. The library is `target/release/libricemath_agn_capi.so`
-   (`.dylib` on macOS, `ricemath_agn_capi.dll` on Windows).
-2. Compile the package from the source folder:
-   `javac --release 22 -d build/classes java/src/com/ricemath/agn/*.java java/generated/com/ricemath/agn/*.java`
-3. Put `build/classes` on the class path of your program. Run Java with `--enable-native-access=ALL-UNNAMED`
-   and give the path of the C library with `-Dricemath.agn.library=PATH`. Without this property the package looks
-   for `target/release`, then `target/debug`, then the current folder.
+Maven:
+
+```xml
+<dependency>
+  <groupId>com.ricemath</groupId>
+  <artifactId>ricemath-agn</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+Gradle:
+
+```groovy
+implementation 'com.ricemath:ricemath-agn:0.1.0'
+```
+
+The jar holds Linux x86_64 and aarch64, macOS x86_64 and aarch64, and Windows x86_64.
+It extracts the matching `native/<os>-<arch>/<file>` resource into a private temporary folder,
+loads it, and removes it when the JVM exits. Windows aarch64 is not bundled.
+An unsupported platform gives an error naming the platform and `ricemath.agn.library`.
+
+To use your own native build, set `-Dricemath.agn.library=PATH`, or set `RMJ_LIBRARY`.
+The property takes precedence over the variable; either overrides the bundled library.
+For a source build, compile `java/src/com/ricemath/agn/*.java` and
+`java/generated/com/ricemath/agn/*.java` with `javac --release 22` and supply that native path.
 
 ## A first call
 

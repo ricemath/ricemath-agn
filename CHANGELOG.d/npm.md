@@ -1,0 +1,1 @@
+- npm package `@ricemath/agn` (`wasm/js/`): it holds its WebAssembly file, `init()` with no argument loads it (Node: `node:fs/promises`; browser: `fetch`), `wasm/build-npm.sh` builds the files, `wasm/tests/package.mjs` packs and installs the archive and checks it, and `.github/workflows/npm.yml` publishes a tag `npm-v*` with trusted publishing (a manual run is a dry run only).

@@ -11,6 +11,7 @@ import csv
 import importlib
 import inspect
 import json
+import re
 import runpy
 import tomllib
 from pathlib import Path
@@ -347,11 +348,40 @@ def example(name: str) -> dict:
                 strict=True,
             )
         )
-    return composite_example(base, arguments)
+    return documented_example(base) or composite_example(base, arguments)
+
+
+def documented_example(base: str) -> dict:
+    """Read literal Rust examples from the user function page as Python arguments."""
+    page = (ROOT / "docs/pages/functions.md").read_text(encoding="utf-8")
+    fn = getattr(PACKAGE, base)
+    parameters = [
+        p.name
+        for p in inspect.signature(fn).parameters.values()
+        if p.kind == p.POSITIONAL_OR_KEYWORD
+    ]
+    for call in re.findall(r"\b" + re.escape(base) + r"\(([^()]*)\)", page):
+        text = call.replace("&[", "[").replace("BroadLine::HBeta", "1")
+        text = text.replace("GasMassLine::Hbeta", "0")
+        try:
+            values = ast.literal_eval("[" + text + "]")
+            arguments = dict(zip(parameters, values, strict=True))
+            fn(**arguments)
+        except (ValueError, TypeError, SyntaxError):
+            continue
+        return arguments
+    return {}
 
 
 def composite_example(base: str, arguments: dict) -> dict:
     """Read profile inputs from the outflow oracle."""
+    if base == "hbeta_log_radius_light_days":
+        row = next(
+            r
+            for r in rows(ROOT / "tests/data/virial.tsv")
+            if r["function"] == "radius_luminosity_log_radius_light_days"
+        )
+        return {"luminosity_5100_erg_s": float(row["args"])}
     if base in {"profile_velocities", "gaussian_sum_velocities"}:
         kind = "profile" if base == "profile_velocities" else "gauss"
         row = next(r for r in rows(ROOT / "tests/data/outflow.tsv") if r["kind"] == kind)

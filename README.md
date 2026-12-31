@@ -47,7 +47,7 @@ log10(M/Msun) = 8.11, L_bol/L_Edd = 0.245
 
 ## Functions
 
-[docs/pages/functions.md](docs/pages/functions.md) lists each function with its units, its range and its result.
+[docs/pages/functions.md](docs/pages/functions.md) lists each function with its units, its range and its result. [docs/validation-report.md](docs/validation-report.md) shows how each function was checked: the source of the expected values, the number of points and the largest difference.
 
 ## Why
 

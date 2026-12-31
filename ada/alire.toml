@@ -1,6 +1,6 @@
 name = "ricemath_agn"
 description = "Ada library of the ricemath-agn formulas and settings"
-version = "0.1.0-dev"
+version = "0.1.0"
 authors = ["Kevin J. Rice"]
 maintainers = ["Kevin J. Rice <noreply@example.invalid>"]
 maintainers-logins = ["ricemath"]

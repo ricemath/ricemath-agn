@@ -1,0 +1,484 @@
+{
+  "functions": [
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "accretion_rate_msun_yr",
+      "largest_difference": 3.1e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/thin_disc.tsv"
+      ],
+      "function": "accretion_rate_thin_disc_msun_yr",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 4,
+      "source": "tools/oracle/thin_disc.py (mpmath, 50 digits)",
+      "test": "tests/thin_disc.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "alpha_ox",
+      "largest_difference": 0.0,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 4,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "alpha_ox_expected",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/lf.tsv"
+      ],
+      "function": "bolometric_lf_per_dex_mpc3",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/lf.py (mpmath, 50 digits)",
+      "test": "tests/lf.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "bolometric_luminosity_constant_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "bolometric_luminosity_continuum_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "bolometric_luminosity_power_law_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 12,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "bolometric_luminosity_xray_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 4,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/diagnostics.tsv"
+      ],
+      "function": "demarcation_excess_dex",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 25,
+      "source": "tools/oracle/diagnostics.py (mpmath, 50 digits)",
+      "test": "tests/diagnostics.rs"
+    },
+    {
+      "data": [
+        "tests/data/diagnostics.tsv"
+      ],
+      "function": "demarcation_log_ratio",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 25,
+      "source": "tools/oracle/diagnostics.py (mpmath, 50 digits)",
+      "test": "tests/diagnostics.rs"
+    },
+    {
+      "data": [
+        "tests/data/lf.tsv"
+      ],
+      "function": "double_power_law_per_dex",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 4,
+      "source": "tools/oracle/lf.py (mpmath, 50 digits)",
+      "test": "tests/lf.rs"
+    },
+    {
+      "data": [
+        "tests/data/lf.tsv"
+      ],
+      "function": "double_power_law_per_mag",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/lf.py (mpmath, 50 digits)",
+      "test": "tests/lf.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "eddington_accretion_rate_msun_yr",
+      "largest_difference": 4.2e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "eddington_luminosity_erg_s",
+      "largest_difference": 1.7e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "eddington_luminosity_opacity_erg_s",
+      "largest_difference": 3.4e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "eddington_ratio",
+      "largest_difference": 1.7e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/diagnostics.tsv"
+      ],
+      "function": "electron_density_cm3",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 10,
+      "source": "tools/oracle/diagnostics.py (mpmath, 50 digits)",
+      "test": "tests/diagnostics.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "electron_scattering_opacity_cm2_g",
+      "largest_difference": 1.6e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/diagnostics.tsv"
+      ],
+      "function": "electron_temperature_oiii_k",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/diagnostics.py (mpmath, 50 digits)",
+      "test": "tests/diagnostics.rs"
+    },
+    {
+      "data": [
+        "tests/data/scaling.tsv"
+      ],
+      "function": "host_log_mass_msun",
+      "largest_difference": null,
+      "limit": 1e-13,
+      "limit_kind": "relative difference of the value",
+      "points": 57,
+      "source": "tools/oracle/scaling.py (mpmath, 50 digits)",
+      "test": "tests/scaling.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "log_cavity_power_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "log_luminosity_2_10_kev_from_mir_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "log_luminosity_2_kev_erg_s_hz",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "log_mass_msun_from_fundamental_plane",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "log_radio_core_luminosity_erg_s",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "mass_after_growth_msun",
+      "largest_difference": 3.8e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "power_law_band_ratio",
+      "largest_difference": 3.9e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 28,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "radio_loudness",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "radio_luminosity_w_hz",
+      "largest_difference": 2.2e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    },
+    {
+      "data": [
+        "tests/data/virial.tsv"
+      ],
+      "function": "radius_luminosity_log_radius_light_days",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 18,
+      "source": "tools/oracle/virial.py (mpmath, 50 digits)",
+      "test": "tests/virial.rs"
+    },
+    {
+      "data": [
+        "tests/data/virial.tsv"
+      ],
+      "function": "reverberation_log_mass_msun",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 6,
+      "source": "tools/oracle/virial.py (mpmath, 50 digits)",
+      "test": "tests/virial.rs"
+    },
+    {
+      "data": [
+        "tests/data/eddington.tsv"
+      ],
+      "function": "salpeter_time_yr",
+      "largest_difference": 4e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 5,
+      "source": "tools/oracle/eddington.py (mpmath, 50 digits)",
+      "test": "tests/eddington.rs"
+    },
+    {
+      "data": [
+        "tests/data/scaling.tsv"
+      ],
+      "function": "sphere_of_influence_angle_arcsec",
+      "largest_difference": null,
+      "limit": 1e-13,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/scaling.py (mpmath, 50 digits)",
+      "test": "tests/scaling.rs"
+    },
+    {
+      "data": [
+        "tests/data/scaling.tsv"
+      ],
+      "function": "sphere_of_influence_radius_pc",
+      "largest_difference": null,
+      "limit": 1e-13,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/scaling.py (mpmath, 50 digits)",
+      "test": "tests/scaling.rs"
+    },
+    {
+      "data": [
+        "tests/data/virial.tsv"
+      ],
+      "function": "virial_log_mass_msun",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 39,
+      "source": "tools/oracle/virial.py (mpmath, 50 digits)",
+      "test": "tests/virial.rs"
+    },
+    {
+      "data": [
+        "tests/data/virial.tsv"
+      ],
+      "function": "virial_product_msun",
+      "largest_difference": 2.1e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/virial.py (mpmath, 50 digits)",
+      "test": "tests/virial.rs"
+    },
+    {
+      "data": [
+        "tests/data/bolometric.tsv"
+      ],
+      "function": "xray_bolometric_correction",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 12,
+      "source": "tools/oracle/bolometric.py (mpmath, 50 digits)",
+      "test": "tests/bolometric.rs"
+    },
+    {
+      "data": [
+        "tests/data/lf.tsv"
+      ],
+      "function": "xray_lf_per_dex_mpc3",
+      "largest_difference": null,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 10,
+      "source": "tools/oracle/lf.py (mpmath, 50 digits)",
+      "test": "tests/lf.rs"
+    },
+    {
+      "data": [
+        "tests/data/xray_radio.tsv"
+      ],
+      "function": "xray_luminosity_erg_s",
+      "largest_difference": 3.9e-16,
+      "limit": 1e-12,
+      "limit_kind": "relative difference of the value",
+      "points": 3,
+      "source": "tools/oracle/xray_radio.py (mpmath, 50 digits)",
+      "test": "tests/xray_radio.rs"
+    }
+  ]
+}

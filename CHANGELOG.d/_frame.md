@@ -64,3 +64,7 @@
 - Module `batch`: batch calls (slices in, a slice out, `BatchError`) for ten functions of `virial`, `eddington`, `bolometric`, `diagnostics` and `lf`, with scalar kernels; each result has the bits of the plain function. `batch_kernel()` names the kernels.
 - Six named sets of Shen et al. 2024 (arXiv:2305.01014): three single-epoch mass sets (H-beta, Mg II, C IV) and three radius-luminosity sets, after a second reading of Table 4 and Eqs. 3 to 5.
 - Pages for Kotlin, PHP, Swift and Visual Basic (in preparation), plain links in the Languages line of each page, a self-test in `tools/check_pages.py`, and four gate steps that run `gate.sh` of a language folder when it exists.
+
+## 0.1.0
+
+- First release of the crate: the formulas for active galactic nuclei with cited, settable constants and uncertainty, and the packages for other languages.

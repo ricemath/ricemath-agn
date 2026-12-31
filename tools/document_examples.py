@@ -110,6 +110,7 @@ def main(arguments: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--guide-dir", type=Path, default=ROOT / "docs/guide")
     args = parser.parse_args(arguments)
     env = {key: value for key, value in os.environ.items() if not key.startswith("RICEMATH_")}
     libraries = artifacts(env)
@@ -121,7 +122,7 @@ def main(arguments: list[str] | None = None) -> None:
         shutil.copytree(ROOT / "python/pyrmathagn", package, ignore=shutil.ignore_patterns("_lib"))
         (package / "_lib").mkdir()
         shutil.copyfile(native, package / "_lib" / native.name)
-        for page in sorted((ROOT / "docs/guide").glob("*.md")):
+        for page in sorted(args.guide_dir.glob("*.md")):
             text = page.read_text(encoding="utf-8")
             if "<!-- checked-example -->" not in text:
                 continue

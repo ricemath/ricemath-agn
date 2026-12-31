@@ -186,6 +186,7 @@ fn monte_carlo_agrees_with_propagation() {
         xs.push(ed::dimensionless_accretion_rate_thin_disc(w[0], w[1], w[2]).unwrap());
     }
     let mean = xs.iter().sum::<f64>() / f64::from(u32::try_from(n).unwrap());
-    let var = xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / (f64::from(u32::try_from(n).unwrap()) - 1.0);
+    let var = xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>()
+        / (f64::from(u32::try_from(n).unwrap()) - 1.0);
     assert!(rel(var.sqrt(), p.output.std_dev) < 0.03);
 }

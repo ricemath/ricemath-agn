@@ -276,7 +276,12 @@ fn one_over_va_matches_equal_volumes() {
         let r = lf::one_over_va_density(&v, 0.4).unwrap();
         let want = f64::from(u32::try_from(n).unwrap()) / (250.0 * 0.4);
         assert!(rel(r.value, want) < 1e-14);
-        assert!(rel(r.std_dev, want / (f64::from(u32::try_from(n).unwrap())).sqrt()) < 1e-14);
+        assert!(
+            rel(
+                r.std_dev,
+                want / (f64::from(u32::try_from(n).unwrap())).sqrt()
+            ) < 1e-14
+        );
         assert!(r.warning.is_none());
     }
     let r = lf::one_over_va_density(&[100.0, 200.0, 400.0], 2.0).unwrap();
@@ -509,7 +514,9 @@ impl Rng {
 
 fn sd_of(draws: &[f64]) -> f64 {
     let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
-    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap())).sqrt()
+    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>()
+        / f64::from(u32::try_from(draws.len()).unwrap()))
+    .sqrt()
 }
 
 #[test]

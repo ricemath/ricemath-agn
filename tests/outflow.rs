@@ -95,101 +95,12 @@ fn scalar_functions_agree_with_the_oracle() {
             .map_or((name.as_str(), ""), |(a, b)| (a, b));
         let v = values[0];
         match base {
-            "mass_balmer" => {
-                let (line, field) = if key.ends_with("halpha") {
-                    (L::Halpha, "gas_mass_halpha")
-                } else {
-                    (L::Hbeta, "gas_mass_hbeta")
-                };
-                let s = set_settings(field, key);
-                assert!(
-                    rel(
-                        of::ionised_gas_mass_balmer_msun_with(&s, line, args[0], args[1]).unwrap(),
-                        v
-                    ) < 1e-12
-                );
-                check_grad::<2>(
-                    |a, u| {
-                        of::ionised_gas_mass_balmer_msun_propagate(&s, line, a, u, None).unwrap()
-                    },
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
-            "mass_oiii" => {
-                let s = set_settings("gas_mass_oiii", key);
-                assert!(
-                    rel(
-                        of::ionised_gas_mass_oiii_msun_with(&s, args[0], args[1], args[2]).unwrap(),
-                        v
-                    ) < 1e-12
-                );
-                check_grad::<3>(
-                    |a, u| of::ionised_gas_mass_oiii_msun_propagate(&s, a, u, None).unwrap(),
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
-            "max_velocity" => {
-                assert!(rel(of::outflow_max_velocity_km_s(args[0], args[1]).unwrap(), v) < 1e-12);
-                check_grad::<2>(
-                    |a, u| {
-                        of::outflow_max_velocity_km_s_propagate(&Settings::DEFAULT, a, u, None)
-                            .unwrap()
-                    },
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
-            "rate" => {
-                let mut s = Settings::DEFAULT;
-                s.set_fraction("outflow_geometry_factor", key.parse().unwrap(), 1)
-                    .unwrap();
-                assert!(
-                    rel(
-                        of::mass_outflow_rate_msun_yr_with(&s, args[0], args[1], args[2]).unwrap(),
-                        v
-                    ) < 1e-12
-                );
-                check_grad::<3>(
-                    |a, u| of::mass_outflow_rate_msun_yr_propagate(&s, a, u, None).unwrap(),
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
-            "kinetic_power" => {
-                assert!(
-                    rel(
-                        of::outflow_kinetic_power_erg_s(args[0], args[1], args[2]).unwrap(),
-                        v
-                    ) < 1e-12
-                );
-                check_grad::<3>(
-                    |a, u| {
-                        of::outflow_kinetic_power_erg_s_propagate(&Settings::DEFAULT, a, u, None)
-                            .unwrap()
-                    },
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
-            "momentum_rate" => {
-                assert!(rel(of::outflow_momentum_rate_dyn(args[0], args[1]).unwrap(), v) < 1e-12);
-                check_grad::<2>(
-                    |a, u| {
-                        of::outflow_momentum_rate_dyn_propagate(&Settings::DEFAULT, a, u, None)
-                            .unwrap()
-                    },
-                    &args,
-                    v,
-                    &grad,
-                );
-            }
+            "mass_balmer" => check_mass_balmer(key, &args, v, &grad),
+            "mass_oiii" => check_mass_oiii(key, &args, v, &grad),
+            "max_velocity" => check_max_velocity(&args, v, &grad),
+            "rate" => check_rate(key, &args, v, &grad),
+            "kinetic_power" => check_kinetic_power(&args, v, &grad),
+            "momentum_rate" => check_momentum_rate(&args, v, &grad),
             other => panic!("unknown row {other}"),
         }
     }
@@ -305,7 +216,10 @@ fn probit_rows_give_the_widths_of_one_gaussian() {
 fn sampled(n: usize, comps: &[G]) -> (Vec<f64>, Vec<f64>) {
     let (lo, hi) = (-1000.0, 1000.0);
     let v: Vec<f64> = (0..n)
-        .map(|i| lo + (hi - lo) * f64::from(u32::try_from(i).unwrap()) / f64::from(u32::try_from((n - 1)).unwrap()))
+        .map(|i| {
+            lo + (hi - lo) * f64::from(u32::try_from(i).unwrap())
+                / f64::from(u32::try_from(n - 1).unwrap())
+        })
         .collect();
     let f = v
         .iter()
@@ -641,4 +555,94 @@ fn profile_u_value_has_the_bits_of_the_plain_call() {
     assert_eq!(u.w80_km_s.unwrap().value, r.w80_km_s);
     assert_eq!(u.asymmetry.unwrap().value, r.asymmetry);
     assert!(u.w90_km_s.unwrap().std_dev > 0.0);
+}
+
+fn check_mass_balmer(key: &str, args: &[f64], v: f64, grad: &[f64]) {
+    let (line, field) = if key.ends_with("halpha") {
+        (L::Halpha, "gas_mass_halpha")
+    } else {
+        (L::Hbeta, "gas_mass_hbeta")
+    };
+    let s = set_settings(field, key);
+    assert!(
+        rel(
+            of::ionised_gas_mass_balmer_msun_with(&s, line, args[0], args[1]).unwrap(),
+            v
+        ) < 1e-12
+    );
+    check_grad::<2>(
+        |a, u| of::ionised_gas_mass_balmer_msun_propagate(&s, line, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
+}
+
+fn check_mass_oiii(key: &str, args: &[f64], v: f64, grad: &[f64]) {
+    let s = set_settings("gas_mass_oiii", key);
+    assert!(
+        rel(
+            of::ionised_gas_mass_oiii_msun_with(&s, args[0], args[1], args[2]).unwrap(),
+            v
+        ) < 1e-12
+    );
+    check_grad::<3>(
+        |a, u| of::ionised_gas_mass_oiii_msun_propagate(&s, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
+}
+
+fn check_max_velocity(args: &[f64], v: f64, grad: &[f64]) {
+    assert!(rel(of::outflow_max_velocity_km_s(args[0], args[1]).unwrap(), v) < 1e-12);
+    check_grad::<2>(
+        |a, u| of::outflow_max_velocity_km_s_propagate(&Settings::DEFAULT, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
+}
+
+fn check_rate(key: &str, args: &[f64], v: f64, grad: &[f64]) {
+    let mut s = Settings::DEFAULT;
+    s.set_fraction("outflow_geometry_factor", key.parse().unwrap(), 1)
+        .unwrap();
+    assert!(
+        rel(
+            of::mass_outflow_rate_msun_yr_with(&s, args[0], args[1], args[2]).unwrap(),
+            v
+        ) < 1e-12
+    );
+    check_grad::<3>(
+        |a, u| of::mass_outflow_rate_msun_yr_propagate(&s, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
+}
+
+fn check_kinetic_power(args: &[f64], v: f64, grad: &[f64]) {
+    assert!(
+        rel(
+            of::outflow_kinetic_power_erg_s(args[0], args[1], args[2]).unwrap(),
+            v
+        ) < 1e-12
+    );
+    check_grad::<3>(
+        |a, u| of::outflow_kinetic_power_erg_s_propagate(&Settings::DEFAULT, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
+}
+
+fn check_momentum_rate(args: &[f64], v: f64, grad: &[f64]) {
+    assert!(rel(of::outflow_momentum_rate_dyn(args[0], args[1]).unwrap(), v) < 1e-12);
+    check_grad::<2>(
+        |a, u| of::outflow_momentum_rate_dyn_propagate(&Settings::DEFAULT, a, u, None).unwrap(),
+        args,
+        v,
+        grad,
+    );
 }

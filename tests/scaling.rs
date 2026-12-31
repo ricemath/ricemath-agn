@@ -347,7 +347,8 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5)
+            / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());

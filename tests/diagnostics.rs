@@ -10,7 +10,6 @@ use ricemath_agn::settings::{
     DemarcationHyperbola, DemarcationLine, DensityDoublet, DoubletDensity, OiiiTemperature,
 };
 use ricemath_agn::{ConfigErrorKind, Error, Measured, Settings, UncertainError, WarningKind};
-use std::fs;
 
 fn rel(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -53,11 +52,7 @@ fn curve(key: &str) -> Demarcation {
 
 #[test]
 fn reference_values_gradients_and_set_deviations() {
-    let text = fs::read_to_string(format!(
-        "{}/tests/data/diagnostics.tsv",
-        env!("CARGO_MANIFEST_DIR")
-    ))
-    .unwrap();
+    let text = include_str!("data/diagnostics.tsv");
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();
@@ -428,7 +423,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         .map(|_| dg::electron_density_cm3(DensityDoublet::Sii, mean + sd * rng.normal()).unwrap())
         .collect();
     let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>()
+        / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",
@@ -441,7 +437,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         .map(|_| dg::electron_temperature_oiii_k(100.0 + 3.0 * rng.normal()).unwrap())
         .collect();
     let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>()
+        / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",
@@ -458,7 +455,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         })
         .collect();
     let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>()
+        / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",

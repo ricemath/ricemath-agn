@@ -88,10 +88,14 @@ fn values_gradients_and_setting_deviations_equal_the_oracle() {
         let (value, std_dev, g) = propagated(f[1], &s, &x);
         assert_eq!(value, got, "{}: same bits", f[0]);
         for (a, b) in g.iter().zip(&grad) {
-            assert!(a == b || rel(*a, *b) < 1e-9, "{} gradient {a} vs {b}", f[0]);
+            assert!(
+                a.to_bits() == b.to_bits() || rel(*a, *b) < 1e-9,
+                "{} gradient {a} vs {b}",
+                f[0]
+            );
         }
         assert!(
-            std_dev == sd || rel(std_dev, sd) < 1e-9,
+            std_dev.to_bits() == sd.to_bits() || rel(std_dev, sd) < 1e-9,
             "{} sd {std_dev} vs {sd}",
             f[0]
         );
@@ -169,7 +173,11 @@ fn a_changed_setting_changes_only_the_functions_that_use_it() {
     let changed = |key: &str, v: f64| -> Vec<bool> {
         let mut s = base;
         s.set(key, Measured::exact(v)).unwrap();
-        all(&s).iter().zip(&b).map(|(x, y)| x != y).collect()
+        all(&s)
+            .iter()
+            .zip(&b)
+            .map(|(x, y)| x.to_bits() != y.to_bits())
+            .collect()
     };
     // Order: a, b, c, d, e, f, g, h.
     assert_eq!(

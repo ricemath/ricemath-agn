@@ -7,7 +7,6 @@ use numeric::draw_as_f64;
 
 use ricemath_agn::settings::LogLinearRelation;
 use ricemath_agn::{ConfigErrorKind, Error, Measured, Settings, radio as r, xray as x};
-use std::fs;
 
 fn rel(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -37,11 +36,7 @@ fn settings_for(key: &str) -> Settings {
 
 #[test]
 fn reference_values_gradients_and_set_deviations() {
-    let text = fs::read_to_string(format!(
-        "{}/tests/data/xray_radio.tsv",
-        env!("CARGO_MANIFEST_DIR")
-    ))
-    .unwrap();
+    let text = include_str!("data/xray_radio.tsv");
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();
@@ -54,83 +49,17 @@ fn reference_values_gradients_and_set_deviations() {
         );
         let s = settings_for(key);
         let (got, got_grad, got_sd): (f64, Vec<f64>, f64) = match name {
-            "power_law_band_ratio" => {
-                let v = x::power_law_band_ratio(a[0], a[1], a[2], a[3], a[4]).unwrap();
-                let p = x::power_law_band_ratio_propagate(
-                    &[a[0], a[1], a[2], a[3], a[4]],
-                    &[0.0; 5],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "xray_luminosity_erg_s" => {
-                let v = x::xray_luminosity_erg_s_with(&s, a[0], a[1], a[2], a[3]).unwrap();
-                let p = x::xray_luminosity_erg_s_propagate(
-                    &s,
-                    &[a[0], a[1], a[2], a[3]],
-                    &[0.0; 4],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "radio_luminosity_w_hz" => {
-                let v = r::radio_luminosity_w_hz_with(&s, a[0], a[1], a[2], a[3]).unwrap();
-                let p = r::radio_luminosity_w_hz_propagate(
-                    &s,
-                    &[a[0], a[1], a[2], a[3]],
-                    &[0.0; 4],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "radio_loudness" => {
-                let v = r::radio_loudness_with(&s, a[0], a[1], a[2], a[3], a[4]).unwrap();
-                let p = r::radio_loudness_propagate(
-                    &s,
-                    &[a[0], a[1], a[2], a[3], a[4]],
-                    &[0.0; 5],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
+            "power_law_band_ratio" => reference_power_law_band_ratio(&a),
+            "xray_luminosity_erg_s" => reference_xray_luminosity_erg_s(&a, &s),
+            "radio_luminosity_w_hz" => reference_radio_luminosity_w_hz(&a, &s),
+            "radio_loudness" => reference_radio_loudness(&a, &s),
             "log_luminosity_2_10_kev_from_mir_erg_s" => {
-                let v = x::log_luminosity_2_10_kev_from_mir_erg_s_with(&s, a[0]).unwrap();
-                let p =
-                    x::log_luminosity_2_10_kev_from_mir_erg_s_propagate(&s, &[a[0]], &[0.0], None)
-                        .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_log_luminosity_2_10_kev_from_mir_erg_s(&a, &s)
             }
-            "log_cavity_power_erg_s" => {
-                let set = LogLinearRelation::by_key(key).unwrap();
-                let v = r::log_cavity_power_erg_s(&set, a[0]).unwrap();
-                let p = r::log_cavity_power_erg_s_propagate(&set, &[a[0]], &[0.0], None).unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "log_radio_core_luminosity_erg_s" => {
-                let v = r::log_radio_core_luminosity_erg_s_with(&s, a[0], a[1]).unwrap();
-                let p = r::log_radio_core_luminosity_erg_s_propagate(
-                    &s,
-                    &[a[0], a[1]],
-                    &[0.0; 2],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
+            "log_cavity_power_erg_s" => reference_log_cavity_power_erg_s(key, &a),
+            "log_radio_core_luminosity_erg_s" => reference_log_radio_core_luminosity_erg_s(&a, &s),
             "log_mass_msun_from_fundamental_plane" => {
-                let v = r::log_mass_msun_from_fundamental_plane_with(&s, a[0], a[1]).unwrap();
-                let p = r::log_mass_msun_from_fundamental_plane_propagate(
-                    &s,
-                    &[a[0], a[1]],
-                    &[0.0; 2],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_log_mass_msun_from_fundamental_plane(&a, &s)
             }
             other => panic!("unknown function {other}"),
         };
@@ -367,7 +296,8 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5)
+            / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
@@ -437,4 +367,62 @@ fn monte_carlo_radio() {
         "{sd} {}",
         p.output.std_dev
     );
+}
+
+fn reference_power_law_band_ratio(a: &[f64]) -> (f64, Vec<f64>, f64) {
+    let v = x::power_law_band_ratio(a[0], a[1], a[2], a[3], a[4]).unwrap();
+    let p = x::power_law_band_ratio_propagate(&[a[0], a[1], a[2], a[3], a[4]], &[0.0; 5], None)
+        .unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_xray_luminosity_erg_s(a: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = x::xray_luminosity_erg_s_with(s, a[0], a[1], a[2], a[3]).unwrap();
+    let p =
+        x::xray_luminosity_erg_s_propagate(s, &[a[0], a[1], a[2], a[3]], &[0.0; 4], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_radio_luminosity_w_hz(a: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = r::radio_luminosity_w_hz_with(s, a[0], a[1], a[2], a[3]).unwrap();
+    let p =
+        r::radio_luminosity_w_hz_propagate(s, &[a[0], a[1], a[2], a[3]], &[0.0; 4], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_radio_loudness(a: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = r::radio_loudness_with(s, a[0], a[1], a[2], a[3], a[4]).unwrap();
+    let p =
+        r::radio_loudness_propagate(s, &[a[0], a[1], a[2], a[3], a[4]], &[0.0; 5], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_log_luminosity_2_10_kev_from_mir_erg_s(
+    a: &[f64],
+    s: &Settings,
+) -> (f64, Vec<f64>, f64) {
+    let v = x::log_luminosity_2_10_kev_from_mir_erg_s_with(s, a[0]).unwrap();
+    let p = x::log_luminosity_2_10_kev_from_mir_erg_s_propagate(s, &[a[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_log_cavity_power_erg_s(key: &str, a: &[f64]) -> (f64, Vec<f64>, f64) {
+    let set = LogLinearRelation::by_key(key).unwrap();
+    let v = r::log_cavity_power_erg_s(set, a[0]).unwrap();
+    let p = r::log_cavity_power_erg_s_propagate(set, &[a[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_log_radio_core_luminosity_erg_s(a: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = r::log_radio_core_luminosity_erg_s_with(s, a[0], a[1]).unwrap();
+    let p =
+        r::log_radio_core_luminosity_erg_s_propagate(s, &[a[0], a[1]], &[0.0; 2], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_log_mass_msun_from_fundamental_plane(a: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = r::log_mass_msun_from_fundamental_plane_with(s, a[0], a[1]).unwrap();
+    let p = r::log_mass_msun_from_fundamental_plane_propagate(s, &[a[0], a[1]], &[0.0; 2], None)
+        .unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
 }

@@ -11,7 +11,6 @@ use ricemath_agn::uncertain::WarningKind;
 use ricemath_agn::virial as v;
 use ricemath_agn::virial::{BroadLine, LineWidthKind};
 use ricemath_agn::{Error, Measured, Settings, UncertainError};
-use std::fs;
 
 fn rel(a: f64, b: f64) -> f64 {
     ((a - b) / b).abs()
@@ -68,11 +67,7 @@ fn radius_set(key: &str) -> RadiusLuminosity {
 
 #[test]
 fn values_gradients_and_set_deviations_equal_the_oracle() {
-    let text = fs::read_to_string(format!(
-        "{}/tests/data/virial.tsv",
-        env!("CARGO_MANIFEST_DIR")
-    ))
-    .unwrap();
+    let text = include_str!("data/virial.tsv");
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();

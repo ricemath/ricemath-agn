@@ -12,7 +12,7 @@ use ricemath_agn::{Measured, Settings};
 fn main() -> Result<(), Box<dyn core::error::Error>> {
     let plain = eddington_luminosity_erg_s(1.0e8)?;
     println!("plain: {plain:.4e} erg/s");
-    let mass = Measured::new(1.0e8, 1.0e7)?;
+    let mass = Measured::new(1.0e8, 1.0e7).map_err(|e| e.to_string())?;
     let unc = eddington_luminosity_erg_s_u(&Settings::DEFAULT, mass)?;
     println!("uncertain: {:.4e} +/- {:.4e} erg/s", unc.value, unc.std_dev);
     let exact = eddington_luminosity_erg_s_u(&Settings::DEFAULT, Measured::exact(1.0e8))?;
@@ -24,11 +24,13 @@ fn main() -> Result<(), Box<dyn core::error::Error>> {
         .get("constants.gravitational_constant")
         .ok_or("missing gravitational constant")?;
     println!("G: {:e} +/- {:e}", big_g.value(), big_g.std_dev());
-    let light = Settings::DEFAULT.get("constants.speed_of_light").ok_or("missing speed of light")?;
+    let light = Settings::DEFAULT
+        .get("constants.speed_of_light")
+        .ok_or("missing speed of light")?;
     println!("c: {:e} +/- {:e}", light.value(), light.std_dev());
     let exact_keys = Settings::info().iter().filter(|i| i.exact).count();
     println!("exact settings: {}", exact_keys > 0);
-    let wide = Measured::new(1.0e8, 6.0e7)?;
+    let wide = Measured::new(1.0e8, 6.0e7).map_err(|e| e.to_string())?;
     let wide_r = eddington_luminosity_erg_s_u(&Settings::DEFAULT, wide)?;
     println!(
         "wide: {:.3e} +/- {:.3e}, {}",

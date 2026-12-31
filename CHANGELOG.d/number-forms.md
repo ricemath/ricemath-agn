@@ -1,0 +1,1 @@
+- Number forms: `tools/gen_number_forms.py` writes the `_f32` and `_ratio` forms and their lists; gate step `tools/gate.d/12-number-forms.sh` runs its `--check`.

@@ -10,7 +10,7 @@ It carries measurement [uncertainty](https://en.wikipedia.org/wiki/Measurement_u
 
 **What you can do with it:**
 
-- Estimate a [black hole](https://en.wikipedia.org/wiki/Black_hole) mass from a broad line with [`single_epoch_log_mass_msun`](#module-virial).
+- Estimate a [black hole](https://en.wikipedia.org/wiki/Black_hole) mass from a [broad emission line](https://en.wikipedia.org/wiki/Spectral_line) with [`single_epoch_log_mass_msun`](#module-virial).
 - Estimate total light output, or [bolometric luminosity](https://en.wikipedia.org/wiki/Luminosity), with [`bolometric_luminosity_continuum_erg_s`](#bolometric-corrections-module-bolometric).
 - Compare that output with the [Eddington limit](https://en.wikipedia.org/wiki/Eddington_luminosity) using [`eddington_ratio`](#module-eddington).
 - Convert received light, or [flux](https://en.wikipedia.org/wiki/Flux), to emitted power with [`xray_luminosity_erg_s`](#x-ray-and-radio-relations-modules-xray-and-radio) or [`radio_luminosity_w_hz`](#x-ray-and-radio-relations-modules-xray-and-radio).
@@ -34,6 +34,8 @@ It carries measurement [uncertainty](https://en.wikipedia.org/wiki/Measurement_u
 - [Galaxy bulge](https://en.wikipedia.org/wiki/Galactic_bulge): use properties of the central stellar component to estimate black hole mass.
 - [BPT diagram](https://en.wikipedia.org/wiki/BPT_diagram): use line ratios to classify the source of gas emission.
 - [Spectral line shape](https://en.wikipedia.org/wiki/Spectral_line_shape): use a line profile and gas measurements to describe an outflow.
+- [Luminosity distance](https://en.wikipedia.org/wiki/Luminosity_distance): the distance defined by the relation between luminosity and received flux.
+- [Angular diameter distance](https://en.wikipedia.org/wiki/Angular_diameter_distance): the distance that relates a transverse size to its apparent angle.
 - [Luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): describe the number of objects at each light output.
 
 ## Words to know
@@ -46,6 +48,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Black hole](https://en.wikipedia.org/wiki/Black_hole): a region whose gravity prevents light from escaping.
 - [Bolometric luminosity](https://en.wikipedia.org/wiki/Luminosity): total emitted power over all wavelengths.
 - [Bolometric correction](https://en.wikipedia.org/wiki/Bolometric_correction): a conversion from the light in a band to the total light output.
+- [Broad emission line](https://en.wikipedia.org/wiki/Spectral_line): an emission line spread over a range of velocities in the gas.
 - [Calibration](https://en.wikipedia.org/wiki/Calibration): a relation tied to reference measurements, stored here as a named set of coefficients.
 - [Coefficient](https://en.wikipedia.org/wiki/Coefficient): a number that multiplies a term in a formula.
 - [Continuum](https://en.wikipedia.org/wiki/Continuous_spectrum): light spread across wavelengths rather than confined to emission lines.
@@ -54,9 +57,12 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Density](https://en.wikipedia.org/wiki/Number_density): the number of objects or particles per unit volume.
 - [Derivative](https://en.wikipedia.org/wiki/Derivative): the local rate at which an output changes with an input.
 - [Dex](https://en.wikipedia.org/wiki/Dex_(unit)): a unit for a difference between base-ten logarithms.
+- [E-folding time](https://en.wikipedia.org/wiki/E-folding): the time over which exponential growth multiplies a quantity by the base of natural logarithms.
+- [Electron scattering](https://en.wikipedia.org/wiki/Thomson_scattering): light changes direction as it interacts with free electrons in the low-energy limit.
 - [Eddington limit](https://en.wikipedia.org/wiki/Eddington_luminosity): a luminosity at which radiation force balances gravity for the assumed opacity.
 - [Eddington ratio](https://en.wikipedia.org/wiki/Eddington_luminosity): total light output divided by the Eddington luminosity.
 - [Emission line](https://en.wikipedia.org/wiki/Spectral_line): a narrow part of a spectrum where gas emits extra light.
+- [Forbidden line](https://en.wikipedia.org/wiki/Forbidden_mechanism): an atomic emission line whose transition is unlikely under ordinary laboratory conditions, such as the bracketed oxygen lines here.
 - [Flux](https://en.wikipedia.org/wiki/Flux): the received energy per unit area and time in these light measurements.
 - [Flux density](https://en.wikipedia.org/wiki/Spectral_flux_density): flux per unit frequency or wavelength.
 - [Frequency](https://en.wikipedia.org/wiki/Frequency): the number of wave cycles per unit time.
@@ -65,6 +71,9 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution): a symmetric bell-shaped profile used here to describe part of a line.
 - [Gradient](https://en.wikipedia.org/wiki/Gradient): the derivatives of a result with respect to its inputs.
 - [Hyperbola](https://en.wikipedia.org/wiki/Hyperbola): a curve with separate branches used here for some classification boundaries.
+- [Infrared](https://en.wikipedia.org/wiki/Infrared): light at wavelengths longer than visible light and shorter than radio waves.
+- [IRAC](https://en.wikipedia.org/wiki/Infrared_Array_Camera): the infrared camera whose channel fluxes are used by the colour selection function.
+- [Intercept](https://en.wikipedia.org/wiki/Linear_equation): the output where the input coordinate of a straight-line relation is zero.
 - [Intrinsic scatter](https://en.wikipedia.org/wiki/Scatter_plot): the spread around a fitted relation beyond the stated measurement errors.
 - [Ionised gas](https://en.wikipedia.org/wiki/Ionization): gas with atoms that have lost or gained electrons.
 - [Kinetic power](https://en.wikipedia.org/wiki/Kinetic_energy): energy carried by motion per unit time.
@@ -75,14 +84,19 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Magnitude](https://en.wikipedia.org/wiki/Absolute_magnitude): a logarithmic measure of brightness, with absolute magnitude describing intrinsic brightness.
 - [Momentum rate](https://en.wikipedia.org/wiki/Momentum): momentum carried away per unit time.
 - [Opacity](https://en.wikipedia.org/wiki/Opacity_(optics)): a measure of how strongly matter blocks radiation.
+- [Optical to X-ray slope](https://en.wikipedia.org/wiki/Spectral_index): a measure of the relative light output at the optical and X-ray frequencies used by `alpha_ox`.
 - [Outflow](https://en.wikipedia.org/wiki/Galactic_wind): gas moving away from a galaxy or its central region.
 - [Percentile](https://en.wikipedia.org/wiki/Percentile): a position below which a stated fraction of the total lies.
 - [Poisson error](https://en.wikipedia.org/wiki/Poisson_distribution): counting uncertainty described by a distribution for independent events.
 - [Power law](https://en.wikipedia.org/wiki/Power_law): a relation in which one quantity is proportional to a fixed power of another.
+- [Radio loudness](https://en.wikipedia.org/wiki/Active_galactic_nucleus): a comparison of radio and optical emission, defined here by a ratio of rest-frame flux densities.
 - [Redshift](https://en.wikipedia.org/wiki/Redshift): a shift of light towards longer wavelengths, used here to convert between observed and rest frames.
 - [Rest frame](https://en.wikipedia.org/wiki/Frame_of_reference): the frame moving with the source rather than the observer.
 - [Reverberation mapping](https://en.wikipedia.org/wiki/Reverberation_mapping): use the delayed response of emission lines to changes in the continuum to infer the size of the emitting region.
 - [Salpeter time](https://en.wikipedia.org/wiki/Eddington_luminosity): the mass growth time scale used by the Eddington growth model on this page.
+- [Slope](https://en.wikipedia.org/wiki/Slope): the change in output per unit change of input along a straight line.
+- [Spectral band](https://en.wikipedia.org/wiki/Electromagnetic_spectrum): a selected range of wavelengths or photon energies.
+- [Spectral index](https://en.wikipedia.org/wiki/Spectral_index): the exponent describing how a spectrum varies with frequency or energy.
 - [Solar mass](https://en.wikipedia.org/wiki/Solar_mass): a mass unit based on the Sun.
 - [Parsec](https://en.wikipedia.org/wiki/Parsec): a distance unit used here for galaxy distances and radii.
 - [Light-day](https://en.wikipedia.org/wiki/Light-day): the distance light travels in a day.
@@ -92,6 +106,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Electronvolt](https://en.wikipedia.org/wiki/Electronvolt): an energy unit used here to name X-ray bands.
 - [Sphere of influence](https://en.wikipedia.org/wiki/Sphere_of_influence_(black_hole)): the region where a black hole strongly affects stellar motions.
 - [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation): a measure of spread used here for measurement uncertainty.
+- [Thomson cross section](https://en.wikipedia.org/wiki/Thomson_scattering): an effective area describing how strongly an electron scatters low-energy light.
 - [Trapezoid rule](https://en.wikipedia.org/wiki/Trapezoidal_rule): estimate an integral by adding the areas of trapezoids between samples.
 - [Uncertainty propagation](https://en.wikipedia.org/wiki/Propagation_of_uncertainty): carry input uncertainties through a calculation to describe uncertainty in its result.
 - [Velocity dispersion](https://en.wikipedia.org/wiki/Velocity_dispersion): the spread of velocities around their mean.

@@ -132,8 +132,8 @@ def auxiliary_gaps(root: Path, listed: set[str]) -> list[tuple[str, str]]:
     forms = ("_u", "_propagate", "_f32", "_batch", "_exact", "_with", "_budget", "_u_with")
     plain = {n for n in names if not any(n.endswith(f) and n[:-len(f)] in names for f in forms)}
     return [(n, "C boundary alias; exercised in capi/tests/calls.rs" if n.startswith("settings_")
-             else "metadata or conversion method; checked in tests/plain_api.rs "
-                  "and tests/edge_inputs.rs")
+             else "no independent numeric oracle rows; regression coverage is in "
+                  "tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs")
             for n in sorted(plain - listed)]
 
 

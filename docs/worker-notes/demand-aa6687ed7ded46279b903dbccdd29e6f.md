@@ -1,3 +1,4 @@
 - Plan: init() with no arg loads wasm next to runtime.js; package.json made publishable; wasm/build-npm.sh wraps build.sh; test wasm/tests/package.mjs; npm.yml; gate.d step; README; changelog.
 - The "load" function of the task is `init` in this package; no alias added.
 - Edits done: runtime.js, index.d.ts, generator, package.json, .gitignore, build-npm.sh. Next: package.mjs, workflow, gate step, README, Rust workflow test.
+- All written; focused tests pass (package.mjs 3/3, ci_workflows 13, readme, agn.test, tsc, gen check). Done.

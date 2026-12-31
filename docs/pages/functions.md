@@ -34,6 +34,7 @@ It carries measurement [uncertainty](https://en.wikipedia.org/wiki/Measurement_u
 - [Galaxy bulge](https://en.wikipedia.org/wiki/Galactic_bulge): use properties of the central stellar component to estimate black hole mass.
 - [BPT diagram](https://en.wikipedia.org/wiki/BPT_diagram): use line ratios to classify the source of gas emission.
 - [Spectral line shape](https://en.wikipedia.org/wiki/Spectral_line_shape): use a line profile and gas measurements to describe an outflow.
+- [Luminosity-dependent density evolution (LDDE)](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): a population model in which the change in number density with redshift depends on luminosity.
 - [Luminosity distance](https://en.wikipedia.org/wiki/Luminosity_distance): the distance defined by the relation between luminosity and received flux.
 - [Angular diameter distance](https://en.wikipedia.org/wiki/Angular_diameter_distance): the distance that relates a transverse size to its apparent angle.
 - [Luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): describe the number of objects at each light output.
@@ -45,6 +46,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Active galactic nucleus (AGN)](https://en.wikipedia.org/wiki/Active_galactic_nucleus): a bright central region of a galaxy powered by gas falling towards a massive black hole.
 - [Accretion disc](https://en.wikipedia.org/wiki/Accretion_disk): gas orbits a central object while moving inward.
 - [Accretion rate](https://en.wikipedia.org/wiki/Accretion_(astrophysics)): the amount of matter supplied per unit time.
+- [Balmer lines](https://en.wikipedia.org/wiki/Balmer_series): hydrogen emission lines that include H-alpha and H-beta.
 - [Black hole](https://en.wikipedia.org/wiki/Black_hole): a region whose gravity prevents light from escaping.
 - [Bolometric luminosity](https://en.wikipedia.org/wiki/Luminosity): total emitted power over all wavelengths.
 - [Bolometric correction](https://en.wikipedia.org/wiki/Bolometric_correction): a conversion from the light in a band to the total light output.
@@ -69,12 +71,14 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Full width at half maximum (FWHM)](https://en.wikipedia.org/wiki/Full_width_at_half_maximum): the width of a peak where it reaches half its maximum height.
 - [Galaxy bulge](https://en.wikipedia.org/wiki/Galactic_bulge): the central concentration of stars in a galaxy.
 - [Gaussian](https://en.wikipedia.org/wiki/Normal_distribution): a symmetric bell-shaped profile used here to describe part of a line.
+- [Fundamental plane of black hole activity](https://en.wikipedia.org/wiki/Active_galactic_nucleus): a fitted relation connecting black hole mass, radio luminosity and X-ray luminosity.
 - [Gradient](https://en.wikipedia.org/wiki/Gradient): the derivatives of a result with respect to its inputs.
 - [Hyperbola](https://en.wikipedia.org/wiki/Hyperbola): a curve with separate branches used here for some classification boundaries.
 - [Infrared](https://en.wikipedia.org/wiki/Infrared): light at wavelengths longer than visible light and shorter than radio waves.
 - [IRAC](https://en.wikipedia.org/wiki/Infrared_Array_Camera): the infrared camera whose channel fluxes are used by the colour selection function.
 - [Intercept](https://en.wikipedia.org/wiki/Linear_equation): the output where the input coordinate of a straight-line relation is zero.
 - [Intrinsic scatter](https://en.wikipedia.org/wiki/Scatter_plot): the spread around a fitted relation beyond the stated measurement errors.
+- [Hydrogen mass fraction](https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements): the fraction of a gas mass contributed by hydrogen.
 - [Ionised gas](https://en.wikipedia.org/wiki/Ionization): gas with atoms that have lost or gained electrons.
 - [Kinetic power](https://en.wikipedia.org/wiki/Kinetic_energy): energy carried by motion per unit time.
 - [Line profile](https://en.wikipedia.org/wiki/Spectral_line_shape): the light in a spectral line as a function of wavelength or velocity.
@@ -82,6 +86,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Luminosity](https://en.wikipedia.org/wiki/Luminosity): emitted energy per unit time.
 - [Luminosity function](https://en.wikipedia.org/wiki/Luminosity_function_(astronomy)): number density as a function of luminosity or magnitude.
 - [Magnitude](https://en.wikipedia.org/wiki/Absolute_magnitude): a logarithmic measure of brightness, with absolute magnitude describing intrinsic brightness.
+- [Mg II and C IV](https://en.wikipedia.org/wiki/Spectral_line): labels for lines of ionised magnesium and carbon used here for broad-line mass estimates.
 - [Momentum rate](https://en.wikipedia.org/wiki/Momentum): momentum carried away per unit time.
 - [Opacity](https://en.wikipedia.org/wiki/Opacity_(optics)): a measure of how strongly matter blocks radiation.
 - [Optical to X-ray slope](https://en.wikipedia.org/wiki/Spectral_index): a measure of the relative light output at the optical and X-ray frequencies used by `alpha_ox`.
@@ -89,6 +94,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Percentile](https://en.wikipedia.org/wiki/Percentile): a position below which a stated fraction of the total lies.
 - [Poisson error](https://en.wikipedia.org/wiki/Poisson_distribution): counting uncertainty described by a distribution for independent events.
 - [Power law](https://en.wikipedia.org/wiki/Power_law): a relation in which one quantity is proportional to a fixed power of another.
+- [Radius-luminosity relation](https://en.wikipedia.org/wiki/Reverberation_mapping): a fitted relation used to estimate the size of a line-emitting region from its light output.
 - [Radio loudness](https://en.wikipedia.org/wiki/Active_galactic_nucleus): a comparison of radio and optical emission, defined here by a ratio of rest-frame flux densities.
 - [Redshift](https://en.wikipedia.org/wiki/Redshift): a shift of light towards longer wavelengths, used here to convert between observed and rest frames.
 - [Rest frame](https://en.wikipedia.org/wiki/Frame_of_reference): the frame moving with the source rather than the observer.
@@ -110,6 +116,7 @@ These links are reading aids, not sources for the formulas or calibration values
 - [Trapezoid rule](https://en.wikipedia.org/wiki/Trapezoidal_rule): estimate an integral by adding the areas of trapezoids between samples.
 - [Uncertainty propagation](https://en.wikipedia.org/wiki/Propagation_of_uncertainty): carry input uncertainties through a calculation to describe uncertainty in its result.
 - [Velocity dispersion](https://en.wikipedia.org/wiki/Velocity_dispersion): the spread of velocities around their mean.
+- [Virial factor](https://en.wikipedia.org/wiki/Virial_theorem): a calibration factor that converts a virial product into a mass estimate.
 - [Virial mass](https://en.wikipedia.org/wiki/Virial_theorem): a mass estimate that connects the size of a bound system with its internal motions.
 - [Wavelength](https://en.wikipedia.org/wiki/Wavelength): the distance between successive wave peaks.
 

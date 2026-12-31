@@ -1,0 +1,35 @@
+function	reason
+binned_density	no row of tests/data names this function; checked in tests/lf.rs
+bolometric_lf_per_dex_mpc3_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+bolometric_luminosity_continuum_erg_s_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+combined_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+double_power_law_mag_parameters	no row of tests/data names this function; checked in tests/lf.rs
+double_power_law_per_dex_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+double_power_law_per_mag_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+eddington_ratio_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+gaussian_sum_velocities	no row of tests/data names this function; checked in tests/outflow.rs
+hbeta_log_radius_light_days	no row of tests/data names this function; checked in tests/virial.rs
+ionised_gas_mass_balmer_msun	no row of tests/data names this function; checked in tests/outflow.rs
+ionised_gas_mass_oiii_msun	no row of tests/data names this function; checked in tests/outflow.rs
+irac_agn_selected	no row of tests/data names this function; checked in tests/lf.rs
+log_mass_msun_from_bulge_luminosity_k	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_bulge_luminosity_v	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_bulge_mass	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_stellar_mass	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_velocity_dispersion	no row of tests/data names this function; checked in tests/scaling.rs
+mass_outflow_rate_msun_yr	no row of tests/data names this function; checked in tests/outflow.rs
+nii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+nii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+oi_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+oi_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+one_over_va_density	no row of tests/data names this function; checked in tests/lf.rs
+outflow_kinetic_power_erg_s	no row of tests/data names this function; checked in tests/outflow.rs
+outflow_max_velocity_km_s	no row of tests/data names this function; checked in tests/outflow.rs
+outflow_momentum_rate_dyn	no row of tests/data names this function; checked in tests/outflow.rs
+profile_velocities	no row of tests/data names this function; checked in tests/outflow.rs
+rest_frame_lag_days	no row of tests/data names this function; checked in tests/virial.rs
+sii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+sii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+single_epoch_log_mass_msun	no row of tests/data names this function; checked in tests/virial.rs
+single_epoch_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+virial_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs

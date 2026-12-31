@@ -1,0 +1,1 @@
+- Complete the Math-RiceMath-Agn CPAN archive with Cargo-synchronized versions, dual-licence metadata, portable optional Alien/system discovery, external archive tests and a tag-gated publication workflow.

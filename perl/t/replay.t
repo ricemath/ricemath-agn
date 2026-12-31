@@ -6,6 +6,8 @@ use lib "$Bin/lib";
 use Support qw(repo_root slurp);
 use Math::RiceMath::Agn;
 
+plan skip_all => 'repository tests/data/ is not in the CPAN archive' if !-d repo_root() . '/tests/data';
+
 my %spec  = %Math::RiceMath::Agn::Generated::SPEC;
 my @files = sort glob(repo_root() . '/tests/data/*.tsv');
 ok(scalar @files, 'reference data files found');

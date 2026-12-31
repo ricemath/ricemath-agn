@@ -6,7 +6,7 @@ use FindBin    qw($Bin);
 use lib "$Bin/lib";
 use Support qw(repo_root slurp);
 
-my $readme = slurp(repo_root() . '/perl/README.md');
+my $readme = slurp("$Bin/../README.md");
 like($readme, qr/\A<!-- user-page -->/, 'the page has the mark');
 my ($code) = $readme =~ /^## Example\s+```perl\n(.*?)```\s+Output:\s+```text\n(?:.*?)```/ms;
 my ($want) = $readme =~ /^## Example\s+```perl\n.*?```\s+Output:\s+```text\n(.*?)```/ms;

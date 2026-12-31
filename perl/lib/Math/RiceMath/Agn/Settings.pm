@@ -7,7 +7,7 @@ use warnings;
 use Carp qw(croak);
 use Math::RiceMath::Agn::Lib;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 my $default;
 

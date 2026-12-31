@@ -1,1 +1,2 @@
 - Removed the clippy::unreadable_literal exceptions of src/settings.rs and src/calibration.rs (underscores, same bits).
+- Removed 60 lint exceptions in total: split numerical test cases, checked count conversions, removed redundant variable-name expectations, and propagated example errors without changing successful output.

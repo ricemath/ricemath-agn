@@ -24,7 +24,7 @@ def self_test() -> None:
         (root / "Cargo.toml").write_bytes((source / "Cargo.toml").read_bytes())
         pom = ET.parse(source / "java/pom.xml")
         version = pom.getroot().find("{*}version")
-        if version is None:
+        if version is None or version.text is None:
             raise AssertionError("POM has no version")
         pom.write(root / "java/pom.xml")
         check(root)

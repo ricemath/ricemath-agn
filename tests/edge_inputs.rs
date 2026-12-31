@@ -302,6 +302,19 @@ fn empty_and_wrong_lengths() {
 // not here: settings_size: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
 // not here: settings_validate: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
 // not here: settings_yaml: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
-// not here: solar_mass: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: solar_mass: takes validated Constants, no scalar numeric arguments; pinned in tests/plain_api.rs.
 // not here: validate: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
 // not here: yaml: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+
+#[test]
+fn collapsed_profiles_return_an_error() {
+    assert!(profile_velocities(&[-271.3, 13.7, f64::MAX], &[0.137, 0.0, 0.713]).is_err());
+    assert!(
+        gaussian_sum_velocities(&[GaussianComponent {
+            flux: 2.713,
+            velocity_km_s: f64::MAX,
+            sigma_km_s: 271.3
+        }])
+        .is_err()
+    );
+}

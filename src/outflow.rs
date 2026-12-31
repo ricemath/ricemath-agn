@@ -984,7 +984,11 @@ fn checked_velocities(value: LineVelocities) -> Result<LineVelocities, Error> {
         value.offset_km_s,
         value.asymmetry,
     ] {
-        crate::virial::finite(component, "velocity_km_s")?;
+        if component.is_nan() {
+            return Err(Error::NotFinite {
+                argument: "velocity_km_s",
+            });
+        }
     }
     Ok(value)
 }

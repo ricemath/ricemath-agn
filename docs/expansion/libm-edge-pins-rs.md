@@ -18,5 +18,5 @@ for metadata methods. Batch variants remain covered by the existing scalar-equiv
 
 Sampled profiles with extreme finite coordinates can collapse percentile widths and yield
 NaN asymmetry. Gaussian profiles can also collapse at extreme centres. The plain calls now
-reject nonfinite output fields with the library error; Go and Ada apply the same check.
+reject NaN output fields with the library error; Go and Ada apply the same check.
 Ordinary finite outputs use the original arithmetic. ARM64 runs share the native pin file.

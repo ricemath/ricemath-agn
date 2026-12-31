@@ -968,7 +968,29 @@ fn locate(velocity: &[f64], flux: &[f64], total: f64) -> [Loc; 5] {
 pub fn profile_velocities(velocity_km_s: &[f64], flux: &[f64]) -> Result<LineVelocities, Error> {
     let total = check_profile(velocity_km_s, flux)?;
     let l = locate(velocity_km_s, flux, total);
-    Ok(derived([l[0].v, l[1].v, l[2].v, l[3].v, l[4].v]))
+    checked_velocities(derived(l.map(|location| location.v)))
+}
+
+/// Reject overflow or a collapsed percentile interval before returning a plain result.
+fn checked_velocities(value: LineVelocities) -> Result<LineVelocities, Error> {
+    for component in [
+        value.v05_km_s,
+        value.v10_km_s,
+        value.v50_km_s,
+        value.v90_km_s,
+        value.v95_km_s,
+        value.w80_km_s,
+        value.w90_km_s,
+        value.offset_km_s,
+        value.asymmetry,
+    ] {
+        if component.is_nan() {
+            return Err(Error::NotFinite {
+                argument: "velocity_km_s",
+            });
+        }
+    }
+    Ok(value)
 }
 
 /// Check the inputs of `profile_velocities_u` and return the total flux integral.
@@ -1268,7 +1290,7 @@ pub fn gaussian_sum_velocities(components: &[GaussianComponent]) -> Result<LineV
     for (o, &p) in v.iter_mut().zip(&PCT) {
         *o = gauss_root(n, &get, p);
     }
-    Ok(derived(v))
+    checked_velocities(derived(v))
 }
 
 /// `gaussian_sum_velocities` with a standard deviation for each field of each component (implicit derivative).

@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 // TestReplayDoublePowerLaw replays the double power law rows of tests/data/lf.tsv.

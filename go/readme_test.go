@@ -42,8 +42,8 @@ func runExample(t *testing.T, program string) string {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
-	mod := "module example\n\ngo 1.24\n\nrequire github.com/ricemath/ricemath-agn/go v0.0.0\n\n" +
-		"replace github.com/ricemath/ricemath-agn/go => " + src + "\n"
+	mod := "module example\n\ngo 1.24\n\nrequire ricemath.com/agn v0.0.0\n\n" +
+		"replace ricemath.com/agn => " + src + "\n"
 	for name, text := range map[string]string{"go.mod": mod, "main.go": program} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o600); err != nil {
 			t.Fatal(err)
@@ -138,7 +138,7 @@ func TestReadmeSections(t *testing.T) {
 			t.Errorf("go/README.md has no section %q", h)
 		}
 	}
-	if !strings.Contains(page, "replace github.com/ricemath/ricemath-agn/go =>") {
+	if !strings.Contains(page, "replace ricemath.com/agn =>") {
 		t.Error("the install section does not use the source folder")
 	}
 	if regexp.MustCompile(`(?i)go get |pkg\.go\.dev|go install`).MatchString(page) {

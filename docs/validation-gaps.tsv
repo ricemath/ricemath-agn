@@ -1,23 +1,39 @@
-function	reason
+# function	reason
+apply_env_text	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+apply_env_var	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+apply_yaml	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+batch_kernel	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 binned_density	no row of tests/data names this function; checked in tests/lf.rs
 bolometric_lf_per_dex_mpc3_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
 bolometric_luminosity_continuum_erg_s_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+by_key	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 combined_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+dimensionless_accretion_rate_thin_disc	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 double_power_law_mag_parameters	no row of tests/data names this function; checked in tests/lf.rs
 double_power_law_per_dex_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
 double_power_law_per_mag_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
 eddington_ratio_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+fingerprint	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+force_scalar_kernel	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+fraction	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+from_yaml	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 gaussian_sum_velocities	no row of tests/data names this function; checked in tests/outflow.rs
+get	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 hbeta_log_radius_light_days	no row of tests/data names this function; checked in tests/virial.rs
+info	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 ionised_gas_mass_balmer_msun	no row of tests/data names this function; checked in tests/outflow.rs
 ionised_gas_mass_oiii_msun	no row of tests/data names this function; checked in tests/outflow.rs
 irac_agn_selected	no row of tests/data names this function; checked in tests/lf.rs
+is_valid	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+linear_from_log10	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log10_from_linear	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_bulge_luminosity_k	no row of tests/data names this function; checked in tests/scaling.rs
 log_mass_msun_from_bulge_luminosity_v	no row of tests/data names this function; checked in tests/scaling.rs
 log_mass_msun_from_bulge_mass	no row of tests/data names this function; checked in tests/scaling.rs
 log_mass_msun_from_stellar_mass	no row of tests/data names this function; checked in tests/scaling.rs
 log_mass_msun_from_velocity_dispersion	no row of tests/data names this function; checked in tests/scaling.rs
 mass_outflow_rate_msun_yr	no row of tests/data names this function; checked in tests/outflow.rs
+named_set_value	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 nii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
 nii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
 oi_class	no row of tests/data names this function; checked in tests/diagnostics.rs
@@ -28,8 +44,29 @@ outflow_max_velocity_km_s	no row of tests/data names this function; checked in t
 outflow_momentum_rate_dyn	no row of tests/data names this function; checked in tests/outflow.rs
 profile_velocities	no row of tests/data names this function; checked in tests/outflow.rs
 rest_frame_lag_days	no row of tests/data names this function; checked in tests/virial.rs
+set	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+set_fraction	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+set_named	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+settings_align	C boundary alias; exercised in capi/tests/calls.rs
+settings_apply_env_text	C boundary alias; exercised in capi/tests/calls.rs
+settings_apply_env_var	C boundary alias; exercised in capi/tests/calls.rs
+settings_apply_yaml	C boundary alias; exercised in capi/tests/calls.rs
+settings_default	C boundary alias; exercised in capi/tests/calls.rs
+settings_fingerprint	C boundary alias; exercised in capi/tests/calls.rs
+settings_get	C boundary alias; exercised in capi/tests/calls.rs
+settings_info	C boundary alias; exercised in capi/tests/calls.rs
+settings_info_count	C boundary alias; exercised in capi/tests/calls.rs
+settings_set	C boundary alias; exercised in capi/tests/calls.rs
+settings_set_fraction	C boundary alias; exercised in capi/tests/calls.rs
+settings_set_named	C boundary alias; exercised in capi/tests/calls.rs
+settings_size	C boundary alias; exercised in capi/tests/calls.rs
+settings_validate	C boundary alias; exercised in capi/tests/calls.rs
+settings_yaml	C boundary alias; exercised in capi/tests/calls.rs
 sii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
 sii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
 single_epoch_log_mass_msun	no row of tests/data names this function; checked in tests/virial.rs
 single_epoch_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+solar_mass	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+validate	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 virial_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+yaml	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs

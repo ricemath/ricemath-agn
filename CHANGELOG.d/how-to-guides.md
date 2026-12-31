@@ -1,0 +1,1 @@
+- Add four task guides with Rust and Python examples, input ranges, error advice and a question index. Check every example against its displayed result and reject changed results.

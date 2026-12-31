@@ -15,8 +15,8 @@ The package is not in a registry. Use the source folder `go/` of this repository
 these two lines to `go.mod` (change the path to your copy of the repository) and then import the package:
 
 ```
-require github.com/ricemath/ricemath-agn/go v0.0.0
-replace github.com/ricemath/ricemath-agn/go => ../ricemath-agn/go
+require ricemath.com/agn v0.0.0
+replace ricemath.com/agn => ../ricemath-agn/go
 ```
 
 Go 1.24 or later is needed. To test the package, run `go test -race ./...` in the folder `go/`.
@@ -33,7 +33,7 @@ package main
 import (
 	"fmt"
 
-	agn "github.com/ricemath/ricemath-agn/go"
+	agn "ricemath.com/agn"
 )
 
 func main() {

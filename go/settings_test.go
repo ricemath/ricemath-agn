@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 func unescape(t string) string {

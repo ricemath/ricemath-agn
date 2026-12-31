@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 // TestReplayOutflowScalar replays the scalar rows of tests/data/outflow.tsv: value and gradient.

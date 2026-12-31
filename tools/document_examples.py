@@ -47,7 +47,8 @@ def artifacts(env: dict[str, str]) -> tuple[Path, Path, list[Path]]:
         if (record := json.loads(line)).get("reason") == "compiler-artifact"
         for name in record["filenames"]
     ]
-    rust = next(path for path in files if path.stem == "libricemath_agn"
+    rust = next(path for path in files if (path.stem == "libricemath_agn"
+                   or path.name.startswith("libricemath_agn-"))
                 and path.suffix == ".rlib")
     native = next(path for path in files if "ricemath_agn_capi" in path.name
                   and path.suffix in {".so", ".dylib", ".dll"})
@@ -91,7 +92,10 @@ def outputs(
 
 def reject_wrong_results(actual: list[str], expected: str) -> None:
     """Verify that a changed numeric result is refused for each language."""
-    wrong = re.sub(r"\d", lambda match: str((int(match[0]) + 1) % 10), expected, count=1)
+    wrong = re.sub(r"(?<== )\d", lambda match: str((int(match[0]) + 1) % 10), expected, count=1)
+    if wrong == expected:
+        message = "self-test needs a numeric result after '= '"
+        raise AssertionError(message)
     for label, output in zip(("rust", "python"), actual, strict=True):
         try:
             compare(label, output, wrong)

@@ -23,6 +23,8 @@
 //! The default `std` feature adds `std::error::Error` implementations for the error types; the mathematics is
 //! unchanged. The optional `simd` feature enables SIMD kernels for five batch calls.
 //!
+//! The `_f32` forms take `f32`. The `_ratio` forms take integers and exact ratios ([`ExactNumber`]).
+//!
 //! Status: in development. The first functions are not yet in this version.
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(not(feature = "simd"), forbid(unsafe_code))]
@@ -45,6 +47,7 @@ pub mod error;
 pub mod exact;
 mod form_util;
 pub mod lf;
+mod number;
 pub mod outflow;
 pub mod radio;
 pub mod scaling;
@@ -65,6 +68,7 @@ pub mod xray;
 pub use batch::{BatchError, batch_kernel};
 pub use config::{ConfigError, ConfigErrorKind};
 pub use error::Error;
+pub use number::{ExactNumber, Fraction};
 pub use settings::{
     ConstantCorrection, Constants, ContinuumCorrections, HostScaling, LogLinearRelation,
     LogPlaneRelation, LogPowerCorrection, PowerLawCorrection, RadiusLuminosity, SettingInfo,

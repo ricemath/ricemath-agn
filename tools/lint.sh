@@ -55,9 +55,16 @@ lint_go() {
 }
 
 lint_ada() {
-    for p in $(files ada '*.gpr'); do
-        gnatcheck -P "$p" -rules -from="$PWD/ada/gnatcheck.rules" || return 1
-    done
+    # Alire's project config is generated only during a build. Lint sources directly
+    # in a temporary project so this check also works before the first build.
+    cat > "$OUT/lint.gpr" <<RULES
+with "aunit";
+project Lint is
+    for Source_Dirs use ("$PWD/ada/src", "$PWD/ada/examples", "$PWD/ada/tests", "$PWD/ada/tests/src");
+    for Object_Dir use "$OUT";
+end Lint;
+RULES
+    gnatcheck -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
 }
 
 lint_r() {
@@ -105,14 +112,14 @@ lint_perl() {
     fi
 perl_files="perl/Makefile.PL perl/lib/Math/RiceMath/Agn.pm perl/lib/Math/RiceMath/Agn/Buffer.pm perl/lib/Math/RiceMath/Agn/Error.pm perl/lib/Math/RiceMath/Agn/Lib.pm perl/lib/Math/RiceMath/Agn/Settings.pm perl/lib/Math/RiceMath/Agn/Uncertain.pm perl/t/*.t perl/t/lib/Support.pm"
 for f in $perl_files; do
-    perltidy -pro=perl/.perltidyrc -st "$f" > "$OUT/tidy.out"
+    perltidy -pro=perl/.perltidyrc -st "$f" > "$OUT/tidy.out" || return 1
     if ! diff -q "$OUT/tidy.out" "$f" >/dev/null; then
         echo "gate: perltidy would change $f" >&2
         exit 1
     fi
 done
-perlcritic --profile perl/.perlcriticrc --quiet perl/lib perl/Makefile.PL
-perlcritic --profile perl/.perlcriticrc --quiet --exclude Modules perl/t
+perlcritic --profile perl/.perlcriticrc --quiet perl/lib perl/Makefile.PL || return 1
+perlcritic --profile perl/.perlcriticrc --quiet --exclude Modules perl/t || return 1
     # shellcheck disable=SC2046
     podchecker $(files perl 'lib/*.pm')
 }

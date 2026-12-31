@@ -1,28 +1,30 @@
 //! Prints the largest relative difference between the library value and the reference value of
 //! each function that has rows in `tests/data`. Used by `tools/validation_report.py`.
 //! Run from the crate folder: `cargo run --example validation_diff`.
-#![expect(
-    clippy::unwrap_used,
-    clippy::indexing_slicing,
-    clippy::print_stdout,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-
 use ricemath_agn::{Error, Measured, Settings, bolometric, eddington as ed, radio, virial, xray};
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::Write as _;
 
-fn eddington_settings(text: &str) -> Settings {
-    let v: Vec<f64> = text.split(';').map(|t| t.parse().unwrap()).collect();
-    let mut s = Settings::DEFAULT;
-    s.electron_mean_molecular_weight = Measured::new(v[0], 0.1).unwrap();
-    s.radiative_efficiency = Measured::new(v[1], 0.02).unwrap();
-    s.eddington_rate_efficiency = Measured::new(v[2], 0.03).unwrap();
-    s
+type Fail = Box<dyn core::error::Error>;
+
+/// Element `i` or an error.
+fn at<T: Copy>(v: &[T], i: usize) -> Result<T, Fail> {
+    v.get(i).copied().ok_or_else(|| "a row has too few fields".into())
 }
 
-fn eddington_value(name: &str, s: &Settings, x: &[f64]) -> Option<Result<f64, Error>> {
-    Some(match name {
+fn eddington_settings(text: &str) -> Result<Settings, Fail> {
+    let v = numbers(text)?;
+    let mut s = Settings::DEFAULT;
+    s.electron_mean_molecular_weight = Measured::new(at(&v, 0)?, 0.1)?;
+    s.radiative_efficiency = Measured::new(at(&v, 1)?, 0.02)?;
+    s.eddington_rate_efficiency = Measured::new(at(&v, 2)?, 0.03)?;
+    Ok(s)
+}
+
+fn eddington_value(name: &str, s: &Settings, v: &[f64]) -> Result<Option<f64>, Fail> {
+    let x = |i: usize| at(v, i);
+    let r: Result<f64, Error> = match name {
         "eddington_luminosity_erg_s" => ed::eddington_luminosity_erg_s_with(s, x[0]),
         "eddington_luminosity_opacity_erg_s" => {
             ed::eddington_luminosity_opacity_erg_s_with(s, x[0], x[1])
@@ -32,9 +34,10 @@ fn eddington_value(name: &str, s: &Settings, x: &[f64]) -> Option<Result<f64, Er
         "accretion_rate_msun_yr" => ed::accretion_rate_msun_yr_with(s, x[0]),
         "eddington_accretion_rate_msun_yr" => ed::eddington_accretion_rate_msun_yr_with(s, x[0]),
         "salpeter_time_yr" => ed::salpeter_time_yr_with(s, x[0]),
-        "mass_after_growth_msun" => ed::mass_after_growth_msun_with(s, x[0], x[1], x[2]),
-        _ => return None,
-    })
+        "mass_after_growth_msun" => ed::mass_after_growth_msun_with(s, x(0)?, x(1)?, x(2)?),
+        _ => return Ok(None),
+    };
+    Ok(Some(r?))
 }
 
 fn default_value(name: &str, a: &[f64]) -> Option<Result<f64, Error>> {

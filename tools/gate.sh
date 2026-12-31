@@ -24,6 +24,9 @@ python3 -I tools/check_core_snapshot.py
 python3 -I tools/check_spec_functions.py
 python3 -I tools/check_exact_numbers.py --self-test
 python3 -I tools/check_exact_numbers.py
+python3 -I tools/parts.py --write
+python3 -I tools/parts.py --check
+python3 -I tools/bibliography.py --write
 step "C library: generated header"
 python3 -I tools/gen_capi.py --check
 step "WebAssembly: generated JavaScript"
@@ -415,9 +418,6 @@ fi
 (cd go && go vet ./... && golangci-lint run --config .golangci.yml ./... && go test -race -count=1 ./... && go test -race -count=1 -run 'TestReadme|TestPagesNameGo|TestCoverage' .)
 step "Ada: library, generated tables, build with warnings as errors, AUnit tests"
 sh ada/gate.sh
-step "Made files: user pages, language line, footer, release notes"
-python3 -I tools/check_pages.py --self-test
-python3 -I tools/check_pages.py
 step "Kotlin package tests"
 if [ -f kotlin/gate.sh ]; then bash kotlin/gate.sh; else echo "Kotlin: no kotlin/gate.sh, the package is in preparation"; fi
 step "PHP package tests"
@@ -426,5 +426,12 @@ step "Swift package tests"
 if [ -f swift/gate.sh ]; then bash swift/gate.sh; else echo "Swift: no swift/gate.sh, the package is in preparation"; fi
 step "Visual Basic package tests"
 if [ -f vb/gate.sh ]; then bash vb/gate.sh; else echo "Visual Basic: no vb/gate.sh, the package is in preparation"; fi
+# A step of a task is a file of its own: tools/gate.d/NN-WRITER.sh, in the order of the numbers. It runs in a shell of its own.
+for part in tools/gate.d/[0-9][0-9]-*.sh; do
+    [ -f "$part" ] || continue
+    (. "./$part")
+done
+step "Made files: user pages, language line, footer, release notes"
+python3 -I tools/check_pages.py --self-test
+python3 -I tools/check_pages.py
 printf '\nGATE GREEN\n'
-

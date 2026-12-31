@@ -1,9 +1,9 @@
 """Register of sources and methods for the public functions of the crate.
 
-`--write` makes works.bib, docs/pages/bibliography.md, the `# References` part of each rustdoc,
-the generated Sources block of docs/pages/functions.md and one README line.
+`--write` makes works.bib, docs/pages/bibliography.md (with the list of sources of each function
+at its end) and the `# References` part of each rustdoc. Those two files are not in git.
 `--check` fails, with the name and what to write, when the register and the code disagree, or
-when a written file differs from what `--write` gives.
+when a rustdoc differs from what `--write` gives; it writes the two made files and does not compare them.
 Standard library only. `--root DIR` selects another tree (the tests use a small sample).
 """
 import re
@@ -22,8 +22,6 @@ READ_WORDS = {
     "none": "not read",
 }
 REF_HEAD = "/// # References"
-SRC_BEGIN, SRC_END = "<!-- sources:begin -->", "<!-- sources:end -->"
-README_BEGIN, README_END = "<!-- bibliography:begin -->", "<!-- bibliography:end -->"
 DERIVED = ("derived", "definition")
 
 
@@ -270,6 +268,8 @@ class Tree:
                 via = f" (through `{r['via']}`)" if r.get("read") == "via" else ""
                 out.append(f"- `{name}`: {r.get('role')}, locator {r.get('locator')}; {READ_WORDS[r.get('read', 'none')]}{via}")
         out.append(f"Functions with an entry: {n}.")
+        out += ["", "## Sources and methods", ""]
+        out += [self.sources_line(name) for name in sorted(self.funcs)]
         return "\n".join(out) + "\n"
 
     def sources_line(self, name):
@@ -280,23 +280,6 @@ class Tree:
                  for r in e.get("refs", [])]
         text = "; ".join(parts) if parts else "no published source"
         return f"- `{name}`: Sources: {text}. Method: `{e.get('method', 'none')}`."
-
-    def sources_block(self):
-        lines = [SRC_BEGIN, "", "## Sources and methods", "",
-                 "Written by `tools/bibliography.py --write`. See [bibliography](bibliography.md).", ""]
-        lines += [self.sources_line(n) for n in sorted(self.funcs)]
-        lines += ["", SRC_END]
-        return "\n".join(lines)
-
-    def counts(self):
-        total = len(self.public)
-        gaps = len(self.gaps)
-        return total, total - gaps, gaps
-
-    def readme_block(self):
-        total, done, gaps = self.counts()
-        return (f"{README_BEGIN}\nSources: {done} of {total} public functions show a complete source and method; "
-                f"{gaps} are listed in `docs/missing-citations.txt`. See [bibliography](docs/pages/bibliography.md).\n{README_END}")
 
     def doc_block(self, name, indent):
         e = self.funcs[name]
@@ -348,50 +331,45 @@ class Tree:
             result[path] = "\n".join(lines)
         return result
 
-    def with_block(self, rel, begin, end, block):
-        path = self.root / rel
-        if not path.exists():
-            return None
-        text = path.read_text()
-        if begin in text and end in text:
-            head, _, rest = text.partition(begin)
-            _, _, tail = rest.partition(end)
-            return head + block + tail
-        return text.rstrip("\n") + "\n\n" + block + "\n"
+    def made(self):
+        """Return {path: text} of the two files that are not in git."""
+        return {self.root / "docs/bibliography/works.bib": self.bib(),
+                self.root / "docs/pages/bibliography.md": self.page()}
 
     def outputs(self):
-        outs = {self.root / "docs/bibliography/works.bib": self.bib(),
-                self.root / "docs/pages/bibliography.md": self.page()}
-        for rel, b, e, block in (("docs/pages/functions.md", SRC_BEGIN, SRC_END, self.sources_block()),
-                                 ("README.md", README_BEGIN, README_END, self.readme_block())):
-            text = self.with_block(rel, b, e, block)
-            if text is not None:
-                outs[self.root / rel] = text
-        outs.update(self.rustdoc())
-        return outs
+        return self.rustdoc()
+
+
+def write_all(t):
+    for path, text in {**t.made(), **t.outputs()}.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_text() != text:
+            path.write_text(text)
+
+
+def check_all(t):
+    if not t.errors:
+        for path, text in t.made().items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        for path, text in t.outputs().items():
+            if not path.exists() or path.read_text() != text:
+                t.err(f"{path.relative_to(t.root)}: differs from the generated text; run `python3 -I tools/bibliography.py --write`")
+    for msg in t.errors:
+        print(f"bibliography: {msg}", file=sys.stderr)
+    return 1 if t.errors else 0
 
 
 def main(argv):
-    root = "."
-    if "--root" in argv:
-        root = argv[argv.index("--root") + 1]
+    root = argv[argv.index("--root") + 1] if "--root" in argv else "."
     t = Tree(root)
     t.check_logic()
     t.check_specs()
     if "--write" in argv:
-        for path, text in t.outputs().items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.exists() or path.read_text() != text:
-                path.write_text(text)
+        write_all(t)
         return 0
     if "--check" in argv:
-        if not t.errors:
-            for path, text in t.outputs().items():
-                if not path.exists() or path.read_text() != text:
-                    t.err(f"{path.relative_to(t.root)}: differs from the generated text; run `python3 -I tools/bibliography.py --write`")
-        for msg in t.errors:
-            print(f"bibliography: {msg}", file=sys.stderr)
-        return 1 if t.errors else 0
+        return check_all(t)
     print("usage: bibliography.py --check | --write [--root DIR]", file=sys.stderr)
     return 2
 

@@ -117,9 +117,7 @@ The folder `excel/` has the same formulas as Excel (Office.js) custom functions 
 
 The MATLAB and GNU Octave package `ricemath.agn` (`matlab/`) has the same functions; see `matlab/README.md`.
 
-<!-- bibliography:begin -->
-Sources: 239 of 289 public functions show a complete source and method; 50 are listed in `docs/missing-citations.txt`. See [bibliography](docs/pages/bibliography.md).
-<!-- bibliography:end -->
+The [bibliography](https://github.com/ricemath/ricemath-agn/blob/main/docs/pages/bibliography.md) names the source of each function.
 
 The `Measured` type (a number with a standard deviation) is shared by the ricemath libraries; a value of it goes into any of them with no conversion.
 

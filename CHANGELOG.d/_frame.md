@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+<!-- parts -->
 - Kotlin: the package `com.ricemath.agn.kotlin`, a thin layer over the Java package (named and default arguments, written by `tools/gen_kotlin.py`), tests in `kotlin/src/test/kotlin/` (coverage, replay, errors, page), `kotlin/gate.sh`, and the finished page `kotlin/README.md`. Functions that the Java package does not have are in `kotlin/not-in-this-package.tsv`.
 - PHP: the package `ricemath/agn` (`php/`, PHP 8.2 or later with `ext-ffi`): static methods for each function of the C library, the forms with uncertainty, settings, batch calls, a generator (`tools/gen_php.py`), test programs in `php/tests/` and the user page `php/README.md`.
 - Swift package `RiceMathAgn` (`swift/`, not published, Swift 6 on Linux): throwing `Double` and `Float` functions with the uncertain, propagate, budget and batch forms (written by `tools/gen_swift.py`), `Settings`, `AgnError`, XCTest tests with replay of `tests/data`, coverage and four threads, the user page and `swift/gate.sh`.

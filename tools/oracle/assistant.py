@@ -38,6 +38,7 @@ demarcation_log_ratio|Line ratio on a chosen excitation classification boundary|
 double_power_law_mag_parameters|Magnitude model parameters converted from a logarithmic luminosity model|dex to magnitude parameters;luminosity function parameter conversion
 double_power_law_per_dex|Number density model at a logarithmic luminosity with two power law slopes|double power law luminosity function;broken luminosity distribution
 double_power_law_per_mag|Number density model at an absolute magnitude with two power law slopes|magnitude luminosity function;broken magnitude distribution
+eddington_ratio|Fraction of the radiation balance luminosity emitted by a black hole|Eddington fraction;relative Eddington luminosity
 eddington_accretion_rate_msun_yr|Gas supply rate corresponding to the Eddington luminosity|Eddington mass feeding rate;critical accretion rate
 eddington_luminosity_erg_s|Radiation balance luminosity for a black hole mass|Eddington limit;maximum steady luminosity
 eddington_luminosity_opacity_erg_s|Radiation balance luminosity for a mass and specified gas opacity|opacity Eddington limit;radiation force balance

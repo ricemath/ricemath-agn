@@ -23,6 +23,6 @@
   </ItemGroup>
   <!-- NativeDir holds <rid>/native/<file> for each platform; the files go to runtimes/<rid>/native/<file>. -->
   <ItemGroup Condition="'$(NativeDir)' != ''">
-    <None Include="$(NativeDir)**/*" Pack="true" PackagePath="runtimes/%(RecursiveDir)" Visible="false" />
+    <None Include="$(NativeDir)**/*" Pack="true" PackagePath="runtimes" Visible="false" />
   </ItemGroup>
 </Project>

@@ -21,20 +21,20 @@ fn main() -> Result<(), ricemath_agn::Error> {
 }
 ```
 
-The same call in Python uses `pyrmathagn` with fresh default settings:
+The same call in Python uses `pyrmathagn`; use its default package settings:
 
 ```python
 import pyrmathagn as agn
 
 # velocity dispersion in km/s; output is log10 mass in solar masses
-mass = agn.log_mass_msun_from_velocity_dispersion(200.0, settings=agn.Settings())
+mass = agn.log_mass_msun_from_velocity_dispersion(200.0)
 print(f"log10(M/Msun) = {mass:.2f}")
 ```
 
 Both programs print this rounded result:
 
 ```text
-GENERATED
+log10(M/Msun) = 8.49
 ```
 
 ## Inputs
@@ -48,7 +48,7 @@ GENERATED
 Rust returns `Error::OutOfRange` for invalid inputs or settings.
 Check the units and the named argument before retrying.
 `Error::NotFinite` means a calculation produced a non-finite result; check its scale.
-Python raises `agn.AgnError`; inspect its `argument` and `kind`.
+Python raises `agn.AgnError`; inspect its `key` and `kind`.
 
 ## Pitfalls
 
@@ -59,7 +59,7 @@ The default set is `kh13_msigma` in `Settings::scaling_velocity_dispersion`.
 Use `_budget` to include the intrinsic scatter in a reported uncertainty.
 An unbounded stored calibration range does not promise accuracy for every galaxy.
 
-See [the function list](../pages/functions.md#log_mass_msun_from_velocity_dispersion),
+See [the function list](../pages/functions.md#host-galaxy-scaling-relations-module-scaling),
 [calibrations](../pages/calibrations.md), [settings](../pages/settings.md),
 [numbers with an uncertainty](numbers-with-an-uncertainty.md) and [the related guide](estimate-mass-from-a-broad-line.md).
 The [function specification](../../spec/functions/log_mass_msun_from_velocity_dispersion.yaml) gives the input rules.

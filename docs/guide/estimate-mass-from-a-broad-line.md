@@ -35,7 +35,7 @@ print(f"log10(M/Msun) = {mass:.2f}")
 Both programs print this rounded result:
 
 ```text
-GENERATED
+log10(M/Msun) = 8.11
 ```
 
 ## Inputs
@@ -51,7 +51,7 @@ GENERATED
 Rust returns `Error::OutOfRange` for invalid inputs or settings.
 Check the units and the named argument before retrying.
 `Error::NotFinite` means a calculation produced a non-finite result; check its scale.
-Python raises `agn.AgnError`; inspect its `argument` and `kind`.
+Python raises `agn.AgnError`; inspect its `key` and `kind`.
 
 ## Pitfalls
 
@@ -62,7 +62,7 @@ The result is a logarithm, not a mass in solar masses.
 Use the `_budget` form for input uncertainty, coefficient uncertainty and scatter.
 Use `_u` or `_budget` to see warnings outside the calibration range.
 
-See [the function list](../pages/functions.md#single_epoch_log_mass_msun),
+See [the function list](../pages/functions.md#module-virial),
 [calibrations](../pages/calibrations.md), [settings](../pages/settings.md),
 [numbers with an uncertainty](numbers-with-an-uncertainty.md) and [the related guide](estimate-the-eddington-ratio.md).
 The [function specification](../../spec/functions/single_epoch_log_mass_msun.yaml) gives the input rules.

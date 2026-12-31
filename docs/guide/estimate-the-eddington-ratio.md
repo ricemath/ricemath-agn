@@ -34,7 +34,7 @@ print(f"L_bol/L_Edd = {ratio:.4f}")
 Both programs print this rounded result:
 
 ```text
-GENERATED
+L_bol/L_Edd = 0.0796
 ```
 
 ## Inputs
@@ -49,7 +49,7 @@ GENERATED
 Rust returns `Error::OutOfRange` for invalid inputs or settings.
 Check the units and the named argument before retrying.
 `Error::NotFinite` means a calculation produced a non-finite result; check its scale.
-Python raises `agn.AgnError`; inspect its `argument` and `kind`.
+Python raises `agn.AgnError`; inspect its `key` and `kind`.
 
 ## Pitfalls
 
@@ -60,7 +60,7 @@ The allowed ratio has no upper cutoff at one.
 A zero luminosity or zero mass is outside the input range.
 Use `_propagate` for linked inputs and read the uncertainty guide before reporting an interval.
 
-See [the function list](../pages/functions.md#eddington_ratio),
+See [the function list](../pages/functions.md#module-eddington),
 [calibrations](../pages/calibrations.md), [settings](../pages/settings.md),
 [numbers with an uncertainty](numbers-with-an-uncertainty.md) and [the related guide](estimate-total-luminosity.md).
 The [function specification](../../spec/functions/eddington_ratio.yaml) gives the input rules.

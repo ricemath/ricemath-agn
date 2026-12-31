@@ -36,7 +36,7 @@ print(f"L_bol = {total / 1.0e44:.2f} * 1e44 erg/s")
 Both programs print this rounded result:
 
 ```text
-GENERATED
+L_bol = 9.26 * 1e44 erg/s
 ```
 
 ## Inputs
@@ -51,7 +51,7 @@ GENERATED
 Rust returns `Error::OutOfRange` for invalid inputs or settings.
 Check the units and the named argument before retrying.
 `Error::NotFinite` means a calculation produced a non-finite result; check its scale.
-Python raises `agn.AgnError`; inspect its `argument` and `kind`.
+Python raises `agn.AgnError`; inspect its `key` and `kind`.
 
 ## Pitfalls
 
@@ -62,7 +62,7 @@ The default is `shen11_bc_dr7` in `Settings::continuum_corrections`.
 Its source gives no coefficient uncertainty; this does not establish zero physical scatter.
 A finite input can still overflow when multiplied by the correction.
 
-See [the function list](../pages/functions.md#bolometric_luminosity_continuum_erg_s),
+See [the function list](../pages/functions.md#bolometric-corrections-module-bolometric),
 [calibrations](../pages/calibrations.md), [settings](../pages/settings.md),
 [numbers with an uncertainty](numbers-with-an-uncertainty.md) and [the related guide](estimate-the-eddington-ratio.md).
 The [function specification](../../spec/functions/bolometric_luminosity_continuum_erg_s.yaml) gives the input rules.

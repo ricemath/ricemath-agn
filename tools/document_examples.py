@@ -35,7 +35,7 @@ def run(arguments: list[str], env: dict[str, str]) -> str:
     return asyncio.run(execute())
 
 
-def artifacts(env: dict[str, str]) -> tuple[Path, Path]:
+def artifacts(env: dict[str, str]) -> tuple[Path, Path, list[Path]]:
     """Build this library and its Python bridge and read Cargo's artifact paths."""
     output = run([
         "nice", "-n", "10", "cargo", "build", "-j", "2", "--offline", "--locked",
@@ -47,11 +47,11 @@ def artifacts(env: dict[str, str]) -> tuple[Path, Path]:
         if (record := json.loads(line)).get("reason") == "compiler-artifact"
         for name in record["filenames"]
     ]
-    rust = next(path for path in files if path.name.startswith("libricemath_agn-")
+    rust = next(path for path in files if path.stem == "libricemath_agn"
                 and path.suffix == ".rlib")
     native = next(path for path in files if "ricemath_agn_capi" in path.name
                   and path.suffix in {".so", ".dylib", ".dll"})
-    return rust, native
+    return rust, native, [path.parent for path in files if path.suffix == ".rlib"]
 
 
 def blocks(text: str) -> dict[str, str]:
@@ -70,14 +70,19 @@ def compare(label: str, actual: str, expected: str) -> None:
         raise ValueError(message)
 
 
-def outputs(code: dict[str, str], rust: Path, work: Path, env: dict[str, str]) -> list[str]:
+def outputs(
+    code: dict[str, str], libraries: tuple[Path, Path, list[Path]],
+    work: Path, env: dict[str, str],
+) -> list[str]:
     """Compile the Rust block and execute both blocks against the current library."""
+    rust, _, directories = libraries
+    search = [flag for directory in directories for flag in ("-L", f"dependency={directory}")]
     source = work / "guide.rs"
     executable = work / ("guide.exe" if sys.platform == "win32" else "guide")
     source.write_text(code["rust"], encoding="utf-8")
     run([
         "nice", "-n", "10", "rustc", "--edition=2024", str(source),
-        "--extern", f"ricemath_agn={rust}", "-L", f"dependency={rust.parent}",
+        "--extern", f"ricemath_agn={rust}", *search,
         "-o", str(executable),
     ], env)
     driver = f"import sys; sys.path.insert(0, {str(work)!r})\n" + code["python"]
@@ -103,7 +108,8 @@ def main(arguments: list[str] | None = None) -> None:
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(arguments)
     env = {key: value for key, value in os.environ.items() if not key.startswith("RICEMATH_")}
-    rust, native = artifacts(env)
+    libraries = artifacts(env)
+    _, native, _ = libraries
     count = 0
     with tempfile.TemporaryDirectory(prefix="agn-guide-") as temporary:
         work = Path(temporary)
@@ -116,7 +122,7 @@ def main(arguments: list[str] | None = None) -> None:
             if "<!-- checked-example -->" not in text:
                 continue
             code = blocks(text)
-            actual = outputs(code, rust, work, env)
+            actual = outputs(code, libraries, work, env)
             if args.write:
                 text = text.replace("```text\n" + code["text"] + "```",
                                     "```text\n" + actual[0] + "```")

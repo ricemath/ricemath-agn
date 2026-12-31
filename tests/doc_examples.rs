@@ -27,11 +27,19 @@ fn guides_have_complete_examples_and_an_index() {
     assert!((4..=8).contains(&guides.len()));
     for path in guides {
         let name = path.file_name().unwrap().to_str().unwrap();
-        assert!(index.contains(&format!("]({name})")), "{name}: missing link");
+        assert!(
+            index.contains(&format!("]({name})")),
+            "{name}: missing link"
+        );
         let page = std::fs::read_to_string(&path).unwrap();
         for required in [
-            "```rust\n", "fn main()", "```python\n", "```text\n",
-            "| Input | Unit | Range | Outside the range |", "## Errors", "## Pitfalls",
+            "```rust\n",
+            "fn main()",
+            "```python\n",
+            "```text\n",
+            "| Input | Unit | Range | Outside the range |",
+            "## Errors",
+            "## Pitfalls",
         ] {
             assert!(page.contains(required), "{name}: missing {required}");
         }
@@ -57,7 +65,11 @@ fn examples_run_and_wrong_results_fail() {
         .current_dir(root)
         .output()
         .unwrap();
-    assert!(output.status.success(), "{}\n{}",
-        String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
     assert!(String::from_utf8_lossy(&output.stdout).contains("wrong results rejected"));
 }

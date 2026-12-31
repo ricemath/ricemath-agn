@@ -1,6 +1,8 @@
 # Language coverage
 
-The language packages use the same C library, but some calls have names that fit the language. The table explains those names; `*` stands for the base function name, with the spelling used by that package. Functions that still need a binding are listed in [the remaining gaps](../tools/language_gaps.txt). The individual package pages describe arguments and results.
+The language packages use the same C library, but some calls have names that fit the language. The table explains those names; `*` stands for the base function name, with the spelling used by that package. Functions that still need a binding are listed in [the remaining gaps](../tools/language_gaps/). The individual package pages describe arguments and results.
+
+`tools/language_gaps/LANGUAGE.txt`: change only the file of your language, with `python3 -I tools/check_language_functions.py --write`. After a merge conflict in `tools/language_gaps.txt` or in this folder: take the version of the base (when the base does not have the file, `git rm` it), then run the same command. Never join both sides: this brings back lines of finished functions.
 
 | language | function | reason |
 |---|---|---|

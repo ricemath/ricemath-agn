@@ -7,12 +7,29 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
+class PomTreeBuilder(ET.TreeBuilder):
+    """Build a POM tree without accepting document type declarations or entities."""
+
+    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
+        """Reject DTDs before processing their entity declarations."""
+        message = "POM must not contain a document type declaration"
+        raise ValueError(message)
+
+
+def read_pom(path: Path) -> ET.Element:
+    """Read local Maven metadata with DTD processing disabled."""
+    parser = ET.XMLParser(target=PomTreeBuilder())
+    parser.feed(path.read_bytes())
+    return parser.close()
+
+
 def check(root: Path) -> None:
     """Reject a POM whose version differs from the Rust package."""
     version = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
-    pom = ET.parse(root / "java/pom.xml").getroot()
+    pom = read_pom(root / "java/pom.xml")
     if pom.findtext("{*}version") != version:
-        raise ValueError("POM/Cargo version mismatch")
+        message = "POM/Cargo version mismatch"
+        raise ValueError(message)
 
 
 def self_test() -> None:
@@ -22,20 +39,21 @@ def self_test() -> None:
         root = Path(directory)
         (root / "java").mkdir()
         (root / "Cargo.toml").write_bytes((source / "Cargo.toml").read_bytes())
-        pom = ET.parse(source / "java/pom.xml")
+        pom = ET.ElementTree(read_pom(source / "java/pom.xml"))
         version = pom.getroot().find("{*}version")
         if version is None or version.text is None:
-            raise AssertionError("POM has no version")
+            message = "POM has no version"
+            raise AssertionError(message)
         pom.write(root / "java/pom.xml")
         check(root)
         version.text += "-mismatch"
         pom.write(root / "java/pom.xml")
+        mismatch = None
         try:
             check(root)
         except ValueError as error:
-            assert str(error) == "POM/Cargo version mismatch"
-        else:
-            raise AssertionError("mismatched POM was accepted")
+            mismatch = str(error)
+        assert mismatch == "POM/Cargo version mismatch", "mismatched POM was not rejected correctly"
     print("Java Maven version self-test: PASS (matching accepted, mismatch rejected)")
 
 

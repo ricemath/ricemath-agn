@@ -42,6 +42,7 @@ rust-version = "1.85"
 description = "Formulas for active galactic nuclei with cited, settable constants and uncertainty."
 license = "MIT OR Apache-2.0"
 readme = "README.md"
+repository = "https://github.com/ricemath/ricemath-agn"
 keywords = ["astronomy", "astrophysics", "agn", "quasar", "black-hole"]
 categories = ["science", "mathematics", "no-std"]
 include = [

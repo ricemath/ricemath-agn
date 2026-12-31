@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Formulas for active galactic nuclei with cited, settable constants and uncertainty, as WebAssembly with JavaScript and TypeScript.",
   "license": "MIT OR Apache-2.0",
+  "repository": { "type": "git", "url": "https://github.com/ricemath/ricemath-agn" },
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",

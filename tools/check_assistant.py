@@ -102,7 +102,8 @@ def run(function: Function, entry: Entry) -> object:
     """Call the function with the arguments of the example."""
     # The error helper's Detail annotation is imported only for type checking.
     namespace = vars(importlib.import_module(function.__module__)).copy()
-    namespace["_ffi"] = importlib.import_module("pyrmathagn._ffi")
+    if function.__module__ == "pyrmathagn.errors":
+        namespace["_ffi"] = importlib.import_module("pyrmathagn._ffi")
     kinds = typing.get_type_hints(function, globalns=namespace)
     arguments = entry["example"]["arguments"]
     return simple(function(**{k: build(kinds.get(k), v) for k, v in arguments.items()}))

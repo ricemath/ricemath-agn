@@ -368,7 +368,7 @@ def special_arguments(name: str) -> dict:
     examples = {
         "calibrations": {},
         "from_status": {"status": 10, "detail": {}},
-        "load_env_file": {"path": "spec/config_cases.tsv"},
+        "load_env_file": {"path": "python/pyrmathagn/py.typed"},
         "double_power_law_mag_parameters": {
             "phi_star_per_dex": 1e-6,
             "gamma_1": 0.5,
@@ -409,11 +409,16 @@ def input_unit(name: str) -> str:
     special = {
         "log_luminosity": "dex (same luminosity unit)",
         "log_luminosity_star": "dex (same luminosity unit)",
-        "absolute_magnitude": "mag", "magnitude_star": "mag",
-        "phi_star": "Mpc^-3 dex^-1", "phi_star_per_dex": "Mpc^-3 dex^-1",
-        "phi_star_per_mag": "Mpc^-3 mag^-1", "bin_width": "dex or mag", "nodes": "dex or mag",
+        "absolute_magnitude": "mag",
+        "magnitude_star": "mag",
+        "phi_star": "Mpc^-3 dex^-1",
+        "phi_star_per_dex": "Mpc^-3 dex^-1",
+        "phi_star_per_mag": "Mpc^-3 mag^-1",
+        "bin_width": "dex or mag",
+        "nodes": "dex or mag",
         "host_property": "calibration reference unit (km/s, Msun or Lsun)",
-        "flux": "common flux unit", "components": "(common integrated flux unit, km/s, km/s)",
+        "flux": "common flux unit",
+        "components": "(common integrated flux unit, km/s, km/s)",
     }
     if name.startswith("flux_density_ch"):
         return "common flux density unit"
@@ -477,7 +482,6 @@ def output_unit(name: str, spec: dict) -> str:
     }.get(raw, raw)
 
 
-
 def output_fields(name: str, base: str, units: str, outputs: list) -> list:
     """Describe fields of structured Python results."""
     if name.endswith("_budget"):
@@ -520,7 +524,8 @@ def output_fields(name: str, base: str, units: str, outputs: list) -> list:
         outputs = [
             {"name": field, "unit": "1", "meaning": field.replace("_", " ")}
             for field in ("kind", "line", "key", "reason", "file")
-        ]    return outputs
+        ]
+    return outputs
 
 
 def main() -> None:

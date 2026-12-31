@@ -1,0 +1,1 @@
+- C#: the NuGet package `RiceMath.Agn` (`csharp/Ricemath.Agn.csproj`) holds the native library of five platforms under `runtimes/<rid>/native/`; `csharp/pack.sh` packs it, checks it and replays the tests from the package only; the workflow `nuget.yml` builds it and publishes nothing.

@@ -7,7 +7,6 @@
     reason = "test code: a failed unwrap, index or panic is a failed test"
 )]
 #![expect(
-    clippy::many_single_char_names,
     unsafe_code,
     clippy::borrow_as_ptr,
     reason = "numeric code: the form of the formula"

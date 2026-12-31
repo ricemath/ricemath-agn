@@ -1,14 +1,9 @@
 //! Tests of the module `scaling`: reference values from `tools/oracle/scaling.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::many_single_char_names,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use core::f64::consts::LN_10;
 use ricemath_agn::scaling as sc;
@@ -242,7 +237,6 @@ fn a_budget_total_is_never_below_the_scatter() {
 #[test]
 fn invalid_inputs_give_errors() {
     let st = set("kh13_msigma");
-    let d = Settings::DEFAULT;
     for bad in [0.0, -1.0, f64::NAN, f64::INFINITY] {
         assert!(
             matches!(
@@ -262,6 +256,12 @@ fn invalid_inputs_give_errors() {
         assert!(sc::sphere_of_influence_angle_arcsec(1.0e8, bad, 10.0).is_err());
         assert!(sc::sphere_of_influence_angle_arcsec(1.0e8, 200.0, bad).is_err());
     }
+}
+
+#[test]
+fn invalid_sets_and_deviations_give_errors() {
+    let st = set("kh13_msigma");
+    let d = Settings::DEFAULT;
     assert!(matches!(
         sc::host_log_mass_msun_u(&st, Measured::exact(-3.0)),
         Err(UncertainError::Plain(Error::OutOfRange { .. }))
@@ -352,7 +352,8 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        ((self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5)
+            / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());

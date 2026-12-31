@@ -11,7 +11,6 @@
     unsafe_code,
     dead_code,
     clippy::borrow_as_ptr,
-    clippy::many_single_char_names,
     reason = "numeric code: the form of the formula"
 )]
 

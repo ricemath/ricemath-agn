@@ -1,10 +1,9 @@
 //! Tests of `dimensionless_accretion_rate_thin_disc` and the kind `ThinDiscRate`: reference values from
 //! `tools/oracle/thin_disc_dimensionless.py` (mpmath, 50 digits), limits, budget, named set and Monte Carlo.
-#![expect(
-    clippy::many_single_char_names,
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use ricemath_agn::eddington as ed;
 use ricemath_agn::settings::{ThinDiscRate, named_set_value};
@@ -174,7 +173,7 @@ fn monte_carlo_agrees_with_propagation() {
         state ^= state << 25;
         state ^= state >> 27;
         let r = state.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11;
-        (r as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(r) + 0.5) / 9_007_199_254_740_992.0
     };
     let n = 40_000;
     let mut xs = Vec::with_capacity(n);
@@ -186,7 +185,8 @@ fn monte_carlo_agrees_with_propagation() {
         }
         xs.push(ed::dimensionless_accretion_rate_thin_disc(w[0], w[1], w[2]).unwrap());
     }
-    let mean = xs.iter().sum::<f64>() / n as f64;
-    let var = xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>() / (n as f64 - 1.0);
+    let mean = xs.iter().sum::<f64>() / f64::from(u32::try_from(n).unwrap());
+    let var = xs.iter().map(|x| (x - mean) * (x - mean)).sum::<f64>()
+        / (f64::from(u32::try_from(n).unwrap()) - 1.0);
     assert!(rel(var.sqrt(), p.output.std_dev) < 0.03);
 }

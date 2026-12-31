@@ -822,10 +822,6 @@ fn written_fraction(v: f64) -> Option<(i64, i64)> {
     None
 }
 
-#[expect(
-    clippy::many_single_char_names,
-    reason = "numeric code: the form of the formula"
-)]
 fn write_entry(f: &mut fmt::Formatter<'_>, indent: &str, e: &Entry, s: &Settings) -> fmt::Result {
     let m = (e.get)(s);
     write!(f, "{indent}{}: ", e.name)?;

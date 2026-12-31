@@ -11,14 +11,21 @@ Each example is a complete Rust program. In a project that depends on `ricemath-
 You have measured the width of broad H-beta as 4000 km/s and the 5100 Angstrom continuum luminosity as 1e44 erg/s. Your bolometric luminosity estimate is 4e45 erg/s. This program uses the default H-beta calibration to estimate the black hole mass, then finds the fraction of the Eddington luminosity. Msun means a solar mass; log10(M/Msun) and L_bol/L_Edd have no unit. This is a calibrated mass estimate; the printed numbers do not include its scatter.
 
 ```rust
+use std::io::Write as _;
+
 use ricemath_agn::eddington::eddington_ratio;
 use ricemath_agn::virial::{BroadLine, single_epoch_log_mass_msun};
 
-fn main() {
-    let log_mass = single_epoch_log_mass_msun(BroadLine::HBeta, 4000.0, 1.0e44).unwrap();
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    let mut output = std::io::stdout().lock();
+    let log_mass = single_epoch_log_mass_msun(BroadLine::HBeta, 4000.0, 1.0e44)?;
     let mass = 10f64.powf(log_mass);
-    let ratio = eddington_ratio(4.0e45, mass).unwrap();
-    println!("log10(M/Msun) = {log_mass:.2}, L_bol/L_Edd = {ratio:.3}");
+    let ratio = eddington_ratio(4.0e45, mass)?;
+    writeln!(
+        output,
+        "log10(M/Msun) = {log_mass:.2}, L_bol/L_Edd = {ratio:.3}"
+    )?;
+    Ok(())
 }
 ```
 
@@ -35,21 +42,27 @@ log10(M/Msun) = 8.11, L_bol/L_Edd = 0.245
 Your galaxy has a stellar velocity dispersion of 200 km/s with a standard deviation of 10 km/s, and lies at a distance of 16.5 Mpc. Estimate its black hole mass from the default host relation and the angular size of the sphere of influence. The mass result is log10(M/Msun); its plus-or-minus value is one standard deviation in dex, including the calibration and intrinsic scatter. The angular size is in arcseconds and uses the central mass estimate.
 
 ```rust
+use std::io::Write as _;
+
 use ricemath_agn::scaling::{
     log_mass_msun_from_velocity_dispersion_budget, sphere_of_influence_angle_arcsec,
 };
 use ricemath_agn::uncertain::linear_from_log10;
 use ricemath_agn::{Measured, Settings};
 
-fn main() {
-    let sigma = Measured::new(200.0, 10.0).unwrap();
-    let b = log_mass_msun_from_velocity_dispersion_budget(&Settings::DEFAULT, sigma).unwrap();
-    let (mass, _, _) = linear_from_log10(Measured::new(b.value, b.total).unwrap());
-    let angle = sphere_of_influence_angle_arcsec(mass, 200.0, 16.5).unwrap();
-    println!(
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    let mut output = std::io::stdout().lock();
+    let sigma = Measured::new(200.0, 10.0).map_err(|e| e.to_string())?;
+    let b = log_mass_msun_from_velocity_dispersion_budget(&Settings::DEFAULT, sigma)?;
+    let (mass, _, _) =
+        linear_from_log10(Measured::new(b.value, b.total).map_err(|e| e.to_string())?);
+    let angle = sphere_of_influence_angle_arcsec(mass, 200.0, 16.5)?;
+    writeln!(
+        output,
         "log10(M/Msun) = {:.2} +- {:.2}; sphere of influence {angle:.3} arcsec",
         b.value, b.total
-    );
+    )?;
+    Ok(())
 }
 ```
 
@@ -66,16 +79,24 @@ log10(M/Msun) = 8.49 +- 0.31; sphere of influence 0.415 arcsec
 You have a bolometric luminosity of 1e45 erg/s with standard deviation 1e43 erg/s, and a mass of 1e8 solar masses with standard deviation 1e7 solar masses. Treat these inputs as independent. The ratio, its standard deviation and its relative error have no unit. The propagated standard deviation is a first-order estimate. A ten percent mass uncertainty can give an asymmetric ratio distribution; see the [uncertainty guide](../guide/numbers-with-an-uncertainty.md) before reporting a symmetric interval.
 
 ```rust
+use std::io::Write as _;
+
 use ricemath_agn::Settings;
 use ricemath_agn::eddington::eddington_ratio_propagate;
 
-fn main() {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    let mut output = std::io::stdout().lock();
     let lum = [1.0e45, 1.0e8];
     let sd = [1.0e43, 1.0e7];
-    let r = eddington_ratio_propagate(&Settings::DEFAULT, &lum, &sd, None).unwrap();
-    println!("ratio: {:.4e}", r.output.value);
-    println!("relative error: {:.4}", r.output.std_dev / r.output.value);
-    println!("std dev: {:.4e}", r.output.std_dev);
+    let r = eddington_ratio_propagate(&Settings::DEFAULT, &lum, &sd, None)?;
+    writeln!(output, "ratio: {:.4e}", r.output.value)?;
+    writeln!(
+        output,
+        "relative error: {:.4}",
+        r.output.std_dev / r.output.value
+    )?;
+    writeln!(output, "std dev: {:.4e}", r.output.std_dev)?;
+    Ok(())
 }
 ```
 

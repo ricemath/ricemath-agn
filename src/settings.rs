@@ -70,32 +70,28 @@ pub struct Constants {
     pub julian_year: Measured<f64>,
 }
 
-#[expect(
-    clippy::unreadable_literal,
-    reason = "numeric code: the form of the formula"
-)]
 impl Constants {
     /// The named set `codata2022_iau2015`.
     pub const CODATA2022_IAU2015: Self = Self {
         key: "codata2022_iau2015",
         citation: "CODATA 2022, arXiv:2409.03787 Tables XXXII, XXXIII; IAU 2015 B3, arXiv:1605.09788 Table 1, Section 5; IAU 2015 B2, arXiv:1510.06262 Eq. 1; IAU 2012 B2, arXiv:1510.07674 Endnote 4; Julian year, arXiv:1409.7583; read: direct",
         gravitational_constant: Measured::<f64>::constant(6.67430e-11, 0.00015e-11),
-        speed_of_light: Measured::<f64>::constant(299792458.0, 0.0),
-        planck_constant: Measured::<f64>::constant(6.62607015e-34, 0.0),
-        boltzmann_constant: Measured::<f64>::constant(1.380649e-23, 0.0),
-        elementary_charge: Measured::<f64>::constant(1.602176634e-19, 0.0),
-        stefan_boltzmann_constant: Measured::<f64>::constant(5.6703744191844294e-08, 0.0),
-        proton_mass: Measured::<f64>::constant(1.67262192595e-27, 0.00000000052e-27),
-        electron_mass: Measured::<f64>::constant(9.1093837139e-31, 0.0000000028e-31),
-        atomic_mass_constant: Measured::<f64>::constant(1.66053906892e-27, 0.00000000052e-27),
-        thomson_cross_section: Measured::<f64>::constant(6.6524587051e-29, 0.0000000062e-29),
-        solar_mass_parameter: Measured::<f64>::constant(1.3271244e20, 0.0),
+        speed_of_light: Measured::<f64>::constant(299_792_458.0, 0.0),
+        planck_constant: Measured::<f64>::constant(6.626_070_15e-34, 0.0),
+        boltzmann_constant: Measured::<f64>::constant(1.380_649e-23, 0.0),
+        elementary_charge: Measured::<f64>::constant(1.602_176_634e-19, 0.0),
+        stefan_boltzmann_constant: Measured::<f64>::constant(5.670_374_419_184_429_4e-08, 0.0),
+        proton_mass: Measured::<f64>::constant(1.672_621_925_95e-27, 0.000_000_000_52e-27),
+        electron_mass: Measured::<f64>::constant(9.109_383_713_9e-31, 0.000_000_002_8e-31),
+        atomic_mass_constant: Measured::<f64>::constant(1.660_539_068_92e-27, 0.000_000_000_52e-27),
+        thomson_cross_section: Measured::<f64>::constant(6.652_458_705_1e-29, 0.000_000_006_2e-29),
+        solar_mass_parameter: Measured::<f64>::constant(1.327_124_4e20, 0.0),
         solar_luminosity: Measured::<f64>::constant(3.828e26, 0.0),
         solar_radius: Measured::<f64>::constant(6.957e8, 0.0),
         bolometric_zero_point_luminosity: Measured::<f64>::constant(3.0128e28, 0.0),
-        astronomical_unit: Measured::<f64>::constant(149597870700.0, 0.0),
-        parsec: Measured::<f64>::constant(3.085677581491367e+16, 0.0),
-        julian_year: Measured::<f64>::constant(31557600.0, 0.0),
+        astronomical_unit: Measured::<f64>::constant(149_597_870_700.0, 0.0),
+        parsec: Measured::<f64>::constant(3.085_677_581_491_367e+16, 0.0),
+        julian_year: Measured::<f64>::constant(31_557_600.0, 0.0),
     };
 
     /// The keys of the named sets of constants.

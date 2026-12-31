@@ -25,7 +25,6 @@
 
 #![expect(
     clippy::trivially_copy_pass_by_ref,
-    clippy::many_single_char_names,
     clippy::similar_names,
     reason = "numeric code: the form of the formula"
 )]

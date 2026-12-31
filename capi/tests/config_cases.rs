@@ -11,7 +11,6 @@
     clippy::borrow_as_ptr,
     clippy::cast_sign_loss,
     clippy::doc_markdown,
-    clippy::many_single_char_names,
     clippy::semicolon_if_nothing_returned,
     reason = "numeric code: the form of the formula"
 )]

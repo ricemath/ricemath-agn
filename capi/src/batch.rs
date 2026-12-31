@@ -16,7 +16,6 @@
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
     clippy::indexing_slicing,
-    clippy::many_single_char_names,
     unused_doc_comments,
     reason = "numeric code: the form of the formula"
 )]

@@ -22,11 +22,6 @@
 //!
 //! In the `_budget` forms the scatter is in dex, as the results are logarithms.
 
-#![expect(
-    clippy::many_single_char_names,
-    reason = "numeric code: the form of the formula"
-)]
-
 use crate::bolometric::core_loglin;
 use crate::error::Error;
 use crate::exact::ratio;

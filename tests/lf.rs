@@ -1,15 +1,9 @@
 //! Tests of the module `lf`: reference values from `tools/oracle/lf.py` (mpmath, 50 digits), identities, limits,
 //! named sets, the seams of the X-ray function and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::many_single_char_names,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use ricemath_agn::lf::{self, MagParameters};
 use ricemath_agn::settings::{BolometricLf, IracWedge, LddeLf};
@@ -280,9 +274,14 @@ fn one_over_va_matches_equal_volumes() {
     for n in [1_usize, 4, 25] {
         let v = vec![250.0; n];
         let r = lf::one_over_va_density(&v, 0.4).unwrap();
-        let want = n as f64 / (250.0 * 0.4);
+        let want = f64::from(u32::try_from(n).unwrap()) / (250.0 * 0.4);
         assert!(rel(r.value, want) < 1e-14);
-        assert!(rel(r.std_dev, want / (n as f64).sqrt()) < 1e-14);
+        assert!(
+            rel(
+                r.std_dev,
+                want / (f64::from(u32::try_from(n).unwrap())).sqrt()
+            ) < 1e-14
+        );
         assert!(r.warning.is_none());
     }
     let r = lf::one_over_va_density(&[100.0, 200.0, 400.0], 2.0).unwrap();
@@ -394,6 +393,11 @@ fn each_limited_argument_gives_an_error() {
         lf::xray_lf_per_dex_mpc3(f64::INFINITY, 1.0).unwrap_err(),
         bad("log_luminosity_2_10_kev_erg_s")
     );
+}
+
+#[test]
+fn invalid_density_and_selection_inputs_give_errors() {
+    let bad = |a: &'static str| Error::OutOfRange { argument: a };
     assert_eq!(
         lf::one_over_va_density(&[], 1.0).unwrap_err(),
         Error::OutOfRange {
@@ -505,7 +509,7 @@ impl Rng {
             .0
             .wrapping_mul(6_364_136_223_846_793_005)
             .wrapping_add(1_442_695_040_888_963_407);
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (u1, u2) = (self.uniform(), self.uniform());
@@ -514,8 +518,10 @@ impl Rng {
 }
 
 fn sd_of(draws: &[f64]) -> f64 {
-    let mu = draws.iter().sum::<f64>() / draws.len() as f64;
-    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / draws.len() as f64).sqrt()
+    let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>()
+        / f64::from(u32::try_from(draws.len()).unwrap()))
+    .sqrt()
 }
 
 #[test]
@@ -566,6 +572,16 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         sd_of(&draws),
         u.std_dev
     );
+}
+
+#[test]
+fn monte_carlo_xray_agrees_with_the_propagated_deviations() {
+    let mut rng = Rng(20_261_225);
+    let s = Settings::DEFAULT;
+    // Advance through the draws of the preceding two cases to retain the original sample.
+    for _ in 0..80_000 {
+        rng.normal();
+    }
     // the X-ray function with the coefficients drawn from a tenth of their deviations (the function is
     // strongly non-linear in them), at a point away from the seams
     let c = LddeLf::UEDA2014_PARAMETERS;

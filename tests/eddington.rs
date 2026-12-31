@@ -1,12 +1,9 @@
 //! Tests of the module `eddington`: reference values from tools/oracle/eddington.py
 //! (mpmath, 50 digits), limits, warnings, setting changes and a Monte Carlo check.
-#![expect(
-    clippy::many_single_char_names,
-    clippy::float_cmp,
-    clippy::cast_precision_loss,
-    clippy::manual_midpoint,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use ricemath_agn::eddington as ed;
 use ricemath_agn::{Error, Measured, Settings, UncertainError, WarningKind};
@@ -91,10 +88,14 @@ fn values_gradients_and_setting_deviations_equal_the_oracle() {
         let (value, std_dev, g) = propagated(f[1], &s, &x);
         assert_eq!(value, got, "{}: same bits", f[0]);
         for (a, b) in g.iter().zip(&grad) {
-            assert!(a == b || rel(*a, *b) < 1e-9, "{} gradient {a} vs {b}", f[0]);
+            assert!(
+                a.to_bits() == b.to_bits() || rel(*a, *b) < 1e-9,
+                "{} gradient {a} vs {b}",
+                f[0]
+            );
         }
         assert!(
-            std_dev == sd || rel(std_dev, sd) < 1e-9,
+            std_dev.to_bits() == sd.to_bits() || rel(std_dev, sd) < 1e-9,
             "{} sd {std_dev} vs {sd}",
             f[0]
         );
@@ -172,7 +173,11 @@ fn a_changed_setting_changes_only_the_functions_that_use_it() {
     let changed = |key: &str, v: f64| -> Vec<bool> {
         let mut s = base;
         s.set(key, Measured::exact(v)).unwrap();
-        all(&s).iter().zip(&b).map(|(x, y)| x != y).collect()
+        all(&s)
+            .iter()
+            .zip(&b)
+            .map(|(x, y)| x.to_bits() != y.to_bits())
+            .collect()
     };
     // Order: a, b, c, d, e, f, g, h.
     assert_eq!(
@@ -357,7 +362,7 @@ impl Rng {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
@@ -366,7 +371,7 @@ impl Rng {
 }
 
 fn sample_sd(values: &[f64]) -> f64 {
-    let n = values.len() as f64;
+    let n = f64::from(u32::try_from(values.len()).unwrap());
     let mean = values.iter().sum::<f64>() / n;
     (values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt()
 }
@@ -386,7 +391,7 @@ fn monte_carlo_agrees_with_propagation() {
         let lum = 1.0e46 * (1.0 + 0.05 * z1);
         let mass2 = 1.0e8 * (1.0 + 0.05 * (rho * z1 + (1.0 - rho * rho).sqrt() * z2));
         md.push(ed::eddington_ratio_with(&s, lum, mass2).unwrap());
-        let ratio = 0.5 * (1.0 + 0.04 * z2);
+        let ratio = f64::midpoint(1.0, 0.04 * z2);
         let time = 4.0e7 * (1.0 + 0.02 * z3);
         mh.push(
             ed::mass_after_growth_msun_with(&s, 1.0e6 * (1.0 + 0.03 * z1), ratio, time).unwrap(),

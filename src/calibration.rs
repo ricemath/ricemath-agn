@@ -371,10 +371,6 @@ impl VirialCalibration {
     }
 }
 
-#[expect(
-    clippy::unreadable_literal,
-    reason = "numeric code: the form of the formula"
-)]
 impl RadiusLuminosity {
     /// `bentz13_rl_all`: H-beta radius from `lambda L_lambda` at 5100 A, fit "All" (Bentz et al. 2013, Table 14).
     pub const BENTZ13_RL_ALL: Self = radius(
@@ -383,7 +379,7 @@ impl RadiusLuminosity {
         Measured::<f64>::constant(1.527, 0.031),
         Measured::<f64>::constant(0.533, 0.035),
         L44,
-        0.18973665961010275,
+        0.189_736_659_610_102_75,
     );
     /// `bentz13_rl_clean`: the fit "Clean" of the same table.
     pub const BENTZ13_RL_CLEAN: Self = radius(
@@ -392,7 +388,7 @@ impl RadiusLuminosity {
         Measured::<f64>::constant(1.555, 0.024),
         Measured::<f64>::constant(0.542, 0.027),
         L44,
-        0.1341640786499874,
+        0.134_164_078_649_987_4,
     );
 
     /// `shen24_rl_hbeta`: H-beta rest lag from the host-corrected `lambda L_lambda` at 5100 A (pivot 1e44), N = 80 (Shen et al. 2024, Table 4, first row of the line). The standard

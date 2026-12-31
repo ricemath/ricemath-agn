@@ -1,19 +1,9 @@
 //! Tests of the module `virial`: reference values from `tools/oracle/virial.py` (mpmath, 50 digits), identities,
 //! limits, warnings, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::too_many_lines,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::many_single_char_names,
-    clippy::float_cmp,
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use core::f64::consts::LN_10;
 use ricemath_agn::settings::{RadiusLuminosity, VirialCalibration, named_set_value};
@@ -21,7 +11,6 @@ use ricemath_agn::uncertain::WarningKind;
 use ricemath_agn::virial as v;
 use ricemath_agn::virial::{BroadLine, LineWidthKind};
 use ricemath_agn::{Error, Measured, Settings, UncertainError};
-use std::fs;
 
 fn rel(a: f64, b: f64) -> f64 {
     ((a - b) / b).abs()
@@ -78,11 +67,7 @@ fn radius_set(key: &str) -> RadiusLuminosity {
 
 #[test]
 fn values_gradients_and_set_deviations_equal_the_oracle() {
-    let text = fs::read_to_string(format!(
-        "{}/tests/data/virial.tsv",
-        env!("CARGO_MANIFEST_DIR")
-    ))
-    .unwrap();
+    let text = include_str!("data/virial.tsv");
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();
@@ -246,7 +231,11 @@ fn single_epoch_equals_the_default_set_and_a_changed_set_changes_one_line() {
     for (line, _) in cases {
         let a = v::single_epoch_log_mass_msun(line, 3500.0, 4.0e44).unwrap();
         let b = v::single_epoch_log_mass_msun_with(&t, line, 3500.0, 4.0e44).unwrap();
-        assert_eq!(a == b, line != BroadLine::MgII, "{line:?}");
+        assert_eq!(
+            a.to_bits() == b.to_bits(),
+            line != BroadLine::MgII,
+            "{line:?}"
+        );
     }
 }
 
@@ -368,6 +357,12 @@ fn invalid_inputs_give_errors() {
             argument: "line_width_km_s"
         })
     );
+}
+
+#[test]
+fn invalid_sets_and_deviations_give_errors() {
+    let set = VirialCalibration::VP06_HBETA_FWHM_L5100;
+    let rs = RadiusLuminosity::BENTZ13_RL_ALL;
     // A set with a coefficient outside its range.
     let mut s2 = set;
     s2.reference_width_km_s = Measured::exact(0.0);
@@ -473,7 +468,7 @@ impl Normal {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn next(&mut self) -> f64 {
         (-2.0 * self.uniform().ln()).sqrt() * (2.0 * core::f64::consts::PI * self.uniform()).cos()
@@ -546,6 +541,11 @@ fn named_sets_belong_to_their_fields() {
         Settings::DEFAULT.get("virial_mgii.zero_point").unwrap(),
         Measured::exact(6.86)
     );
+}
+
+#[test]
+fn shen_sets_belong_to_their_fields() {
+    let mut s = Settings::DEFAULT;
     for key in SHEN24_SE.iter().chain(SHEN24_RL.iter()) {
         assert!(named_set_value(key, "zero_point").is_some(), "{key}");
     }

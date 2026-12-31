@@ -1,8 +1,4 @@
 //! Compares the data files of spec/ with the code, and runs each config case.
-#![expect(
-    clippy::many_single_char_names,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::settings::named_set_value;
 use ricemath_agn::{ConfigErrorKind, Settings};

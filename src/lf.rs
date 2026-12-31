@@ -29,7 +29,6 @@
 
 #![expect(
     clippy::indexing_slicing,
-    clippy::many_single_char_names,
     clippy::similar_names,
     reason = "numeric code: the form of the formula"
 )]

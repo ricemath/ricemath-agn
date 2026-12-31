@@ -1,18 +1,15 @@
 //! Tests of the module `bolometric`: reference values from `tools/oracle/bolometric.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::many_single_char_names,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
-)]
+
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
 
 use ricemath_agn::bolometric as b;
 use ricemath_agn::settings::{
     ConstantCorrection, LogLinearRelation, LogPowerCorrection, PowerLawCorrection, named_set_value,
 };
 use ricemath_agn::{ConfigErrorKind, Error, Measured, Settings, UncertainError};
-use std::fs;
 
 fn rel(a: f64, x: f64) -> f64 {
     if x == 0.0 {
@@ -44,11 +41,7 @@ fn settings_for(key: &str) -> Settings {
 
 #[test]
 fn reference_values_gradients_and_set_deviations() {
-    let text = fs::read_to_string(format!(
-        "{}/tests/data/bolometric.tsv",
-        env!("CARGO_MANIFEST_DIR")
-    ))
-    .unwrap();
+    let text = include_str!("data/bolometric.tsv");
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();
@@ -63,74 +56,21 @@ fn reference_values_gradients_and_set_deviations() {
         let zero = vec![0.0; args.len()];
         let (got, got_grad, got_sd) = match name {
             "bolometric_luminosity_constant_erg_s" => {
-                let set = ConstantCorrection::by_key(key).unwrap();
-                let v = b::bolometric_luminosity_constant_erg_s(&set, args[0]).unwrap();
-                let p = b::bolometric_luminosity_constant_erg_s_propagate(
-                    &set,
-                    &[args[0]],
-                    &[0.0],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_bolometric_luminosity_constant_erg_s(key, &args)
             }
             "bolometric_luminosity_power_law_erg_s" => {
-                let set = PowerLawCorrection::by_key(key).unwrap();
-                let v = b::bolometric_luminosity_power_law_erg_s(&set, args[0]).unwrap();
-                let p = b::bolometric_luminosity_power_law_erg_s_propagate(
-                    &set,
-                    &[args[0]],
-                    &[0.0],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_bolometric_luminosity_power_law_erg_s(key, &args)
             }
-            "xray_bolometric_correction" => {
-                let v = b::xray_bolometric_correction_with(&s, args[0]).unwrap();
-                let p =
-                    b::xray_bolometric_correction_propagate(&s, &[args[0]], &[0.0], None).unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
+            "xray_bolometric_correction" => reference_xray_bolometric_correction(&args, &s),
             "bolometric_luminosity_xray_erg_s" => {
-                let v = b::bolometric_luminosity_xray_erg_s_with(&s, args[0]).unwrap();
-                let p = b::bolometric_luminosity_xray_erg_s_propagate(&s, &[args[0]], &[0.0], None)
-                    .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_bolometric_luminosity_xray_erg_s(&args, &s)
             }
             "bolometric_luminosity_continuum_erg_s" => {
-                let band = match key.rsplit('_').next().unwrap() {
-                    "5100" => b::ContinuumBand::Angstrom5100,
-                    "3000" => b::ContinuumBand::Angstrom3000,
-                    _ => b::ContinuumBand::Angstrom1350,
-                };
-                let v = b::bolometric_luminosity_continuum_erg_s_with(&s, band, args[0]).unwrap();
-                let p = b::bolometric_luminosity_continuum_erg_s_propagate(
-                    &s,
-                    band,
-                    &[args[0]],
-                    &[0.0],
-                    None,
-                )
-                .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
+                reference_bolometric_luminosity_continuum_erg_s(key, &args, &s)
             }
-            "log_luminosity_2_kev_erg_s_hz" => {
-                let v = b::log_luminosity_2_kev_erg_s_hz_with(&s, args[0]).unwrap();
-                let p = b::log_luminosity_2_kev_erg_s_hz_propagate(&s, &[args[0]], &[0.0], None)
-                    .unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "alpha_ox_expected" => {
-                let v = b::alpha_ox_expected_with(&s, args[0]).unwrap();
-                let p = b::alpha_ox_expected_propagate(&s, &[args[0]], &[0.0], None).unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "alpha_ox" => {
-                let v = b::alpha_ox_with(&s, args[0], args[1]).unwrap();
-                let p = b::alpha_ox_propagate(&s, &[args[0], args[1]], &[0.0, 0.0], None).unwrap();
-                (v, p.gradient.to_vec(), p.output.std_dev)
-            }
+            "log_luminosity_2_kev_erg_s_hz" => reference_log_luminosity_2_kev_erg_s_hz(&args, &s),
+            "alpha_ox_expected" => reference_alpha_ox_expected(&args, &s),
+            "alpha_ox" => reference_alpha_ox(&args, &s),
             other => panic!("unknown function {other}"),
         };
         assert_eq!(zero.len(), got_grad.len());
@@ -308,7 +248,8 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        ((self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5)
+            / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
@@ -482,7 +423,7 @@ fn log_linear_budget_and_monte_carlo() {
         state ^= state << 13;
         state ^= state >> 7;
         state ^= state << 17;
-        ((state >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(state >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
     };
     let n = 40_000;
     let (mut sum, mut sum2) = (0.0, 0.0);
@@ -507,4 +448,69 @@ fn log_linear_budget_and_monte_carlo() {
         "{sd} {}",
         p.output.std_dev
     );
+}
+
+fn reference_bolometric_luminosity_constant_erg_s(key: &str, args: &[f64]) -> (f64, Vec<f64>, f64) {
+    let set = ConstantCorrection::by_key(key).unwrap();
+    let v = b::bolometric_luminosity_constant_erg_s(&set, args[0]).unwrap();
+    let p =
+        b::bolometric_luminosity_constant_erg_s_propagate(&set, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_bolometric_luminosity_power_law_erg_s(
+    key: &str,
+    args: &[f64],
+) -> (f64, Vec<f64>, f64) {
+    let set = PowerLawCorrection::by_key(key).unwrap();
+    let v = b::bolometric_luminosity_power_law_erg_s(&set, args[0]).unwrap();
+    let p =
+        b::bolometric_luminosity_power_law_erg_s_propagate(&set, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_xray_bolometric_correction(args: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = b::xray_bolometric_correction_with(s, args[0]).unwrap();
+    let p = b::xray_bolometric_correction_propagate(s, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_bolometric_luminosity_xray_erg_s(args: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = b::bolometric_luminosity_xray_erg_s_with(s, args[0]).unwrap();
+    let p = b::bolometric_luminosity_xray_erg_s_propagate(s, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_bolometric_luminosity_continuum_erg_s(
+    key: &str,
+    args: &[f64],
+    s: &Settings,
+) -> (f64, Vec<f64>, f64) {
+    let band = match key.rsplit('_').next().unwrap() {
+        "5100" => b::ContinuumBand::Angstrom5100,
+        "3000" => b::ContinuumBand::Angstrom3000,
+        _ => b::ContinuumBand::Angstrom1350,
+    };
+    let v = b::bolometric_luminosity_continuum_erg_s_with(s, band, args[0]).unwrap();
+    let p = b::bolometric_luminosity_continuum_erg_s_propagate(s, band, &[args[0]], &[0.0], None)
+        .unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_log_luminosity_2_kev_erg_s_hz(args: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = b::log_luminosity_2_kev_erg_s_hz_with(s, args[0]).unwrap();
+    let p = b::log_luminosity_2_kev_erg_s_hz_propagate(s, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_alpha_ox_expected(args: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = b::alpha_ox_expected_with(s, args[0]).unwrap();
+    let p = b::alpha_ox_expected_propagate(s, &[args[0]], &[0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn reference_alpha_ox(args: &[f64], s: &Settings) -> (f64, Vec<f64>, f64) {
+    let v = b::alpha_ox_with(s, args[0], args[1]).unwrap();
+    let p = b::alpha_ox_propagate(s, &[args[0], args[1]], &[0.0, 0.0], None).unwrap();
+    (v, p.gradient.to_vec(), p.output.std_dev)
 }

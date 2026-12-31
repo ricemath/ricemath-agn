@@ -63,10 +63,6 @@ unsafe fn read_matrix<const N: usize>(p: *const f64) -> Option<[[f64; N]; N]> {
 }
 
 /// Runs a `_propagate` call: reads the arrays, writes the result and the gradient only on success.
-#[expect(
-    clippy::many_single_char_names,
-    reason = "numeric code: the form of the formula"
-)]
 unsafe fn finish_propagate<const N: usize>(
     values: *const f64,
     std_devs: *const f64,

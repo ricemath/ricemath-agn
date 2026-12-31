@@ -1,0 +1,37 @@
+src/diagnostics.rs 2
+-src/radio.rs
+-src/settings.rs
+src/virial.rs 2
+src/lf.rs 3
+-src/calibration.rs
+src/bolometric.rs 3
+src/config.rs 6
+src/eddington.rs 3
+src/xray.rs 1
+-tests/thin_disc.rs
+-tests/eddington.rs
+-tests/xray_radio.rs
+-tests/settings_data.rs
+-tests/outflow.rs
+-tests/scaling.rs
+-tests/virial.rs
+-tests/bolometric.rs
+-tests/thin_disc_dimensionless.rs
+-tests/lf.rs
+-tests/diagnostics.rs
+examples/guide_ratio_section.rs 1
+examples/host_scaling.rs 1
+examples/virial_mass.rs 1
+examples/guide_uncertainty.rs 1
+capi/src/batch.rs 3
+capi/src/calls_u.rs 2
+capi/tests/calls_u_cases.rs 5
+capi/tests/batch.rs 6
+capi/tests/calls_more.rs 7
+capi/tests/config_cases.rs 9
+capi/tests/common/mod.rs 7
+-examples/guide_ratio_section.rs
+-examples/guide_uncertainty.rs
+-examples/host_scaling.rs
+-examples/virial_mass.rs
+-examples/read_config.rs

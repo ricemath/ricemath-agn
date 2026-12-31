@@ -45,9 +45,10 @@ fn shared_library() -> Option<PathBuf> {
 
 fn library_or_skip() -> Option<PathBuf> {
     let library = shared_library();
-    if library.is_none()
-        && (cfg!(target_env = "musl") || option_env!("TARGET") != option_env!("HOST"))
-    {
+    let target_specific_output = option_env!("TARGET")
+        .map(|triple| PathBuf::from("target").join(triple).exists())
+        .unwrap_or(false);
+    if library.is_none() && (cfg!(target_env = "musl") || target_specific_output) {
         println!(
             "shared C library is unavailable on this musl or emulated target; SONAME check skipped"
         );

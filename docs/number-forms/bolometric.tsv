@@ -1,0 +1,15 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+bolometric_luminosity_constant_erg_s	yes	rounded	yes	rounded	yes		&ConstantCorrection::HECKMAN04_OIII, 1.0e41	
+bolometric_luminosity_power_law_erg_s	yes	rounded	yes	rounded	yes		&PowerLawCorrection::NETZER19_5100, 1.0e42	
+xray_bolometric_correction	yes	rounded	yes	rounded	yes		1.0e45	
+xray_bolometric_correction_with	yes	rounded	-	rounded	yes		?	?
+bolometric_luminosity_xray_erg_s	yes	rounded	yes	rounded	yes		1.0e44	
+bolometric_luminosity_xray_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e44	?
+alpha_ox	yes	rounded	yes	rounded	yes		1.0e31, 1.0e26	
+alpha_ox_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e30, 1.0e30	?
+bolometric_luminosity_continuum_erg_s	yes	rounded	yes	rounded	yes		ContinuumBand::Angstrom5100, 1.0e45	
+bolometric_luminosity_continuum_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, ContinuumBand::Angstrom1350, 1.0e45	?
+log_luminosity_2_kev_erg_s_hz	yes	rounded	yes	rounded	yes		30.5	
+log_luminosity_2_kev_erg_s_hz_with	yes	rounded	-	rounded	yes		?	?
+alpha_ox_expected	yes	rounded	yes	rounded	yes		30.5	
+alpha_ox_expected_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 31.0	?

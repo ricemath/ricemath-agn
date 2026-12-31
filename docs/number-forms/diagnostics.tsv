@@ -1,0 +1,15 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+demarcation_log_ratio	yes	rounded	yes	rounded	yes		?	
+demarcation_excess_dex	yes	rounded	yes	rounded	yes		?	
+nii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	?
+nii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	?
+sii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	?
+sii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	?
+oi_class	yes	rounded	-	rounded	yes		-2.0, 0.0	?
+oi_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	?
+combined_class	yes	rounded	-	rounded	yes		0.5, 0.0, 0.0, 1.5	?
+combined_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -1.0, -1.0, -2.0, 0.0	?
+electron_density_cm3	yes	rounded	yes	rounded	yes		DensityDoublet::Sii, 1.0	
+electron_density_cm3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, DensityDoublet::Oii, 1.0	?
+electron_temperature_oiii_k	yes	rounded	yes	rounded	yes		100.0	
+electron_temperature_oiii_k_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 100.0	?

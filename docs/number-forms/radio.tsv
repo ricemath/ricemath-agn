@@ -1,0 +1,10 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+radio_luminosity_w_hz	yes	rounded	yes	rounded	yes		1.0, 100.0, 0.0, -0.7	
+radio_luminosity_w_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 100.0, 0.5, -1.0	?
+radio_loudness	yes	rounded	yes	rounded	yes		0.01, 1.4, 1.0, 0.0, 0.001	
+radio_loudness_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.01, 5.0, 0.0, -0.5, 0.001	?
+log_radio_core_luminosity_erg_s	yes	rounded	yes	rounded	yes		43.0, 8.0	
+log_radio_core_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.0, 0.0	?
+log_mass_msun_from_fundamental_plane	yes	rounded	yes	rounded	yes		38.0, 40.0	
+log_mass_msun_from_fundamental_plane_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 39.0, 40.0	?
+log_cavity_power_erg_s	yes	rounded	yes	rounded	yes		&s.cavity_power_radio, 40.0	

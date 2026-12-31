@@ -23,6 +23,21 @@ calls = {
     'single_epoch_log_mass_msun_batch', 'virial_log_mass_msun_batch',
 }
 
+have = m['names'](root, 'ada')
+rows = m['exceptions'](root)
+from fnmatch import fnmatch
+for name in sorted(calls):
+    assert m['spellings'](name) & have or any(
+        lang == 'ada' and fnmatch(name, pattern) for lang, pattern, _ in rows
+    ), name
+assert not {('ada', name) for name in calls} & m['read_gaps'](root / m['GAPS'])
+"])
+        .current_dir(root)
+        .output()
+        .expect("run the repository language coverage checker");
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+}
+
 #[test]
 fn ada_batch_and_settings_replay() {
     // Given Ada and generated oracle rows, when replayed, then values and errors agree.
@@ -51,18 +66,4 @@ fn ada_batch_and_settings_replay() {
     assert!(output.status.success(), "{}{}",
         String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
     println!("{}", String::from_utf8_lossy(&output.stdout));
-}
-have = m['names'](root, 'ada')
-rows = m['exceptions'](root)
-from fnmatch import fnmatch
-for name in sorted(calls):
-    assert m['spellings'](name) & have or any(
-        lang == 'ada' and fnmatch(name, pattern) for lang, pattern, _ in rows
-    ), name
-assert not {('ada', name) for name in calls} & m['read_gaps'](root / m['GAPS'])
-"])
-        .current_dir(root)
-        .output()
-        .expect("run the repository language coverage checker");
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
 }

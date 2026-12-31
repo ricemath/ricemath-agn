@@ -148,7 +148,7 @@ procedure Test_Replay_Batch is
       if Name = "eddington_ratio" then
          declare
             Before_Value : constant Real := Values (10).Value;
-            R : constant Cfg.Config_Result := Cfg.Set_Fraction (S, "mu_e", 2, 1);
+            R : constant Cfg.Config_Result := Cfg.Set_Fraction (S, "electron_mean_molecular_weight", 2, 1);
          begin
             Check (Cfg.Is_Ok (R), "custom settings");
             Summary := Run;

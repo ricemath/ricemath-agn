@@ -336,19 +336,19 @@ mod tests {
 
     #[test]
     fn demarcation_log_ratio_forms() {
-        let single = demarcation_log_ratio_f32(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), number::rounded(-1.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::demarcation_log_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), f64::from(number::rounded(-1.0))).unwrap()).to_bits());
-        assert_eq!(demarcation_log_ratio_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), -1_i64), super::super::demarcation_log_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), -1.0));
-        let big = demarcation_log_ratio_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), 9_007_199_254_740_993_i64);
+        let single = demarcation_log_ratio_f32(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), number::rounded(-1.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::demarcation_log_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), f64::from(number::rounded(-1.0))).unwrap()).to_bits());
+        assert_eq!(demarcation_log_ratio_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1_i64), super::super::demarcation_log_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0));
+        let big = demarcation_log_ratio_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), 9_007_199_254_740_993_i64);
         assert_eq!(big.err(), Some(number::refused("log_x")));
     }
 
     #[test]
     fn demarcation_excess_dex_forms() {
-        let single = demarcation_excess_dex_f32(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), number::rounded(-1.0), number::rounded(0.0));
-        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::demarcation_excess_dex(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), f64::from(number::rounded(-1.0)), f64::from(number::rounded(0.0))).unwrap()).to_bits());
-        assert_eq!(demarcation_excess_dex_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), -1_i64, 0_i64), super::super::demarcation_excess_dex(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), -1.0, 0.0));
-        let big = demarcation_excess_dex_ratio(&Demarcation::Hyperbola(DemarcationHyperbola::K01_MAXSB_NII), 9_007_199_254_740_993_i64, 0_i64);
+        let single = demarcation_excess_dex_f32(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), number::rounded(-1.0), number::rounded(0.0));
+        assert_eq!(single.unwrap().to_bits(), number::rounded(super::super::demarcation_excess_dex(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), f64::from(number::rounded(-1.0)), f64::from(number::rounded(0.0))).unwrap()).to_bits());
+        assert_eq!(demarcation_excess_dex_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1_i64, 0_i64), super::super::demarcation_excess_dex(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0, 0.0));
+        let big = demarcation_excess_dex_ratio(&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), 9_007_199_254_740_993_i64, 0_i64);
         assert_eq!(big.err(), Some(number::refused("log_x")));
     }
 

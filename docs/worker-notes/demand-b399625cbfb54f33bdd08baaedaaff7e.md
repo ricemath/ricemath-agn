@@ -4,3 +4,5 @@ Keep existing APIs and fixtures unchanged; adjust only readers that must skip ge
 Run focused Rust tests and required lint checks; leave the full gate to merge tests as instructed.
 
 Reviewed plain functions: settings, calibration coefficients, transcendental operations, cases or structured results prevent exact Fraction formulas. Preparing focused compilation.
+
+Initial focused invocation rejected duplicated offline flags; mw-test already supplies required Cargo flags. Retried with focused targets only.

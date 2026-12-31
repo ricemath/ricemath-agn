@@ -56,40 +56,50 @@ fn ada_batch_and_settings_replay() {
     }
     let build = root.join("target/ada-gap-replay");
     std::fs::create_dir_all(&build).expect("create Ada replay build directory");
-    let executable = build.join("test_replay_batch");
-    let output = std::process::Command::new("nice")
-        .args([
-            "-n",
-            "10",
-            "gnatmake",
-            "-q",
-            "-gnat2022",
-            "-gnatwa",
-            "-gnatwe",
-            "-Iada/src",
-            "-D",
-        ])
-        .arg(&build)
-        .arg("-o")
-        .arg(&executable)
-        .arg("ada/tests/test_replay_batch.adb")
-        .current_dir(root)
-        .output()
-        .expect("compile the Ada replay test");
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let output = std::process::Command::new(executable)
-        .current_dir(root.join("ada/tests"))
-        .output()
-        .expect("run the Ada replay test");
-    assert!(
-        output.status.success(),
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
-    );
-    println!("{}", String::from_utf8_lossy(&output.stdout));
+    for name in [
+        "test_replay_batch",
+        "test_replay",
+        "test_replay_forms",
+        "test_replay_lf_outflow",
+        "test_replay_rest",
+        "test_replay_virial",
+        "test_coverage",
+    ] {
+        let executable = build.join(name);
+        let output = std::process::Command::new("nice")
+            .args([
+                "-n",
+                "10",
+                "gnatmake",
+                "-q",
+                "-gnat2022",
+                "-gnatwa",
+                "-gnatwe",
+                "-Iada/src",
+                "-D",
+            ])
+            .arg(&build)
+            .arg("-o")
+            .arg(&executable)
+            .arg(format!("ada/tests/{name}.adb"))
+            .current_dir(root)
+            .output()
+            .expect("compile the Ada replay test");
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let output = std::process::Command::new(executable)
+            .current_dir(root.join("ada/tests"))
+            .output()
+            .expect("run the Ada replay test");
+        assert!(
+            output.status.success(),
+            "{}{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        println!("{}", String::from_utf8_lossy(&output.stdout));
+    }
 }

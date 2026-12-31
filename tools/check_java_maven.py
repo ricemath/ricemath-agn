@@ -5,22 +5,30 @@ import tempfile
 import tomllib
 import xml.etree.ElementTree as ET
 from pathlib import Path
-
-
-class PomTreeBuilder(ET.TreeBuilder):
-    """Build a POM tree without accepting document type declarations or entities."""
-
-    def doctype(self, name: str, pubid: str | None, system: str | None) -> None:
-        """Reject DTDs before processing their entity declarations."""
-        message = "POM must not contain a document type declaration"
-        raise ValueError(message)
+from xml.parsers import expat
 
 
 def read_pom(path: Path) -> ET.Element:
     """Read local Maven metadata with DTD processing disabled."""
-    parser = ET.XMLParser(target=PomTreeBuilder())
-    parser.feed(path.read_bytes())
-    return parser.close()
+    builder = ET.TreeBuilder()
+    parser = expat.ParserCreate(namespace_separator="}")
+
+    def qualified(name: str) -> str:
+        return "{" + name if "}" in name else name
+
+    def start(name: str, attributes: dict[str, str]) -> None:
+        builder.start(qualified(name), {qualified(key): value for key, value in attributes.items()})
+
+    def reject_doctype(*_args: object) -> None:
+        message = "POM must not contain a document type declaration"
+        raise ValueError(message)
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = lambda name: builder.end(qualified(name))
+    parser.CharacterDataHandler = builder.data
+    parser.StartDoctypeDeclHandler = reject_doctype
+    parser.Parse(path.read_bytes(), True)
+    return builder.close()
 
 
 def check(root: Path) -> None:

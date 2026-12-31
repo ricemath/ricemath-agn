@@ -30,8 +30,8 @@ fn gate_rejects_mismatched_pom_version() {
 fn pom_packages_existing_sources_and_native_resources() {
     let Some(root) = root() else { return };
     let pom = fs::read_to_string(root.join("java/pom.xml")).expect("Java POM");
-    for expected in ["<artifactId>ricemath-agn</artifactId>", "<sourceDirectory>src</sourceDirectory>",
-        "<directory>generated</directory>", "src/main/resources", "maven-source-plugin", "maven-javadoc-plugin"] {
+    for expected in ["<artifactId>ricemath-agn</artifactId>", "<sourceDirectory>.</sourceDirectory>",
+        "generated/**/*.java", "src/main/resources", "maven-source-plugin", "maven-javadoc-plugin"] {
         assert!(pom.contains(expected), "POM missing {expected}");
     }
     assert!(!pom.contains("<dependencies>"));

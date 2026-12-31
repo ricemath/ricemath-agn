@@ -97,11 +97,11 @@ public final class ReplayTest {
     /**
      * Runs the test.
      *
-     * @param args not used
+     * @param args optional root containing tests/data
      * @throws Exception on an unexpected error
      */
     public static void main(String[] args) throws Exception {
-        int replayed = replay(Check.root());
+        int replayed = replay(args.length == 0 ? Check.root() : Path.of(args[0]));
         Check.ok(replayed > 100, "only " + replayed + " rows replayed");
         System.out.println("rows replayed: " + replayed);
         Check.finish("ReplayTest");

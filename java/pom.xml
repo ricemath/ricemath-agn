@@ -27,22 +27,20 @@
     <project.build.outputTimestamp>2026-12-01T00:00:00Z</project.build.outputTimestamp>
   </properties>
   <build>
-    <sourceDirectory>src</sourceDirectory>
+    <sourceDirectory>.</sourceDirectory>
     <resources>
       <resource><directory>src/main/resources</directory></resource>
       <resource><directory>..</directory><includes><include>LICENSE-MIT</include><include>LICENSE-APACHE</include><include>NOTICE</include></includes><targetPath>META-INF</targetPath></resource>
-      <!-- Generated Java sources join src in the compiler source root via target/classes. -->
-      <resource><directory>generated</directory><includes><include>**/*.java</include></includes><targetPath>META-INF/java-generated</targetPath></resource>
     </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
-        <configuration><compileSourceRoots><compileSourceRoot>${project.basedir}/src</compileSourceRoot><compileSourceRoot>${project.basedir}/generated</compileSourceRoot></compileSourceRoots><compilerArgs><arg>-Xlint:all</arg><arg>-Werror</arg></compilerArgs></configuration>
+        <configuration><includes><include>src/**/*.java</include><include>generated/**/*.java</include></includes><compilerArgs><arg>-Xlint:all</arg><arg>-Werror</arg></compilerArgs></configuration>
       </plugin>
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version></plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-source-plugin</artifactId><version>3.3.1</version>
-        <configuration><includes><include>**/*.java</include></includes></configuration>
+        <configuration><includes><include>src/**/*.java</include><include>generated/**/*.java</include></includes><excludeResources>true</excludeResources></configuration>
         <executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
       </plugin>
       <plugin>

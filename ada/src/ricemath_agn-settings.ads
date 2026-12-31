@@ -1,4 +1,5 @@
 private with Ada.Containers.Indefinite_Ordered_Maps;
+with Interfaces;
 
 --  Settings: cited constants that the user can change (spec/settings.md).
 --  The calls are the same as in python/: the defaults, settings from a text,
@@ -53,6 +54,12 @@ package Ricemath_Agn.Settings is
      (S : in out Settings; Key : String; Value : Measured)
       return Config_Result;
 
+   --  Sets an exact fraction (zero standard deviation). A zero denominator
+   --  gives Bad_Number and leaves S unchanged.
+   function Set_Fraction
+     (S : in out Settings; Key : String; Num, Den : Interfaces.Integer_64)
+      return Config_Result;
+
    --  Selects a named set for a set field.
    function Set_Named
      (S : in out Settings; Field, Set_Key : String) return Config_Result;
@@ -80,6 +87,10 @@ package Ricemath_Agn.Settings is
 
    --  The full settings as config text (spec/settings.md section 3.3).
    function Yaml (S : Settings) return String;
+
+   --  FNV-1a of the bytes of this package's Yaml text. This identifies Ada
+   --  settings; it is not a security hash or a cross-language identifier.
+   function Fingerprint (S : Settings) return Interfaces.Unsigned_64;
 
    type Info is record
       Key         : Text;

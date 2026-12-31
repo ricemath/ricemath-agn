@@ -1004,6 +1004,30 @@ package body Ricemath_Agn.Settings is
       return To_String (Result);
    end Yaml;
 
+   function Set_Fraction
+     (S : in out Settings; Key : String; Num, Den : Interfaces.Integer_64)
+      return Config_Result
+   is
+      use type Interfaces.Integer_64;
+   begin
+      if Den = 0 then
+         return Fail (Bad_Number);
+      end if;
+      return Set (S, Key, (Real (Num) / Real (Den), 0.0));
+   end Set_Fraction;
+
+   function Fingerprint (S : Settings) return Interfaces.Unsigned_64 is
+      use type Interfaces.Unsigned_64;
+      --  Same FNV-1a definition as Settings::fingerprint in src/config.rs.
+      Hash : Interfaces.Unsigned_64 := 16#CBF2_9CE4_8422_2325#;
+   begin
+      for C of Yaml (S) loop
+         Hash := (Hash xor Interfaces.Unsigned_64 (Character'Pos (C)))
+           * 16#0000_0100_0000_01B3#;
+      end loop;
+      return Hash;
+   end Fingerprint;
+
    function Describe return Info_Array is
       Result : Info_Array (Tables.Setting_Rows'Range);
    begin

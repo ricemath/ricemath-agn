@@ -8,6 +8,8 @@ use Support qw(repo_root slurp);
 use Math::RiceMath::Agn;
 use Math::RiceMath::Agn::Settings;
 
+plan skip_all => 'repository spec/ is not in the CPAN archive' if !-d repo_root() . '/spec';
+
 my @line = grep { length && !/\A#/ } split /\n/, slurp(repo_root() . '/spec/config_cases.tsv');
 ok(scalar @line, 'config cases found');
 

@@ -33,3 +33,11 @@ swift/.build/
 /tools/lint/baseline.txt
 /docs/bibliography/works.bib
 /docs/pages/bibliography.md
+# Perl build and distribution outputs.
+/perl/Makefile
+/perl/MYMETA.*
+/perl/META.*
+/perl/blib/
+/perl/pm_to_blib
+/perl/Math-RiceMath-Agn-*/
+/perl/Math-RiceMath-Agn-*.tar.gz

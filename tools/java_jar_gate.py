@@ -1,12 +1,12 @@
 """Build and replay the Java jar using only local tools and native build outputs."""
 
+import asyncio
 import os
 import platform
 import runpy
 import shutil
 import subprocess
 import tempfile
-from contextlib import chdir
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,13 +22,12 @@ def run(*args: str, cwd: Path = ROOT, env: dict[str, str] | None = None) -> None
     if executable is None:
         message = f"Java jar gate tool is missing: {args[0]}"
         raise FileNotFoundError(message)
-    # This gate runs on POSIX hosts. Spawn the resolved tool directly without a shell.
-    with chdir(cwd):
-        pid = os.posix_spawn(
-            executable, [executable, *args[1:]], os.environ if env is None else env
-        )
-    _, status = os.waitpid(pid, 0)
-    returncode = os.waitstatus_to_exitcode(status)
+
+    async def execute() -> int:
+        process = await asyncio.create_subprocess_exec(executable, *args[1:], cwd=cwd, env=env)
+        return await process.wait()
+
+    returncode = asyncio.run(execute())
     if returncode:
         raise subprocess.CalledProcessError(returncode, args)
 

@@ -332,8 +332,10 @@ func GaussianSumVelocitiesU(components []GaussianComponentU) (LineVelocitiesU, e
 
 // checkedVelocities refuses overflow and collapsed percentile intervals.
 func checkedVelocities(v LineVelocities) (LineVelocities, error) {
-    for _, x := range [...]float64{v.V05KmS,v.V10KmS,v.V50KmS,v.V90KmS,v.V95KmS,v.W80KmS,v.W90KmS,v.OffsetKmS,v.Asymmetry} {
-        if err := finite(x, "velocity_km_s"); err != nil { return LineVelocities{}, err }
-    }
-    return v,nil
+	for _, x := range [...]float64{v.V05KmS, v.V10KmS, v.V50KmS, v.V90KmS, v.V95KmS, v.W80KmS, v.W90KmS, v.OffsetKmS, v.Asymmetry} {
+		if err := finite(x, "velocity_km_s"); err != nil {
+			return LineVelocities{}, err
+		}
+	}
+	return v, nil
 }

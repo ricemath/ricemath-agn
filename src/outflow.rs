@@ -973,9 +973,17 @@ pub fn profile_velocities(velocity_km_s: &[f64], flux: &[f64]) -> Result<LineVel
 
 /// Reject overflow or a collapsed percentile interval before returning a plain result.
 fn checked_velocities(value: LineVelocities) -> Result<LineVelocities, Error> {
-    for component in [value.v05_km_s, value.v10_km_s, value.v50_km_s,
-        value.v90_km_s, value.v95_km_s, value.w80_km_s, value.w90_km_s,
-        value.offset_km_s, value.asymmetry] {
+    for component in [
+        value.v05_km_s,
+        value.v10_km_s,
+        value.v50_km_s,
+        value.v90_km_s,
+        value.v95_km_s,
+        value.w80_km_s,
+        value.w90_km_s,
+        value.offset_km_s,
+        value.asymmetry,
+    ] {
         crate::virial::finite(component, "velocity_km_s")?;
     }
     Ok(value)

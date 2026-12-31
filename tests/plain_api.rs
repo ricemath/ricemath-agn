@@ -1,60 +1,74 @@
 //! Plain calls and shortest round-trip text pins. Generated before behavior fixes.
 //! ARM64 and native gate runs compare the same tests/data/plain_api.tsv.
 use core::fmt::Debug;
+use ricemath_agn::{
+    bolometric::*, diagnostics::*, eddington::*, lf::*, outflow::*, radio::*, scaling::*,
+    settings::*, virial::*, xray::*, *,
+};
 use std::collections::BTreeMap;
-use ricemath_agn::{*, settings::*, virial::*, bolometric::*, diagnostics::*, outflow::*, lf::*, eddington::*, xray::*, radio::*, scaling::*};
 
 macro_rules! pins {
     ($($call:expr;)+) => { [$((stringify!($call), text(&$call))),+] };
 }
-fn text(value: &impl Debug) -> String { format!("{value:?}") }
+fn text(value: &impl Debug) -> String {
+    format!("{value:?}")
+}
 fn table(text: &str) -> BTreeMap<String, String> {
-    text.lines().filter_map(|line| line.split_once('\t'))
-        .map(|(call, result)| (call.to_string(), result.to_string())).collect()
+    text.lines()
+        .filter_map(|line| line.split_once('\t'))
+        .map(|(call, result)| (call.to_string(), result.to_string()))
+        .collect()
 }
 fn changes(old: &str, new: &str) -> Vec<String> {
     let new = table(new);
-    table(old).into_iter().filter(|(call, result)| new.get(call) != Some(result))
-        .map(|(call, result)| format!("{call}: was {result}, is {:?}", new.get(&call))).collect()
+    table(old)
+        .into_iter()
+        .filter(|(call, result)| new.get(call) != Some(result))
+        .map(|(call, result)| format!("{call}: was {result}, is {:?}", new.get(&call)))
+        .collect()
 }
-fn calls_0() -> Vec<(&'static str, String)> { pins! {
-eddington_luminosity_erg_s(2.713e8);
-eddington_luminosity_erg_s_with(&Settings::DEFAULT, 2.713e8);
-eddington_luminosity_opacity_erg_s(2.713e8, 0.337);
-eddington_luminosity_opacity_erg_s_with(&Settings::DEFAULT, 2.713e8, 0.337);
-electron_scattering_opacity_cm2_g(0.713);
-electron_scattering_opacity_cm2_g_with(&Settings::DEFAULT, 0.713);
-eddington_ratio(2.713e45, 2.713e8);
-eddington_ratio_with(&Settings::DEFAULT, 2.713e45, 2.713e8);
-accretion_rate_msun_yr(2.713e45);
-accretion_rate_msun_yr_with(&Settings::DEFAULT, 2.713e45);
-eddington_accretion_rate_msun_yr(2.713e8);
-eddington_accretion_rate_msun_yr_with(&Settings::DEFAULT, 2.713e8);
-salpeter_time_yr(0.371);
-salpeter_time_yr_with(&Settings::DEFAULT, 0.371);
-mass_after_growth_msun(2.713e8, 0.371, 2.713e6);
-mass_after_growth_msun_with(&Settings::DEFAULT, 2.713e8, 0.371, 2.713e6);
-accretion_rate_thin_disc_msun_yr(2.713e44, 2.713e8, 0.713);
-accretion_rate_thin_disc_msun_yr_with(&Settings::DEFAULT, 2.713e44, 2.713e8, 0.713);
-dimensionless_accretion_rate_thin_disc(2.713e44, 2.713e8, 0.713);
-dimensionless_accretion_rate_thin_disc_with(&Settings::DEFAULT, 2.713e44, 2.713e8, 0.713);
-rest_frame_lag_days(27.13, 0.713);
-virial_product_msun(27.13, 3713.7);
-virial_product_msun_with(&Settings::DEFAULT, 27.13, 3713.7);
-reverberation_log_mass_msun(LineWidthKind::Fwhm, 27.13, 3713.7);
-reverberation_log_mass_msun_with(&Settings::DEFAULT, LineWidthKind::Fwhm, 27.13, 3713.7);
-virial_log_mass_msun(&Settings::DEFAULT.virial_hbeta, 3713.7, 2.713e44);
-single_epoch_log_mass_msun(BroadLine::HBeta, 3713.7, 2.713e44);
-single_epoch_log_mass_msun_with(&Settings::DEFAULT, BroadLine::HBeta, 3713.7, 2.713e44);
-radius_luminosity_log_radius_light_days(&Settings::DEFAULT.radius_luminosity_hbeta, 2.713e44);
-hbeta_log_radius_light_days(2.713e44);
-hbeta_log_radius_light_days_with(&Settings::DEFAULT, 2.713e44);
-bolometric_luminosity_constant_erg_s(&Settings::DEFAULT.constant_correction, 2.713e44);
-bolometric_luminosity_power_law_erg_s(&Settings::DEFAULT.power_law_correction, 2.713e44);
-xray_bolometric_correction(2.713e45);
-xray_bolometric_correction_with(&Settings::DEFAULT, 2.713e45);
-}.to_vec() }
-fn calls_1() -> Vec<(&'static str, String)> { pins! {
+fn calls_0() -> Vec<(&'static str, String)> {
+    pins! {
+    eddington_luminosity_erg_s(2.713e8);
+    eddington_luminosity_erg_s_with(&Settings::DEFAULT, 2.713e8);
+    eddington_luminosity_opacity_erg_s(2.713e8, 0.337);
+    eddington_luminosity_opacity_erg_s_with(&Settings::DEFAULT, 2.713e8, 0.337);
+    electron_scattering_opacity_cm2_g(0.713);
+    electron_scattering_opacity_cm2_g_with(&Settings::DEFAULT, 0.713);
+    eddington_ratio(2.713e45, 2.713e8);
+    eddington_ratio_with(&Settings::DEFAULT, 2.713e45, 2.713e8);
+    accretion_rate_msun_yr(2.713e45);
+    accretion_rate_msun_yr_with(&Settings::DEFAULT, 2.713e45);
+    eddington_accretion_rate_msun_yr(2.713e8);
+    eddington_accretion_rate_msun_yr_with(&Settings::DEFAULT, 2.713e8);
+    salpeter_time_yr(0.371);
+    salpeter_time_yr_with(&Settings::DEFAULT, 0.371);
+    mass_after_growth_msun(2.713e8, 0.371, 2.713e6);
+    mass_after_growth_msun_with(&Settings::DEFAULT, 2.713e8, 0.371, 2.713e6);
+    accretion_rate_thin_disc_msun_yr(2.713e44, 2.713e8, 0.713);
+    accretion_rate_thin_disc_msun_yr_with(&Settings::DEFAULT, 2.713e44, 2.713e8, 0.713);
+    dimensionless_accretion_rate_thin_disc(2.713e44, 2.713e8, 0.713);
+    dimensionless_accretion_rate_thin_disc_with(&Settings::DEFAULT, 2.713e44, 2.713e8, 0.713);
+    rest_frame_lag_days(27.13, 0.713);
+    virial_product_msun(27.13, 3713.7);
+    virial_product_msun_with(&Settings::DEFAULT, 27.13, 3713.7);
+    reverberation_log_mass_msun(LineWidthKind::Fwhm, 27.13, 3713.7);
+    reverberation_log_mass_msun_with(&Settings::DEFAULT, LineWidthKind::Fwhm, 27.13, 3713.7);
+    virial_log_mass_msun(&Settings::DEFAULT.virial_hbeta, 3713.7, 2.713e44);
+    single_epoch_log_mass_msun(BroadLine::HBeta, 3713.7, 2.713e44);
+    single_epoch_log_mass_msun_with(&Settings::DEFAULT, BroadLine::HBeta, 3713.7, 2.713e44);
+    radius_luminosity_log_radius_light_days(&Settings::DEFAULT.radius_luminosity_hbeta, 2.713e44);
+    hbeta_log_radius_light_days(2.713e44);
+    hbeta_log_radius_light_days_with(&Settings::DEFAULT, 2.713e44);
+    bolometric_luminosity_constant_erg_s(&Settings::DEFAULT.constant_correction, 2.713e44);
+    bolometric_luminosity_power_law_erg_s(&Settings::DEFAULT.power_law_correction, 2.713e44);
+    xray_bolometric_correction(2.713e45);
+    xray_bolometric_correction_with(&Settings::DEFAULT, 2.713e45);
+    }
+    .to_vec()
+}
+fn calls_1() -> Vec<(&'static str, String)> {
+    pins! {
 bolometric_luminosity_xray_erg_s(2.713e43);
 bolometric_luminosity_xray_erg_s_with(&Settings::DEFAULT, 2.713e43);
 alpha_ox(2.713e30, 2.713e26);
@@ -90,8 +104,10 @@ sphere_of_influence_radius_pc_with(&Settings::DEFAULT, 2.713e8, 271.3);
 sphere_of_influence_angle_arcsec(2.713e8, 271.3, 27.13);
 sphere_of_influence_angle_arcsec_with(&Settings::DEFAULT, 2.713e8, 271.3, 27.13);
 demarcation_log_ratio(&Demarcation::Hyperbola(Settings::DEFAULT.nii_star_forming_limit), -0.713);
-}.to_vec() }
-fn calls_2() -> Vec<(&'static str, String)> { pins! {
+}.to_vec()
+}
+fn calls_2() -> Vec<(&'static str, String)> {
+    pins! {
 demarcation_excess_dex(&Demarcation::Hyperbola(Settings::DEFAULT.nii_star_forming_limit), -0.713, 0.713);
 nii_class(-0.713, 0.713);
 nii_class_with(&Settings::DEFAULT, -0.713, 0.713);
@@ -127,8 +143,10 @@ xray_lf_per_dex_mpc3_with(&Settings::DEFAULT, 43.713, 0.713);
 irac_agn_selected(1.713, 2.713, 4.713, 8.713);
 irac_agn_selected_with(&Settings::DEFAULT, 1.713, 2.713, 4.713, 8.713);
 single_epoch_log_mass_msun(BroadLine::HAlpha, 3713.7, 2.713e44);
-}.to_vec() }
-fn calls_3() -> Vec<(&'static str, String)> { pins! {
+}.to_vec()
+}
+fn calls_3() -> Vec<(&'static str, String)> {
+    pins! {
 single_epoch_log_mass_msun(BroadLine::MgII, 3713.7, 2.713e44);
 single_epoch_log_mass_msun(BroadLine::CIV, 3713.7, 2.713e44);
 profile_velocities(&[-271.3, 13.7, 371.3], &[0.137, 2.713, 0.713]);
@@ -164,8 +182,10 @@ DemarcationHyperbola::by_key(DemarcationHyperbola::KEYS[0]);
 DemarcationHyperbola::by_key(DemarcationHyperbola::KEYS[0]).unwrap().is_valid();
 DemarcationLine::by_key(DemarcationLine::KEYS[0]);
 DemarcationLine::by_key(DemarcationLine::KEYS[0]).unwrap().is_valid();
-}.to_vec() }
-fn calls_4() -> Vec<(&'static str, String)> { pins! {
+}.to_vec()
+}
+fn calls_4() -> Vec<(&'static str, String)> {
+    pins! {
 DoubletDensity::by_key(DoubletDensity::KEYS[0]);
 DoubletDensity::by_key(DoubletDensity::KEYS[0]).unwrap().is_valid();
 OiiiTemperature::by_key(OiiiTemperature::KEYS[0]);
@@ -190,7 +210,8 @@ IracWedge::by_key(IracWedge::KEYS[0]).unwrap().is_valid();
 { let mut s = Settings::DEFAULT; (s.set_fraction("radiative_efficiency",137,713), s.radiative_efficiency) };
 { let mut s = Settings::DEFAULT; (s.set_named("constants", "codata2022_iau2015"), s.constants) };
 Settings::info();
-}.to_vec() }
+}.to_vec()
+}
 fn calls() -> String {
     let mut out = String::new();
     for (call, result) in [calls_0(), calls_1(), calls_2(), calls_3(), calls_4()].concat() {
@@ -202,13 +223,18 @@ fn calls() -> String {
 #[test]
 fn the_plain_calls_and_their_bits_are_unchanged() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/plain_api.tsv");
-    if std::env::var_os("WRITE_PINS").is_some() { std::fs::write(path, calls()).unwrap(); }
+    if std::env::var_os("WRITE_PINS").is_some() {
+        std::fs::write(path, calls()).unwrap();
+    }
     let changed = changes(&std::fs::read_to_string(path).unwrap(), &calls());
     assert!(changed.is_empty(), "{}", changed.join("\n"));
 }
 #[test]
 fn a_changed_or_absent_call_is_named() {
-    assert_eq!(changes("f(1.0)\t2.0\n", "f(1.0)\t2.0\ng(1.0)\t3.0\n"), [""; 0]);
+    assert_eq!(
+        changes("f(1.0)\t2.0\n", "f(1.0)\t2.0\ng(1.0)\t3.0\n"),
+        [""; 0]
+    );
     for new in ["f(1.0)\t2.0000000000000004\n", ""] {
         assert!(changes("f(1.0)\t2.0\n", new)[0].starts_with("f(1.0): was 2.0"));
     }
@@ -216,7 +242,10 @@ fn a_changed_or_absent_call_is_named() {
 #[test]
 fn the_version_of_libm_is_exact() {
     let cargo = include_str!("../Cargo.toml");
-    assert!(cargo.contains("\"=0.2.16\""), "libm needs =0.2.16 in Cargo.toml");
+    assert!(
+        cargo.contains("\"=0.2.16\""),
+        "libm needs =0.2.16 in Cargo.toml"
+    );
 }
 // not here: batch_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.
 // not here: force_scalar_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.

@@ -92,7 +92,11 @@ with TemporaryDirectory() as folder:
         assert str(error) == 'go: sample is there: run --write'
     else:
         raise AssertionError('the command accepted a stale gap')
-    m['write_gaps'](path, set(), [])
+    import sys
+    sys.argv = ['check_language_functions.py', '--write']
+    m['main']()
+    assert not (path / 'go.txt').exists()
+    sys.argv = ['check_language_functions.py']
     assert m['check'](set(), [], m['read_gaps'](path)) == []
     m['main']()
 ",

@@ -11,3 +11,7 @@ The Rust regressions in `tests/language_parity.rs` cover independent updates, pr
 bytes, forbidden additions, invalid files and a real Git merge in a temporary tree.
 `tests/language_functions.rs` retains source filtering, exception and export checks.
 No functions of a language were added. Numerical accuracy is not applicable.
+
+Validation: all seven Rust tests passed; both checker modes passed for 243 C functions
+and 13 language folders. The Git merge regression passed without a conflict.
+Ruff reported no findings. The full gate is reserved for merge testing and was not run.

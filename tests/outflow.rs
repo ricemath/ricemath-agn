@@ -1,10 +1,5 @@
 //! Tests of the module `outflow`: reference values from `tools/oracle/outflow.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::outflow::{
     self as of, GaussianComponent as G, GaussianComponentU as GU, LineVelocities,

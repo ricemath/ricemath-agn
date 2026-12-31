@@ -1,14 +1,5 @@
 //! Tests of the module `lf`: reference values from `tools/oracle/lf.py` (mpmath, 50 digits), identities, limits,
 //! named sets, the seams of the X-ray function and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::lf::{self, MagParameters};
 use ricemath_agn::settings::{BolometricLf, IracWedge, LddeLf};

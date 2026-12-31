@@ -1,13 +1,5 @@
 //! Tests of the module `diagnostics`: reference values from `tools/oracle/diagnostics.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::too_many_lines,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::diagnostics::{self as dg, Demarcation, EmissionLineClass as C};
 use ricemath_agn::settings::{

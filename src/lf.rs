@@ -27,11 +27,6 @@
 //! of an input, the `_u` and `_propagate` forms use the side with the larger standard deviation and give the
 //! warning `near_limit`.
 
-#![expect(
-    clippy::indexing_slicing,
-    clippy::similar_names,
-    reason = "numeric code: the form of the formula"
-)]
 
 use crate::error::Error;
 use crate::exact::ratio;
@@ -1108,11 +1103,7 @@ pub fn binned_density(
         integral.is_finite() && integral > 0.0,
         "accessible_volumes_mpc3",
     )?;
-    #[expect(
-        clippy::cast_precision_loss,
-        reason = "numeric code: the form of the formula"
-    )]
-    let n = count as f64;
+        let n = count as f64;
     Ok(Uncertain {
         value: finite(n / integral, "count")?,
         std_dev: finite(libm::sqrt(n) / integral, "count")?,

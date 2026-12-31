@@ -21,11 +21,6 @@
 //! Method notes (`read: none`, `locator: missing`): [`rest_frame_lag_days`] and [`virial_product_msun`] follow from
 //! their definitions (time dilation, and `M = R v^2 / G` for a circular orbit), not from a paper or other code.
 
-#![expect(
-    clippy::indexing_slicing,
-    clippy::trivially_copy_pass_by_ref,
-    reason = "numeric code: the form of the formula"
-)]
 
 use crate::error::Error;
 use crate::settings::{RadiusLuminosity, Settings, VirialCalibration};

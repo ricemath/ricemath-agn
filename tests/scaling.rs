@@ -1,13 +1,5 @@
 //! Tests of the module `scaling`: reference values from `tools/oracle/scaling.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
 
 use core::f64::consts::LN_10;
 use ricemath_agn::scaling as sc;

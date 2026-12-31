@@ -8,11 +8,6 @@
 //! dependence, and it depends on the geometry factor (`outflow_geometry_factor`). The density and the geometry
 //! factor are choices of the user.
 
-#![expect(
-    clippy::needless_range_loop,
-    clippy::indexing_slicing,
-    reason = "numeric code: the form of the formula"
-)]
 
 use crate::error::Error;
 use crate::form_util::{prop_of, u_of};

@@ -1,18 +1,5 @@
 //! Tests of the module `virial`: reference values from `tools/oracle/virial.py` (mpmath, 50 digits), identities,
 //! limits, warnings, named sets and a Monte Carlo check with a fixed seed.
-#![expect(
-    clippy::too_many_lines,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::float_cmp,
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
 
 use core::f64::consts::LN_10;
 use ricemath_agn::settings::{RadiusLuminosity, VirialCalibration, named_set_value};

@@ -1,14 +1,5 @@
 //! Tests of the modules `xray` and `radio`: reference values from `tools/oracle/xray_radio.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed for each module.
-#![expect(
-    clippy::cognitive_complexity,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    clippy::cast_precision_loss,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::settings::LogLinearRelation;
 use ricemath_agn::{ConfigErrorKind, Error, Measured, Settings, radio as r, xray as x};

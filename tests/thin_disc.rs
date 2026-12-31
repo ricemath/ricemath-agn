@@ -1,9 +1,5 @@
 //! Tests of `accretion_rate_thin_disc_msun_yr` and the kind `ThinDiscRate`: reference values from
 //! `tools/oracle/thin_disc.py` (mpmath, 50 digits), limits, budget, named set and Monte Carlo.
-#![expect(
-    clippy::cast_precision_loss,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::eddington as ed;
 use ricemath_agn::settings::{ThinDiscRate, named_set_value};

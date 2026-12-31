@@ -1,11 +1,5 @@
 //! Tests of the module `eddington`: reference values from tools/oracle/eddington.py
 //! (mpmath, 50 digits), limits, warnings, setting changes and a Monte Carlo check.
-#![expect(
-    clippy::float_cmp,
-    clippy::cast_precision_loss,
-    clippy::manual_midpoint,
-    reason = "numeric code: the form of the formula"
-)]
 
 use ricemath_agn::eddington as ed;
 use ricemath_agn::{Error, Measured, Settings, UncertainError, WarningKind};

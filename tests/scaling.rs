@@ -6,7 +6,6 @@
 )]
 #![expect(
     clippy::cast_precision_loss,
-    clippy::many_single_char_names,
     reason = "numeric code: the form of the formula"
 )]
 

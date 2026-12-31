@@ -1,7 +1,6 @@
 //! Tests of `dimensionless_accretion_rate_thin_disc` and the kind `ThinDiscRate`: reference values from
 //! `tools/oracle/thin_disc_dimensionless.py` (mpmath, 50 digits), limits, budget, named set and Monte Carlo.
 #![expect(
-    clippy::many_single_char_names,
     clippy::cast_precision_loss,
     reason = "numeric code: the form of the formula"
 )]

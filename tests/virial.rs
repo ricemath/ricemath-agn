@@ -9,7 +9,6 @@
     reason = "test code: a failed unwrap, index or panic is a failed test"
 )]
 #![expect(
-    clippy::many_single_char_names,
     clippy::float_cmp,
     clippy::cast_precision_loss,
     reason = "numeric code: the form of the formula"

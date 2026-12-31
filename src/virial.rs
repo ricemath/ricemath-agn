@@ -23,7 +23,6 @@
 
 #![expect(
     clippy::indexing_slicing,
-    clippy::many_single_char_names,
     clippy::trivially_copy_pass_by_ref,
     reason = "numeric code: the form of the formula"
 )]

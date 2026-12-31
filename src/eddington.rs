@@ -14,7 +14,6 @@
 // The core functions share one signature (`CoreFn<N>`), so a one-element array is passed by reference.
 #![expect(
     clippy::indexing_slicing,
-    clippy::many_single_char_names,
     clippy::trivially_copy_pass_by_ref,
     clippy::needless_range_loop,
     reason = "numeric code: the form of the formula"

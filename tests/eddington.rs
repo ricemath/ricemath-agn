@@ -1,7 +1,6 @@
 //! Tests of the module `eddington`: reference values from tools/oracle/eddington.py
 //! (mpmath, 50 digits), limits, warnings, setting changes and a Monte Carlo check.
 #![expect(
-    clippy::many_single_char_names,
     clippy::float_cmp,
     clippy::cast_precision_loss,
     clippy::manual_midpoint,

@@ -1,7 +1,7 @@
 //! Reads `ricemath.yml` from the current directory (when it exists) and applies it.
 #![expect(
     clippy::print_stdout,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
+    reason = "an example prints its result to the user: the output is its purpose"
 )]
 
 use ricemath_agn::Settings;

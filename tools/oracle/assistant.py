@@ -301,7 +301,7 @@ def rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
-def example(name: str, function: object) -> dict:
+def example(name: str) -> dict:
     """Use an oracle input, or the documented Python call where one is available."""
     base = name.removesuffix("_budget")
     fn = getattr(PACKAGE, base)
@@ -347,6 +347,11 @@ def example(name: str, function: object) -> dict:
                 strict=True,
             )
         )
+    return composite_example(base, arguments)
+
+
+def composite_example(base: str, arguments: dict) -> dict:
+    """Read profile inputs from the outflow oracle."""
     if base in {"profile_velocities", "gaussian_sum_velocities"}:
         kind = "profile" if base == "profile_velocities" else "gauss"
         row = next(r for r in rows(ROOT / "tests/data/outflow.tsv") if r["kind"] == kind)
@@ -401,29 +406,18 @@ def input_unit(name: str) -> str:
     ):
         if name.endswith(suffix):
             return f"dex (log10 {unit})" if name.startswith("log_") else unit
-    if name in {"log_luminosity", "log_luminosity_star"}:
-        return "dex (same luminosity unit)"
-    if name in {"absolute_magnitude", "magnitude_star"}:
-        return "mag"
-    if name in {"phi_star", "phi_star_per_dex"}:
-        return "Mpc^-3 dex^-1"
-    if name == "phi_star_per_mag":
-        return "Mpc^-3 mag^-1"
-    if name in {"bin_width", "nodes"}:
-        return "dex or mag"
-    if name == "host_property":
-        return "calibration reference unit (km/s, Msun or Lsun)"
-    if name in {
-        "flux",
-        "flux_density_ch1",
-        "flux_density_ch2",
-        "flux_density_ch3",
-        "flux_density_ch4",
-    }:
-        return "common flux unit"
-    if name == "components":
-        return "(common integrated flux unit, km/s, km/s)"
-    return "1"
+    special = {
+        "log_luminosity": "dex (same luminosity unit)",
+        "log_luminosity_star": "dex (same luminosity unit)",
+        "absolute_magnitude": "mag", "magnitude_star": "mag",
+        "phi_star": "Mpc^-3 dex^-1", "phi_star_per_dex": "Mpc^-3 dex^-1",
+        "phi_star_per_mag": "Mpc^-3 mag^-1", "bin_width": "dex or mag", "nodes": "dex or mag",
+        "host_property": "calibration reference unit (km/s, Msun or Lsun)",
+        "flux": "common flux unit", "components": "(common integrated flux unit, km/s, km/s)",
+    }
+    if name.startswith("flux_density_ch"):
+        return "common flux density unit"
+    return special.get(name, "1")
 
 
 def input_meaning(name: str) -> str:
@@ -483,6 +477,52 @@ def output_unit(name: str, spec: dict) -> str:
     }.get(raw, raw)
 
 
+
+def output_fields(name: str, base: str, units: str, outputs: list) -> list:
+    """Describe fields of structured Python results."""
+    if name.endswith("_budget"):
+        outputs += [
+            {"name": part, "unit": units, "meaning": meaning}
+            for part, meaning in (
+                ("from_inputs", "Standard deviation from the measured inputs"),
+                ("from_settings", "Standard deviation from calibration and settings"),
+                ("scatter", "Intrinsic scatter contribution"),
+                ("total", "Combined standard deviation"),
+            )
+        ]
+        outputs += [{"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
+    if base in {"profile_velocities", "gaussian_sum_velocities"}:
+        outputs = [
+            {
+                "name": field,
+                "unit": "1" if field == "asymmetry" else "km/s",
+                "meaning": field.replace("_km_s", "").replace("_", " "),
+            }
+            for field in PACKAGE.LineVelocities._fields
+        ]
+    if base == "double_power_law_mag_parameters":
+        outputs = [
+            {
+                "name": field,
+                "unit": "Mpc^-3 mag^-1" if field.startswith("phi") else "1",
+                "meaning": field.replace("_", " "),
+            }
+            for field in PACKAGE.MagParameters._fields
+        ]
+    if base in {"one_over_va_density", "binned_density"}:
+        outputs += [
+            {"name": "std_dev", "unit": units, "meaning": "Counting standard deviation"},
+            {"name": "warning", "unit": "1", "meaning": "Optional range warning"},
+        ]
+    if base == "load_env_file":
+        outputs = [{"name": "yaml", "unit": "1", "meaning": "Full settings as YAML text"}]
+    if base == "from_status":
+        outputs = [
+            {"name": field, "unit": "1", "meaning": field.replace("_", " ")}
+            for field in ("kind", "line", "key", "reason", "file")
+        ]    return outputs
+
+
 def main() -> None:
     """Write the catalogue with generated examples; check_assistant writes the package copy."""
     descriptions = DESCRIPTIONS
@@ -503,52 +543,12 @@ def main() -> None:
             summary = summary.replace("Logarithmic", "Log").replace("logarithmic", "log")
             if len(summary) > CHECK["SUMMARY"]:
                 summary = "Uncertainty parts: " + descriptions[base][1].split(";")[0]
-        args = example(name, function)
+        args = example(name)
         args.update(special_arguments(base))
         group = spec.get("module", "eddington" if "thin_disc" in base else "package")
         units = output_unit(base, spec)
         outputs = [{"name": "value", "unit": units, "meaning": descriptions[base][0]}]
-        if name.endswith("_budget"):
-            outputs += [
-                {"name": part, "unit": units, "meaning": meaning}
-                for part, meaning in (
-                    ("from_inputs", "Standard deviation from the measured inputs"),
-                    ("from_settings", "Standard deviation from calibration and settings"),
-                    ("scatter", "Intrinsic scatter contribution"),
-                    ("total", "Combined standard deviation"),
-                )
-            ]
-            outputs += [{"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
-        if base in {"profile_velocities", "gaussian_sum_velocities"}:
-            outputs = [
-                {
-                    "name": field,
-                    "unit": "1" if field == "asymmetry" else "km/s",
-                    "meaning": field.replace("_km_s", "").replace("_", " "),
-                }
-                for field in PACKAGE.LineVelocities._fields
-            ]
-        if base == "double_power_law_mag_parameters":
-            outputs = [
-                {
-                    "name": field,
-                    "unit": "Mpc^-3 mag^-1" if field.startswith("phi") else "1",
-                    "meaning": field.replace("_", " "),
-                }
-                for field in PACKAGE.MagParameters._fields
-            ]
-        if base in {"one_over_va_density", "binned_density"}:
-            outputs += [
-                {"name": "std_dev", "unit": units, "meaning": "Counting standard deviation"},
-                {"name": "warning", "unit": "1", "meaning": "Optional range warning"},
-            ]
-        if base == "load_env_file":
-            outputs = [{"name": "yaml", "unit": "1", "meaning": "Full settings as YAML text"}]
-        if base == "from_status":
-            outputs = [
-                {"name": field, "unit": "1", "meaning": field.replace("_", " ")}
-                for field in ("kind", "line", "key", "reason", "file")
-            ]
+        outputs = output_fields(name, base, units, outputs)
         other = aliases.split(";")
         if base not in {"calibrations", "from_status", "load_env_file"}:
             other.append("RMAGN_" + name.upper())

@@ -1356,3 +1356,8 @@ pub fn gaussian_sum_velocities_u(
     }
     Ok(finish_u(v, &cov, ok))
 }
+
+#[rustfmt::skip]
+#[path = "generated/outflow.rs"]
+mod forms;
+pub use forms::*;

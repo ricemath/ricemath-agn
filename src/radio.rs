@@ -847,3 +847,8 @@ pub fn log_cavity_power_erg_s_budget(
         "log_cavity_power_erg_s",
     )
 }
+
+#[rustfmt::skip]
+#[path = "generated/radio.rs"]
+mod forms;
+pub use forms::*;

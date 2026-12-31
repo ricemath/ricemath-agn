@@ -1647,3 +1647,8 @@ pub fn dimensionless_accretion_rate_thin_disc_budget(
         full.output.warning,
     ))
 }
+
+#[rustfmt::skip]
+#[path = "generated/eddington.rs"]
+mod forms;
+pub use forms::*;

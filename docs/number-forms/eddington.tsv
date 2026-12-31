@@ -1,21 +1,21 @@
 function	f64	f32	uncertain	ratio	integer	formula	example	reason
-eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0e8	
-eddington_luminosity_erg_s_with	yes	rounded	-	rounded	yes		?	?
+eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0	
+eddington_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0	uncertain: use eddington_luminosity_erg_s_u with the same settings
 eddington_luminosity_opacity_erg_s	yes	rounded	yes	rounded	yes		1.0, 0.4	
-eddington_luminosity_opacity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.4	?
+eddington_luminosity_opacity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.4	uncertain: use eddington_luminosity_opacity_erg_s_u with the same settings
 electron_scattering_opacity_cm2_g	yes	rounded	yes	rounded	yes		1.0	
-electron_scattering_opacity_cm2_g_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.0	?
-eddington_ratio	yes	rounded	yes	rounded	yes		1.26e45, 1.0e7	
-eddington_ratio_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e45, 1.0e7	?
-accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e46	
-accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e45	?
+electron_scattering_opacity_cm2_g_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.0	uncertain: use electron_scattering_opacity_cm2_g_u with the same settings
+eddington_ratio	yes	rounded	yes	rounded	yes		1.0e12, 1.0e7	
+eddington_ratio_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e7	uncertain: use eddington_ratio_u with the same settings
+accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e12	
+accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12	uncertain: use accretion_rate_msun_yr_u with the same settings
 eddington_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8	
-eddington_accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8	?
+eddington_accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8	uncertain: use eddington_accretion_rate_msun_yr_u with the same settings
 salpeter_time_yr	yes	rounded	yes	rounded	yes		1.0	
-salpeter_time_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5	?
+salpeter_time_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5	uncertain: use salpeter_time_yr_u with the same settings
 mass_after_growth_msun	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 5.0e7	
-mass_after_growth_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e6, 1.0, 0.0	?
-accretion_rate_thin_disc_msun_yr	yes	rounded	yes	rounded	yes		1.0e45, 1.0e8, 1.0	
-accretion_rate_thin_disc_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 4.0e45, 1.0e8, 1.0	?
-dimensionless_accretion_rate_thin_disc	yes	rounded	yes	rounded	yes		1.0e44, 1.0e7, 1.0	
-dimensionless_accretion_rate_thin_disc_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 4.0e44, 1.0e7, 1.0	?
+mass_after_growth_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e6, 1.0, 0.0	uncertain: use mass_after_growth_msun_u with the same settings
+accretion_rate_thin_disc_msun_yr	yes	rounded	yes	rounded	yes		1.0e12, 1.0e8, 1.0	
+accretion_rate_thin_disc_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e8, 1.0	uncertain: use accretion_rate_thin_disc_msun_yr_u with the same settings
+dimensionless_accretion_rate_thin_disc	yes	rounded	yes	rounded	yes		1.0e12, 1.0e7, 1.0	
+dimensionless_accretion_rate_thin_disc_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e7, 1.0	uncertain: use dimensionless_accretion_rate_thin_disc_u with the same settings

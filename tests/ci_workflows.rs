@@ -328,3 +328,44 @@ fn c_release_matrix_has_arm_windows_and_levels() {
     assert!(release.contains("\"${LIB_CAPI_PACKAGE}-${version}-${TARGET}\""));
     assert!(release.contains("-eq 10"));
 }
+
+// Scenario: Maven bundles exactly five platforms and replays the jar before a tag can publish.
+#[test]
+fn maven_bundles_native_platforms_before_publishing() {
+    let root = std::path::PathBuf::from(
+        std::env::var_os("CARGO_MANIFEST_DIR").expect("manifest directory"),
+    );
+    let folder = root.join(".github/workflows");
+    if !folder.is_dir() {
+        eprintln!("Workflow folder is absent from the unpacked crate; skipping repository check");
+        return;
+    }
+    let body = fs::read_to_string(folder.join("maven.yml")).expect("Maven workflow");
+    assert!(!body.contains("beams"));
+    assert_eq!(body.matches("            platform: ").count(), 5);
+    for platform in [
+        "linux-x86_64",
+        "linux-aarch64",
+        "macos-x86_64",
+        "macos-aarch64",
+        "windows-x86_64",
+    ] {
+        assert!(body.contains(&format!("platform: {platform}\n")));
+    }
+    assert!(body.contains("-p ricemath-agn-capi"));
+    assert!(body.contains("tools/check_java_maven.py"));
+    assert!(body.contains("java/test/com/ricemath/agn/Check.java"));
+    assert!(body.contains("java/test/com/ricemath/agn/ReplayTest.java"));
+    assert!(body.contains("env -u RMJ_LIBRARY -u LD_LIBRARY_PATH -u DYLD_LIBRARY_PATH"));
+    assert!(body.contains("-u JAVA_TOOL_OPTIONS -u JDK_JAVA_OPTIONS -u _JAVA_OPTIONS"));
+    assert!(body.contains("com.ricemath.agn.ReplayTest"));
+    let job = publish_job(&body);
+    assert!(job.contains(&"    needs: [assemble, replay]"));
+    assert!(
+        job.contains(
+            &"    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')"
+        )
+    );
+    assert!(job.contains(&"    environment: maven-central"));
+    assert!(body.contains("com/ricemath/ricemath-agn/{version}"));
+}

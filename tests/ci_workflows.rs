@@ -329,6 +329,45 @@ fn c_release_matrix_has_arm_windows_and_levels() {
     assert!(release.contains("-eq 10"));
 }
 
+// Scenario: the npm workflow publishes only for a tag npm-v*, with trusted publishing; a manual run is a dry run
+#[test]
+fn npm_workflow_publishes_only_for_a_tag_and_a_manual_run_is_a_dry_run() {
+    if !std::path::Path::new(&format!("{ROOT}/.github/workflows")).is_dir() {
+        println!("no .github/workflows folder here (unpacked crate): skipped");
+        return;
+    }
+    let body = text("npm.yml");
+    assert!(body.contains("tags: ['npm-v*']"));
+    assert!(body.contains("workflow_dispatch:"));
+    assert!(
+        !body.contains("tags: ['v*']") && !body.contains("tags: [\"v*\"]"),
+        "npm.yml starts on a v tag"
+    );
+    let job = publish_job(&body);
+    assert!(!job.is_empty(), "npm.yml has no publish job");
+    assert!(job.contains(&"    needs: build"));
+    assert!(
+        job.contains(&"    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'npm-v')")
+    );
+    assert!(job.contains(&"    environment: npm"));
+    assert!(job.contains(&"      id-token: write"));
+    assert_eq!(
+        body.matches("id-token: write").count(),
+        1,
+        "only the publish job has id-token: write"
+    );
+    assert_eq!(
+        body.matches("npm publish").count(),
+        2,
+        "one dry run, one publish"
+    );
+    assert!(body.contains("if: github.event_name == 'workflow_dispatch'"));
+    assert!(body.contains("npm publish --dry-run --access public"));
+    assert!(!job.iter().any(|l| l.contains("--dry-run")));
+    assert!(job.iter().any(|l| l.contains("npm publish --provenance")));
+    assert!(!body.contains("NODE_AUTH_TOKEN") && !body.contains("secrets."));
+}
+
 // Scenario: Maven bundles exactly five platforms and replays the jar before a tag can publish.
 #[test]
 fn maven_bundles_native_platforms_before_publishing() {

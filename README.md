@@ -47,6 +47,8 @@ log10(M/Msun) = 8.11, L_bol/L_Edd = 0.245
 
 ## Functions
 
+[Task guides](docs/guide/index.md) lead from common questions to complete Rust and Python examples.
+
 [Daily-work examples](docs/pages/examples.md) give three complete programs with units and output.
 
 [docs/pages/functions.md](docs/pages/functions.md) lists each function with its units, its range and its result. [docs/validation-report.md](docs/validation-report.md) shows how each function was checked: the source of the expected values, the number of points and the largest difference.

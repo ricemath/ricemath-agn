@@ -8,39 +8,45 @@ use Support qw(repo_root slurp);
 use Math::RiceMath::Agn;
 use Math::RiceMath::Agn::Settings;
 
-my @line = grep { length && !/\A#/ } split /\n/, slurp(repo_root() . '/spec/config_cases.tsv');
-ok(scalar @line, 'config cases found');
+subtest 'repository config cases' => sub {
+    plan skip_all => 'repository spec/ is not in the CPAN archive' if !-d repo_root() . '/spec';
 
-sub unescape {
-    my ($t) = @_;
-    $t =~ s/\\n/\n/g;
-    $t =~ s/\\r/\r/g;
-    $t =~ s/\\t/\t/g;
-    return $t;
-}
+    my @line = grep { length && !/\A#/ } split /\n/, slurp(repo_root() . '/spec/config_cases.tsv');
+    ok(scalar @line, 'config cases found');
 
-for my $line (@line) {
-    my ($id, $form, $text, $expect, $checks) = split /\t/, $line, 5;
-    $text = unescape($text);
-    my @want = split / /, $expect;
-    my $s    = Math::RiceMath::Agn::Settings->new;
-    my $base = $s;
-    if ($want[0] eq 'ok') {
-        my $n = $form eq 'yaml' ? $s->apply_yaml($text) : $s->apply_env_text($text);
-        is($n, $want[1], "$id: applied");
+    sub unescape {
+        my ($t) = @_;
+        $t =~ s/\\n/\n/g;
+        $t =~ s/\\r/\r/g;
+        $t =~ s/\\t/\t/g;
+        return $t;
     }
-    else {
-        eval { $form eq 'yaml' ? $s->apply_yaml($text) : $s->apply_env_text($text) };
-        is(ref $@ && $@->kind, $want[1], "$id: error kind");
-        is($@->line,           $want[2], "$id: error line");
+
+    for my $line (@line) {
+        my ($id, $form, $text, $expect, $checks) = split /\t/, $line, 5;
+        $text = unescape($text);
+        my @want = split / /, $expect;
+        my $s    = Math::RiceMath::Agn::Settings->new;
+        my $base = $s;
+        if ($want[0] eq 'ok') {
+            my $n = $form eq 'yaml' ? $s->apply_yaml($text) : $s->apply_env_text($text);
+            is($n, $want[1], "$id: applied");
+        }
+        else {
+            eval { $form eq 'yaml' ? $s->apply_yaml($text) : $s->apply_env_text($text) };
+            is(ref $@ && $@->kind, $want[1], "$id: error kind");
+            is($@->line,           $want[2], "$id: error line");
+        }
+        for my $check (grep { length } split /;/, $checks // q{}) {
+            my ($key, $vs) = split /=/, $check;
+            my ($v,   $sd) = split / /, $vs;
+            my @got = $base->get($key);
+            ok(abs($got[0] - $v) <= 1e-14 * abs($v) && abs($got[1] - $sd) <= 1e-14 * abs($sd) + 1e-300, "$id: $key");
+        }
     }
-    for my $check (grep { length } split /;/, $checks // q{}) {
-        my ($key, $vs) = split /=/, $check;
-        my ($v,   $sd) = split / /, $vs;
-        my @got = $base->get($key);
-        ok(abs($got[0] - $v) <= 1e-14 * abs($v) && abs($got[1] - $sd) <= 1e-14 * abs($sd) + 1e-300, "$id: $key");
-    }
-}
+
+    done_testing;
+};
 
 # From a file, from variables, the default, as YAML, and a description.
 my ($fh, $path) = tempfile(UNLINK => 1);

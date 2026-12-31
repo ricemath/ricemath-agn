@@ -4,7 +4,7 @@ package Math::RiceMath::Agn::Generated;
 use strict;
 use warnings;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 our %SPEC = (
     eddington_luminosity_erg_s => { set_key => 0, with => 1, kinds => 'd', names => 'mass_msun', out => 'd', forms => 'settings u propagate' },

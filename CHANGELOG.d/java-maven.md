@@ -1,0 +1,1 @@
+- Bundle native libraries in the Java jar, add Maven metadata and a five-platform Maven workflow, and check offline jar replay and POM version equality.

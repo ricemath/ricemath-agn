@@ -349,7 +349,21 @@ which numbers you used. The assembly calls the C library of this repository with
 
 ## Install
 
-Build the C library and the assembly from the source folder. You need the .NET SDK 10 and a Rust toolchain.
+Add the package. It holds the native library, so you install no C library.
+
+```sh
+dotnet add package RiceMath.Agn
+```
+
+The package has no package dependency and works with .NET 10. It holds the native library for these platforms:
+
+- Linux on x86-64 (`linux-x64`) and on ARM64 (`linux-arm64`)
+- macOS on Intel (`osx-x64`) and on Apple silicon (`osx-arm64`)
+- Windows on x86-64 (`win-x64`)
+
+The assembly finds the file in `runtimes/<rid>/native/` with no setting.
+
+To build from the source folder, you need the .NET SDK 10 and a Rust toolchain.
 
 ```sh
 cargo build -p ricemath-agn-capi
@@ -358,7 +372,7 @@ dotnet build csharp/Ricemath.Agn.csproj
 
 Set `RICEMATH_AGN_CAPI_DIR` to the folder with `libricemath_agn_capi.so` (`ricemath_agn_capi.dll` on Windows,
 `libricemath_agn_capi.dylib` on macOS), for example `target/debug`. Refer to `csharp/bin/Debug/net10.0/Ricemath.Agn.dll`
-from your project. The assembly has no package dependency.
+from your project.
 
 ## A first call
 

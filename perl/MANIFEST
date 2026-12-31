@@ -1,3 +1,4 @@
+MANIFEST
 lib/Math/RiceMath/Agn/Buffer.pm
 lib/Math/RiceMath/Agn/Error.pm
 lib/Math/RiceMath/Agn/Generated.pm
@@ -15,3 +16,9 @@ t/lib/Support.pm
 t/readme.t
 t/replay.t
 t/settings.t
+Changes
+LICENSE
+LICENSE-MIT
+LICENSE-APACHE
+t/loader.t
+t/metadata.t

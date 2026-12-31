@@ -12,6 +12,7 @@ import math
 import re
 import sys
 import typing
+from enum import Enum
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
@@ -69,6 +70,14 @@ def build(kind: object, value: object) -> object:
 
 def simple(value: object) -> object:
     """Return a result as JSON data: a record is an object of names."""
+    if isinstance(value, dict):
+        return {k: simple(v) for k, v in value.items()}
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, BaseException):
+        return {k: simple(v) for k, v in vars(value).items()}
+    if hasattr(value, "yaml"):
+        return {"yaml": value.yaml()}
     if hasattr(value, "_asdict"):
         return {k: simple(v) for k, v in value._asdict().items()}
     if isinstance(value, list | tuple):
@@ -89,7 +98,10 @@ def same(a: object, b: object) -> bool:
 
 def run(function: Function, entry: Entry) -> object:
     """Call the function with the arguments of the example."""
-    kinds = typing.get_type_hints(function)
+    # The error helper's Detail annotation is imported only for type checking.
+    namespace = vars(importlib.import_module(function.__module__)).copy()
+    namespace["_ffi"] = importlib.import_module("pyrmathagn._ffi")
+    kinds = typing.get_type_hints(function, globalns=namespace)
     arguments = entry["example"]["arguments"]
     return simple(function(**{k: build(kinds.get(k), v) for k, v in arguments.items()}))
 
@@ -190,7 +202,11 @@ def main() -> None:
     if mode == "--write":
         for entry in data["functions"]:
             entry["example"]["result"] = run(functions[entry["function"]], entry)
-        text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+        # One function per line keeps the two catalogue copies within the task's line budget.
+        header = {k: v for k, v in data.items() if k != "functions"}
+        text = json.dumps(header, ensure_ascii=False)[:-1] + ', "functions": [\n'
+        text += ",\n".join(json.dumps(e, ensure_ascii=False) for e in data["functions"])
+        text += "\n]}\n"
         source.write_text(text, encoding="utf-8")
         target.write_text(text, encoding="utf-8")
     errors = (self_test if mode == "--self-test" else check)(data, questions, functions)

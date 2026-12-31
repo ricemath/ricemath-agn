@@ -1,5 +1,6 @@
 /target
 /wasm/*.wasm
+/wasm/js/*.wasm
 target/
 **/*.rs.bk
 /.venv

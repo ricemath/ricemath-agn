@@ -22,6 +22,7 @@ procedure Test_Replay_Batch is
    use type D.Emission_Line_Class;
    Failed : Boolean := False;
    Seen : Natural := 0;
+   Max_Relative_Error : Real := 0.0;
    Tab : constant Character := Character'Val (9);
 
    procedure Check (Condition : Boolean; Message : String) is
@@ -107,6 +108,8 @@ procedure Test_Replay_Batch is
             declare
                Expected : constant Real := Real'Value (Want (Want'First + 3 .. Want'Last - 1));
             begin
+               Max_Relative_Error := Real'Max
+                 (Max_Relative_Error, abs ((Values (I).Value - Expected) / Expected));
                Check (Values (I).Status = Ok and then Is_Finite (Values (I).Value)
                       and then abs (Values (I).Value - Expected) <=
                         4096.0 * Long_Float'Model_Epsilon * abs Expected, Name & " value replay");
@@ -225,6 +228,15 @@ begin
                   R := Cfg.Set_Fraction (S, "unknown", 1, 1);
                   Check (R.Kind = Cfg.Unknown_Key and then Cfg.Fingerprint (S) = Hash,
                          "unknown key rejection is transactional");
+                  R := Cfg.Set_Fraction (S, Key, 1, -1);
+                  Check (R.Kind = Cfg.Bad_Number and then Cfg.Fingerprint (S) = Hash,
+                         "negative denominator rejection is transactional");
+                  R := Cfg.Set_Fraction (S, Key, Interfaces.Integer_64'First, 1);
+                  Check (R.Kind = Cfg.Bad_Number and then Cfg.Fingerprint (S) = Hash,
+                         "minimum integer rejection has no overflow");
+                  R := Cfg.Set_Fraction (S, Key, 1, 2 ** 53 + 1);
+                  Check (R.Kind = Cfg.Bad_Number and then Cfg.Fingerprint (S) = Hash,
+                         "inexact denominator rejection is transactional");
                end Before_Zero;
             end;
          end if;
@@ -235,5 +247,6 @@ begin
       Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Failure);
    else
       Ada.Text_IO.Put_Line ("Ada batch and settings replay passed:" & Seen'Image & " rows");
+      Ada.Text_IO.Put_Line ("Maximum relative value error:" & Max_Relative_Error'Image);
    end if;
 end Test_Replay_Batch;

@@ -16,7 +16,7 @@ fn law<const N: usize>(seed: u64, limits: [(f64,f64);N], check: impl Fn([f64;N])
     let mut random = Random(seed);
     for case in 0..CASES {
         let input = limits.map(|(low,high)| random.number(low,high));
-        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| check(input)));
+        let result = std::panic::catch_unwind(core::panic::AssertUnwindSafe(|| check(input)));
         assert!(result.is_ok(), "seed {seed}, case {case}, input {input:?}");
     }
 }

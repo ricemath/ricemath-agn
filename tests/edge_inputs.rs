@@ -84,8 +84,8 @@ fn scalar_edges_3() {
     sweep("log_luminosity_2_10_kev_from_mir_erg_s_with", [44.713], |[x]| log_luminosity_2_10_kev_from_mir_erg_s_with(&Settings::DEFAULT, x));
     sweep("radio_luminosity_w_hz", [0.03713, 271.3, 0.713, -0.713], |[flux_density_jy, luminosity_distance_mpc, redshift, spectral_index]| radio_luminosity_w_hz(flux_density_jy, luminosity_distance_mpc, redshift, spectral_index));
     sweep("radio_luminosity_w_hz_with", [0.03713, 271.3, 0.713, -0.713], |[flux_density_jy, luminosity_distance_mpc, redshift, spectral_index]| radio_luminosity_w_hz_with(&Settings::DEFAULT, flux_density_jy, luminosity_distance_mpc, redshift, spectral_index));
-    sweep("radio_loudness", [0.03713, 4.713, 0.713, -0.713, 0.0002713], |[flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy]| radio_loudness(flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy));
-    sweep("radio_loudness_with", [0.03713, 4.713, 0.713, -0.713, 0.0002713], |[flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy]| radio_loudness_with(&Settings::DEFAULT, flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy));
+    sweep("radio_loudness", [0.03713, 4.713, 0.713, -0.713, 0.000_271_3], |[flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy]| radio_loudness(flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy));
+    sweep("radio_loudness_with", [0.03713, 4.713, 0.713, -0.713, 0.000_271_3], |[flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy]| radio_loudness_with(&Settings::DEFAULT, flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy));
     sweep("log_radio_core_luminosity_erg_s", [43.713, 8.713], |[log_luminosity_2_10_kev_erg_s, log_mass_msun]| log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s, log_mass_msun));
     sweep("log_radio_core_luminosity_erg_s_with", [43.713, 8.713], |[log_luminosity_2_10_kev_erg_s, log_mass_msun]| log_radio_core_luminosity_erg_s_with(&Settings::DEFAULT, log_luminosity_2_10_kev_erg_s, log_mass_msun));
     sweep("log_mass_msun_from_fundamental_plane", [39.713, 43.713], |[log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s]| log_mass_msun_from_fundamental_plane(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s));
@@ -155,12 +155,19 @@ fn slice_and_integer_edges() {
     for count in [0,1,u64::MAX] { run("binned_density count", &[], || binned_density(count,&[43.713,44.713],&[271.3,371.3])); }
     for a in [0,-1,i64::MIN,i64::MAX] { for b in [0,-1,i64::MIN,i64::MAX,1] {
         run("fraction", &[], || Ok::<_,Error>(exact::fraction(a,b)));
-        run("set_fraction", &[], || Settings::DEFAULT.set_fraction("radiative_efficiency",a,b));
+        run("set_fraction", &[], || { let mut s=Settings::DEFAULT; s.set_fraction("radiative_efficiency",a,b) });
     }}
     sweep("log10_from_linear", [271.3,1.713], |[v,s]| Measured::new(v,s).map_err(UncertainError::from).and_then(uncertain::log10_from_linear));
-    // Measured rejects NaN at construction; linear_from_log10 has no Result form and permits infinite bounds.
-    sweep("linear_from_log10", [2.713,0.137], |[v,s]| Measured::new(v,s).map(uncertain::linear_from_log10));
-    sweep("set", [0.137,0.017], |[v,s]| Measured::new(v,s).map_err(|_| ()).and_then(|m| Settings::DEFAULT.set("radiative_efficiency",m).map_err(|_| ())));
+    // docs/methods/uncertain.md: linear_from_log10 has no error check. Measured permits
+    // a NaN value; the unchecked conversion preserves it, and huge bounds may be infinite.
+    for v in SPECIAL { for sd in SPECIAL {
+        let result=catch_unwind(|| Measured::new(v,sd).map(uncertain::linear_from_log10));
+        assert!(result.is_ok(), "linear_from_log10({v:?}, {sd:?}) panicked");
+        if let Ok(Ok(value)) = result { if !v.is_nan() {
+            assert!(!format!("{value:?}").contains("NaN"));
+        }}
+    }}
+    sweep("set", [0.137,0.017], |[v,s]| Measured::new(v,s).map_err(|_| ()).and_then(|m| { let mut s=Settings::DEFAULT; s.set("radiative_efficiency",m).map_err(|_| ()) }));
 }
 #[test]
 fn empty_and_wrong_lengths() {

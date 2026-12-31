@@ -129,7 +129,7 @@ func ProfileVelocities(velocityKmS, flux []float64) (LineVelocities, error) {
 		return LineVelocities{}, err
 	}
 	l := locate(velocityKmS, flux, total)
-	return derived([5]float64{l[0].v, l[1].v, l[2].v, l[3].v, l[4].v}), nil
+	return checkedVelocities(derived([5]float64{l[0].v, l[1].v, l[2].v, l[3].v, l[4].v}))
 }
 
 // ProfileVelocitiesU is ProfileVelocities with a standard deviation of each flux value.
@@ -276,7 +276,7 @@ func GaussianSumVelocities(components []GaussianComponent) (LineVelocities, erro
 	for i, p := range pct {
 		v[i] = gaussRoot(components, p)
 	}
-	return derived(v), nil
+	return checkedVelocities(derived(v))
 }
 
 // GaussianSumVelocitiesU is GaussianSumVelocities with a standard deviation of each component value.
@@ -328,4 +328,12 @@ func GaussianSumVelocitiesU(components []GaussianComponentU) (LineVelocitiesU, e
 		addOuter(&cov, ds, c.SigmaKmS.StdDev)
 	}
 	return finishU(v, &cov, ok), nil
+}
+
+// checkedVelocities refuses overflow and collapsed percentile intervals.
+func checkedVelocities(v LineVelocities) (LineVelocities, error) {
+    for _, x := range [...]float64{v.V05KmS,v.V10KmS,v.V50KmS,v.V90KmS,v.V95KmS,v.W80KmS,v.W90KmS,v.OffsetKmS,v.Asymmetry} {
+        if err := finite(x, "velocity_km_s"); err != nil { return LineVelocities{}, err }
+    }
+    return v,nil
 }

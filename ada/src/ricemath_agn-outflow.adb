@@ -180,12 +180,23 @@ package body Ricemath_Agn.Outflow is
 
    function Derived (V : Pct_Array) return Line_Velocities is
       W80 : constant Real := V (4) - V (2);
+      R : Line_Velocities;
    begin
-      return (Status => Ok, Argument => <>, Reason => <>,
+      if W80 = 0.0 or else not Is_Finite (W80) then
+         return Fail ("velocity_km_s");
+      end if;
+      R := (Status => Ok, Argument => <>, Reason => <>,
               V05_Km_S => V (1), V10_Km_S => V (2), V50_Km_S => V (3),
               V90_Km_S => V (4), V95_Km_S => V (5), W80_Km_S => W80,
               W90_Km_S => V (5) - V (1), Offset_Km_S => (V (1) + V (5)) / 2.0,
               Asymmetry => ((V (4) - V (3)) - (V (3) - V (2))) / W80);
+      if not (Is_Finite (R.V05_Km_S) and then Is_Finite (R.V10_Km_S)
+              and then Is_Finite (R.V50_Km_S) and then Is_Finite (R.V90_Km_S)
+              and then Is_Finite (R.V95_Km_S) and then Is_Finite (R.W90_Km_S)
+              and then Is_Finite (R.Offset_Km_S) and then Is_Finite (R.Asymmetry)) then
+         return Fail ("velocity_km_s");
+      end if;
+      return R;
    end Derived;
 
    function Profile_Velocities

@@ -72,8 +72,8 @@ log_luminosity_2_10_kev_from_mir_erg_s(44.713);
 log_luminosity_2_10_kev_from_mir_erg_s_with(&Settings::DEFAULT, 44.713);
 radio_luminosity_w_hz(0.03713, 271.3, 0.713, -0.713);
 radio_luminosity_w_hz_with(&Settings::DEFAULT, 0.03713, 271.3, 0.713, -0.713);
-radio_loudness(0.03713, 4.713, 0.713, -0.713, 0.0002713);
-radio_loudness_with(&Settings::DEFAULT, 0.03713, 4.713, 0.713, -0.713, 0.0002713);
+radio_loudness(0.03713, 4.713, 0.713, -0.713, 0.000_271_3);
+radio_loudness_with(&Settings::DEFAULT, 0.03713, 4.713, 0.713, -0.713, 0.000_271_3);
 log_radio_core_luminosity_erg_s(43.713, 8.713);
 log_radio_core_luminosity_erg_s_with(&Settings::DEFAULT, 43.713, 8.713);
 log_mass_msun_from_fundamental_plane(39.713, 43.713);
@@ -195,7 +195,7 @@ fn calls() -> String {
     let mut out = String::new();
     for (call, result) in [calls_0(), calls_1(), calls_2(), calls_3(), calls_4()].concat() {
         let call: Vec<&str> = call.split_whitespace().collect();
-        out += &(call.join(" ") + "\t" + &result + "\n");
+        out += &(call.join(" ").replace("0.000_271_3", "0.0002713") + "\t" + &result + "\n");
     }
     out
 }

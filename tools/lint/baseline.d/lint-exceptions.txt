@@ -30,3 +30,8 @@ capi/tests/batch.rs 6
 capi/tests/calls_more.rs 7
 capi/tests/config_cases.rs 9
 capi/tests/common/mod.rs 7
+-examples/guide_ratio_section.rs
+-examples/guide_uncertainty.rs
+-examples/host_scaling.rs
+-examples/virial_mass.rs
+-examples/read_config.rs

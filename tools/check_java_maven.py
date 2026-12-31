@@ -27,7 +27,8 @@ def read_pom(path: Path) -> ET.Element:
     parser.EndElementHandler = lambda name: builder.end(qualified(name))
     parser.CharacterDataHandler = builder.data
     parser.StartDoctypeDeclHandler = reject_doctype
-    parser.Parse(path.read_bytes(), isfinal=True)
+    is_final = True
+    parser.Parse(path.read_bytes(), is_final)
     return builder.close()
 
 
@@ -62,6 +63,18 @@ def self_test() -> None:
         except ValueError as error:
             mismatch = str(error)
         assert mismatch == "POM/Cargo version mismatch", "mismatched POM was not rejected correctly"
+        for body in (
+            '<!DOCTYPE project [<!ENTITY version "unexpected">]><project>&version;</project>',
+            "<project>",
+        ):
+            path = root / "java/pom.xml"
+            path.write_text(body, encoding="utf-8")
+            rejected = False
+            try:
+                read_pom(path)
+            except (ValueError, expat.ExpatError):
+                rejected = True
+            assert rejected, "unsafe or malformed POM was accepted"
     print("Java Maven version self-test: PASS (matching accepted, mismatch rejected)")
 
 

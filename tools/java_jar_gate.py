@@ -24,7 +24,9 @@ def run(*args: str, cwd: Path = ROOT, env: dict[str, str] | None = None) -> None
         raise FileNotFoundError(message)
     # This gate runs on POSIX hosts. Spawn the resolved tool directly without a shell.
     with chdir(cwd):
-        pid = os.posix_spawn(executable, [executable, *args[1:]], os.environ if env is None else env)
+        pid = os.posix_spawn(
+            executable, [executable, *args[1:]], os.environ if env is None else env
+        )
     _, status = os.waitpid(pid, 0)
     returncode = os.waitstatus_to_exitcode(status)
     if returncode:

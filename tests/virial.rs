@@ -353,6 +353,12 @@ fn invalid_inputs_give_errors() {
             argument: "line_width_km_s"
         })
     );
+}
+
+#[test]
+fn invalid_sets_and_deviations_give_errors() {
+    let set = VirialCalibration::VP06_HBETA_FWHM_L5100;
+    let rs = RadiusLuminosity::BENTZ13_RL_ALL;
     // A set with a coefficient outside its range.
     let mut s2 = set;
     s2.reference_width_km_s = Measured::exact(0.0);
@@ -531,6 +537,11 @@ fn named_sets_belong_to_their_fields() {
         Settings::DEFAULT.get("virial_mgii.zero_point").unwrap(),
         Measured::exact(6.86)
     );
+}
+
+#[test]
+fn shen_sets_belong_to_their_fields() {
+    let mut s = Settings::DEFAULT;
     for key in SHEN24_SE.iter().chain(SHEN24_RL.iter()) {
         assert!(named_set_value(key, "zero_point").is_some(), "{key}");
     }

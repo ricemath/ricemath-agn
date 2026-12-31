@@ -393,6 +393,11 @@ fn each_limited_argument_gives_an_error() {
         lf::xray_lf_per_dex_mpc3(f64::INFINITY, 1.0).unwrap_err(),
         bad("log_luminosity_2_10_kev_erg_s")
     );
+}
+
+#[test]
+fn invalid_density_and_selection_inputs_give_errors() {
+    let bad = |a: &'static str| Error::OutOfRange { argument: a };
     assert_eq!(
         lf::one_over_va_density(&[], 1.0).unwrap_err(),
         Error::OutOfRange {
@@ -567,6 +572,16 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         sd_of(&draws),
         u.std_dev
     );
+}
+
+#[test]
+fn monte_carlo_xray_agrees_with_the_propagated_deviations() {
+    let mut rng = Rng(20_261_225);
+    let s = Settings::DEFAULT;
+    // Advance through the draws of the preceding two cases to retain the original sample.
+    for _ in 0..80_000 {
+        rng.normal();
+    }
     // the X-ray function with the coefficients drawn from a tenth of their deviations (the function is
     // strongly non-linear in them), at a point away from the seams
     let c = LddeLf::UEDA2014_PARAMETERS;

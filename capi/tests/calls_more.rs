@@ -12,7 +12,6 @@
     unsafe_code,
     clippy::borrow_as_ptr,
     clippy::too_many_lines,
-    clippy::many_single_char_names,
     reason = "numeric code: the form of the formula"
 )]
 

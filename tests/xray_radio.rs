@@ -408,8 +408,8 @@ fn reference_log_luminosity_2_10_kev_from_mir_erg_s(
 
 fn reference_log_cavity_power_erg_s(key: &str, a: &[f64]) -> (f64, Vec<f64>, f64) {
     let set = LogLinearRelation::by_key(key).unwrap();
-    let v = r::log_cavity_power_erg_s(set, a[0]).unwrap();
-    let p = r::log_cavity_power_erg_s_propagate(set, &[a[0]], &[0.0], None).unwrap();
+    let v = r::log_cavity_power_erg_s(&set, a[0]).unwrap();
+    let p = r::log_cavity_power_erg_s_propagate(&set, &[a[0]], &[0.0], None).unwrap();
     (v, p.gradient.to_vec(), p.output.std_dev)
 }
 

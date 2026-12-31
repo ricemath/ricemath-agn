@@ -452,9 +452,9 @@ fn log_linear_budget_and_monte_carlo() {
 
 fn reference_bolometric_luminosity_constant_erg_s(key: &str, args: &[f64]) -> (f64, Vec<f64>, f64) {
     let set = ConstantCorrection::by_key(key).unwrap();
-    let v = b::bolometric_luminosity_constant_erg_s(set, args[0]).unwrap();
+    let v = b::bolometric_luminosity_constant_erg_s(&set, args[0]).unwrap();
     let p =
-        b::bolometric_luminosity_constant_erg_s_propagate(set, &[args[0]], &[0.0], None).unwrap();
+        b::bolometric_luminosity_constant_erg_s_propagate(&set, &[args[0]], &[0.0], None).unwrap();
     (v, p.gradient.to_vec(), p.output.std_dev)
 }
 
@@ -463,9 +463,9 @@ fn reference_bolometric_luminosity_power_law_erg_s(
     args: &[f64],
 ) -> (f64, Vec<f64>, f64) {
     let set = PowerLawCorrection::by_key(key).unwrap();
-    let v = b::bolometric_luminosity_power_law_erg_s(set, args[0]).unwrap();
+    let v = b::bolometric_luminosity_power_law_erg_s(&set, args[0]).unwrap();
     let p =
-        b::bolometric_luminosity_power_law_erg_s_propagate(set, &[args[0]], &[0.0], None).unwrap();
+        b::bolometric_luminosity_power_law_erg_s_propagate(&set, &[args[0]], &[0.0], None).unwrap();
     (v, p.gradient.to_vec(), p.output.std_dev)
 }
 

@@ -237,7 +237,6 @@ fn a_budget_total_is_never_below_the_scatter() {
 #[test]
 fn invalid_inputs_give_errors() {
     let st = set("kh13_msigma");
-    let d = Settings::DEFAULT;
     for bad in [0.0, -1.0, f64::NAN, f64::INFINITY] {
         assert!(
             matches!(
@@ -257,6 +256,12 @@ fn invalid_inputs_give_errors() {
         assert!(sc::sphere_of_influence_angle_arcsec(1.0e8, bad, 10.0).is_err());
         assert!(sc::sphere_of_influence_angle_arcsec(1.0e8, 200.0, bad).is_err());
     }
+}
+
+#[test]
+fn invalid_sets_and_deviations_give_errors() {
+    let st = set("kh13_msigma");
+    let d = Settings::DEFAULT;
     assert!(matches!(
         sc::host_log_mass_msun_u(&st, Measured::exact(-3.0)),
         Err(UncertainError::Plain(Error::OutOfRange { .. }))

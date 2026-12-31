@@ -391,7 +391,7 @@ fn monte_carlo_agrees_with_propagation() {
         let lum = 1.0e46 * (1.0 + 0.05 * z1);
         let mass2 = 1.0e8 * (1.0 + 0.05 * (rho * z1 + (1.0 - rho * rho).sqrt() * z2));
         md.push(ed::eddington_ratio_with(&s, lum, mass2).unwrap());
-        let ratio = 0.5 * (1.0 + 0.04 * z2);
+        let ratio = f64::midpoint(1.0, 0.04 * z2);
         let time = 4.0e7 * (1.0 + 0.02 * z3);
         mh.push(
             ed::mass_after_growth_msun_with(&s, 1.0e6 * (1.0 + 0.03 * z1), ratio, time).unwrap(),

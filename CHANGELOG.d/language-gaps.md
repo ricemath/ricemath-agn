@@ -1,0 +1,2 @@
+- Split the language gap list into one file per language, preserving all 357 pairs; only changed language files are rewritten, and completed lists are removed.
+- Reject legacy and unknown gap files; document conflict recovery and test independent language completions with a Git merge.

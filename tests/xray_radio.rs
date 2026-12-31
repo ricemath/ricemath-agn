@@ -228,6 +228,11 @@ fn invalid_inputs_give_errors() {
     assert!(oor(
         x::log_luminosity_2_10_kev_from_mir_erg_s(f64::NAN).unwrap_err()
     ));
+}
+
+#[test]
+fn invalid_radio_inputs_give_errors() {
+    let oor = |e: Error| matches!(e, Error::OutOfRange { .. });
     assert!(oor(
         r::radio_luminosity_w_hz(0.0, 100.0, 0.0, -0.7).unwrap_err()
     ));

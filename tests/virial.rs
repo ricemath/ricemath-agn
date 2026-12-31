@@ -231,7 +231,11 @@ fn single_epoch_equals_the_default_set_and_a_changed_set_changes_one_line() {
     for (line, _) in cases {
         let a = v::single_epoch_log_mass_msun(line, 3500.0, 4.0e44).unwrap();
         let b = v::single_epoch_log_mass_msun_with(&t, line, 3500.0, 4.0e44).unwrap();
-        assert_eq!(a == b, line != BroadLine::MgII, "{line:?}");
+        assert_eq!(
+            a.to_bits() == b.to_bits(),
+            line != BroadLine::MgII,
+            "{line:?}"
+        );
     }
 }
 

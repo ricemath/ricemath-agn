@@ -1,10 +1,10 @@
 """Check the Java POM against Cargo metadata without Maven or network access."""
 
 import argparse
-from pathlib import Path
 import tempfile
 import tomllib
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def check(root: Path) -> None:

@@ -1,12 +1,12 @@
 """Build and replay the Java jar using only local tools and native build outputs."""
 
 import os
-from pathlib import Path
 import platform
-import shutil
 import runpy
+import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 check = runpy.run_path(str(ROOT / "tools/check_java_maven.py"))["check"]

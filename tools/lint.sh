@@ -64,7 +64,7 @@ project Lint is
     for Object_Dir use "$OUT";
 end Lint;
 RULES
-    gnatcheck -aP/usr/share/gpr -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
+    GPR_PROJECT_PATH="/usr/share/gpr${GPR_PROJECT_PATH:+:$GPR_PROJECT_PATH}" gnatcheck -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
 }
 
 lint_r() {

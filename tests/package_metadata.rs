@@ -17,6 +17,7 @@ import tempfile
 spec = importlib.util.spec_from_file_location('basics', 'tools/check_basics.py')
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+assert module.metadata in module.CHECKS
 with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
     original = Path('Cargo.toml').read_text(encoding='utf-8')
@@ -24,7 +25,7 @@ with tempfile.TemporaryDirectory() as folder:
     manifest.write_text(original, encoding='utf-8')
     assert module.metadata(root) == []
     for key in ('description', 'repository', 'readme', 'keywords', 'categories', 'rust-version'):
-        for replacement in ('', f'{key} = ""', f'{key} = []', f'{key} = 1'):
+        for replacement in ('', f'{key} = ""', f'{key} = " "', f'{key} = []', f'{key} = 1'):
             changed = '\n'.join(
                 replacement if line.startswith(key + ' =') else line
                 for line in original.splitlines()

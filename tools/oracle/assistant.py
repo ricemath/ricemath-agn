@@ -393,6 +393,37 @@ def composite_example(base: str, arguments: dict) -> dict:
     return arguments
 
 
+def related_example(base: str) -> dict:
+    """Reuse scalar oracle inputs for wrappers and enum-selected relations."""
+    aliases = {
+        "ionised_gas_mass_balmer_msun": ("outflow", "mass_balmer:carniani15_mass_hbeta", [0]),
+        "ionised_gas_mass_oiii_msun": ("outflow", "mass_oiii:carniani15_mass_oiii", []),
+        "mass_outflow_rate_msun_yr": ("outflow", "rate:3", []),
+        "outflow_kinetic_power_erg_s": ("outflow", "kinetic_power", []),
+        "outflow_momentum_rate_dyn": ("outflow", "momentum_rate", []),
+        "reverberation_log_mass_msun": ("virial", "fwhm", [0]),
+        "bolometric_luminosity_continuum_erg_s": ("bolometric", "shen11_bc_dr7_5100", [0]),
+        "log_mass_msun_from_velocity_dispersion": ("scaling", "kh13_msigma", []),
+        "log_mass_msun_from_bulge_mass": ("scaling", "kh13_mbulge", []),
+        "log_mass_msun_from_bulge_luminosity_k": ("scaling", "kh13_mlk", []),
+        "log_mass_msun_from_bulge_luminosity_v": ("scaling", "gultekin09_ml_v", []),
+        "log_mass_msun_from_stellar_mass": ("scaling", "gsh20_mstar_all_lim", []),
+    }
+    if base not in aliases:
+        return {}
+    file, key, prefix = aliases[base]
+    row = next(
+        r for r in rows(ROOT / f"tests/data/{file}.tsv") if r.get("name", r.get("set")) == key
+    )
+    values = [float(x) for x in row.get("args", row.get("arguments")).split(";")]
+    names = [
+        p.name
+        for p in inspect.signature(getattr(PACKAGE, base)).parameters.values()
+        if p.kind == p.POSITIONAL_OR_KEYWORD
+    ]
+    return dict(zip(names, prefix + values, strict=True))
+
+
 def special_arguments(name: str) -> dict:
     """Supply documented composite examples (functions.md and Python settings docs)."""
     examples = {
@@ -579,6 +610,7 @@ def main() -> None:
             if len(summary) > CHECK["SUMMARY"]:
                 summary = "Uncertainty parts: " + descriptions[base][1].split(";")[0]
         args = example(name)
+        args.update(related_example(base))
         args.update(special_arguments(base))
         group = spec.get("module", "eddington" if "thin_disc" in base else "package")
         units = output_unit(base, spec)

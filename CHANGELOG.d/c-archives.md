@@ -1,0 +1,1 @@
+- C archives: a Windows on ARM archive (`aarch64-pc-windows-msvc`) and the archives `-x86-64-v3` and `-x86-64-v4` for Linux and Windows on x86-64, built without fused multiply-add; the normal archives keep their names.

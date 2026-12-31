@@ -26,3 +26,9 @@ new tests pass on both targets; the longest new ARM64 test group took under two
 seconds. The existing numeric replay tests, Go profile regressions and Ada replay
 (109 checks) pass. Workspace clippy and the no_std build pass. The whole gate
 is reserved for merge checks and was not run in this session.
+
+Review follow-up: regenerated `fortran/src/ricemath_agn_replay.f90` to include the
+new pin TSV in its discovered file list. The Fortran replay reader skips tables
+without the reference-data column headers. `tools/gen_fortran.py --check` now
+passes; the 22 focused Rust pin, edge, property and API-name tests also pass.
+The full gate remains a merge-test check.

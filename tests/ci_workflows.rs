@@ -315,9 +315,7 @@ fn c_release_matrix_has_arm_windows_and_levels() {
     assert_eq!(release.matches("level: baseline").count(), 6);
     for target in ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"] {
         for level in ["x86-64-v3", "x86-64-v4"] {
-            let entry = format!(
-                "target: {target}\n            os: "
-            );
+            let entry = format!("target: {target}\n            os: ");
             assert!(release.contains(&entry));
             assert!(release.contains(&format!(
                 "level: {level}\n            rustflags: \"-C target-cpu={level} -C target-feature=-fma\"\n"

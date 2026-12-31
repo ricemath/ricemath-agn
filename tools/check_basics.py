@@ -51,6 +51,24 @@ def package(root: Path) -> dict[str, str]:
     return tomllib.loads(read(root, "Cargo.toml"))["package"]
 
 
+def metadata(root: Path) -> list[str]:
+    """Check that crate search metadata has nonempty values of the right type."""
+    data, out = package(root), []
+    for key in ("description", "repository", "readme", "rust-version"):
+        value = data.get(key)
+        if not isinstance(value, str) or not value.strip():
+            out.append(f"Cargo.toml: {key} must be a nonempty string")
+    for key in ("keywords", "categories"):
+        value = data.get(key)
+        if not isinstance(value, list) or not value or any(
+            not isinstance(item, str) or not item.strip() for item in value
+        ):
+            out.append(f"Cargo.toml: {key} must be a nonempty list of nonempty strings")
+        elif key == "keywords" and len(value) > 5:
+            out.append("Cargo.toml: keywords must have at most 5 entries")
+    return out
+
+
 def tracked(root: Path) -> list[str]:
     """Return the files of the repository, or all files of a tree without git."""
     if not (root / ".git").exists():
@@ -166,7 +184,9 @@ def packed(root: Path) -> list[str]:
     ]
 
 
-CHECKS: tuple[Callable[[Path], list[str]], ...] = (files, versions, workflows, links, words, packed)
+CHECKS: tuple[Callable[[Path], list[str]], ...] = (
+    files, metadata, versions, workflows, links, words, packed,
+)
 
 
 def self_test() -> list[str]:
@@ -180,6 +200,12 @@ def self_test() -> list[str]:
         ".zenodo.json": json.dumps({"version": "1.0.0"}),
     }
     want = (
+        "description must be",
+        "repository must be",
+        "readme must be",
+        "rust-version must be",
+        "keywords must be",
+        "categories must be",
         "NOTICE: missing",
         ".gitattributes",
         "rust-toolchain",

@@ -28,3 +28,13 @@ sub to_string {
 }
 
 1;
+
+=head1 NAME
+
+Math::RiceMath::Agn::Error - ricemath-agn Perl binding
+
+=head1 DESCRIPTION
+
+See the distribution README for calls, settings and errors.
+
+=cut

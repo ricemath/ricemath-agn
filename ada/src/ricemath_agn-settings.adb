@@ -655,6 +655,8 @@ package body Ricemath_Agn.Settings is
       return Item'Length > 0;
    end Is_Word;
 
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                    "The YAML parser keeps its transactional validation branches together.");
    function Apply_Yaml
      (S : in out Settings; Config : String) return Config_Result
    is
@@ -793,6 +795,7 @@ package body Ricemath_Agn.Settings is
       end loop;
       return Apply_Entries (S, Entries);
    end Apply_Yaml;
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    --  The key of a variable: RICEMATH_AGN_A__B_SD gives a.b_sd.
    function Env_Key (Name : String) return String is
@@ -926,6 +929,7 @@ package body Ricemath_Agn.Settings is
          if Ada.Text_IO.Is_Open (File) then
             Ada.Text_IO.Close (File);
          end if;
+         S := Default_Settings;
          Status := Fail (Io_Error);
    end From_File;
 

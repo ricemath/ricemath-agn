@@ -1,0 +1,1 @@
+- Add `tools/lint.sh` for independent binding checks, selecting changed languages by default and all bindings in the gate; report findings and missing tools as failures.

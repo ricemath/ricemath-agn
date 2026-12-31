@@ -214,6 +214,10 @@ package body Settings_Tests is
       From_Yaml (Yaml (S), Back, R);
       AUnit.Assertions.Assert (R.Kind = None, "changed: yaml did not read back");
       AUnit.Assertions.Assert (Back = S, "changed: values differ after the round trip");
+      --  Given an unreadable path, when loading fails, then the output is default settings.
+      From_File ("", Back, R);
+      AUnit.Assertions.Assert (R.Kind = Io_Error, "an empty path did not give an I/O error");
+      AUnit.Assertions.Assert (Back = Default_Settings, "an I/O error left settings unassigned");
    end Yaml_Round_Trip;
 
    procedure Default_Setting_And_Describe (T : in out AUnit.Test_Cases.Test_Case'Class) is

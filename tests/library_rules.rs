@@ -5,6 +5,7 @@ use std::{fs, path::PathBuf, process::Command};
 
 #[test]
 fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(), Box<dyn Error>> {
+    // Given source records, when the checkout is read, then PDFs are absent and hashes remain.
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let mut folders = vec![root.join("docs/sources")];
     while let Some(folder) = folders.pop() {
@@ -24,6 +25,7 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
         }
     }
     let register = fs::read_to_string(root.join("PROVENANCE.d/library-rules.md"))?;
+    let earlier = fs::read_to_string(root.join("PROVENANCE.d/_frame.md"))?;
     for id in ["2305.01014", "2409.03787"] {
         let record = register
             .lines()
@@ -40,6 +42,22 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
                 "retired source needs its SHA-256: {id}"
             );
             assert!(record.contains("not in this repository"));
+            let original = earlier
+                .lines()
+                .find(|line| line.contains(&format!("https://arxiv.org/pdf/{id}")));
+            assert!(
+                original.is_some(),
+                "earlier source record must remain: {id}"
+            );
+            if let Some(original) = original {
+                for hash in record
+                    .split('|')
+                    .map(str::trim)
+                    .filter(|field| field.len() == 64)
+                {
+                    assert!(original.contains(hash), "source hash changed: {id}");
+                }
+            }
         }
     }
     Ok(())
@@ -47,6 +65,7 @@ fn source_pdfs_are_absent_and_retired_sources_keep_their_records() -> Result<(),
 
 #[test]
 fn daily_work_examples_run_and_match_the_page() -> Result<(), Box<dyn Error>> {
+    // Given the daily-work page, when its three programs run, then their output matches.
     let root = env!("CARGO_MANIFEST_DIR");
     let mut check = Command::new("python3");
     check.args(["-I", "tools/oracle/daily_examples.py", "--check"]);

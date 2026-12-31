@@ -74,10 +74,12 @@ def simple(value: object) -> object:
         return {k: simple(v) for k, v in value.items()}
     if isinstance(value, BaseException):
         return {k: simple(v) for k, v in vars(value).items()}
-    if hasattr(value, "yaml"):
-        return {"yaml": getattr(value, "yaml")()}
-    if hasattr(value, "_asdict"):
-        return {k: simple(v) for k, v in getattr(value, "_asdict")().items()}
+    yaml = getattr(value, "yaml", None)
+    if callable(yaml):
+        return {"yaml": yaml()}
+    asdict = getattr(value, "_asdict", None)
+    if callable(asdict):
+        return {k: simple(v) for k, v in typing.cast("dict[str, object]", asdict()).items()}
     if isinstance(value, list | tuple):
         return [simple(x) for x in value]
     return (

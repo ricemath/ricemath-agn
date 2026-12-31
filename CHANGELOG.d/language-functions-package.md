@@ -1,0 +1,1 @@
+- Skip language parity tooling tests in the crate archive, which excludes repository tools, while preserving checker and Python failures in the checkout; test the package boundary without starting Python.

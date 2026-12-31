@@ -10,3 +10,5 @@ Initial focused invocation rejected duplicated offline flags; mw-test already su
 Generated wrappers are written. Full-gate commands remain reserved for merge tests; focused mw-test requires --full to avoid its Python collection probe.
 
 Focused compilation found an unused empty import generated for named_set_value. Disabled that text-lookup f32 form with a reason, as required, without editing the generator.
+
+All 91 generated example tests passed in 0.01 seconds. Running the existing module fixtures, edge/API checks and bibliography regression; lint verification is in progress.

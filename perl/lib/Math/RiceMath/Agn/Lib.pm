@@ -51,7 +51,7 @@ sub ffi {
         for my $path ($source->()) {
             next if !defined $path || !-f $path;
             my $loaded = eval { FFI::Platypus->new(api => 2, lib => $path) };
-            next if !$loaded || !eval { $loaded->function('rm_agn_settings_size', [] => 'size_t'); 1 };
+            next if !$loaded || !eval { $loaded->function('rm_agn_settings_size', ['opaque', 'opaque'] => 'sint32'); 1 };
             $ffi = $loaded;
             return $ffi;
         }

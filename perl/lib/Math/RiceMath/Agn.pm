@@ -14,6 +14,8 @@ use Math::RiceMath::Agn::Generated;
 
 our $VERSION = '0.1.0';
 
+Math::RiceMath::Agn::Lib::ffi();
+
 our @EXPORT_OK   = (@Math::RiceMath::Agn::Generated::EXPORT_OK, keys %Math::RiceMath::Agn::Generated::CONSTANT);
 our %EXPORT_TAGS = (all => \@EXPORT_OK);
 

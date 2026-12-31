@@ -1,6 +1,10 @@
 //! Tests of the module `virial`: reference values from `tools/oracle/virial.py` (mpmath, 50 digits), identities,
 //! limits, warnings, named sets and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use core::f64::consts::LN_10;
 use ricemath_agn::settings::{RadiusLuminosity, VirialCalibration, named_set_value};
 use ricemath_agn::uncertain::WarningKind;
@@ -459,7 +463,7 @@ impl Normal {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn next(&mut self) -> f64 {
         (-2.0 * self.uniform().ln()).sqrt() * (2.0 * core::f64::consts::PI * self.uniform()).cos()

@@ -1,6 +1,10 @@
 //! Tests of the module `lf`: reference values from `tools/oracle/lf.py` (mpmath, 50 digits), identities, limits,
 //! named sets, the seams of the X-ray function and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::lf::{self, MagParameters};
 use ricemath_agn::settings::{BolometricLf, IracWedge, LddeLf};
 use ricemath_agn::{Error, Measured, Settings, UncertainError, WarningKind};
@@ -270,9 +274,9 @@ fn one_over_va_matches_equal_volumes() {
     for n in [1_usize, 4, 25] {
         let v = vec![250.0; n];
         let r = lf::one_over_va_density(&v, 0.4).unwrap();
-        let want = n as f64 / (250.0 * 0.4);
+        let want = f64::from(u32::try_from(n).unwrap()) / (250.0 * 0.4);
         assert!(rel(r.value, want) < 1e-14);
-        assert!(rel(r.std_dev, want / (n as f64).sqrt()) < 1e-14);
+        assert!(rel(r.std_dev, want / (f64::from(u32::try_from(n).unwrap())).sqrt()) < 1e-14);
         assert!(r.warning.is_none());
     }
     let r = lf::one_over_va_density(&[100.0, 200.0, 400.0], 2.0).unwrap();
@@ -495,7 +499,7 @@ impl Rng {
             .0
             .wrapping_mul(6_364_136_223_846_793_005)
             .wrapping_add(1_442_695_040_888_963_407);
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (u1, u2) = (self.uniform(), self.uniform());
@@ -504,8 +508,8 @@ impl Rng {
 }
 
 fn sd_of(draws: &[f64]) -> f64 {
-    let mu = draws.iter().sum::<f64>() / draws.len() as f64;
-    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / draws.len() as f64).sqrt()
+    let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    (draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap())).sqrt()
 }
 
 #[test]

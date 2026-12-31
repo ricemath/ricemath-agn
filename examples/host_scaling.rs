@@ -10,7 +10,7 @@ use ricemath_agn::scaling::{
 use ricemath_agn::uncertain::linear_from_log10;
 use ricemath_agn::{Measured, Settings};
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     let sigma = Measured::new(200.0, 10.0)?;
     let b = log_mass_msun_from_velocity_dispersion_budget(&Settings::DEFAULT, sigma)?;
     let (mass, _, _) = linear_from_log10(Measured::new(b.value, b.total)?);

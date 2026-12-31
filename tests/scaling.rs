@@ -1,6 +1,10 @@
 //! Tests of the module `scaling`: reference values from `tools/oracle/scaling.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use core::f64::consts::LN_10;
 use ricemath_agn::scaling as sc;
 use ricemath_agn::settings::{HostScaling, named_set_value};
@@ -343,7 +347,7 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        ((self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());

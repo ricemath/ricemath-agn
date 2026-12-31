@@ -1,6 +1,10 @@
 //! Tests of the modules `xray` and `radio`: reference values from `tools/oracle/xray_radio.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed for each module.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::settings::LogLinearRelation;
 use ricemath_agn::{ConfigErrorKind, Error, Measured, Settings, radio as r, xray as x};
 use std::fs;
@@ -363,7 +367,7 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        ((self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());

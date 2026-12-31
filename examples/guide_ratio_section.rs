@@ -8,7 +8,7 @@
 use ricemath_agn::Settings;
 use ricemath_agn::eddington::eddington_ratio_propagate;
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     let lum = [1.0e45, 1.0e8];
     let sd = [1.0e43, 1.0e7];
     let r = eddington_ratio_propagate(&Settings::DEFAULT, &lum, &sd, None)?;

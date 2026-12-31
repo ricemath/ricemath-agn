@@ -1,6 +1,10 @@
 //! Tests of the module `outflow`: reference values from `tools/oracle/outflow.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::outflow::{
     self as of, GaussianComponent as G, GaussianComponentU as GU, LineVelocities,
 };
@@ -301,7 +305,7 @@ fn probit_rows_give_the_widths_of_one_gaussian() {
 fn sampled(n: usize, comps: &[G]) -> (Vec<f64>, Vec<f64>) {
     let (lo, hi) = (-1000.0, 1000.0);
     let v: Vec<f64> = (0..n)
-        .map(|i| lo + (hi - lo) * i as f64 / (n - 1) as f64)
+        .map(|i| lo + (hi - lo) * f64::from(u32::try_from(i).unwrap()) / f64::from(u32::try_from((n - 1)).unwrap()))
         .collect();
     let f = v
         .iter()
@@ -597,7 +601,7 @@ fn monte_carlo_agrees_with_the_first_order_result() {
         state ^= state << 13;
         state ^= state >> 7;
         state ^= state << 17;
-        (state >> 11) as f64 / (1u64 << 53) as f64
+        draw_as_f64(state >> 11) / draw_as_f64(1_u64 << 53)
     };
     let mut normal = move || {
         let (u1, u2) = (next().max(1e-300), next());

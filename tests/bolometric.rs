@@ -1,6 +1,10 @@
 //! Tests of the module `bolometric`: reference values from `tools/oracle/bolometric.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::bolometric as b;
 use ricemath_agn::settings::{
     ConstantCorrection, LogLinearRelation, LogPowerCorrection, PowerLawCorrection, named_set_value,
@@ -302,7 +306,7 @@ impl Rng {
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        ((self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
@@ -476,7 +480,7 @@ fn log_linear_budget_and_monte_carlo() {
         state ^= state << 13;
         state ^= state >> 7;
         state ^= state << 17;
-        ((state >> 11) as f64 + 0.5) / (1u64 << 53) as f64
+        (draw_as_f64(state >> 11) + 0.5) / draw_as_f64(1_u64 << 53)
     };
     let n = 40_000;
     let (mut sum, mut sum2) = (0.0, 0.0);

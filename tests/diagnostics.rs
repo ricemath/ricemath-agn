@@ -1,6 +1,10 @@
 //! Tests of the module `diagnostics`: reference values from `tools/oracle/diagnostics.py` (mpmath, 50 digits),
 //! identities, limits, named sets and a Monte Carlo check with a fixed seed.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::diagnostics::{self as dg, Demarcation, EmissionLineClass as C};
 use ricemath_agn::settings::{
     DemarcationHyperbola, DemarcationLine, DensityDoublet, DoubletDensity, OiiiTemperature,
@@ -405,7 +409,7 @@ impl Rng {
             .0
             .wrapping_mul(6_364_136_223_846_793_005)
             .wrapping_add(1_442_695_040_888_963_407);
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (u1, u2) = (self.uniform(), self.uniform());
@@ -423,8 +427,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
     let draws: Vec<f64> = (0..20_000)
         .map(|_| dg::electron_density_cm3(DensityDoublet::Sii, mean + sd * rng.normal()).unwrap())
         .collect();
-    let mu = draws.iter().sum::<f64>() / draws.len() as f64;
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / draws.len() as f64;
+    let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",
@@ -436,8 +440,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
     let draws: Vec<f64> = (0..20_000)
         .map(|_| dg::electron_temperature_oiii_k(100.0 + 3.0 * rng.normal()).unwrap())
         .collect();
-    let mu = draws.iter().sum::<f64>() / draws.len() as f64;
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / draws.len() as f64;
+    let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",
@@ -453,8 +457,8 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
                 .unwrap()
         })
         .collect();
-    let mu = draws.iter().sum::<f64>() / draws.len() as f64;
-    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / draws.len() as f64;
+    let mu = draws.iter().sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
+    let var = draws.iter().map(|d| (d - mu) * (d - mu)).sum::<f64>() / f64::from(u32::try_from(draws.len()).unwrap());
     assert!(
         rel(var.sqrt(), u.std_dev) < 0.05,
         "{} {}",

@@ -1,6 +1,10 @@
 //! Tests of the module `eddington`: reference values from tools/oracle/eddington.py
 //! (mpmath, 50 digits), limits, warnings, setting changes and a Monte Carlo check.
 
+#[path = "support/numeric.rs"]
+mod numeric;
+use numeric::draw_as_f64;
+
 use ricemath_agn::eddington as ed;
 use ricemath_agn::{Error, Measured, Settings, UncertainError, WarningKind};
 use std::fs;
@@ -350,7 +354,7 @@ impl Rng {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
         self.0 ^= self.0 << 17;
-        ((self.0 >> 11) as f64 + 0.5) / 9_007_199_254_740_992.0
+        (draw_as_f64(self.0 >> 11) + 0.5) / 9_007_199_254_740_992.0
     }
     fn normal(&mut self) -> f64 {
         let (u, v) = (self.uniform(), self.uniform());
@@ -359,7 +363,7 @@ impl Rng {
 }
 
 fn sample_sd(values: &[f64]) -> f64 {
-    let n = values.len() as f64;
+    let n = f64::from(u32::try_from(values.len()).unwrap());
     let mean = values.iter().sum::<f64>() / n;
     (values.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt()
 }

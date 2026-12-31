@@ -9,7 +9,7 @@ use ricemath_agn::eddington::{
 };
 use ricemath_agn::{Measured, Settings};
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn core::error::Error>> {
     let plain = eddington_luminosity_erg_s(1.0e8)?;
     println!("plain: {plain:.4e} erg/s");
     let mass = Measured::new(1.0e8, 1.0e7)?;

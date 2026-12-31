@@ -1,4 +1,3 @@
-// Package agn is a pure Go port of the Rust crate ricemath-agn.
 package agn
 
 import "fmt"

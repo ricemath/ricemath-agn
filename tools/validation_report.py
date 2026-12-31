@@ -127,12 +127,13 @@ def auxiliary_gaps(root: Path, listed: set[str]) -> list[tuple[str, str]]:
         register += joined.read_text(encoding="utf-8")
     header = "".join(p.read_text(encoding="utf-8") for p in sorted(
         (root / "capi/include").glob("*.h")))
-    names = {n.rsplit("::", 1)[-1] for n in re.findall(r'^\["([^"\n]+)"\]', register, re.M)}
+    names = {n.rsplit("::", 1)[-1] for n in re.findall(r'^\["([^"\n]+)"\]', register, re.MULTILINE)}
     names |= set(re.findall(r"rm_agn_(\w+)\s*\(", header))
     forms = ("_u", "_propagate", "_f32", "_batch", "_exact", "_with", "_budget", "_u_with")
     plain = {n for n in names if not any(n.endswith(f) and n[:-len(f)] in names for f in forms)}
     return [(n, "C boundary alias; exercised in capi/tests/calls.rs" if n.startswith("settings_")
-             else "metadata or conversion method; checked in tests/plain_api.rs and tests/edge_inputs.rs")
+             else "metadata or conversion method; checked in tests/plain_api.rs "
+                  "and tests/edge_inputs.rs")
             for n in sorted(plain - listed)]
 
 

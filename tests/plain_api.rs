@@ -1,5 +1,5 @@
 //! Plain calls and shortest round-trip text pins. Generated before behavior fixes.
-//! ARM64 and native gate runs compare the same tests/data/plain_api.tsv.
+//! ARM64 and native gate runs compare the same `tests/data/plain_api.tsv`.
 use core::fmt::Debug;
 use ricemath_agn::{
     bolometric::*, diagnostics::*, eddington::*, lf::*, outflow::*, radio::*, scaling::*,

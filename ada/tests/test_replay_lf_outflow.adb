@@ -341,8 +341,8 @@ begin
       G : constant Outflow.Line_Velocities := Outflow.Gaussian_Sum_Velocities
         ([(2.713, Real'Last, 271.3)]);
    begin
-      Check (R.Status /= Ok, "collapsed profile rejected");
-      Check (G.Status /= Ok, "collapsed Gaussian rejected");
+      if R.Status = Ok then Failed := True; end if;
+      if G.Status = Ok then Failed := True; end if;
    end;
    Replay_Lf;
    Replay_Outflow;

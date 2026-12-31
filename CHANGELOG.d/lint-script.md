@@ -1,0 +1,1 @@
+- Check for a missing Perl package declaration before generating module documentation, so the generator passes static type checking and reports malformed input clearly.

@@ -16,3 +16,13 @@ sub warning  { return $_[0]{warning} }
 sub gradient { return $_[0]{gradient} }
 
 1;
+
+=head1 NAME
+
+Math::RiceMath::Agn::Uncertain - ricemath-agn Perl binding
+
+=head1 DESCRIPTION
+
+See the distribution README for calls, settings and errors.
+
+=cut

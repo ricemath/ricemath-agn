@@ -1,0 +1,1 @@
+- Split Perl module documentation generation into a helper to meet the complexity limit without changing generated files.

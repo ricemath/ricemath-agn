@@ -190,6 +190,20 @@ def build_readme(text, items):
     return "\n".join(L)
 
 
+def add_module_documentation(outs):
+    """Add the package description to Perl modules that have no NAME section."""
+    for path, content in tuple(outs.items()):
+        if path.suffix == ".pm" and "=head1 NAME" not in content:
+            match = re.search(r"^package ([\w:]+);", content, re.MULTILINE)
+            if match is None:
+                message = f"{path.relative_to(ROOT)} has no Perl package declaration"
+                raise ValueError(message)
+            package = match.group(1)
+            outs[path] = (content.rstrip() + f"\n\n=head1 NAME\n\n{package} - "
+                          "ricemath-agn Perl binding\n\n=head1 DESCRIPTION\n\n"
+                          "See the distribution README for calls, settings and errors.\n\n=cut\n")
+
+
 def main():
     text = gp.HEADER.read_text(encoding="utf-8")
     items = gp.parse(text)
@@ -199,6 +213,7 @@ def main():
         if path != GEN:
             outs[path] = re.sub(r"our \$VERSION = '[^']+';", f"our $VERSION = '{VERSION}';",
                                 path.read_text(encoding="utf-8"))
+    add_module_documentation(outs)
     for name in ("LICENSE-MIT", "LICENSE-APACHE"):
         outs[ROOT / "perl" / name] = (ROOT / name).read_text(encoding="utf-8")
     bad = False

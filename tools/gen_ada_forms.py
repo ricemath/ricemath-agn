@@ -509,7 +509,7 @@ def b_render(mod):
     return "\n".join(ads), "\n".join(adb)
 
 
-def batch_files():
+def batch_files() -> dict[str, str]:
     """Array adapters reuse the scalar Ada calls and retain per-row diagnostics."""
     cfg = "Ricemath_Agn.Settings.Settings"
     signatures = [
@@ -531,7 +531,7 @@ def batch_files():
     ]
     imports = "\n".join(f"with Ricemath_Agn.{m};" for m in
                         ["Bolometric", "Diagnostics", "Settings", "Uncertain", "Virial"])
-    ads = [HEAD + imports, """--  Caller-owned arrays: equal lengths are required; lower bounds may differ.
+    ads = [HEAD + imports, """--  Caller-owned arrays: equal lengths; independent lower bounds.
 --  Length failure leaves Values unchanged. Otherwise every row is evaluated,
 --  including rows after the first error. Failed_Index is a zero-based offset
 --  and is meaningful only when Status /= Ok. Empty arrays succeed.
@@ -555,7 +555,8 @@ package Ricemath_Agn.Batch is
         params += ["Values : in out " + ("Class_Result_Array" if classes else "Result_Array")]
         if settings:
             params += [f"S : {cfg} := Ricemath_Agn.Settings.Current_Default"]
-        signature = f"   function {name}_Batch\n     (" + ";\n      ".join(params) + ") return Batch_Status"
+        signature = (f"   function {name}_Batch\n     ("
+                     + ";\n      ".join(params) + ") return Batch_Status")
         ads.append(signature + ";\n")
         length_checks = " or else ".join(f"{a}'Length /= Values'Length" for a in arrays)
         arguments = [f"{a} ({a}'First + Offset)" for a in arrays]

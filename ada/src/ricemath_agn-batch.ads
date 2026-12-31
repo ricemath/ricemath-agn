@@ -4,7 +4,7 @@ with Ricemath_Agn.Diagnostics;
 with Ricemath_Agn.Settings;
 with Ricemath_Agn.Uncertain;
 with Ricemath_Agn.Virial;
---  Caller-owned arrays: equal lengths are required; lower bounds may differ.
+--  Caller-owned arrays: equal lengths; independent lower bounds.
 --  Length failure leaves Values unchanged. Otherwise every row is evaluated,
 --  including rows after the first error. Failed_Index is a zero-based offset
 --  and is meaningful only when Status /= Ok. Empty arrays succeed.

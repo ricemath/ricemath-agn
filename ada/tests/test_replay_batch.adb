@@ -138,9 +138,10 @@ procedure Test_Replay_Batch is
       Compare (Values'Last);
       X (X'First + 1) := Plus_Infinity;
       Summary := Run;
-      Check (Summary.Status = Not_Finite and then Summary.Failed_Index = 1,
-             Name & " first error offset");
-      Check ((if Is_Class then Classes (11).Status else Values (11).Status) = Not_Finite,
+      Check (Summary.Status = Out_Of_Range and then Summary.Failed_Index = 1,
+             Name & " first error offset: " & Summary.Status'Image
+             & Summary.Failed_Index'Image & " " & Str (Summary.Argument));
+      Check ((if Is_Class then Classes (11).Status else Values (11).Status) = Out_Of_Range,
              Name & " per-row error");
       Compare (Values'First);
       Compare (Values'Last);
@@ -152,7 +153,7 @@ procedure Test_Replay_Batch is
          begin
             Check (Cfg.Is_Ok (R), "custom settings");
             Summary := Run;
-            Check (Summary.Status = Not_Finite and then Values (10).Value /= Before_Value,
+            Check (Summary.Status = Out_Of_Range and then Values (10).Value /= Before_Value,
                    "custom settings rows evaluated");
          end;
       end if;

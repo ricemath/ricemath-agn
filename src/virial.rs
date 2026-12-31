@@ -1242,3 +1242,8 @@ pub fn hbeta_log_radius_light_days_budget(
         luminosity_5100_erg_s,
     )
 }
+
+#[rustfmt::skip]
+#[path = "generated/virial.rs"]
+mod forms;
+pub use forms::*;

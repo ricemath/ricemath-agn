@@ -1,184 +1,89 @@
 # Functions of the C header that a language does not have yet. Write them; add no line.
-accretion_rate_msun_yr_propagate: excel matlab perl python r wasm
-accretion_rate_msun_yr_u: matlab perl python wasm
-accretion_rate_msun_yr_with: excel go java matlab perl python wasm
+accretion_rate_msun_yr_propagate: excel r wasm
 accretion_rate_thin_disc_msun_yr_budget: excel excel-xll go matlab perl r
-accretion_rate_thin_disc_msun_yr_propagate: excel matlab perl python r wasm
-accretion_rate_thin_disc_msun_yr_u: matlab perl python wasm
-accretion_rate_thin_disc_msun_yr_with: excel go java matlab perl python wasm
-alpha_ox_expected_propagate: excel matlab perl python r wasm
-alpha_ox_expected_u: matlab perl python wasm
-alpha_ox_expected_with: excel go java matlab perl python wasm
-alpha_ox_propagate: excel matlab perl python r wasm
-alpha_ox_u: matlab perl python wasm
-alpha_ox_with: excel go java matlab perl python wasm
+accretion_rate_thin_disc_msun_yr_propagate: excel r wasm
+alpha_ox_expected_propagate: excel r wasm
+alpha_ox_propagate: excel r wasm
 binned_density: excel-xll matlab r
 bolometric_lf_per_dex_mpc3_batch: ada excel excel-xll go java matlab perl r
-bolometric_lf_per_dex_mpc3_propagate: excel matlab perl python r wasm
-bolometric_lf_per_dex_mpc3_u: matlab perl python wasm
-bolometric_lf_per_dex_mpc3_with: excel go java matlab perl python wasm
+bolometric_lf_per_dex_mpc3_propagate: excel r wasm
 bolometric_luminosity_constant_erg_s_budget: excel excel-xll go matlab perl r
-bolometric_luminosity_constant_erg_s_propagate: excel matlab perl python r wasm
-bolometric_luminosity_constant_erg_s_u: matlab perl python wasm
+bolometric_luminosity_constant_erg_s_propagate: excel r wasm
 bolometric_luminosity_continuum_erg_s_batch: ada excel excel-xll go java matlab perl r
-bolometric_luminosity_continuum_erg_s_propagate: excel matlab perl python r wasm
-bolometric_luminosity_continuum_erg_s_u: matlab perl python wasm
-bolometric_luminosity_continuum_erg_s_with: excel go java matlab perl python wasm
-bolometric_luminosity_power_law_erg_s_propagate: excel matlab perl python r wasm
-bolometric_luminosity_power_law_erg_s_u: matlab perl python wasm
+bolometric_luminosity_continuum_erg_s_propagate: excel r wasm
+bolometric_luminosity_power_law_erg_s_propagate: excel r wasm
 bolometric_luminosity_xray_erg_s_budget: excel excel-xll go matlab perl r
-bolometric_luminosity_xray_erg_s_propagate: excel matlab perl python r wasm
-bolometric_luminosity_xray_erg_s_u: matlab perl python wasm
-bolometric_luminosity_xray_erg_s_with: excel go java matlab perl python wasm
-combined_class_with: excel go java matlab perl python wasm
-demarcation_excess_dex_propagate: excel matlab perl python r wasm
-demarcation_excess_dex_u: matlab perl python wasm
-demarcation_log_ratio_propagate: excel matlab perl python r wasm
-demarcation_log_ratio_u: matlab perl python wasm
+bolometric_luminosity_xray_erg_s_propagate: excel r wasm
+demarcation_excess_dex_propagate: excel r wasm
+demarcation_log_ratio_propagate: excel r wasm
 dimensionless_accretion_rate_thin_disc_budget: excel excel-xll go matlab perl r
-dimensionless_accretion_rate_thin_disc_propagate: excel matlab perl python r wasm
-dimensionless_accretion_rate_thin_disc_u: matlab perl python wasm
-dimensionless_accretion_rate_thin_disc_with: excel go java matlab perl python wasm
+dimensionless_accretion_rate_thin_disc_propagate: excel r wasm
 double_power_law_mag_parameters: excel-xll matlab r
 double_power_law_per_dex_batch: ada excel excel-xll go java matlab perl r
-double_power_law_per_dex_propagate: excel matlab perl python r wasm
-double_power_law_per_dex_u: matlab perl python wasm
+double_power_law_per_dex_propagate: excel r wasm
 double_power_law_per_mag_batch: ada excel excel-xll go java matlab perl r
-double_power_law_per_mag_propagate: excel matlab perl python r wasm
-double_power_law_per_mag_u: matlab perl python wasm
-eddington_accretion_rate_msun_yr_propagate: excel matlab perl python r wasm
-eddington_accretion_rate_msun_yr_u: matlab perl python wasm
-eddington_accretion_rate_msun_yr_with: excel go java matlab perl python wasm
-eddington_luminosity_erg_s_propagate: excel matlab perl python r wasm
-eddington_luminosity_erg_s_u: matlab perl python wasm
-eddington_luminosity_erg_s_with: excel go java matlab perl python wasm
-eddington_luminosity_opacity_erg_s_propagate: excel matlab perl python r wasm
-eddington_luminosity_opacity_erg_s_u: matlab perl python wasm
-eddington_luminosity_opacity_erg_s_with: excel go java matlab perl python wasm
+double_power_law_per_mag_propagate: excel r wasm
+eddington_accretion_rate_msun_yr_propagate: excel r wasm
+eddington_luminosity_erg_s_propagate: excel r wasm
+eddington_luminosity_opacity_erg_s_propagate: excel r wasm
 eddington_ratio_batch: ada excel excel-xll go java matlab perl r
-eddington_ratio_propagate: excel matlab perl python r wasm
-eddington_ratio_u: matlab perl python wasm
-eddington_ratio_with: excel go java matlab perl python wasm
-electron_density_cm3_propagate: excel matlab perl python r wasm
-electron_density_cm3_u: matlab perl python wasm
-electron_density_cm3_with: excel go java matlab perl python wasm
-electron_scattering_opacity_cm2_g_propagate: excel matlab perl python r wasm
-electron_scattering_opacity_cm2_g_u: matlab perl python wasm
-electron_scattering_opacity_cm2_g_with: excel go java matlab perl python wasm
-electron_temperature_oiii_k_propagate: excel matlab perl python r wasm
-electron_temperature_oiii_k_u: matlab perl python wasm
-electron_temperature_oiii_k_with: excel go java matlab perl python wasm
+eddington_ratio_propagate: excel r wasm
+electron_density_cm3_propagate: excel r wasm
+electron_scattering_opacity_cm2_g_propagate: excel r wasm
+electron_temperature_oiii_k_propagate: excel r wasm
 gaussian_sum_velocities: excel-xll matlab r
 hbeta_log_radius_light_days_budget: excel excel-xll go matlab perl r
-hbeta_log_radius_light_days_propagate: excel matlab perl python r wasm
-hbeta_log_radius_light_days_u: matlab perl python wasm
-hbeta_log_radius_light_days_with: excel go java matlab perl python wasm
+hbeta_log_radius_light_days_propagate: excel r wasm
 host_log_mass_msun_budget: excel excel-xll go matlab perl r
-host_log_mass_msun_propagate: excel matlab perl python r wasm
-host_log_mass_msun_u: matlab perl python wasm
-ionised_gas_mass_balmer_msun_propagate: excel matlab perl python r wasm
-ionised_gas_mass_balmer_msun_u: matlab perl python wasm
-ionised_gas_mass_balmer_msun_with: excel go java matlab perl python wasm
-ionised_gas_mass_oiii_msun_propagate: excel matlab perl python r wasm
-ionised_gas_mass_oiii_msun_u: matlab perl python wasm
-ionised_gas_mass_oiii_msun_with: excel go java matlab perl python wasm
-irac_agn_selected_with: excel go java matlab perl python wasm
+host_log_mass_msun_propagate: excel r wasm
+ionised_gas_mass_balmer_msun_propagate: excel r wasm
+ionised_gas_mass_oiii_msun_propagate: excel r wasm
 log_cavity_power_erg_s_budget: excel excel-xll go matlab perl r
-log_cavity_power_erg_s_propagate: excel matlab perl python r wasm
-log_cavity_power_erg_s_u: matlab perl python wasm
-log_luminosity_2_10_kev_from_mir_erg_s_propagate: excel matlab perl python r wasm
-log_luminosity_2_10_kev_from_mir_erg_s_u: matlab perl python wasm
-log_luminosity_2_10_kev_from_mir_erg_s_with: excel go java matlab perl python wasm
+log_cavity_power_erg_s_propagate: excel r wasm
+log_luminosity_2_10_kev_from_mir_erg_s_propagate: excel r wasm
 log_luminosity_2_kev_erg_s_hz_budget: excel excel-xll go matlab perl r
-log_luminosity_2_kev_erg_s_hz_propagate: excel matlab perl python r wasm
-log_luminosity_2_kev_erg_s_hz_u: matlab perl python wasm
-log_luminosity_2_kev_erg_s_hz_with: excel go java matlab perl python wasm
+log_luminosity_2_kev_erg_s_hz_propagate: excel r wasm
 log_mass_msun_from_fundamental_plane_budget: excel excel-xll go matlab perl r
-log_mass_msun_from_fundamental_plane_propagate: excel matlab perl python r wasm
-log_mass_msun_from_fundamental_plane_u: matlab perl python wasm
-log_mass_msun_from_fundamental_plane_with: excel go java matlab perl python wasm
+log_mass_msun_from_fundamental_plane_propagate: excel r wasm
 log_radio_core_luminosity_erg_s_budget: excel excel-xll go matlab perl r
-log_radio_core_luminosity_erg_s_propagate: excel matlab perl python r wasm
-log_radio_core_luminosity_erg_s_u: matlab perl python wasm
-log_radio_core_luminosity_erg_s_with: excel go java matlab perl python wasm
-mass_after_growth_msun_propagate: excel matlab perl python r wasm
-mass_after_growth_msun_u: matlab perl python wasm
-mass_after_growth_msun_with: excel go java matlab perl python wasm
-mass_outflow_rate_msun_yr_propagate: excel matlab perl python r wasm
-mass_outflow_rate_msun_yr_u: matlab perl python wasm
-mass_outflow_rate_msun_yr_with: excel go java matlab perl python wasm
+log_radio_core_luminosity_erg_s_propagate: excel r wasm
+mass_after_growth_msun_propagate: excel r wasm
+mass_outflow_rate_msun_yr_propagate: excel r wasm
 nii_class_batch: ada excel excel-xll go java matlab perl r
-nii_class_with: excel go java matlab perl python wasm
 oi_class_batch: ada excel excel-xll go java matlab perl r
-oi_class_with: excel go java matlab perl python wasm
 one_over_va_density: excel-xll matlab r
-outflow_kinetic_power_erg_s_propagate: excel matlab perl python r wasm
-outflow_kinetic_power_erg_s_u: matlab perl python wasm
-outflow_kinetic_power_erg_s_with: excel go java matlab perl python wasm
-outflow_max_velocity_km_s_propagate: excel matlab perl python r wasm
-outflow_max_velocity_km_s_u: matlab perl python wasm
-outflow_max_velocity_km_s_with: excel go java matlab perl python wasm
-outflow_momentum_rate_dyn_propagate: excel matlab perl python r wasm
-outflow_momentum_rate_dyn_u: matlab perl python wasm
-outflow_momentum_rate_dyn_with: excel go java matlab perl python wasm
-power_law_band_ratio_propagate: excel matlab perl python r wasm
-power_law_band_ratio_u: matlab perl python wasm
+outflow_kinetic_power_erg_s_propagate: excel r wasm
+outflow_max_velocity_km_s_propagate: excel r wasm
+outflow_momentum_rate_dyn_propagate: excel r wasm
+power_law_band_ratio_propagate: excel r wasm
 profile_velocities: excel-xll matlab r
-radio_loudness_propagate: excel matlab perl python r wasm
-radio_loudness_u: matlab perl python wasm
-radio_loudness_with: excel go java matlab perl python wasm
-radio_luminosity_w_hz_propagate: excel matlab perl python r wasm
-radio_luminosity_w_hz_u: matlab perl python wasm
-radio_luminosity_w_hz_with: excel go java matlab perl python wasm
+radio_loudness_propagate: excel r wasm
+radio_luminosity_w_hz_propagate: excel r wasm
 radius_luminosity_log_radius_light_days_budget: excel excel-xll go matlab perl r
-radius_luminosity_log_radius_light_days_propagate: excel matlab perl python r wasm
-radius_luminosity_log_radius_light_days_u: matlab perl python wasm
-rest_frame_lag_days_propagate: excel matlab perl python r wasm
-rest_frame_lag_days_u: matlab perl python wasm
-reverberation_log_mass_msun_propagate: excel matlab perl python r wasm
-reverberation_log_mass_msun_u: matlab perl python wasm
-reverberation_log_mass_msun_with: excel go java matlab perl python wasm
-salpeter_time_yr_propagate: excel matlab perl python r wasm
-salpeter_time_yr_u: matlab perl python wasm
-salpeter_time_yr_with: excel go java matlab perl python wasm
-settings_apply_yaml: ada excel go
-settings_default: ada go
+radius_luminosity_log_radius_light_days_propagate: excel r wasm
+rest_frame_lag_days_propagate: excel r wasm
+reverberation_log_mass_msun_propagate: excel r wasm
+salpeter_time_yr_propagate: excel r wasm
+settings_apply_yaml: excel
 settings_fingerprint: ada excel excel-xll go matlab
-settings_get: ada excel go
-settings_info: ada excel go wasm
-settings_info_count: ada excel go wasm
-settings_set: ada excel excel-xll go
+settings_get: excel
+settings_info: excel wasm
+settings_info_count: excel wasm
+settings_set: excel excel-xll
 settings_set_fraction: ada excel excel-xll go matlab r wasm
-settings_set_named: ada excel excel-xll go
-settings_validate: ada excel excel-xll go matlab r wasm
-settings_yaml: ada go
+settings_set_named: excel excel-xll
+settings_validate: excel excel-xll go matlab r wasm
 sii_class_batch: ada excel excel-xll go java matlab perl r
-sii_class_with: excel go java matlab perl python wasm
 single_epoch_log_mass_msun_batch: ada excel excel-xll go java matlab perl r
 single_epoch_log_mass_msun_budget: excel excel-xll go matlab perl r
-single_epoch_log_mass_msun_propagate: excel matlab perl python r wasm
-single_epoch_log_mass_msun_u: matlab perl python wasm
-single_epoch_log_mass_msun_with: excel go java matlab perl python wasm
-sphere_of_influence_angle_arcsec_propagate: excel matlab perl python r wasm
-sphere_of_influence_angle_arcsec_u: matlab perl python wasm
-sphere_of_influence_angle_arcsec_with: excel go java matlab perl python wasm
-sphere_of_influence_radius_pc_propagate: excel matlab perl python r wasm
-sphere_of_influence_radius_pc_u: matlab perl python wasm
-sphere_of_influence_radius_pc_with: excel go java matlab perl python wasm
+single_epoch_log_mass_msun_propagate: excel r wasm
+sphere_of_influence_angle_arcsec_propagate: excel r wasm
+sphere_of_influence_radius_pc_propagate: excel r wasm
 virial_log_mass_msun_batch: ada excel excel-xll go java matlab perl r
 virial_log_mass_msun_budget: excel excel-xll go matlab perl r
-virial_log_mass_msun_propagate: excel matlab perl python r wasm
-virial_log_mass_msun_u: matlab perl python wasm
-virial_product_msun_propagate: excel matlab perl python r wasm
-virial_product_msun_u: matlab perl python wasm
-virial_product_msun_with: excel go java matlab perl python wasm
+virial_log_mass_msun_propagate: excel r wasm
+virial_product_msun_propagate: excel r wasm
 xray_bolometric_correction_budget: excel excel-xll go matlab perl r
-xray_bolometric_correction_propagate: excel matlab perl python r wasm
-xray_bolometric_correction_u: matlab perl python wasm
-xray_bolometric_correction_with: excel go java matlab perl python wasm
-xray_lf_per_dex_mpc3_propagate: excel matlab perl python r wasm
-xray_lf_per_dex_mpc3_u: matlab perl python wasm
-xray_lf_per_dex_mpc3_with: excel go java matlab perl python wasm
-xray_luminosity_erg_s_propagate: excel matlab perl python r wasm
-xray_luminosity_erg_s_u: matlab perl python wasm
-xray_luminosity_erg_s_with: excel go java matlab perl python wasm
+xray_bolometric_correction_propagate: excel r wasm
+xray_lf_per_dex_mpc3_propagate: excel r wasm
+xray_luminosity_erg_s_propagate: excel r wasm

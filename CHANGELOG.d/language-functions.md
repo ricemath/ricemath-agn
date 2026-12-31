@@ -1,0 +1,1 @@
+- Check language function coverage against the C header and exported C names against the shared library; document binding names and track the remaining gaps with a shrinking list.

@@ -146,3 +146,28 @@ fn scalar_edges_6() {
     sweep("irac_agn_selected", [1.713, 2.713, 4.713, 8.713], |[flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4]| irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4));
     sweep("irac_agn_selected_with", [1.713, 2.713, 4.713, 8.713], |[flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4]| irac_agn_selected_with(&Settings::DEFAULT, flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4));
 }
+#[test]
+fn slice_and_integer_edges() {
+    sweep("profile_velocities", [-271.3, 13.7, 371.3, 0.137, 2.713, 0.713], |[a,b,c,d,e,f]| profile_velocities(&[a,b,c], &[d,e,f]));
+    sweep("gaussian_sum_velocities", [2.713, 13.7, 271.3], |[flux,velocity_km_s,sigma_km_s]| gaussian_sum_velocities(&[GaussianComponent {flux,velocity_km_s,sigma_km_s}]));
+    sweep("one_over_va_density", [271.3,371.3,0.713], |[a,b,c]| one_over_va_density(&[a,b],c));
+    sweep("binned_density", [43.713,44.713,271.3,371.3], |[a,b,c,d]| binned_density(13,&[a,b],&[c,d]));
+    for count in [0,1,u64::MAX] { run("binned_density count", &[], || binned_density(count,&[43.713,44.713],&[271.3,371.3])); }
+    for a in [0,-1,i64::MIN,i64::MAX] { for b in [0,-1,i64::MIN,i64::MAX,1] {
+        run("fraction", &[], || Ok::<_,Error>(exact::fraction(a,b)));
+        run("set_fraction", &[], || Settings::DEFAULT.set_fraction("radiative_efficiency",a,b));
+    }}
+    sweep("log10_from_linear", [271.3,1.713], |[v,s]| Measured::new(v,s).map_err(UncertainError::from).and_then(uncertain::log10_from_linear));
+    // Measured rejects NaN at construction; linear_from_log10 has no Result form and permits infinite bounds.
+    sweep("linear_from_log10", [2.713,0.137], |[v,s]| Measured::new(v,s).map(uncertain::linear_from_log10));
+    sweep("set", [0.137,0.017], |[v,s]| Measured::new(v,s).map_err(|_| ()).and_then(|m| Settings::DEFAULT.set("radiative_efficiency",m).map_err(|_| ())));
+}
+#[test]
+fn empty_and_wrong_lengths() {
+    for (a,b) in [(&[][..],&[][..]), (&[1.0][..],&[][..]), (&[1.0,2.0][..],&[1.0][..])] {
+        assert!(profile_velocities(a,b).is_err());
+        assert!(binned_density(1,a,b).is_err());
+    }
+    assert!(gaussian_sum_velocities(&[]).is_err());
+    assert!(one_over_va_density(&[],0.713).is_err());
+}

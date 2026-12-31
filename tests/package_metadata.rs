@@ -1,6 +1,29 @@
 //! Regression checks for the crate search metadata audit.
 use std::{env, path::PathBuf, process::Command};
 
+// Given a checkout or unpacked crate, when Cargo reads its metadata, then every required field is set.
+#[test]
+fn crate_has_required_search_metadata() {
+    for (key, value) in [
+        ("description", env!("CARGO_PKG_DESCRIPTION")),
+        ("repository", env!("CARGO_PKG_REPOSITORY")),
+        ("readme", env!("CARGO_PKG_README")),
+        ("rust-version", env!("CARGO_PKG_RUST_VERSION")),
+    ] {
+        assert!(!value.trim().is_empty(), "{key} must be set");
+    }
+    for (key, value) in [
+        ("keywords", env!("CARGO_PKG_KEYWORDS")),
+        ("categories", env!("CARGO_PKG_CATEGORIES")),
+    ] {
+        assert!(
+            value.split(':').all(|item| !item.trim().is_empty()),
+            "{key} must contain nonempty entries"
+        );
+    }
+    assert!(env!("CARGO_PKG_KEYWORDS").split(':').count() <= 5);
+}
+
 // Given the package metadata, when a required field is removed or invalid, then the checker rejects it.
 #[test]
 fn metadata_checker_rejects_missing_and_invalid_fields() {

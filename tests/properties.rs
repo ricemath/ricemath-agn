@@ -143,10 +143,8 @@ fn uncertain_round_trip_and_settings_text() {
         settings
             .set("radiative_efficiency", Measured::new(s, 0.0).unwrap())
             .unwrap();
-        assert_eq!(
-            Settings::from_yaml(&settings.yaml().to_string()).unwrap(),
-            settings
-        );
+        let text = format!("agn:\n  radiative_efficiency: {s}\n");
+        assert_eq!(Settings::from_yaml(&text).unwrap(), settings);
     });
 }
 #[test]

@@ -2,7 +2,7 @@
 //! Given the Go module and the Ada package file, when the check runs, then the names and fields of the task text are there.
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 fn root() -> Option<PathBuf> {
     let root = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").expect("manifest directory"));
@@ -14,7 +14,7 @@ fn root() -> Option<PathBuf> {
     Some(root)
 }
 
-fn read(root: &PathBuf, path: &str) -> String {
+fn read(root: &Path, path: &str) -> String {
     fs::read_to_string(root.join(path)).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
@@ -31,9 +31,18 @@ fn go_module_is_ricemath_agn() {
 fn go_doc_has_package_comment() {
     let Some(root) = root() else { return };
     let doc = read(&root, "go/doc.go");
-    assert!(doc.starts_with("// Package agn "), "doc.go starts with the package comment");
-    assert!(doc.contains("Eddington"), "the comment names what is calculated");
-    assert!(doc.contains("Functions"), "the comment says where the functions are listed");
+    assert!(
+        doc.starts_with("// Package agn "),
+        "doc.go starts with the package comment"
+    );
+    assert!(
+        doc.contains("Eddington"),
+        "the comment names what is calculated"
+    );
+    assert!(
+        doc.contains("Functions"),
+        "the comment says where the functions are listed"
+    );
     assert!(doc.contains("package agn\n"), "doc.go is in package agn");
 }
 
@@ -43,10 +52,16 @@ fn ada_package_authors_and_maintainers() {
     let Some(root) = root() else { return };
     let alire = read(&root, "ada/alire.toml");
     let lines: Vec<&str> = alire.lines().collect();
-    assert!(lines.contains(&r#"authors = ["Kevin J. Rice"]"#), "authors field");
+    assert!(
+        lines.contains(&r#"authors = ["Kevin J. Rice"]"#),
+        "authors field"
+    );
     assert!(
         lines.contains(&r#"maintainers = ["Kevin J. Rice <info@ricemath.com>"]"#),
         "maintainers field"
     );
-    assert!(lines.iter().any(|l| l.starts_with("maintainers-logins = ")), "logins field kept");
+    assert!(
+        lines.iter().any(|l| l.starts_with("maintainers-logins = ")),
+        "logins field kept"
+    );
 }

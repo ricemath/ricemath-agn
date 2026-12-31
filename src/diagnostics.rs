@@ -23,6 +23,11 @@
 //! | `electron_density_cm3` | plain, `_with`, `_u`, `_propagate` | `density_sii`, `density_oii` |
 //! | `electron_temperature_oiii_k` | plain, `_with`, `_u`, `_propagate` | `temperature_oiii` |
 
+#![expect(
+    clippy::trivially_copy_pass_by_ref,
+    clippy::similar_names,
+    reason = "numeric code: the form of the formula"
+)]
 
 use crate::error::Error;
 use crate::settings::{

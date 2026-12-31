@@ -20,6 +20,12 @@
 //!
 //! In the `_budget` forms the scatter part of a linear result is `ln(10)` times the result times `scatter` (dex).
 
+#![expect(
+    clippy::indexing_slicing,
+    clippy::trivially_copy_pass_by_ref,
+    clippy::similar_names,
+    reason = "numeric code: the form of the formula"
+)]
 
 use crate::error::Error;
 use crate::exact::ratio;

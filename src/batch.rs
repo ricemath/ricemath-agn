@@ -29,6 +29,10 @@
 //! assert_eq!(ratio[1], eddington_ratio(3.0e46, 2.0e9).unwrap());
 //! ```
 
+#![expect(
+    clippy::indexing_slicing,
+    reason = "numeric code: the indexes are in range by the length checks of the caller"
+)]
 
 pub(crate) mod kernel;
 

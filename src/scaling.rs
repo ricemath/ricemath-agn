@@ -452,6 +452,10 @@ impl HostScaling {
 
 // ---------------------------------------------------------------- a: the form for a set
 
+#[expect(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "numeric code: the form of the formula"
+)]
 fn core_a(set: &HostScaling, v: &[f64; 1]) -> Core<1> {
     let x = v[0];
     let (zp, co, un) = (set.zero_point, set.coefficient, set.mass_unit_msun);

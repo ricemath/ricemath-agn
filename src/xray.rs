@@ -18,6 +18,10 @@
 //! (the source prints no covariance): the part of the uncertainty from the coefficients can be much too large.
 //! To make the coefficients exact, set `xray_mir.intercept_sd` and `xray_mir.slope_sd` to 0.
 
+#![expect(
+    clippy::similar_names,
+    reason = "numeric code: the form of the formula"
+)]
 
 use crate::bolometric::core_loglin;
 use crate::error::Error;

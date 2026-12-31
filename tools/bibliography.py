@@ -340,30 +340,36 @@ class Tree:
         return self.rustdoc()
 
 
+def write_all(t):
+    for path, text in {**t.made(), **t.outputs()}.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_text() != text:
+            path.write_text(text)
+
+
+def check_all(t):
+    if not t.errors:
+        for path, text in t.made().items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        for path, text in t.outputs().items():
+            if not path.exists() or path.read_text() != text:
+                t.err(f"{path.relative_to(t.root)}: differs from the generated text; run `python3 -I tools/bibliography.py --write`")
+    for msg in t.errors:
+        print(f"bibliography: {msg}", file=sys.stderr)
+    return 1 if t.errors else 0
+
+
 def main(argv):
-    root = "."
-    if "--root" in argv:
-        root = argv[argv.index("--root") + 1]
+    root = argv[argv.index("--root") + 1] if "--root" in argv else "."
     t = Tree(root)
     t.check_logic()
     t.check_specs()
     if "--write" in argv:
-        for path, text in {**t.made(), **t.outputs()}.items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if not path.exists() or path.read_text() != text:
-                path.write_text(text)
+        write_all(t)
         return 0
     if "--check" in argv:
-        if not t.errors:
-            for path, text in t.made().items():
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text)
-            for path, text in t.outputs().items():
-                if not path.exists() or path.read_text() != text:
-                    t.err(f"{path.relative_to(t.root)}: differs from the generated text; run `python3 -I tools/bibliography.py --write`")
-        for msg in t.errors:
-            print(f"bibliography: {msg}", file=sys.stderr)
-        return 1 if t.errors else 0
+        return check_all(t)
     print("usage: bibliography.py --check | --write [--root DIR]", file=sys.stderr)
     return 2
 

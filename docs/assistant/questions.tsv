@@ -1,0 +1,42 @@
+How much gas must fall in each year to produce this total light?	accretion_rate_msun_yr
+What gas feeding rate follows from optical disk light and viewing angle?	accretion_rate_thin_disc_msun_yr
+How large is the gas supply relative to the Eddington scale?	dimensionless_accretion_rate_thin_disc
+What is the radiation balance limit for this black hole mass?	eddington_luminosity_erg_s
+What fraction of the Eddington limit is this nucleus emitting?	eddington_ratio
+How long does the black hole take to grow by a factor of e?	salpeter_time_yr
+What mass will the black hole reach after steady growth?	mass_after_growth_msun
+How do I remove time dilation from a measured light delay?	rest_frame_lag_days
+What black hole mass follows from a single broad emission line spectrum?	single_epoch_log_mass_msun
+What black hole mass follows from the light delay and line width?	reverberation_log_mass_msun
+How big is the H beta emitting region given its optical light?	hbeta_log_radius_light_days
+How much total light follows from an optical continuum band?	bolometric_luminosity_continuum_erg_s
+How much total light follows from hard X ray emission?	bolometric_luminosity_xray_erg_s
+What is the expected optical to X ray brightness slope?	alpha_ox_expected
+How do I convert X ray flux between energy bands?	power_law_band_ratio
+What hard X ray power corresponds to the received flux and distance?	xray_luminosity_erg_s
+What X ray luminosity is predicted from mid infrared emission?	log_luminosity_2_10_kev_from_mir_erg_s
+What radio spectral power corresponds to the measured flux?	radio_luminosity_w_hz
+How bright is the radio emission relative to the ultraviolet?	radio_loudness
+What mechanical cavity power follows from radio emission?	log_cavity_power_erg_s
+What black hole mass follows from stellar velocity dispersion?	log_mass_msun_from_velocity_dispersion
+What black hole mass follows from total galaxy stellar mass?	log_mass_msun_from_stellar_mass
+How large is the gravitational sphere of influence in parsecs?	sphere_of_influence_radius_pc
+What excitation class follows from all three gas line diagrams?	combined_class
+What electron density follows from the sulfur doublet ratio?	electron_density_cm3
+What electron temperature follows from the oxygen auroral line ratio?	electron_temperature_oiii_k
+What is the ionised gas mass from hydrogen line light?	ionised_gas_mass_balmer_msun
+What is the ionised gas mass from oxygen line light?	ionised_gas_mass_oiii_msun
+How much mass does the escaping gas carry per year?	mass_outflow_rate_msun_yr
+What kinetic power does the gas wind carry?	outflow_kinetic_power_erg_s
+How much momentum does the wind carry per second?	outflow_momentum_rate_dyn
+What is the maximum wind speed from its line shift and dispersion?	outflow_max_velocity_km_s
+What velocity percentiles follow from sampled line flux?	profile_velocities
+What velocity widths follow from fitted Gaussian components?	gaussian_sum_velocities
+What is the quasar population density at a total luminosity and redshift?	bolometric_lf_per_dex_mpc3
+What is the population density at an X ray luminosity and redshift?	xray_lf_per_dex_mpc3
+What number density follows from individual accessible survey volumes?	one_over_va_density
+What number density follows from a source count and a volume integral?	binned_density
+Does this infrared source pass the four channel colour selection?	irac_agn_selected
+Which published coefficient sets are available?	calibrations
+How do I load settings from a dotenv file?	load_env_file
+What Python error record corresponds to a C status?	from_status

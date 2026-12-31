@@ -104,7 +104,8 @@ def example(name: str, function: object) -> dict:
     arguments = {}
     if "Example: pyrmathagn." in doc:
         call = ast.parse(doc.split("Example: ")[1], mode="eval").body
-        arguments = {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords}
+        arguments = {kw.arg: ast.literal_eval(kw.value.args[0] if isinstance(kw.value, ast.Call) else kw.value) for kw in call.keywords
+                     if not isinstance(kw.value, ast.Name)}
     positional = [p for p in inspect.signature(fn).parameters.values()
                   if p.kind == p.POSITIONAL_OR_KEYWORD]
     for path in sorted((ROOT / "tests/data").glob("*.tsv")):

@@ -150,8 +150,8 @@ jobs:
               cp -R vendor/generated/num-core "${unpacked}vendor/generated/"
               set -- $EXTRA_ARGS
               (cd "$unpacked" && CARGO_TARGET_DIR=/work/target/package-test cargo test --release --config "$CORE_PATCH" -j 2 "$@")
-              cargo test --release --locked -j 2 --workspace --exclude "$LIB_CRATE" --exclude "$WASM_PACKAGE" $OTHER_TESTS "$@"
               cargo build --release --locked -j 2 -p "$C_LIBRARY_PACKAGE"
+              cargo test --release --locked -j 2 --workspace --exclude "$LIB_CRATE" --exclude "$WASM_PACKAGE" $OTHER_TESTS "$@"
               library="target/release/lib$(printf "%s" "$C_LIBRARY_PACKAGE" | tr - _).a"
               cc -std=c99 -Wall -Wextra -Werror -pedantic -I capi/include capi/tests/smoke.c "$library" -ldl -lpthread -lm -o target/capi-smoke
               target/capi-smoke

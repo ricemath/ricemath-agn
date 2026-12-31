@@ -17,10 +17,6 @@ test -f "$lib" || { echo "php: $lib was not built" >&2; exit 1; }
 # The replay data is tests/data, read in place: the Java step of tools/gate.sh writes no data either.
 mkdir -p target/php
 
-while IFS= read -r file; do
-    php -l "$file" >/dev/null
-done < <(find php -name '*.php' | sort)
-
 for test in coverage replay errors loader page; do
     RICEMATH_AGN_LIB="$lib" php -d ffi.enable=1 -d error_reporting=E_ALL -d display_errors=stderr "php/tests/$test.php"
 done

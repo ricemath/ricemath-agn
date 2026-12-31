@@ -189,3 +189,13 @@ sub current {
 }
 
 1;
+
+=head1 NAME
+
+Math::RiceMath::Agn::Settings - ricemath-agn Perl binding
+
+=head1 DESCRIPTION
+
+See the distribution README for calls, settings and errors.
+
+=cut

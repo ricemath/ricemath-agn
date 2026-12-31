@@ -1,0 +1,2 @@
+# Lint exceptions of the AGN test task: soname.rs has one expect name now.
+capi/tests/soname.rs 1

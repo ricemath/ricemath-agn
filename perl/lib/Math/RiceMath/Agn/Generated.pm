@@ -428,3 +428,13 @@ our @EXPORT_OK = qw(
 );
 
 1;
+
+=head1 NAME
+
+Math::RiceMath::Agn::Generated - ricemath-agn Perl binding
+
+=head1 DESCRIPTION
+
+See the distribution README for calls, settings and errors.
+
+=cut

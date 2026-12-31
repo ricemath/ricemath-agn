@@ -29,3 +29,13 @@ sub DESTROY {
 }
 
 1;
+
+=head1 NAME
+
+Math::RiceMath::Agn::Buffer - ricemath-agn Perl binding
+
+=head1 DESCRIPTION
+
+See the distribution README for calls, settings and errors.
+
+=cut

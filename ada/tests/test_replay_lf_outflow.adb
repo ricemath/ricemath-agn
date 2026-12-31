@@ -157,6 +157,8 @@ procedure Test_Replay_Lf_Outflow is
    function Ends (S, Suffix : String) return Boolean is
      (S'Length >= Suffix'Length and then S (S'Last - Suffix'Length + 1 .. S'Last) = Suffix);
 
+   pragma Annotate (Gnatcheck, Exempt_On, "Metrics_Cyclomatic_Complexity",
+                    "The outflow replay retains the established fixture dispatch and checks.");
    procedure Replay_Outflow is
       File  : Ada.Text_IO.File_Type;
       First : Boolean := True;
@@ -268,6 +270,7 @@ procedure Test_Replay_Lf_Outflow is
       end loop;
       Ada.Text_IO.Close (File);
    end Replay_Outflow;
+   pragma Annotate (Gnatcheck, Exempt_Off, "Metrics_Cyclomatic_Complexity");
 
    procedure Expect (Id : String; Status : Status_Kind; Arg, Want_Arg : String) is
    begin

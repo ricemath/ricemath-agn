@@ -289,13 +289,18 @@ package body Ricemath_Agn.Outflow is
          end loop;
          return Exp (-Y * Y) / (Sqrt_Pi * F);
       end Erfc_Large;
+      function Positive_Erfc (Y : Real) return Real is
+      begin
+         if Y < 2.0 then
+            return 1.0 - Erf_Pos (Y);
+         end if;
+         return Erfc_Large (Y);
+      end Positive_Erfc;
    begin
       if X < 0.0 then
-         return 2.0 - Erfc (-X);
-      elsif X < 2.0 then
-         return 1.0 - Erf_Pos (X);
+         return 2.0 - Positive_Erfc (-X);
       end if;
-      return Erfc_Large (X);
+      return Positive_Erfc (X);
    end Erfc;
 
    Inv_Sqrt_2 : constant Real := 1.0 / Sqrt (2.0);

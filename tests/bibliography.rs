@@ -196,3 +196,21 @@ fn spec_that_claims_more_than_the_register_fails() {
     assert!(!ok && err.contains("beta"), "{err}");
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn generated_forms_inherit_the_plain_citation() {
+    if !Path::new("tools").is_dir() {
+        println!("repository check skipped: tools/ is absent");
+        return;
+    }
+    // Given generated forms, when citations are checked, then their plain citation suffices.
+    let root = sample("generated");
+    fs::create_dir_all(root.join("src/generated")).unwrap();
+    fs::write(
+        root.join("src/generated/m.rs"),
+        "pub fn alpha_f32(x: f32) -> f32 { x }\npub fn alpha_ratio(x: i64) -> i64 { x }\n",
+    )
+    .unwrap();
+    let (ok, err) = run(&root, "--check");
+    assert!(ok, "{err}");
+}

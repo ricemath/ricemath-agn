@@ -1,13 +1,18 @@
 //! Language parity checker regressions; synthetic API names need no numerical fixtures.
 #![cfg(test)]
 
+use std::path::Path;
 use std::process::Command;
 
 fn python(script: &str) {
+    python_at(Path::new(env!("CARGO_MANIFEST_DIR")), script);
+}
+
+fn python_at(root: &Path, script: &str) -> bool {
     let load = "import runpy\nm = runpy.run_path('tools/check_language_functions.py')\n";
     let output = Command::new("python3")
         .args(["-I", "-c", &format!("{load}{script}")])
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .current_dir(root)
         .output()
         .unwrap();
     assert!(
@@ -15,6 +20,15 @@ fn python(script: &str) {
         "{}",
         String::from_utf8_lossy(&output.stderr)
     );
+    true
+}
+
+#[test]
+fn packaged_crate_does_not_start_python_without_tools() {
+    // Given a crate without tools/, when these checks run, then Python is not started.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
+    assert!(!root.join("tools").exists());
+    assert!(!python_at(&root, "raise AssertionError('Python must not run')"));
 }
 
 #[test]

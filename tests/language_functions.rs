@@ -37,7 +37,10 @@ fn packaged_crate_does_not_start_python_without_tools() {
     // Given a crate without tools/, when these checks run, then Python is not started.
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
     assert!(!root.join("tools").exists());
-    assert!(!python_at(&root, "raise AssertionError('Python must not run')"));
+    assert!(!python_at(
+        &root,
+        "raise AssertionError('Python must not run')"
+    ));
 }
 
 #[test]

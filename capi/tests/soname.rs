@@ -18,7 +18,7 @@ fn shared_library() -> Option<PathBuf> {
     let target_dir = std::env::var_os("CARGO_TARGET_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("target"));
-    let target = std::env::var("TARGET").ok();
+    let target = option_env!("TARGET").map(str::to_owned);
     let mut candidates = Vec::new();
     for root in [target_dir.clone(), PathBuf::from("target")] {
         candidates.push(root.join(SHORT));
@@ -45,7 +45,9 @@ fn shared_library() -> Option<PathBuf> {
 
 fn library_or_skip() -> Option<PathBuf> {
     let library = shared_library();
-    if library.is_none() && (cfg!(target_env = "musl") || !cfg!(target_os = "linux")) {
+    if library.is_none()
+        && (cfg!(target_env = "musl") || option_env!("TARGET") != option_env!("HOST"))
+    {
         println!(
             "shared C library is unavailable on this musl or emulated target; SONAME check skipped"
         );

@@ -195,7 +195,7 @@ fn calls() -> String {
     let mut out = String::new();
     for (call, result) in [calls_0(), calls_1(), calls_2(), calls_3(), calls_4()].concat() {
         let call: Vec<&str> = call.split_whitespace().collect();
-        out += &(call.join(" ").replace("0.000_271_3", "0.0002713") + "\t" + &result + "\n");
+        out += &(call.join(" ") + "\t" + &result + "\n");
     }
     out
 }

@@ -335,6 +335,15 @@ procedure Test_Replay_Lf_Outflow is
       Check ("irac no", No.Value + 1.0, 1.0, 1.0e-14);
    end Estimators;
 begin
+   declare
+      R : constant Outflow.Line_Velocities := Outflow.Profile_Velocities
+        ([-271.3, 13.7, Real'Last], [0.137, 0.0, 0.713]);
+      G : constant Outflow.Line_Velocities := Outflow.Gaussian_Sum_Velocities
+        ([(2.713, Real'Last, 271.3)]);
+   begin
+      Check (R.Status /= Ok, "collapsed profile rejected");
+      Check (G.Status /= Ok, "collapsed Gaussian rejected");
+   end;
    Replay_Lf;
    Replay_Outflow;
    Estimators;

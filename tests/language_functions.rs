@@ -71,7 +71,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 with TemporaryDirectory() as folder:
     root = Path(folder)
-    path = root / 'tools' / 'language_gaps.txt'
+    path = root / 'tools' / 'language_gaps'
     path.parent.mkdir()
     gap = {('go', 'sample')}
     m['write_gaps'](path, gap, [])

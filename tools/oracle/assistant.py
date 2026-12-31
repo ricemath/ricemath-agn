@@ -140,9 +140,162 @@ def example(name: str, function: object) -> dict:
     return arguments
 
 
+
+def special_arguments(name: str) -> dict:
+    """Supply documented composite examples (functions.md and Python settings docs)."""
+    examples = {
+        "calibrations": {},
+        "from_status": {"status": 10, "detail": {}},
+        "load_env_file": {"path": "spec/config_cases.tsv"},
+        "double_power_law_mag_parameters": {"phi_star_per_dex": 1e-6, "gamma_1": 0.5, "gamma_2": 2.5},
+        "one_over_va_density": {"accessible_volumes_mpc3": [1e6, 2e6, 4e6], "bin_width": 0.5},
+        "binned_density": {"count": 25, "nodes": [43, 43.5], "accessible_volumes_mpc3": [1e8, 1e8]},
+        "irac_agn_selected": dict(zip((f"flux_density_ch{i}" for i in range(1, 5)), [1, 1.5, 2.5, 4.5], strict=True)),
+    }
+    return examples.get(name, {})
+
+
+def input_unit(name: str) -> str:
+    """Use argument suffix units and the dimensionless conventions of PLAN.md."""
+    for suffix, unit in (("erg_s_hz", "erg/s/Hz"), ("erg_s_cm2", "erg/s/cm^2"),
+                         ("erg_s", "erg/s"), ("cm2_g", "cm^2/g"), ("km_s", "km/s"),
+                         ("msun_yr", "Msun/yr"), ("msun", "Msun"), ("mpc3", "Mpc^3"),
+                         ("mpc", "Mpc"), ("kpc", "kpc"), ("lsun", "Lsun"),
+                         ("days", "day"), ("yr", "yr"), ("cm3", "cm^-3"),
+                         ("ghz", "GHz"), ("jy", "Jy"), ("kev", "keV")):
+        if name.endswith(suffix):
+            return f"dex (log10 {unit})" if name.startswith("log_") else unit
+    if name in {"log_luminosity", "log_luminosity_star"}:
+        return "dex (same luminosity unit)"
+    if name in {"absolute_magnitude", "magnitude_star"}:
+        return "mag"
+    if name in {"phi_star", "phi_star_per_dex"}:
+        return "Mpc^-3 dex^-1"
+    if name == "phi_star_per_mag":
+        return "Mpc^-3 mag^-1"
+    if name in {"bin_width", "nodes"}:
+        return "dex or mag"
+    if name == "host_property":
+        return "calibration reference unit (km/s, Msun or Lsun)"
+    if name in {"flux", "flux_density_ch1", "flux_density_ch2", "flux_density_ch3", "flux_density_ch4"}:
+        return "common flux unit"
+    if name == "components":
+        return "(common integrated flux unit, km/s, km/s)"
+    return "1"
+
+
+def input_meaning(name: str) -> str:
+    """Explain controls and logarithmic conventions from docs/python.md."""
+    meanings = {
+        "settings": "Optional settings override; null uses package settings",
+        "correlation": "Optional input correlation matrix; null means independent inputs",
+        "budget": "Return the uncertainty parts when true",
+        "set_key": "Named calibration key from calibrations()",
+        "line": "Emission line enum; see the Python Line values",
+        "width_kind": "WidthKind: 0 FWHM, 1 line dispersion",
+        "band": "Band: 0 at 5100, 1 at 3000, 2 at 1350 Angstrom",
+        "doublet": "Doublet: 0 S II, 1 O II",
+        "components": "Each component is integrated flux, centroid velocity, dispersion",
+        "ratio": "Diagnostic line ratio as defined by the selected doublet or temperature relation",
+        "nodes": "Increasing luminosity or magnitude coordinates of the volume integral",
+        "flux": "Nonnegative sampled flux on the velocity grid; normalization cancels",
+        "path": "Caller supplied path of an environment text file",
+        "detail": "C error Detail fields; absent fields are zero",
+        "text": "Optional configuration text used to locate the error",
+        "file": "Optional source filename in the error",
+        "status": "C interface status code",
+    }
+    if name in meanings:
+        return meanings[name]
+    meaning = name.replace("_", " ")
+    return "Base ten logarithm of " + meaning[4:] if name.startswith("log_") else meaning
+
+
+def output_unit(name: str, spec: dict) -> str:
+    """Normalize the documented result units without treating a class as a physical quantity."""
+    if name in {"calibrations", "from_status", "load_env_file", "irac_agn_selected",
+                "nii_class", "sii_class", "oi_class", "combined_class", "dimensionless_accretion_rate_thin_disc"}:
+        return "1"
+    if name in {"one_over_va_density", "binned_density"}:
+        return "Mpc^-3 per dex or per mag"
+    if name == "double_power_law_per_dex":
+        return "Mpc^-3 dex^-1"
+    if name == "double_power_law_per_mag":
+        return "Mpc^-3 mag^-1"
+    raw = spec.get("unit", spec.get("units", "1")).split(";")[0]
+    return {"none": "1", "dimensionless": "1", "solar masses": "Msun",
+            "parsec": "pc", "arcsecond": "arcsec"}.get(raw, raw)
+
 def main() -> None:
     """Write the catalogue with generated examples; check_assistant writes the package copy."""
-    raise NotImplementedError
+    descriptions = {line.split("|")[0]: line.split("|")[1:]
+                    for line in DESCRIPTIONS.strip().splitlines()}
+    bibliography = tomllib.loads((ROOT / "docs/bibliography/functions.toml").read_text())
+    functions = CHECK["public"](PACKAGE)
+    entries = []
+    for name, function in sorted(functions.items()):
+        base = name.removesuffix("_budget")
+        path = ROOT / f"spec/functions/{base}.yaml"
+        spec = dict(line.split(": ", 1) for line in path.read_text().splitlines() if ": " in line) if path.exists() else {}
+        summary, aliases = descriptions[base]
+        if name.endswith("_budget"):
+            summary = "Uncertainty parts for " + summary[0].lower() + summary[1:]
+            summary = summary.replace("Logarithmic", "Log").replace("logarithmic", "log")
+            if len(summary) > CHECK["SUMMARY"]:
+                summary = "Uncertainty parts: " + descriptions[base][1].split(";")[0]
+        args = example(name, function)
+        args.update(special_arguments(base))
+        group = spec.get("module", "eddington" if "thin_disc" in base else "package")
+        units = output_unit(base, spec)
+        outputs = [{"name": "value", "unit": units, "meaning": descriptions[base][0]}]
+        if name.endswith("_budget"):
+            outputs += [{"name": part, "unit": units, "meaning": meaning} for part, meaning in (
+                ("from_inputs", "Standard deviation from the measured inputs"),
+                ("from_settings", "Standard deviation from calibration and settings"),
+                ("scatter", "Intrinsic scatter contribution"),
+                ("total", "Combined standard deviation"))]
+            outputs += [{"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
+        if base in {"profile_velocities", "gaussian_sum_velocities"}:
+            outputs = [{"name": field, "unit": "1" if field == "asymmetry" else "km/s",
+                        "meaning": field.replace("_km_s", "").replace("_", " ")}
+                       for field in PACKAGE.LineVelocities._fields]
+        if base == "double_power_law_mag_parameters":
+            outputs = [{"name": field, "unit": "Mpc^-3 mag^-1" if field.startswith("phi") else "1",
+                        "meaning": field.replace("_", " ")} for field in PACKAGE.MagParameters._fields]
+        if base in {"one_over_va_density", "binned_density"}:
+            outputs += [{"name": "std_dev", "unit": units, "meaning": "Counting standard deviation"},
+                        {"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
+        if base == "load_env_file":
+            outputs = [{"name": "yaml", "unit": "1", "meaning": "Full settings as YAML text"}]
+        if base == "from_status":
+            outputs = [{"name": field, "unit": "1", "meaning": field.replace("_", " ")}
+                       for field in ("kind", "line", "key", "reason", "file")]
+        other = aliases.split(";")
+        if base not in {"calibrations", "from_status", "load_env_file"}:
+            other.append("RMAGN_" + name.upper())
+        record = bibliography.get(base, {})
+        while record.get("kind") == "same-as":
+            record = bibliography[record["of"]]
+        source = record.get("refs", [{}])[0].get("work")
+        if not source:
+            source = "definition" if record.get("kind") == "definition" or group == "package" else "derivation"
+        entries.append({"function": name, "summary": summary, "other_names": other,
+                        "group": group, "whole_task": base not in {
+                            "double_power_law_mag_parameters", "demarcation_log_ratio",
+                            "virial_product_msun", "calibrations", "from_status", "load_env_file"},
+                        "inputs": [{"name": n, "unit": input_unit(n), "meaning": input_meaning(n)}
+                                   for n in inspect.signature(function).parameters],
+                        "outputs": outputs,
+                        "forms": [base + suffix for suffix in CHECK["FORMS"] if hasattr(PACKAGE, base + suffix)],
+                        "example": {"arguments": args}, "source": source})
+    groups = [{"id": key, "title": title} for key, title in (
+        ("eddington", "Radiation limits and black hole growth"), ("virial", "Broad line masses and delays"),
+        ("bolometric", "Total light and optical to X-ray relations"), ("xray", "X-ray flux and luminosity"),
+        ("radio", "Radio emission and jets"), ("scaling", "Host galaxy mass relations"),
+        ("diagnostics", "Gas excitation, density and temperature"), ("outflow", "Line profiles and escaping gas"),
+        ("lf", "Population densities and selection"), ("package", "Package settings and errors"))]
+    data = {"library": "pyrmathagn", "groups": groups, "functions": entries}
+    (ROOT / CHECK["DATA"]).write_text(json.dumps(data) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

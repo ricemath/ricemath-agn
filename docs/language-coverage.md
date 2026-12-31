@@ -21,8 +21,10 @@ The language packages use the same C library, but some calls have names that fit
 | wasm | *_with | the name is the base function in camelCase with a final `Settings` argument; see `wasm/js/runtime.js`. |
 | wasm | *_u | the name is the base function in camelCase with measured arguments; see `wasm/js/runtime.js`. |
 | ada | settings_default | the name is `Ricemath_Agn.Settings.Default_Settings`. |
+| ada | settings_fingerprint | the name is `Ricemath_Agn.Settings.Fingerprint`; FNV-1a of the Ada YAML text, whose number formatting differs from Rust. |
 | ada | settings_get | the name is `Ricemath_Agn.Settings.Get`. |
 | ada | settings_set | the name is `Ricemath_Agn.Settings.Set`. |
+| ada | settings_set_fraction | the name is `Ricemath_Agn.Settings.Set_Fraction`. |
 | ada | settings_set_named | the name is `Ricemath_Agn.Settings.Set_Named`. |
 | ada | settings_validate | the name is `Ricemath_Agn.Settings.Validate`. |
 | ada | settings_apply_yaml | the name is `Ricemath_Agn.Settings.Apply_Yaml`. |

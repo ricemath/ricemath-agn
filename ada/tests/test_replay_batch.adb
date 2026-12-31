@@ -147,11 +147,12 @@ procedure Test_Replay_Batch is
       --  The same call must use its supplied settings.
       if Name = "eddington_ratio" then
          declare
+            Before_Value : constant Real := Values (10).Value;
             R : constant Cfg.Config_Result := Cfg.Set_Fraction (S, "mu_e", 2, 1);
          begin
             Check (Cfg.Is_Ok (R), "custom settings");
             Summary := Run;
-            Check (Summary.Status = Not_Finite and then Values (10).Value /= Values (12).Value / 2.0,
+            Check (Summary.Status = Not_Finite and then Values (10).Value /= Before_Value,
                    "custom settings rows evaluated");
          end;
       end if;
@@ -192,7 +193,8 @@ begin
                Fraction : constant String := Config (Colon + 2 .. Config'Last - 2);
                Expect : constant String := Part (Row, 5, Tab);
                Equal : constant Natural := Ada.Strings.Fixed.Index (Expect, "=");
-               Key : constant String := Expect (Expect'First .. Equal - 1);
+               Key : constant String := Config
+                 (Ada.Strings.Fixed.Index (Config, "\n  ") + 4 .. Colon - 1);
                S : Cfg.Settings := Cfg.Default_Settings;
                Copy : Cfg.Settings;
                R : Cfg.Config_Result;

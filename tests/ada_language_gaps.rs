@@ -22,6 +22,36 @@ calls = {
     'settings_fingerprint', 'settings_set_fraction', 'sii_class_batch',
     'single_epoch_log_mass_msun_batch', 'virial_log_mass_msun_batch',
 }
+
+#[test]
+fn ada_batch_and_settings_replay() {
+    // Given Ada and generated oracle rows, when replayed, then values and errors agree.
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("ada").is_dir() || !root.join("tools").is_dir() {
+        eprintln!("Ada repository sources are absent; skipping Ada replay");
+        return;
+    }
+    let build = root.join("target/ada-gap-replay");
+    std::fs::create_dir_all(&build).expect("create Ada replay build directory");
+    let executable = build.join("test_replay_batch");
+    let output = std::process::Command::new("nice")
+        .args(["-n", "10", "gnatmake", "-q", "-gnat2022", "-gnatwa", "-gnatwe", "-Iada/src", "-D"])
+        .arg(&build)
+        .arg("-o")
+        .arg(&executable)
+        .arg("ada/tests/test_replay_batch.adb")
+        .current_dir(root)
+        .output()
+        .expect("compile the Ada replay test");
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let output = std::process::Command::new(executable)
+        .current_dir(root.join("ada/tests"))
+        .output()
+        .expect("run the Ada replay test");
+    assert!(output.status.success(), "{}{}",
+        String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+    println!("{}", String::from_utf8_lossy(&output.stdout));
+}
 have = m['names'](root, 'ada')
 rows = m['exceptions'](root)
 from fnmatch import fnmatch

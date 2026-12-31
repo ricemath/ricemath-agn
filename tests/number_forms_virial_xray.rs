@@ -26,3 +26,33 @@ fn rounded_forms_keep_plain_errors() {
     assert!(virial::rest_frame_lag_days_f32(f32::NAN, 0.0).is_err());
     assert!(xray::power_law_band_ratio_f32(2.0, -1.0, 10.0, 0.5, 2.0).is_err());
 }
+
+#[test]
+fn module_lists_have_examples_and_reasons_for_missing_forms() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("docs/number-forms").is_dir() {
+        println!("repository check skipped: docs/number-forms/ is absent");
+        return;
+    }
+    // Given module lists, when each row is read, then forms and omissions are documented.
+    for module in ["virial", "xray"] {
+        let list = std::fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv")))
+            .unwrap();
+        let generated = std::fs::read_to_string(root.join(format!("src/generated/{module}.rs")))
+            .unwrap();
+        for row in list.lines().skip(1) {
+            let cells: Vec<_> = row.split('\t').collect();
+            assert_eq!(cells.len(), 9);
+            assert!(!cells.contains(&"?"), "{module}: {row}");
+            assert!(!cells[7].is_empty(), "{module}: missing example");
+            for (column, suffix) in [(2, "f32"), (4, "ratio")] {
+                if cells[column] != "-" {
+                    assert!(generated.contains(&format!("pub fn {}_{suffix}(", cells[0])));
+                }
+            }
+            if cells[1..6].contains(&"-") {
+                assert!(!cells[8].is_empty(), "{module}: missing reason");
+            }
+        }
+    }
+}

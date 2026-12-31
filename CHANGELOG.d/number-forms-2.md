@@ -1,0 +1,2 @@
+- Add generated f32 and integer/ratio input forms for virial and X-ray functions; rest-frame lags retain an exact fractional result.
+- Have generated number forms inherit the bibliography coverage of the plain function.

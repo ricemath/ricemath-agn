@@ -1,0 +1,22 @@
+# Exact libm and plain API regression tests
+
+No new public signatures. libm is fixed at `=0.2.16`, retaining disabled default features.
+
+`tests/data/plain_api.tsv` was generated from 163 plain calls before the profile-result
+checks. The pins compare shortest round-trip float text, including all fields of structured
+results. They are regression results, not independent accuracy evidence. The independent
+accuracy limits remain in `docs/validation-report.md`: relative 1e-12 for most modules and
+1e-13 for host scaling. Seeded scale, symmetry, inverse and identity laws use these limits.
+
+The scalar sweeps vary each numeric argument, singly and in pairs. Slice sweeps vary every
+sample in representative profiles and every Gaussian field. Integer limits and invalid
+slice lengths are checked separately. Metadata and C boundary aliases have explicit
+coverage notes. The unchecked `linear_from_log10` conversion keeps its documented
+no-error-check behavior, including NaN values and infinite bounds; its sweep checks panic
+freedom separately. This does not claim accuracy at extreme inputs or independent accuracy
+for metadata methods. Batch variants remain covered by the existing scalar-equivalence tests.
+
+Sampled profiles with extreme finite coordinates can collapse percentile widths and yield
+NaN asymmetry. Gaussian profiles can also collapse at extreme centres. The plain calls now
+reject nonfinite output fields with the library error; Go and Ada apply the same check.
+Ordinary finite outputs use the original arithmetic. ARM64 runs share the native pin file.

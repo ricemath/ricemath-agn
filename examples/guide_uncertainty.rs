@@ -20,9 +20,7 @@ fn main() -> Result<(), Box<dyn core::error::Error>> {
         "exact input: {:.4e} +/- {:.4e} erg/s",
         exact.value, exact.std_dev
     );
-    let big_g = Settings::DEFAULT
-        .get("constants.gravitational_constant")
-        ?;
+    let big_g = Settings::DEFAULT.get("constants.gravitational_constant")?;
     println!("G: {:e} +/- {:e}", big_g.value(), big_g.std_dev());
     let light = Settings::DEFAULT.get("constants.speed_of_light")?;
     println!("c: {:e} +/- {:e}", light.value(), light.std_dev());

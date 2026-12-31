@@ -1,0 +1,1 @@
+- Removed the clippy::unreadable_literal exceptions of src/settings.rs and src/calibration.rs (underscores, same bits).

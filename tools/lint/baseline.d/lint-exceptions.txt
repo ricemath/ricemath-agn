@@ -1,3 +1,2 @@
-# Lint exceptions removed: unreadable_literal in settings.rs and calibration.rs.
 -src/calibration.rs
 -src/settings.rs

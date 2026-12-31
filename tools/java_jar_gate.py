@@ -55,7 +55,7 @@ def main() -> None:
                    f"-Dricemath.root={ROOT}", "-cp", str(jar) + os.pathsep + str(tests))
         for name in ("ReplayTest", "CoverageTest", "ErrorsTest", "ThreadsTest", "ConfigTest", "ReadmeTest", "LoaderTest"):
             run(*command, "com.ricemath.agn." + name, cwd=work, env=env)
-        run(*command[:2], "-Dos.arch=unsupported", *command[2:], "com.ricemath.agn.LoaderTest", "missing", cwd=work, env=env)
+        run(*command[:2], "-Dos.name=Linux", "-Dos.arch=unsupported", *command[2:], "com.ricemath.agn.LoaderTest", "missing", cwd=work, env=env)
         run(*command[:2], f"-Dricemath.agn.library={library}", *command[2:], "com.ricemath.agn.LoaderTest",
             cwd=work, env=env | {"RMJ_LIBRARY": str(work / "absent")})
         run(*command, "com.ricemath.agn.LoaderTest", cwd=work, env=env | {"RMJ_LIBRARY": str(library)})

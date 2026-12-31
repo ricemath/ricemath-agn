@@ -201,7 +201,10 @@ def main():
                                 path.read_text(encoding="utf-8"))
     for path, content in tuple(outs.items()):
         if path.suffix == ".pm" and "=head1 NAME" not in content:
-            package = re.search(r"^package ([\w:]+);", content, re.MULTILINE).group(1)
+            match = re.search(r"^package ([\w:]+);", content, re.MULTILINE)
+            if match is None:
+                raise ValueError(f"{path.relative_to(ROOT)} has no Perl package declaration")
+            package = match.group(1)
             outs[path] = (content.rstrip() + f"\n\n=head1 NAME\n\n{package} - "
                           "ricemath-agn Perl binding\n\n=head1 DESCRIPTION\n\n"
                           "See the distribution README for calls, settings and errors.\n\n=cut\n")

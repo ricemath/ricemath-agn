@@ -8,6 +8,7 @@ use Support qw(repo_root slurp);
 use Math::RiceMath::Agn;
 use Math::RiceMath::Agn::Settings;
 
+subtest 'repository config cases' => sub {
 plan skip_all => 'repository spec/ is not in the CPAN archive' if !-d repo_root() . '/spec';
 
 my @line = grep { length && !/\A#/ } split /\n/, slurp(repo_root() . '/spec/config_cases.tsv');
@@ -43,6 +44,9 @@ for my $line (@line) {
         ok(abs($got[0] - $v) <= 1e-14 * abs($v) && abs($got[1] - $sd) <= 1e-14 * abs($sd) + 1e-300, "$id: $key");
     }
 }
+
+done_testing;
+};
 
 # From a file, from variables, the default, as YAML, and a description.
 my ($fh, $path) = tempfile(UNLINK => 1);

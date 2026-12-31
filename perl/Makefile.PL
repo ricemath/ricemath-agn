@@ -11,16 +11,16 @@ WriteMakefile(
     LICENSE          => 'mit',
     MIN_PERL_VERSION => '5.020',
     PREREQ_PM        => {'FFI::Platypus' => '2.00', 'FFI::CheckLib' => 0},
-    TEST_REQUIRES    => {'Test::More' => 0},
+    TEST_REQUIRES    => {'Test::More'    => 0,      'CPAN::Meta'    => 0},
     META_MERGE       => {
         'meta-spec' => {version => 2},
-        license => [qw(mit apache_2_0)],
-        resources => {
-            homepage => 'https://ricemath.com',
+        license     => [qw(mit apache_2_0)],
+        resources   => {
+            homepage   => 'https://ricemath.com',
             repository => {
                 type => 'git',
-                url => 'https://github.com/ricemath/ricemath-agn.git',
-                web => 'https://github.com/ricemath/ricemath-agn',
+                url  => 'https://github.com/ricemath/ricemath-agn.git',
+                web  => 'https://github.com/ricemath/ricemath-agn',
             },
             bugtracker => {web => 'https://github.com/ricemath/ricemath-agn/issues'},
         },

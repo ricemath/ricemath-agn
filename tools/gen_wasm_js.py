@@ -176,10 +176,13 @@ export interface GaussianComponent { flux: number; velocity_km_s: number; sigma_
 /** An argument that has a standard deviation. */
 export interface MeasuredArg { value: number; stdDev?: number }
 
-/** The module as bytes, a compiled module or a response of fetch. No file is read by the package. */
+/** The module as bytes or a compiled module. */
 export type WasmSource = BufferSource | WebAssembly.Module;
-/** Starts the package with the WebAssembly file `ricemath_agn.wasm`. Call it once. */
-export function init(source: WasmSource): Promise<void>;
+/**
+ * Starts the package with the WebAssembly file `ricemath_agn.wasm`. Call it once. With no argument it
+ * loads the file that is next to the package (Node: node:fs/promises; browser: fetch).
+ */
+export function init(source?: WasmSource): Promise<void>;
 /** Gives the number of blocks of memory that are not given back (0 after each call). */
 export function memoryBlocks(): number;
 

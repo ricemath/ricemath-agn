@@ -64,7 +64,7 @@ project Lint is
     for Object_Dir use "$OUT";
 end Lint;
 RULES
-    GPR_PROJECT_PATH="/usr/share/gpr${GPR_PROJECT_PATH:+:$GPR_PROJECT_PATH}" gnatcheck -P "$OUT/lint.gpr" -U -rules -from="$PWD/ada/gnatcheck.rules"
+    GPR_PROJECT_PATH="/usr/share/gpr${GPR_PROJECT_PATH:+:$GPR_PROJECT_PATH}" gnatcheck -P "$OUT/lint.gpr" -U -j2 -rules -from="$PWD/ada/gnatcheck.rules"
 }
 
 lint_r() {
@@ -150,7 +150,8 @@ lint_xll() {
 }
 
 lint_kotlin() {
-    lint_java || return 1
+    # In --all, Java has already checked these sources and produced these classes.
+    [ -d "$OUT/java" ] || lint_java || return 1
     kotlinc -Werror -jvm-target 22 -cp "$OUT/java" -d "$OUT/kotlin" kotlin/src/main/kotlin/com/ricemath/agn/kotlin/*.kt || return 1
     kotlinc -Werror -jvm-target 22 -cp "$OUT/java:$OUT/kotlin" -d "$OUT/kotlin-test" kotlin/src/test/kotlin/*.kt
 }

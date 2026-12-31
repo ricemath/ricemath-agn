@@ -1,9 +1,10 @@
 # Validation report
 
-Written by `tools/validation_report.py`. Each function with test data against an independent
-source has the number of points, the source of the expected values, the largest relative
-difference that `examples/validation_diff.rs` measures and the limit of the test.
-A function with no such data is in [validation-gaps.tsv](validation-gaps.tsv).
+Written by `tools/validation_report.py`. Each function with test data against an
+independent source has the number of points, the source of the expected values, the
+largest relative difference that `examples/validation_diff.rs` measures and the limit
+of the test. A function with no such data is in
+[validation-gaps.tsv](validation-gaps.tsv).
 
 | Function | Points | Source | Largest difference | Limit |
 |---|---|---|---|---|

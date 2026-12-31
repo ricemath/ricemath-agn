@@ -76,7 +76,7 @@ jobs:
           set -- "$pkg_dir"/"$LIB_CRATE"-*/
           if [ "$#" -ne 1 ] || [ ! -d "$1" ]; then echo "expected exactly one unpacked crate directory"; exit 1; fi
           unpacked="$1"
-          mkdir -p "${unpacked}vendor/generated"
+          mkdir -p "${unpacked}/vendor/generated"
           cp -R vendor/generated/num-core "${unpacked}vendor/generated/"
           (cd "$unpacked" && CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target/package-test" cargo test --release --config "$CORE_PATCH" -j 2 "${extra[@]}")
       - name: Build C library
@@ -146,7 +146,7 @@ jobs:
               set -- /tmp/unpacked/"$LIB_CRATE"-*/
               if [ "$#" -ne 1 ] || [ ! -d "$1" ]; then echo "expected exactly one unpacked crate directory"; exit 1; fi
               unpacked="$1"
-              mkdir -p "${unpacked}vendor/generated"
+              mkdir -p "${unpacked}/vendor/generated"
               cp -R vendor/generated/num-core "${unpacked}vendor/generated/"
               set -- $EXTRA_ARGS
               (cd "$unpacked" && CARGO_TARGET_DIR=/work/target/package-test cargo test --release --config "$CORE_PATCH" -j 2 "$@")
@@ -188,7 +188,7 @@ jobs:
           set -- "$pkg_dir"/"$LIB_CRATE"-*/
           if [ "$#" -ne 1 ] || [ ! -d "$1" ]; then echo "expected exactly one unpacked crate directory"; exit 1; fi
           unpacked="$1"
-          mkdir -p "${unpacked}vendor/generated"
+          mkdir -p "${unpacked}/vendor/generated"
           cp -R vendor/generated/num-core "${unpacked}vendor/generated/"
           export CROSS_CONFIG="$GITHUB_WORKSPACE/.github/cross.toml"
           (cd "$unpacked" && cross test --release --config "$CORE_PATCH" -j 2 --target "$TARGET" "${extra[@]}")

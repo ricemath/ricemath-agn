@@ -3,7 +3,6 @@
 #![cfg(target_os = "linux")]
 #![expect(
     clippy::unwrap_used,
-    clippy::panic,
     reason = "test code: a failed unwrap or expect is a failed test"
 )]
 
@@ -16,17 +15,16 @@ const SHORT: &str = "libricemath_agn_capi.so";
 /// Search Cargo's configured target directory, its target-triple subdirectory, and release output.
 fn shared_library() -> Option<PathBuf> {
     let target_dir = std::env::var_os("CARGO_TARGET_DIR")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("target"));
-    let target = option_env!("TARGET").map(str::to_owned);
+        .map_or_else(|| PathBuf::from("target"), PathBuf::from);
+    let target = option_env!("TARGET");
     let mut candidates = Vec::new();
-    for root in [target_dir.clone(), PathBuf::from("target")] {
+    for root in [target_dir, PathBuf::from("target")] {
         candidates.push(root.join(SHORT));
-        if let Some(triple) = target.as_ref() {
+        if let Some(triple) = target {
             candidates.push(root.join(triple).join(SHORT));
         }
         candidates.push(root.join("release").join(SHORT));
-        if let Some(triple) = target.as_ref() {
+        if let Some(triple) = target {
             candidates.push(root.join(triple).join("release").join(SHORT));
         }
     }
@@ -45,11 +43,19 @@ fn shared_library() -> Option<PathBuf> {
 
 fn library_or_skip() -> Option<PathBuf> {
     let library = shared_library();
-    let target_specific_output = option_env!("TARGET")
-        .map(|triple| PathBuf::from("target").join(triple).exists())
-        .unwrap_or(false);
-    if library.is_none() && (cfg!(target_env = "musl") || target_specific_output) {
-        println!(
+    let target_is_emulated = cfg!(target_arch = "x86") != (std::env::consts::ARCH == "x86")
+        || cfg!(target_arch = "x86_64") != (std::env::consts::ARCH == "x86_64")
+        || cfg!(target_arch = "arm") != (std::env::consts::ARCH == "arm")
+        || cfg!(target_arch = "aarch64") != (std::env::consts::ARCH == "aarch64")
+        || cfg!(target_arch = "powerpc64") != (std::env::consts::ARCH == "powerpc64")
+        || cfg!(target_arch = "s390x") != (std::env::consts::ARCH == "s390x")
+        || cfg!(target_arch = "riscv64") != (std::env::consts::ARCH == "riscv64")
+        || cfg!(target_os = "linux") != (std::env::consts::OS == "linux");
+    if library.is_none() && (cfg!(target_env = "musl") || target_is_emulated) {
+        use std::io::Write;
+        let mut stderr = std::io::stderr().lock();
+        let _ = writeln!(
+            stderr,
             "shared C library is unavailable on this musl or emulated target; SONAME check skipped"
         );
         return None;

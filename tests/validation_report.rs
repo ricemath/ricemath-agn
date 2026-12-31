@@ -1,123 +1,102 @@
 //! The validation report: `tools/validation_report.py --check` names a function that is in neither
 //! file, and a second `--write` gives the same bytes.
-#![expect(
-    clippy::unwrap_used,
-    reason = "test code: a failed unwrap is a failed test"
-)]
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
+type Fail = Box<dyn core::error::Error>;
+
 const ROOT: &str = env!("CARGO_MANIFEST_DIR");
+const NAMES: [&str; 3] = [
+    "validation-report.json",
+    "validation-report.md",
+    "validation-gaps.tsv",
+];
 
 /// False in the unpacked crate package, which has no tools/ or spec/.
 fn available() -> bool {
-    std::path::Path::new(ROOT)
-        .join("tools/validation_report.py")
-        .is_file()
-        && std::path::Path::new(ROOT).join("spec/functions").is_dir()
+    Path::new(ROOT).join("tools/validation_report.py").is_file()
+        && Path::new(ROOT).join("spec/functions").is_dir()
         && Command::new("python3").arg("--version").output().is_ok()
 }
 
-fn run(args: &[&str]) -> Output {
-    Command::new("python3")
-        .args(["-I", "tools/validation_report.py"])
-        .args(args)
+fn run(root: &Path, mode: &str) -> Result<Output, Fail> {
+    let diffs = root.join("diffs.txt");
+    Ok(Command::new("python3")
+        .args(["-I", "tools/validation_report.py", mode, "--root"])
+        .arg(root)
+        .arg("--diffs")
+        .arg(diffs)
         .current_dir(ROOT)
-        .output()
-        .unwrap()
+        .output()?)
 }
 
-fn diffs_file(dir: &std::path::Path) -> String {
-    let path = dir.join("diffs.txt");
-    fs::write(&path, "").unwrap();
-    path.to_str().unwrap().to_string()
+fn copy_files(from: &Path, to: &Path, extension: Option<&str>) -> Result<(), Fail> {
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from)? {
+        let path = entry?.path();
+        let wanted = extension.is_none_or(|e| path.extension().is_some_and(|x| x == e));
+        if let (true, Some(name)) = (path.is_file() && wanted, path.file_name()) {
+            fs::copy(&path, to.join(name))?;
+        }
+    }
+    Ok(())
 }
 
-/// A copy of the inputs of the tool in a temporary folder (spec/functions, tests/data, tests/*.rs, docs).
-fn copy_root(name: &str) -> PathBuf {
+/// A copy of the inputs of the tool in a temporary folder; the example output is empty there.
+fn copy_root(name: &str) -> Result<PathBuf, Fail> {
     let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(name);
     drop(fs::remove_dir_all(&dir));
     for sub in ["spec/functions", "tests/data", "docs"] {
-        fs::create_dir_all(dir.join(sub)).unwrap();
-        for entry in fs::read_dir(format!("{ROOT}/{sub}")).unwrap() {
-            let path = entry.unwrap().path();
-            if path.is_file() {
-                fs::copy(&path, dir.join(sub).join(path.file_name().unwrap())).unwrap();
-            }
-        }
+        copy_files(&Path::new(ROOT).join(sub), &dir.join(sub), None)?;
     }
-    for entry in fs::read_dir(format!("{ROOT}/tests")).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().is_some_and(|e| e == "rs") {
-            fs::copy(&path, dir.join("tests").join(path.file_name().unwrap())).unwrap();
-        }
-    }
-    dir
+    copy_files(
+        &Path::new(ROOT).join("tests"),
+        &dir.join("tests"),
+        Some("rs"),
+    )?;
+    fs::write(dir.join("diffs.txt"), "")?;
+    Ok(dir)
 }
 
 #[test]
-fn a_function_in_neither_file_fails_the_check_and_is_named() {
+fn a_function_in_neither_file_fails_the_check_and_is_named() -> Result<(), Fail> {
     if !available() {
-        return;
+        return Ok(());
     }
-    let dir = copy_root("validation_missing");
-    let diffs = diffs_file(&dir);
-    let root = dir.to_str().unwrap();
-    assert!(
-        run(&["--write", "--root", root, "--diffs", &diffs])
-            .status
-            .success()
-    );
+    let dir = copy_root("validation_missing")?;
+    assert!(run(&dir, "--write")?.status.success());
     let gaps = dir.join("docs/validation-gaps.tsv");
-    let kept: String = fs::read_to_string(&gaps)
-        .unwrap()
+    let text = fs::read_to_string(&gaps)?;
+    let kept: Vec<&str> = text
         .lines()
         .filter(|l| !l.starts_with("binned_density\t"))
-        .map(|l| format!("{l}\n"))
         .collect();
-    fs::write(&gaps, kept).unwrap();
-    let out = run(&["--check", "--root", root, "--diffs", &diffs]);
+    let kept = kept.join("\n") + "\n";
+    fs::write(&gaps, kept)?;
+    let out = run(&dir, "--check")?;
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stderr).contains("binned_density"));
+    Ok(())
 }
 
 #[test]
-fn a_second_run_writes_the_same_bytes() {
+fn a_second_run_writes_the_same_bytes() -> Result<(), Fail> {
     if !available() {
-        return;
+        return Ok(());
     }
-    let dir = copy_root("validation_same");
-    let diffs = diffs_file(&dir);
-    let root = dir.to_str().unwrap();
-    let names = [
-        "validation-report.json",
-        "validation-report.md",
-        "validation-gaps.tsv",
-    ];
-    assert!(
-        run(&["--write", "--root", root, "--diffs", &diffs])
-            .status
-            .success()
-    );
-    let first: Vec<Vec<u8>> = names
-        .iter()
-        .map(|n| fs::read(dir.join("docs").join(n)).unwrap())
-        .collect();
-    assert!(
-        run(&["--write", "--root", root, "--diffs", &diffs])
-            .status
-            .success()
-    );
-    let second: Vec<Vec<u8>> = names
-        .iter()
-        .map(|n| fs::read(dir.join("docs").join(n)).unwrap())
-        .collect();
-    assert_eq!(first, second);
-    assert!(
-        run(&["--check", "--root", root, "--diffs", &diffs])
-            .status
-            .success()
-    );
+    let dir = copy_root("validation_same")?;
+    let read = || -> Result<Vec<Vec<u8>>, Fail> {
+        NAMES
+            .iter()
+            .map(|n| fs::read(dir.join("docs").join(n)).map_err(Into::into))
+            .collect()
+    };
+    assert!(run(&dir, "--write")?.status.success());
+    let first = read()?;
+    assert!(run(&dir, "--write")?.status.success());
+    assert_eq!(first, read()?);
+    assert!(run(&dir, "--check")?.status.success());
+    Ok(())
 }

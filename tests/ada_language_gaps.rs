@@ -9,7 +9,10 @@ fn ada_task_calls_have_bindings_and_no_gap_rows() {
         return;
     }
     let output = std::process::Command::new("python3")
-        .args(["-I", "-c", r"
+        .args([
+            "-I",
+            "-c",
+            r"
 import runpy
 m = runpy.run_path('tools/check_language_functions.py')
 from pathlib import Path
@@ -31,11 +34,16 @@ for name in sorted(calls):
         lang == 'ada' and fnmatch(name, pattern) for lang, pattern, _ in rows
     ), name
 assert not {('ada', name) for name in calls} & m['read_gaps'](root / m['GAPS'])
-"])
+",
+        ])
         .current_dir(root)
         .output()
         .expect("run the repository language coverage checker");
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
 }
 
 #[test]
@@ -50,7 +58,17 @@ fn ada_batch_and_settings_replay() {
     std::fs::create_dir_all(&build).expect("create Ada replay build directory");
     let executable = build.join("test_replay_batch");
     let output = std::process::Command::new("nice")
-        .args(["-n", "10", "gnatmake", "-q", "-gnat2022", "-gnatwa", "-gnatwe", "-Iada/src", "-D"])
+        .args([
+            "-n",
+            "10",
+            "gnatmake",
+            "-q",
+            "-gnat2022",
+            "-gnatwa",
+            "-gnatwe",
+            "-Iada/src",
+            "-D",
+        ])
         .arg(&build)
         .arg("-o")
         .arg(&executable)
@@ -58,12 +76,20 @@ fn ada_batch_and_settings_replay() {
         .current_dir(root)
         .output()
         .expect("compile the Ada replay test");
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     let output = std::process::Command::new(executable)
         .current_dir(root.join("ada/tests"))
         .output()
         .expect("run the Ada replay test");
-    assert!(output.status.success(), "{}{}",
-        String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
     println!("{}", String::from_utf8_lossy(&output.stdout));
 }

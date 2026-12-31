@@ -89,6 +89,8 @@ A function takes an optional last argument `S` of the type `Ricemath_Agn.Setting
 |---|---|
 | `Default_Settings` | the built-in defaults |
 | `Set`, `Set_Named` | change one number, or select a named calibration set |
+| `Set_Fraction (S, Key, Num, Den)` | set a fraction of signed 64 bit integers with zero standard deviation; invalid fractions leave settings unchanged |
+| `Fingerprint (S)` | FNV-1a (64 bit) of the Ada `Yaml` text; an Ada settings identifier, not a security hash; number formatting differs from Rust, so fingerprints are not interchangeable |
 | `Apply_Yaml`, `Apply_Env_Text`, `Apply_Env_Var` | change settings from text; a call that gives an error changes nothing |
 | `From_Yaml`, `From_File` | settings from text, or from a file that you name |
 | `From_Environment` | the defaults, then the environment variables `RICEMATH_AGN_*` |
@@ -213,7 +215,26 @@ Package `Ricemath_Agn.Virial` (lags in days, line widths in km/s, luminosities i
 
 The `_U` and `_Propagate` forms of a function with a set give the note `Outside_Calibration` when the logarithm of an input is outside the range of the set.
 
-Array calls (`_batch`): Not in Ada: use a loop.
+Array calls are in `Ricemath_Agn.Batch`. Each call takes caller-owned output
+arrays of `Result` (or `Diagnostics.Class_Result`) and returns a `Batch_Status`.
+`Status` and `Failed_Index` identify the first bad row (a zero-based offset);
+every row has its own status, argument and reason. Rows after an error are
+still evaluated. Arrays may have different lower bounds but must have equal
+lengths. A length error leaves the outputs unchanged; empty arrays succeed.
+Each row's valid range and units are those of the scalar call above.
+
+| Batch function | Array inputs; other arguments |
+|---|---|
+| `Eddington_Ratio_Batch` | luminosity in erg/s, mass in solar masses; optional settings |
+| `Bolometric_Luminosity_Continuum_Erg_S_Batch` | luminosity in erg/s; continuum band and optional settings |
+| `Virial_Log_Mass_Msun_Batch` | width in km/s, luminosity in erg/s; virial calibration |
+| `Single_Epoch_Log_Mass_Msun_Batch` | width in km/s, luminosity in erg/s; broad line and optional settings |
+| `Nii_Class_Batch` | log [N II]/H alpha, log [O III]/H beta; optional settings |
+| `Sii_Class_Batch` | log [S II]/H alpha, log [O III]/H beta; optional settings |
+| `Oi_Class_Batch` | log [O I]/H alpha, log [O III]/H beta; optional settings |
+| `Double_Power_Law_Per_Dex_Batch` | log luminosity; scalar log break luminosity, normalisation and slopes |
+| `Double_Power_Law_Per_Mag_Batch` | absolute magnitude; scalar break magnitude, normalisation and slopes |
+| `Bolometric_Lf_Per_Dex_Mpc3_Batch` | log bolometric luminosity in erg/s, redshift; optional settings |
 
 ## Release notes
 

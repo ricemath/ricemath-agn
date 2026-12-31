@@ -54,8 +54,9 @@ package Ricemath_Agn.Settings is
      (S : in out Settings; Key : String; Value : Measured)
       return Config_Result;
 
-   --  Sets an exact fraction (zero standard deviation). A zero denominator
-   --  gives Bad_Number and leaves S unchanged.
+   --  Sets an exact fraction (zero standard deviation). Den must be positive;
+   --  both integers have magnitude at most 2**53, as in spec/exact.md.
+   --  An invalid fraction gives Bad_Number and leaves S unchanged.
    function Set_Fraction
      (S : in out Settings; Key : String; Num, Den : Interfaces.Integer_64)
       return Config_Result;

@@ -1009,8 +1009,9 @@ package body Ricemath_Agn.Settings is
       return Config_Result
    is
       use type Interfaces.Integer_64;
+      Limit : constant Interfaces.Integer_64 := 2 ** 53;
    begin
-      if Den = 0 then
+      if Den < 1 or else Den > Limit or else Num < -Limit or else Num > Limit then
          return Fail (Bad_Number);
       end if;
       return Set (S, Key, (Real (Num) / Real (Den), 0.0));

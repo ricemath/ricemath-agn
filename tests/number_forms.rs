@@ -10,10 +10,19 @@ fn assigned_number_form_lists_are_complete_and_generated_files_are_current() {
         return;
     }
     for module in [
-        "bolometric", "diagnostics", "eddington", "exact", "lf", "outflow", "radio",
-        "scaling", "settings", "uncertain",
+        "bolometric",
+        "diagnostics",
+        "eddington",
+        "exact",
+        "lf",
+        "outflow",
+        "radio",
+        "scaling",
+        "settings",
+        "uncertain",
     ] {
-        let text = fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv"))).unwrap();
+        let text =
+            fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv"))).unwrap();
         for line in text.lines().skip(1).filter(|line| !line.starts_with('#')) {
             let cells: Vec<_> = line.split('\t').collect();
             assert_eq!(cells.len(), 9, "{module}: {line}");
@@ -31,5 +40,9 @@ fn assigned_number_form_lists_are_complete_and_generated_files_are_current() {
         .current_dir(root)
         .output()
         .unwrap();
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
 }

@@ -6,3 +6,5 @@ Run focused Rust tests and required lint checks; leave the full gate to merge te
 Reviewed plain functions: settings, calibration coefficients, transcendental operations, cases or structured results prevent exact Fraction formulas. Preparing focused compilation.
 
 Initial focused invocation rejected duplicated offline flags; mw-test already supplies required Cargo flags. Retried with focused targets only.
+
+Generated wrappers are written. Full-gate commands remain reserved for merge tests; focused mw-test requires --full to avoid its Python collection probe.

@@ -206,7 +206,11 @@ fn generated_forms_inherit_citations_but_hand_written_forms_need_entries() {
     }
     let root = sample("generated-forms");
     fs::create_dir_all(root.join("src/generated")).unwrap();
-    fs::write(root.join("src/generated/m.rs"), "pub fn alpha_f32() {}\npub fn alpha_ratio() {}\n").unwrap();
+    fs::write(
+        root.join("src/generated/m.rs"),
+        "pub fn alpha_f32() {}\npub fn alpha_ratio() {}\n",
+    )
+    .unwrap();
     let (ok, err) = run(&root, "--check");
     assert!(ok, "{err}");
     edit(&root, "src/m.rs", |t| t + "\npub fn alpha_ratio() {}\n");

@@ -8,11 +8,27 @@ classes and more) for JavaScript and TypeScript. The mathematics is the Rust cra
 built as WebAssembly. You get plain JavaScript values: numbers, objects and typed arrays, never
 memory addresses. The same functions are in the Fortran package (`fortran/README.md`).
 
-The package reads no file and no environment. You give it the bytes of `ricemath_agn.wasm` and, when
-you want them, the text of a config file or of environment lines. In Node these are the two lines:
+## Install
 
-```js
-await init(readFileSync(new URL("./ricemath_agn.wasm", import.meta.url)));      // the module
+```bash
+npm install @ricemath/agn
+```
+
+The package holds its WebAssembly file (`ricemath_agn.wasm`). Call `init()` with no argument and it loads
+that file: in Node with `node:fs/promises`, in a browser with `fetch`. No build step is needed.
+
+```javascript
+import { init, eddingtonRatio } from "@ricemath/agn";
+
+await init(); // loads ricemath_agn.wasm from the package
+console.log(eddingtonRatio(1e45, 1e8));
+```
+
+The package reads no environment. When you want your own settings, give it the text of a config file or
+of environment lines. You can also give `init` the bytes of the module yourself (`init(bytes)`). In Node:
+
+```javascript
+await init(readFileSync(new URL("./ricemath_agn.wasm", import.meta.url)));      // the module, from bytes
 const settings = Settings.fromEnvText(Object.entries(process.env).map(([k, v]) => `${k}=${v}`).join("\n"));
 ```
 

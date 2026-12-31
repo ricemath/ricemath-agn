@@ -31,14 +31,32 @@ For the SIMD kernels of the batch calls, build with `--features simd` (`cargo bu
 
 ## Use a prebuilt archive
 
-The workflow `.github/workflows/c-release.yml` builds one archive for each of five targets. It attaches the
+The workflow `.github/workflows/c-release.yml` builds one archive for each of six targets and four more for the processor levels x86-64-v3 and x86-64-v4. It attaches the
 archives and `SHA256SUMS.txt` to the release of a version tag (`v*` or `c-v*`). A start by hand builds the
 archives but publishes none.
 
 The names are `ricemath-agn-capi-<version>-<target>.tar.gz` (Linux and macOS) and `.zip` (Windows). The targets are
 `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin` and
-`x86_64-pc-windows-msvc`. Each archive holds `include/ricemath_agn.h`, `lib/` with the static and shared library,
+`x86_64-pc-windows-msvc` and `aarch64-pc-windows-msvc` (Windows on ARM). Each archive holds `include/ricemath_agn.h`, `lib/` with the static and shared library,
 and the licence files.
+
+### Which archive to take
+
+Take the normal archive (no level in the name) unless you know that the processor has the level. It runs on each
+processor of its target. The level archives end with `-<level>` before the extension, for example
+`ricemath-agn-capi-0.1.0-x86_64-unknown-linux-gnu-x86-64-v3.tar.gz`. They are built without fused multiply-add, and the
+fixtures are replayed on each one before it is packed, so the results have the same bits as the normal archive.
+A level archive that the build machine could not run (x86-64-v4 needs AVX-512) is named in the release text.
+
+| Archive | Targets | Use |
+|---|---|---|
+| normal (no suffix), recommended | the six targets above | any processor of the target |
+| `-x86-64-v3` | Linux and Windows on x86-64 | processors with AVX2 and BMI2 |
+| `-x86-64-v4` | Linux and Windows on x86-64 | processors with AVX-512 |
+
+To see the level of a processor: on Linux run `grep -o -w -E 'avx2|bmi2|avx512f' /proc/cpuinfo | sort -u` (v3 needs
+`avx2` and `bmi2`; v4 needs `avx512f`) or `/lib64/ld-linux-x86-64.so.2 --help | grep supported`. On Windows, the
+Coreinfo tool or CPU-Z lists the AVX2 and AVX-512 flags.
 
 The shared library carries its short name (`libricemath_agn_capi.so`, or `@rpath/libricemath_agn_capi.dylib` on macOS), not the folder where it was built. A program finds it through an rpath or a standard folder, for example `-Wl,-rpath,<folder>/lib` when it links, or a folder on `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` when it starts.
 

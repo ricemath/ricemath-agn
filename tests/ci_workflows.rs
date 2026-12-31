@@ -306,3 +306,25 @@ fn gate_runs_in_the_shared_image() {
     assert!(setup.contains("cargo fetch --locked --manifest-path"));
     assert!(setup.contains("git ls-files '*Cargo.lock'"));
 }
+
+// Scenario: the matrix of c-release.yml has Windows on ARM and the levels v3 and v4; baseline names stay
+#[test]
+fn c_release_matrix_has_arm_windows_and_levels() {
+    let release = text("c-release.yml");
+    assert!(release.contains("target: aarch64-pc-windows-msvc\n            os: windows-11-arm\n            shared: dll\n            static: lib\n            level: baseline"));
+    assert_eq!(release.matches("level: baseline").count(), 6);
+    for target in ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"] {
+        for level in ["x86-64-v3", "x86-64-v4"] {
+            let entry = format!("target: {target}\n            os: ");
+            assert!(release.contains(&entry));
+            assert!(release.contains(&format!(
+                "level: {level}\n            rustflags: \"-C target-cpu={level} -C target-feature=-fma\"\n"
+            )));
+        }
+    }
+    assert_eq!(release.matches("level: x86-64-v").count(), 4);
+    assert!(!release.contains("target-cpu=native"));
+    assert!(release.contains("-arch=$arch"));
+    assert!(release.contains("\"${LIB_CAPI_PACKAGE}-${version}-${TARGET}\""));
+    assert!(release.contains("-eq 10"));
+}

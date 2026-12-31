@@ -15,3 +15,5 @@ All 91 generated example tests passed in 0.01 seconds. Running the existing modu
 - 2026-12-31T22:31:15Z launcher: no commit for 61 s; 311 s elapsed. Files changed so far: CHANGELOG.d/number-forms-1.md, docs/expansion/number-forms-1-rs.md, docs/number-forms/bolometric.tsv, docs/number-forms/diagnostics.tsv, docs/number-forms/eddington.tsv, docs/number-forms/exact.tsv, docs/number-forms/lf.tsv, docs/number-forms/outflow.tsv, docs/number-forms/radio.tsv, docs/number-forms/scaling.tsv, docs/number-forms/settings.tsv, docs/number-forms/uncertain.tsv.
 
 Existing fixtures, edge/API checks, bibliography regression and plain-call bit pins passed. Workspace and SIMD Clippy, formatting, lint standard, ruff, exact-number and bibliography checks passed; no_std build passed. PHP/Kotlin generators report current files.
+
+Final review: generated TSV rows retain their required empty final cells (git whitespace checking flags those tabs). No fixture or other module changes. Implementation complete; full GATE GREEN verification remains for merge tests as instructed.

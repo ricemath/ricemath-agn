@@ -29,3 +29,10 @@ caller-supplied solar luminosity. `named_set_value_f32` is disabled because the
 generator emits an unused empty import for this text lookup. Gaussian-component
 records and measured-input conversions have no generated forms. Missing forms
 and existing measured alternatives are explained in each module list.
+
+Validation also passed for the existing module fixtures and edge/API tests,
+including `tests/plain_api.rs::the_plain_calls_and_their_bits_are_unchanged`.
+Workspace and SIMD Clippy with warnings denied, formatting, lint standard v1,
+ruff, exact-number checks, number-form checks and bibliography checks passed.
+The library builds without default features. The full gate is reserved for
+merge tests by this session's instructions and was not run here.

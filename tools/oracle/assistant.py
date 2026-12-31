@@ -310,6 +310,9 @@ def example(name: str) -> dict:
     arguments = {}
     if "Example: pyrmathagn." in doc:
         call = ast.parse(doc.split("Example: ")[1], mode="eval").body
+        if not isinstance(call, ast.Call):
+            message = f"{base}: the documented example must be a function call"
+            raise ValueError(message)
         arguments = {
             kw.arg: ast.literal_eval(
                 kw.value.args[0] if isinstance(kw.value, ast.Call) else kw.value
@@ -415,7 +418,7 @@ def related_example(base: str) -> dict:
     row = next(
         r for r in rows(ROOT / f"tests/data/{file}.tsv") if r.get("name", r.get("set")) == key
     )
-    values = [float(x) for x in row.get("args", row.get("arguments")).split(";")]
+    values = [float(x) for x in row.get("args", row.get("arguments", "")).split(";")]
     names = [
         p.name
         for p in inspect.signature(getattr(PACKAGE, base)).parameters.values()
@@ -513,7 +516,7 @@ def input_meaning(name: str) -> str:
     return "Base ten logarithm of " + meaning[4:] if name.startswith("log_") else meaning
 
 
-def output_unit(name: str, spec: dict) -> str:
+def output_unit(name: str, spec: dict[str, str]) -> str:
     """Normalize the documented result units without treating a class as a physical quantity."""
     if name in {
         "calibrations",

@@ -12,8 +12,8 @@ import math
 import re
 import sys
 import typing
-from enum import Enum
 from collections.abc import Callable
+from enum import Enum
 from pathlib import Path
 from types import ModuleType
 
@@ -72,8 +72,6 @@ def simple(value: object) -> object:
     """Return a result as JSON data: a record is an object of names."""
     if isinstance(value, dict):
         return {k: simple(v) for k, v in value.items()}
-    if isinstance(value, Enum):
-        return value.value
     if isinstance(value, BaseException):
         return {k: simple(v) for k, v in vars(value).items()}
     if hasattr(value, "yaml"):
@@ -82,7 +80,11 @@ def simple(value: object) -> object:
         return {k: simple(v) for k, v in value._asdict().items()}
     if isinstance(value, list | tuple):
         return [simple(x) for x in value]
-    return value if isinstance(value, bool | int | float | str | None) else str(value)
+    return (
+        value.value
+        if isinstance(value, Enum)
+        else (value if isinstance(value, bool | int | float | str | None) else str(value))
+    )
 
 
 def same(a: object, b: object) -> bool:

@@ -80,6 +80,30 @@ class WheelContract(unittest.TestCase):
             names = [n for n in z.namelist() if is_c_library(n)]
         self.assertEqual(len(names), 1, names)
 
+    def test_installed_wheel_assistant_resource_matches_documentation(self):
+        # Given an installed wheel, its assistant resource equals the documented catalogue.
+        self.need_wheel()
+        installed = self.work / "assistant-installed"
+        run = subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--no-deps", "--no-index",
+             "--target", str(installed), str(self.wheel)],
+            cwd=self.work, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        code = (
+            "from importlib.resources import files; "
+            "import sys; "
+            "sys.stdout.buffer.write(files('pyrmathagn').joinpath('assistant.json').read_bytes())"
+        )
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("RICEMATH_", "PYTHON"))}
+        env["PYTHONPATH"] = str(installed)
+        resource = subprocess.run(
+            [sys.executable, "-s", "-c", code], env=env, cwd=self.work,
+            capture_output=True, check=False,
+        )
+        self.assertEqual(resource.returncode, 0, resource.stderr)
+        self.assertEqual(resource.stdout, (ROOT / "docs/assistant/functions.json").read_bytes())
+
     def test_unpacked_wheel_calls_a_function(self):
         self.need_wheel()
         empty = self.work / "empty"

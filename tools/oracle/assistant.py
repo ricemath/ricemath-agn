@@ -19,76 +19,280 @@ ROOT = Path(__file__).resolve().parents[2]
 CHECK = runpy.run_path(str(ROOT / "tools/check_assistant.py"))
 PACKAGE = importlib.import_module("pyrmathagn")
 # Quantity-first descriptions and names used in observational questions.
-DESCRIPTIONS = """
-accretion_rate_msun_yr|Gas supply rate from total emitted light|mass feeding rate;inflow rate
-accretion_rate_thin_disc_msun_yr|Gas supply rate from optical disc light, mass and viewing angle|optical accretion rate;thin disk feeding rate
-dimensionless_accretion_rate_thin_disc|Gas supply relative to the Eddington scale from optical disc light|dimensionless feeding rate;super Eddington accretion
-alpha_ox|Optical to X-ray brightness slope from two monochromatic luminosities|optical X ray spectral slope;UV X ray index
-alpha_ox_expected|Expected optical to X-ray brightness slope from ultraviolet light|predicted UV X ray index;expected optical X ray slope
-binned_density|Number density from a source count and accessible volumes across a bin|Page Carrera estimator;count volume integral
-bolometric_lf_per_dex_mpc3|Number density of nuclei at a total luminosity and redshift|bolometric luminosity function;quasar population density
-bolometric_luminosity_constant_erg_s|Total emitted light from a band with a constant correction|constant bolometric correction;O III total luminosity
-bolometric_luminosity_continuum_erg_s|Total emitted light from an optical or ultraviolet continuum band|continuum bolometric luminosity;optical UV total light
-bolometric_luminosity_power_law_erg_s|Total emitted light from a band with a luminosity dependent power law|Netzer bolometric correction;power law total luminosity
-bolometric_luminosity_xray_erg_s|Total emitted light from the hard X-ray luminosity|X ray bolometric luminosity;hard X ray total light
-calibrations|Available calibration names and their citations|calibration catalogue;published coefficient sets
-combined_class|Gas excitation class from nitrogen, sulfur and oxygen line diagrams together|combined BPT classification;three diagram excitation class
-demarcation_excess_dex|Height of a line ratio point above a chosen classification boundary|BPT boundary excess;emission line separation
-demarcation_log_ratio|Line ratio on a chosen excitation classification boundary|BPT demarcation curve;excitation dividing line
-double_power_law_mag_parameters|Magnitude model parameters converted from a logarithmic luminosity model|dex to magnitude parameters;luminosity function parameter conversion
-double_power_law_per_dex|Number density model at a logarithmic luminosity with two power law slopes|double power law luminosity function;broken luminosity distribution
-double_power_law_per_mag|Number density model at an absolute magnitude with two power law slopes|magnitude luminosity function;broken magnitude distribution
-eddington_ratio|Fraction of the radiation balance luminosity emitted by a black hole|Eddington fraction;relative Eddington luminosity
-eddington_accretion_rate_msun_yr|Gas supply rate corresponding to the Eddington luminosity|Eddington mass feeding rate;critical accretion rate
-eddington_luminosity_erg_s|Radiation balance luminosity for a black hole mass|Eddington limit;maximum steady luminosity
-eddington_luminosity_opacity_erg_s|Radiation balance luminosity for a mass and specified gas opacity|opacity Eddington limit;radiation force balance
-electron_density_cm3|Electron density from a sulfur or oxygen doublet line ratio|forbidden doublet density;sulfur oxygen gas density
-electron_scattering_opacity_cm2_g|Gas opacity from electron scattering and hydrogen mass fraction|Thomson opacity;hydrogen scattering opacity
-electron_temperature_oiii_k|Electron temperature from the oxygen auroral to nebular line ratio|O III gas temperature;oxygen temperature diagnostic
-from_status|Python error record from a C status and error details|C error translation;status exception record
-gaussian_sum_velocities|Line velocity percentiles and widths from Gaussian components|Gaussian mixture line widths;model line asymmetry
-hbeta_log_radius_light_days|Logarithmic size of the H-beta emitting region from optical continuum light|H beta broad line radius;5100 Angstrom radius relation
-host_log_mass_msun|Logarithmic black hole mass from a chosen host galaxy relation|host scaling mass;galaxy property mass estimate
-ionised_gas_mass_balmer_msun|Ionised gas mass from hydrogen line luminosity and electron density|Balmer gas mass;H alpha H beta gas mass
-ionised_gas_mass_oiii_msun|Ionised gas mass from oxygen line light, density and abundance|O III gas mass;oxygen outflow mass
-irac_agn_selected|Infrared colour selection of active nuclei using four channel fluxes|Donley wedge;IRAC colour selection
-load_env_file|Settings loaded from a caller named environment text file|dotenv settings;configuration file loader
-log_cavity_power_erg_s|Logarithmic cavity power from radio luminosity using a chosen relation|radio jet mechanical power;cavity heating power
-log_luminosity_2_10_kev_from_mir_erg_s|Logarithmic hard X-ray luminosity predicted from mid infrared light|mid infrared X ray relation;12 micron X ray prediction
-log_luminosity_2_kev_erg_s_hz|Logarithmic X-ray spectral luminosity predicted from ultraviolet light|2 keV monochromatic luminosity;UV to X ray prediction
-log_mass_msun_from_bulge_luminosity_k|Logarithmic black hole mass from near infrared bulge light|K band bulge mass predictor;black hole near infrared scaling
-log_mass_msun_from_bulge_luminosity_v|Logarithmic black hole mass from visible bulge light|V band bulge mass predictor;black hole visible scaling
-log_mass_msun_from_bulge_mass|Logarithmic black hole mass from the stellar mass of the bulge|bulge black hole mass relation;central galaxy mass predictor
-log_mass_msun_from_fundamental_plane|Logarithmic black hole mass from radio and X-ray luminosities|fundamental plane mass;radio X ray black hole mass
-log_mass_msun_from_stellar_mass|Logarithmic black hole mass from total galaxy stellar mass|stellar black hole mass relation;total host mass predictor
-log_mass_msun_from_velocity_dispersion|Logarithmic black hole mass from stellar velocity dispersion|M sigma relation;stellar dispersion mass
-log_radio_core_luminosity_erg_s|Logarithmic radio core luminosity from X-ray light and black hole mass|fundamental plane radio prediction;radio core power
-mass_after_growth_msun|Black hole mass after steady growth at a fixed Eddington ratio|exponential mass growth;black hole growth history
-mass_outflow_rate_msun_yr|Escaping gas mass per year from gas mass, speed and radius|mass loss rate;outflow gas rate
-nii_class|Gas excitation class from nitrogen and oxygen to hydrogen line ratios|nitrogen BPT classification;N II excitation diagram
-oi_class|Gas excitation class from neutral oxygen and ionised oxygen to hydrogen ratios|neutral oxygen BPT classification;O I excitation diagram
-one_over_va_density|Number density and counting error from individual accessible survey volumes|inverse volume estimator;one over Va density
-outflow_kinetic_power_erg_s|Kinetic power carried by escaping gas from its mass rate and velocities|wind kinetic luminosity;outflow energy rate
-outflow_max_velocity_km_s|Maximum escaping gas speed from a line shift and dispersion|maximum wind speed;outflow terminal velocity
-outflow_momentum_rate_dyn|Momentum carried away per second by escaping gas|wind thrust;outflow momentum flux
-power_law_band_ratio|X-ray flux ratio between two energy bands for a photon slope|X ray band conversion;power law flux conversion
-profile_velocities|Line velocity percentiles, widths and asymmetry from sampled flux|sampled line width;observed line asymmetry
-radio_loudness|Radio brightness relative to ultraviolet brightness in the rest frame|radio to optical ratio;radio loud quasar ratio
-radio_luminosity_w_hz|Radio spectral power from received flux, distance and redshift|radio flux to luminosity;rest frame radio power
-radius_luminosity_log_radius_light_days|Logarithmic emitting region size from light and a chosen radius relation|broad line radius luminosity relation;calibrated light travel size
-rest_frame_lag_days|Light delay in the source rest frame from observed delay and redshift|rest frame reverberation lag;time dilation correction
-reverberation_log_mass_msun|Logarithmic black hole mass from light delay and gas line width|reverberation mapping mass;time lag black hole mass
-salpeter_time_yr|Time for black hole mass to grow by a factor of e at a given Eddington ratio|Salpeter growth time;black hole e folding time
-sii_class|Gas excitation class from sulfur and oxygen to hydrogen line ratios|sulfur BPT classification;S II excitation diagram
-single_epoch_log_mass_msun|Logarithmic black hole mass from one broad line width and luminosity|single spectrum black hole mass;broad emission line mass
-sphere_of_influence_angle_arcsec|Apparent angle of the black hole sphere of influence|angular black hole influence size;resolving sphere of influence
-sphere_of_influence_radius_pc|Radius where black hole gravity dominates stellar motions|gravitational influence radius;black hole influence size
-virial_log_mass_msun|Logarithmic black hole mass from a chosen broad line calibration|calibrated virial mass;broad line calibration mass
-virial_product_msun|Mass scale from light travel delay and gas line width before a virial factor|reverberation virial product;unscaled time lag mass
-xray_bolometric_correction|Factor converting hard X-ray light to total emitted light|X ray bolometric factor;Duras correction factor
-xray_lf_per_dex_mpc3|Number density of nuclei at an X-ray luminosity and redshift|X ray luminosity function;Ueda LDDE population
-xray_luminosity_erg_s|Hard X-ray emitted power from received flux, distance and redshift|X ray flux to luminosity;hard X ray power
-"""
+DESCRIPTIONS = {
+    "accretion_rate_msun_yr": [
+        "Gas supply rate from total emitted light",
+        "mass feeding rate;inflow rate;gas falling in each year to produce total light",
+    ],
+    "accretion_rate_thin_disc_msun_yr": [
+        "Gas supply rate from optical disc light, mass and viewing angle",
+        "optical accretion rate;thin disk feeding rate",
+    ],
+    "dimensionless_accretion_rate_thin_disc": [
+        "Gas supply relative to the Eddington scale from optical disc light",
+        "dimensionless feeding rate;super Eddington accretion",
+    ],
+    "alpha_ox": [
+        "Optical to X-ray brightness slope from two monochromatic luminosities",
+        "optical X ray spectral slope;UV X ray index",
+    ],
+    "alpha_ox_expected": [
+        "Expected optical to X-ray brightness slope from ultraviolet light",
+        "predicted UV X ray index;expected optical X ray slope",
+    ],
+    "binned_density": [
+        "Number density from a source count and accessible volumes across a bin",
+        "Page Carrera estimator;count volume integral",
+    ],
+    "bolometric_lf_per_dex_mpc3": [
+        "Number density of nuclei at a total luminosity and redshift",
+        "bolometric luminosity function;quasar population density",
+    ],
+    "bolometric_luminosity_constant_erg_s": [
+        "Total emitted light from a band with a constant correction",
+        "constant bolometric correction;O III total luminosity",
+    ],
+    "bolometric_luminosity_continuum_erg_s": [
+        "Total emitted light from an optical or ultraviolet continuum band",
+        "continuum bolometric luminosity;optical UV total light",
+    ],
+    "bolometric_luminosity_power_law_erg_s": [
+        "Total emitted light from a band with a luminosity dependent power law",
+        "Netzer bolometric correction;power law total luminosity",
+    ],
+    "bolometric_luminosity_xray_erg_s": [
+        "Total emitted light from the hard X-ray luminosity",
+        "X ray bolometric luminosity;hard X ray total light",
+    ],
+    "calibrations": [
+        "Available calibration names and their citations",
+        "calibration catalogue;published coefficient sets",
+    ],
+    "combined_class": [
+        "Gas excitation class from nitrogen, sulfur and oxygen line diagrams together",
+        "combined BPT classification;three diagram excitation class",
+    ],
+    "demarcation_excess_dex": [
+        "Height of a line ratio point above a chosen classification boundary",
+        "BPT boundary excess;emission line separation",
+    ],
+    "demarcation_log_ratio": [
+        "Line ratio on a chosen excitation classification boundary",
+        "BPT demarcation curve;excitation dividing line",
+    ],
+    "double_power_law_mag_parameters": [
+        "Magnitude model parameters converted from a logarithmic luminosity model",
+        "dex to magnitude parameters;luminosity function parameter conversion",
+    ],
+    "double_power_law_per_dex": [
+        "Number density model at a logarithmic luminosity with two power law slopes",
+        "double power law luminosity function;broken luminosity distribution",
+    ],
+    "double_power_law_per_mag": [
+        "Number density model at an absolute magnitude with two power law slopes",
+        "magnitude luminosity function;broken magnitude distribution",
+    ],
+    "eddington_ratio": [
+        "Fraction of the radiation balance luminosity emitted by a black hole",
+        "Eddington fraction;relative Eddington luminosity",
+    ],
+    "eddington_accretion_rate_msun_yr": [
+        "Gas supply rate corresponding to the Eddington luminosity",
+        "Eddington mass feeding rate;critical accretion rate",
+    ],
+    "eddington_luminosity_erg_s": [
+        "Radiation balance luminosity for a black hole mass",
+        "Eddington limit;maximum steady luminosity",
+    ],
+    "eddington_luminosity_opacity_erg_s": [
+        "Radiation balance luminosity for a mass and specified gas opacity",
+        "opacity Eddington limit;radiation force balance",
+    ],
+    "electron_density_cm3": [
+        "Electron density from a sulfur or oxygen doublet line ratio",
+        "forbidden doublet density;sulfur oxygen gas density",
+    ],
+    "electron_scattering_opacity_cm2_g": [
+        "Gas opacity from electron scattering and hydrogen mass fraction",
+        "Thomson opacity;hydrogen scattering opacity",
+    ],
+    "electron_temperature_oiii_k": [
+        "Electron temperature from the oxygen auroral to nebular line ratio",
+        "O III gas temperature;oxygen temperature diagnostic",
+    ],
+    "from_status": [
+        "Python error record from a C status and error details",
+        "C error translation;status exception record",
+    ],
+    "gaussian_sum_velocities": [
+        "Line velocity percentiles and widths from Gaussian components",
+        "Gaussian mixture line widths;model line asymmetry",
+    ],
+    "hbeta_log_radius_light_days": [
+        "Logarithmic size of the H-beta emitting region from optical continuum light",
+        "H beta broad line radius;5100 Angstrom radius relation",
+    ],
+    "host_log_mass_msun": [
+        "Logarithmic black hole mass from a chosen host galaxy relation",
+        "host scaling mass;galaxy property mass estimate",
+    ],
+    "ionised_gas_mass_balmer_msun": [
+        "Ionised gas mass from hydrogen line luminosity and electron density",
+        "Balmer gas mass;H alpha H beta gas mass",
+    ],
+    "ionised_gas_mass_oiii_msun": [
+        "Ionised gas mass from oxygen line light, density and abundance",
+        "O III gas mass;oxygen outflow mass",
+    ],
+    "irac_agn_selected": [
+        "Infrared colour selection of active nuclei using four channel fluxes",
+        "Donley wedge;IRAC colour selection",
+    ],
+    "load_env_file": [
+        "Settings loaded from a caller named environment text file",
+        "dotenv settings;configuration file loader",
+    ],
+    "log_cavity_power_erg_s": [
+        "Logarithmic cavity power from radio luminosity using a chosen relation",
+        "radio jet mechanical power;cavity heating power",
+    ],
+    "log_luminosity_2_10_kev_from_mir_erg_s": [
+        "Logarithmic hard X-ray luminosity predicted from mid infrared light",
+        "mid infrared X ray relation;12 micron X ray prediction",
+    ],
+    "log_luminosity_2_kev_erg_s_hz": [
+        "Logarithmic X-ray spectral luminosity predicted from ultraviolet light",
+        "2 keV monochromatic luminosity;UV to X ray prediction",
+    ],
+    "log_mass_msun_from_bulge_luminosity_k": [
+        "Logarithmic black hole mass from near infrared bulge light",
+        "K band bulge mass predictor;black hole near infrared scaling",
+    ],
+    "log_mass_msun_from_bulge_luminosity_v": [
+        "Logarithmic black hole mass from visible bulge light",
+        "V band bulge mass predictor;black hole visible scaling",
+    ],
+    "log_mass_msun_from_bulge_mass": [
+        "Logarithmic black hole mass from the stellar mass of the bulge",
+        "bulge black hole mass relation;central galaxy mass predictor",
+    ],
+    "log_mass_msun_from_fundamental_plane": [
+        "Logarithmic black hole mass from radio and X-ray luminosities",
+        "fundamental plane mass;radio X ray black hole mass",
+    ],
+    "log_mass_msun_from_stellar_mass": [
+        "Logarithmic black hole mass from total galaxy stellar mass",
+        "stellar black hole mass relation;total host mass predictor",
+    ],
+    "log_mass_msun_from_velocity_dispersion": [
+        "Logarithmic black hole mass from stellar velocity dispersion",
+        "M sigma relation;stellar dispersion mass",
+    ],
+    "log_radio_core_luminosity_erg_s": [
+        "Logarithmic radio core luminosity from X-ray light and black hole mass",
+        "fundamental plane radio prediction;radio core power",
+    ],
+    "mass_after_growth_msun": [
+        "Black hole mass after steady growth at a fixed Eddington ratio",
+        "exponential mass growth;black hole growth history",
+    ],
+    "mass_outflow_rate_msun_yr": [
+        "Escaping gas mass per year from gas mass, speed and radius",
+        "mass loss rate;outflow gas rate",
+    ],
+    "nii_class": [
+        "Gas excitation class from nitrogen and oxygen to hydrogen line ratios",
+        "nitrogen BPT classification;N II excitation diagram",
+    ],
+    "oi_class": [
+        "Gas excitation class from neutral oxygen and ionised oxygen to hydrogen ratios",
+        "neutral oxygen BPT classification;O I excitation diagram",
+    ],
+    "one_over_va_density": [
+        "Number density and counting error from individual accessible survey volumes",
+        "inverse volume estimator;one over Va density",
+    ],
+    "outflow_kinetic_power_erg_s": [
+        "Kinetic power carried by escaping gas from its mass rate and velocities",
+        "wind kinetic luminosity;outflow energy rate",
+    ],
+    "outflow_max_velocity_km_s": [
+        "Maximum escaping gas speed from a line shift and dispersion",
+        "maximum wind speed;outflow terminal velocity",
+    ],
+    "outflow_momentum_rate_dyn": [
+        "Momentum carried away per second by escaping gas",
+        "wind thrust;outflow momentum flux",
+    ],
+    "power_law_band_ratio": [
+        "X-ray flux ratio between two energy bands for a photon slope",
+        "X ray band conversion;power law flux conversion",
+    ],
+    "profile_velocities": [
+        "Line velocity percentiles, widths and asymmetry from sampled flux",
+        "sampled line width;observed line asymmetry",
+    ],
+    "radio_loudness": [
+        "Radio brightness relative to ultraviolet brightness in the rest frame",
+        "radio to optical ratio;radio loud quasar ratio",
+    ],
+    "radio_luminosity_w_hz": [
+        "Radio spectral power from received flux, distance and redshift",
+        "radio flux to luminosity;rest frame radio power",
+    ],
+    "radius_luminosity_log_radius_light_days": [
+        "Logarithmic emitting region size from light and a chosen radius relation",
+        "broad line radius luminosity relation;calibrated light travel size",
+    ],
+    "rest_frame_lag_days": [
+        "Light delay in the source rest frame from observed delay and redshift",
+        "rest frame reverberation lag;time dilation correction",
+    ],
+    "reverberation_log_mass_msun": [
+        "Logarithmic black hole mass from light delay and gas line width",
+        "reverberation mapping mass;time lag black hole mass",
+    ],
+    "salpeter_time_yr": [
+        "Time for black hole mass to grow by a factor of e at a given Eddington ratio",
+        "Salpeter growth time;black hole e folding time",
+    ],
+    "sii_class": [
+        "Gas excitation class from sulfur and oxygen to hydrogen line ratios",
+        "sulfur BPT classification;S II excitation diagram",
+    ],
+    "single_epoch_log_mass_msun": [
+        "Logarithmic black hole mass from one broad line width and luminosity",
+        "single spectrum black hole mass;broad emission line mass",
+    ],
+    "sphere_of_influence_angle_arcsec": [
+        "Apparent angle of the black hole sphere of influence",
+        "angular black hole influence size;resolving sphere of influence",
+    ],
+    "sphere_of_influence_radius_pc": [
+        "Radius where black hole gravity dominates stellar motions",
+        "gravitational influence radius;black hole influence size",
+    ],
+    "virial_log_mass_msun": [
+        "Logarithmic black hole mass from a chosen broad line calibration",
+        "calibrated virial mass;broad line calibration mass",
+    ],
+    "virial_product_msun": [
+        "Mass scale from light travel delay and gas line width before a virial factor",
+        "reverberation virial product;unscaled time lag mass",
+    ],
+    "xray_bolometric_correction": [
+        "Factor converting hard X-ray light to total emitted light",
+        "X ray bolometric factor;Duras correction factor",
+    ],
+    "xray_lf_per_dex_mpc3": [
+        "Number density of nuclei at an X-ray luminosity and redshift",
+        "X ray luminosity function;Ueda LDDE population",
+    ],
+    "xray_luminosity_erg_s": [
+        "Hard X-ray emitted power from received flux, distance and redshift",
+        "X ray flux to luminosity;hard X ray power",
+    ],
+}
 
 
 def rows(path: Path) -> list[dict[str, str]]:
@@ -105,10 +309,16 @@ def example(name: str, function: object) -> dict:
     arguments = {}
     if "Example: pyrmathagn." in doc:
         call = ast.parse(doc.split("Example: ")[1], mode="eval").body
-        arguments = {kw.arg: ast.literal_eval(kw.value.args[0] if isinstance(kw.value, ast.Call) else kw.value) for kw in call.keywords
-                     if not isinstance(kw.value, ast.Name)}
-    positional = [p for p in inspect.signature(fn).parameters.values()
-                  if p.kind == p.POSITIONAL_OR_KEYWORD]
+        arguments = {
+            kw.arg: ast.literal_eval(
+                kw.value.args[0] if isinstance(kw.value, ast.Call) else kw.value
+            )
+            for kw in call.keywords
+            if not isinstance(kw.value, ast.Name)
+        }
+    positional = [
+        p for p in inspect.signature(fn).parameters.values() if p.kind == p.POSITIONAL_OR_KEYWORD
+    ]
     for path in sorted((ROOT / "tests/data").glob("*.tsv")):
         for row in rows(path):
             if row.get("function") != base:
@@ -130,7 +340,13 @@ def example(name: str, function: object) -> dict:
     if base in {"accretion_rate_thin_disc_msun_yr", "dimensionless_accretion_rate_thin_disc"}:
         file = "thin_disc" if base.startswith("accretion") else "thin_disc_dimensionless"
         row = rows(ROOT / f"tests/data/{file}.tsv")[0]
-        return dict(zip((p.name for p in positional), (float(row[k]) for k in ("L", "M", "cos")), strict=True))
+        return dict(
+            zip(
+                (p.name for p in positional),
+                (float(row[k]) for k in ("L", "M", "cos")),
+                strict=True,
+            )
+        )
     if base in {"profile_velocities", "gaussian_sum_velocities"}:
         kind = "profile" if base == "profile_velocities" else "gauss"
         row = next(r for r in rows(ROOT / "tests/data/outflow.tsv") if r["kind"] == kind)
@@ -138,9 +354,8 @@ def example(name: str, function: object) -> dict:
         if kind == "profile":
             half = len(values) // 2
             return {"velocity_km_s": values[:half], "flux": values[half:]}
-        return {"components": [values[i:i + 3] for i in range(0, len(values), 3)]}
+        return {"components": [values[i : i + 3] for i in range(0, len(values), 3)]}
     return arguments
-
 
 
 def special_arguments(name: str) -> dict:
@@ -149,22 +364,41 @@ def special_arguments(name: str) -> dict:
         "calibrations": {},
         "from_status": {"status": 10, "detail": {}},
         "load_env_file": {"path": "spec/config_cases.tsv"},
-        "double_power_law_mag_parameters": {"phi_star_per_dex": 1e-6, "gamma_1": 0.5, "gamma_2": 2.5},
+        "double_power_law_mag_parameters": {
+            "phi_star_per_dex": 1e-6,
+            "gamma_1": 0.5,
+            "gamma_2": 2.5,
+        },
         "one_over_va_density": {"accessible_volumes_mpc3": [1e6, 2e6, 4e6], "bin_width": 0.5},
         "binned_density": {"count": 25, "nodes": [43, 43.5], "accessible_volumes_mpc3": [1e8, 1e8]},
-        "irac_agn_selected": dict(zip((f"flux_density_ch{i}" for i in range(1, 5)), [1, 1.5, 2.5, 4.5], strict=True)),
+        "irac_agn_selected": dict(
+            zip((f"flux_density_ch{i}" for i in range(1, 5)), [1, 1.5, 2.5, 4.5], strict=True)
+        ),
     }
     return examples.get(name, {})
 
 
 def input_unit(name: str) -> str:
     """Use argument suffix units and the dimensionless conventions of PLAN.md."""
-    for suffix, unit in (("erg_s_hz", "erg/s/Hz"), ("erg_s_cm2", "erg/s/cm^2"),
-                         ("erg_s", "erg/s"), ("cm2_g", "cm^2/g"), ("km_s", "km/s"),
-                         ("msun_yr", "Msun/yr"), ("msun", "Msun"), ("mpc3", "Mpc^3"),
-                         ("mpc", "Mpc"), ("kpc", "kpc"), ("lsun", "Lsun"),
-                         ("days", "day"), ("yr", "yr"), ("cm3", "cm^-3"),
-                         ("ghz", "GHz"), ("jy", "Jy"), ("kev", "keV")):
+    for suffix, unit in (
+        ("erg_s_hz", "erg/s/Hz"),
+        ("erg_s_cm2", "erg/s/cm^2"),
+        ("erg_s", "erg/s"),
+        ("cm2_g", "cm^2/g"),
+        ("km_s", "km/s"),
+        ("msun_yr", "Msun/yr"),
+        ("msun", "Msun"),
+        ("mpc3", "Mpc^3"),
+        ("mpc", "Mpc"),
+        ("kpc", "kpc"),
+        ("lsun", "Lsun"),
+        ("days", "day"),
+        ("yr", "yr"),
+        ("cm3", "cm^-3"),
+        ("ghz", "GHz"),
+        ("jy", "Jy"),
+        ("kev", "keV"),
+    ):
         if name.endswith(suffix):
             return f"dex (log10 {unit})" if name.startswith("log_") else unit
     if name in {"log_luminosity", "log_luminosity_star"}:
@@ -179,7 +413,13 @@ def input_unit(name: str) -> str:
         return "dex or mag"
     if name == "host_property":
         return "calibration reference unit (km/s, Msun or Lsun)"
-    if name in {"flux", "flux_density_ch1", "flux_density_ch2", "flux_density_ch3", "flux_density_ch4"}:
+    if name in {
+        "flux",
+        "flux_density_ch1",
+        "flux_density_ch2",
+        "flux_density_ch3",
+        "flux_density_ch4",
+    }:
         return "common flux unit"
     if name == "components":
         return "(common integrated flux unit, km/s, km/s)"
@@ -215,8 +455,17 @@ def input_meaning(name: str) -> str:
 
 def output_unit(name: str, spec: dict) -> str:
     """Normalize the documented result units without treating a class as a physical quantity."""
-    if name in {"calibrations", "from_status", "load_env_file", "irac_agn_selected",
-                "nii_class", "sii_class", "oi_class", "combined_class", "dimensionless_accretion_rate_thin_disc"}:
+    if name in {
+        "calibrations",
+        "from_status",
+        "load_env_file",
+        "irac_agn_selected",
+        "nii_class",
+        "sii_class",
+        "oi_class",
+        "combined_class",
+        "dimensionless_accretion_rate_thin_disc",
+    }:
         return "1"
     if name in {"one_over_va_density", "binned_density"}:
         return "Mpc^-3 per dex or per mag"
@@ -225,20 +474,29 @@ def output_unit(name: str, spec: dict) -> str:
     if name == "double_power_law_per_mag":
         return "Mpc^-3 mag^-1"
     raw = spec.get("unit", spec.get("units", "1")).split(";")[0]
-    return {"none": "1", "dimensionless": "1", "solar masses": "Msun",
-            "parsec": "pc", "arcsecond": "arcsec"}.get(raw, raw)
+    return {
+        "none": "1",
+        "dimensionless": "1",
+        "solar masses": "Msun",
+        "parsec": "pc",
+        "arcsecond": "arcsec",
+    }.get(raw, raw)
+
 
 def main() -> None:
     """Write the catalogue with generated examples; check_assistant writes the package copy."""
-    descriptions = {line.split("|")[0]: line.split("|")[1:]
-                    for line in DESCRIPTIONS.strip().splitlines()}
+    descriptions = DESCRIPTIONS
     bibliography = tomllib.loads((ROOT / "docs/bibliography/functions.toml").read_text())
     functions = CHECK["public"](PACKAGE)
     entries = []
     for name, function in sorted(functions.items()):
         base = name.removesuffix("_budget")
         path = ROOT / f"spec/functions/{base}.yaml"
-        spec = dict(line.split(": ", 1) for line in path.read_text().splitlines() if ": " in line) if path.exists() else {}
+        spec = (
+            dict(line.split(": ", 1) for line in path.read_text().splitlines() if ": " in line)
+            if path.exists()
+            else {}
+        )
         summary, aliases = descriptions[base]
         if name.endswith("_budget"):
             summary = "Uncertainty parts for " + summary[0].lower() + summary[1:]
@@ -251,27 +509,46 @@ def main() -> None:
         units = output_unit(base, spec)
         outputs = [{"name": "value", "unit": units, "meaning": descriptions[base][0]}]
         if name.endswith("_budget"):
-            outputs += [{"name": part, "unit": units, "meaning": meaning} for part, meaning in (
-                ("from_inputs", "Standard deviation from the measured inputs"),
-                ("from_settings", "Standard deviation from calibration and settings"),
-                ("scatter", "Intrinsic scatter contribution"),
-                ("total", "Combined standard deviation"))]
+            outputs += [
+                {"name": part, "unit": units, "meaning": meaning}
+                for part, meaning in (
+                    ("from_inputs", "Standard deviation from the measured inputs"),
+                    ("from_settings", "Standard deviation from calibration and settings"),
+                    ("scatter", "Intrinsic scatter contribution"),
+                    ("total", "Combined standard deviation"),
+                )
+            ]
             outputs += [{"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
         if base in {"profile_velocities", "gaussian_sum_velocities"}:
-            outputs = [{"name": field, "unit": "1" if field == "asymmetry" else "km/s",
-                        "meaning": field.replace("_km_s", "").replace("_", " ")}
-                       for field in PACKAGE.LineVelocities._fields]
+            outputs = [
+                {
+                    "name": field,
+                    "unit": "1" if field == "asymmetry" else "km/s",
+                    "meaning": field.replace("_km_s", "").replace("_", " "),
+                }
+                for field in PACKAGE.LineVelocities._fields
+            ]
         if base == "double_power_law_mag_parameters":
-            outputs = [{"name": field, "unit": "Mpc^-3 mag^-1" if field.startswith("phi") else "1",
-                        "meaning": field.replace("_", " ")} for field in PACKAGE.MagParameters._fields]
+            outputs = [
+                {
+                    "name": field,
+                    "unit": "Mpc^-3 mag^-1" if field.startswith("phi") else "1",
+                    "meaning": field.replace("_", " "),
+                }
+                for field in PACKAGE.MagParameters._fields
+            ]
         if base in {"one_over_va_density", "binned_density"}:
-            outputs += [{"name": "std_dev", "unit": units, "meaning": "Counting standard deviation"},
-                        {"name": "warning", "unit": "1", "meaning": "Optional range warning"}]
+            outputs += [
+                {"name": "std_dev", "unit": units, "meaning": "Counting standard deviation"},
+                {"name": "warning", "unit": "1", "meaning": "Optional range warning"},
+            ]
         if base == "load_env_file":
             outputs = [{"name": "yaml", "unit": "1", "meaning": "Full settings as YAML text"}]
         if base == "from_status":
-            outputs = [{"name": field, "unit": "1", "meaning": field.replace("_", " ")}
-                       for field in ("kind", "line", "key", "reason", "file")]
+            outputs = [
+                {"name": field, "unit": "1", "meaning": field.replace("_", " ")}
+                for field in ("kind", "line", "key", "reason", "file")
+            ]
         other = aliases.split(";")
         if base not in {"calibrations", "from_status", "load_env_file"}:
             other.append("RMAGN_" + name.upper())
@@ -280,22 +557,53 @@ def main() -> None:
             record = bibliography[record["of"]]
         source = record.get("refs", [{}])[0].get("work")
         if not source:
-            source = "definition" if record.get("kind") == "definition" or group == "package" else "derivation"
-        entries.append({"function": name, "summary": summary, "other_names": other,
-                        "group": group, "whole_task": base not in {
-                            "double_power_law_mag_parameters", "demarcation_log_ratio",
-                            "virial_product_msun", "calibrations", "from_status", "load_env_file"},
-                        "inputs": [{"name": n, "unit": input_unit(n), "meaning": input_meaning(n)}
-                                   for n in inspect.signature(function).parameters],
-                        "outputs": outputs,
-                        "forms": [base + suffix for suffix in CHECK["FORMS"] if hasattr(PACKAGE, base + suffix)],
-                        "example": {"arguments": args}, "source": source})
-    groups = [{"id": key, "title": title} for key, title in (
-        ("eddington", "Radiation limits and black hole growth"), ("virial", "Broad line masses and delays"),
-        ("bolometric", "Total light and optical to X-ray relations"), ("xray", "X-ray flux and luminosity"),
-        ("radio", "Radio emission and jets"), ("scaling", "Host galaxy mass relations"),
-        ("diagnostics", "Gas excitation, density and temperature"), ("outflow", "Line profiles and escaping gas"),
-        ("lf", "Population densities and selection"), ("package", "Package settings and errors"))]
+            source = (
+                "definition"
+                if record.get("kind") == "definition" or group == "package"
+                else "derivation"
+            )
+        entries.append(
+            {
+                "function": name,
+                "summary": summary,
+                "other_names": other,
+                "group": group,
+                "whole_task": base
+                not in {
+                    "double_power_law_mag_parameters",
+                    "demarcation_log_ratio",
+                    "virial_product_msun",
+                    "calibrations",
+                    "from_status",
+                    "load_env_file",
+                },
+                "inputs": [
+                    {"name": n, "unit": input_unit(n), "meaning": input_meaning(n)}
+                    for n in inspect.signature(function).parameters
+                ],
+                "outputs": outputs,
+                "forms": [
+                    base + suffix for suffix in CHECK["FORMS"] if hasattr(PACKAGE, base + suffix)
+                ],
+                "example": {"arguments": args},
+                "source": source,
+            }
+        )
+    groups = [
+        {"id": key, "title": title}
+        for key, title in (
+            ("eddington", "Radiation limits and black hole growth"),
+            ("virial", "Broad line masses and delays"),
+            ("bolometric", "Total light and optical to X-ray relations"),
+            ("xray", "X-ray flux and luminosity"),
+            ("radio", "Radio emission and jets"),
+            ("scaling", "Host galaxy mass relations"),
+            ("diagnostics", "Gas excitation, density and temperature"),
+            ("outflow", "Line profiles and escaping gas"),
+            ("lf", "Population densities and selection"),
+            ("package", "Package settings and errors"),
+        )
+    ]
     data = {"library": "pyrmathagn", "groups": groups, "functions": entries}
     (ROOT / CHECK["DATA"]).write_text(json.dumps(data) + "\n", encoding="utf-8")
 

@@ -171,3 +171,34 @@ fn empty_and_wrong_lengths() {
     assert!(gaussian_sum_velocities(&[]).is_err());
     assert!(one_over_va_density(&[],0.713).is_err());
 }
+// not here: apply_env_text: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: apply_env_var: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: apply_yaml: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: batch_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.
+// not here: by_key: calibration lookup/validation has no numeric arguments; pinned in tests/plain_api.rs.
+// not here: fingerprint: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: force_scalar_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.
+// not here: from_yaml: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: get: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: info: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: is_valid: calibration lookup/validation has no numeric arguments; pinned in tests/plain_api.rs.
+// not here: named_set_value: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: set_named: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: settings_align: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_env_text: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_env_var: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_yaml: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_default: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_fingerprint: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_get: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_info: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_info_count: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set_fraction: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set_named: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_size: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_validate: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_yaml: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: solar_mass: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: validate: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.
+// not here: yaml: metadata or text method with no numeric argument; pinned in tests/plain_api.rs.

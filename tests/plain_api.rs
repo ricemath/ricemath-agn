@@ -182,6 +182,14 @@ LddeLf::by_key(LddeLf::KEYS[0]);
 LddeLf::by_key(LddeLf::KEYS[0]).unwrap().is_valid();
 IracWedge::by_key(IracWedge::KEYS[0]);
 IracWedge::by_key(IracWedge::KEYS[0]).unwrap().is_valid();
+
+{ let mut s = Settings::DEFAULT; (s.apply_yaml("agn:\n  radiative_efficiency: 0.137\n"), s.radiative_efficiency) };
+{ let mut s = Settings::DEFAULT; (s.apply_env_text("RICEMATH_AGN_RADIATIVE_EFFICIENCY=0.137"), s.radiative_efficiency) };
+{ let mut s = Settings::DEFAULT; (s.apply_env_var("RICEMATH_AGN_RADIATIVE_EFFICIENCY", "0.137"), s.radiative_efficiency) };
+{ let mut s = Settings::DEFAULT; (s.set("radiative_efficiency", Measured::new(0.137,0.017).unwrap()), s.radiative_efficiency) };
+{ let mut s = Settings::DEFAULT; (s.set_fraction("radiative_efficiency",137,713), s.radiative_efficiency) };
+{ let mut s = Settings::DEFAULT; (s.set_named("constants", "codata2022_iau2015"), s.constants) };
+Settings::info();
 }.to_vec() }
 fn calls() -> String {
     let mut out = String::new();
@@ -210,3 +218,20 @@ fn the_version_of_libm_is_exact() {
     let cargo = include_str!("../Cargo.toml");
     assert!(cargo.contains("\"=0.2.16\""), "libm needs =0.2.16 in Cargo.toml");
 }
+// not here: batch_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.
+// not here: force_scalar_kernel: kernel selection has no numeric arguments; exercised in tests/batch.rs.
+// not here: settings_align: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_env_text: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_env_var: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_apply_yaml: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_default: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_fingerprint: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_get: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_info: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_info_count: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set_fraction: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_set_named: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_size: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_validate: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.
+// not here: settings_yaml: C boundary wrapper; exercised by capi/tests/calls.rs and Rust Settings calls.

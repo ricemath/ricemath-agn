@@ -166,10 +166,21 @@ fn direct_ref_without_locator_fails() {
 fn written_file_that_differs_fails() {
     fails_with(
         "written",
-        "docs/pages/bibliography.md",
-        |t| t + "extra\n",
+        "src/m.rs",
+        |t| t.replacen("# References", "# Refs", 1),
         "differs",
     );
+}
+
+#[test]
+fn made_files_are_written_and_not_compared() {
+    let root = sample("made");
+    edit(&root, "docs/pages/bibliography.md", |t| t + "extra\n");
+    let (ok, err) = run(&root, "--check");
+    assert!(ok, "{err}");
+    let page = fs::read_to_string(root.join("docs/pages/bibliography.md")).unwrap();
+    assert!(page.contains("## Sources and methods") && !page.ends_with("extra\n"));
+    let _ = fs::remove_dir_all(&root);
 }
 
 #[test]

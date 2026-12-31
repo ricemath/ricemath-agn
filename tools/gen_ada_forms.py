@@ -1,5 +1,6 @@
 """Writes the forms with an uncertainty (_u and _propagate) of the Ada modules, the child packages
 `Eddington.Forms`, `Xray.Forms`, `Lf.Forms`, `Outflow.Forms`, `Radio.Forms` and `Scaling.Forms`, in ada/src. The first line of each file says it is generated.
+Also writes `Ricemath_Agn.Batch`, the caller-owned array adapters of the scalar calls.
 The table of functions (name, inputs, limits, output name, pre-check) follows src/; the cores are in the
 parent packages.
 

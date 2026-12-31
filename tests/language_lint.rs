@@ -23,7 +23,9 @@ fn sandbox() -> Option<Sandbox> {
     }
     static NEXT: AtomicUsize = AtomicUsize::new(0);
     let path = std::env::temp_dir().join(format!(
-        "agn-lint-test-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)
+        "agn-lint-test-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
     ));
     fs::create_dir_all(path.join("tools")).unwrap();
     fs::copy(root.join("tools/lint.sh"), path.join("tools/lint.sh")).unwrap();
@@ -32,31 +34,59 @@ fn sandbox() -> Option<Sandbox> {
     }
     fs::write(path.join("wasm/old.js"), "// syntax input\n").unwrap();
     fs::write(path.join("capi/old.c"), "/* syntax input */\n").unwrap();
-    for tool in ["git", "dirname", "mktemp", "sort", "cut", "grep", "cat", "touch", "rm"] {
+    for tool in [
+        "git", "dirname", "mktemp", "sort", "cut", "grep", "cat", "touch", "rm",
+    ] {
         symlink(format!("/usr/bin/{tool}"), path.join("bin").join(tool)).unwrap();
     }
-    fs::write(path.join("bin/node"), "#!/bin/sh\necho fake-node\nexit \"${FAKE_LINT_STATUS:-0}\"\n").unwrap();
+    fs::write(
+        path.join("bin/node"),
+        "#!/bin/sh\necho fake-node\nexit \"${FAKE_LINT_STATUS:-0}\"\n",
+    )
+    .unwrap();
     fs::set_permissions(path.join("bin/node"), fs::Permissions::from_mode(0o755)).unwrap();
     let sandbox = Sandbox(path);
     for args in [
         vec!["init", "-q"],
         vec!["add", "."],
-        vec!["-c", "user.name=Lint Test", "-c", "user.email=lint@example.invalid", "commit", "-qm", "initial"],
+        vec![
+            "-c",
+            "user.name=Lint Test",
+            "-c",
+            "user.email=lint@example.invalid",
+            "commit",
+            "-qm",
+            "initial",
+        ],
         vec!["update-ref", "refs/remotes/origin/main", "HEAD"],
     ] {
-        let out = Command::new("/usr/bin/git").args(args).current_dir(&sandbox.0)
-            .env("HOME", sandbox.0.join("home")).env("GIT_CONFIG_NOSYSTEM", "1")
-            .output().unwrap();
-        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let out = Command::new("/usr/bin/git")
+            .args(args)
+            .current_dir(&sandbox.0)
+            .env("HOME", sandbox.0.join("home"))
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
     }
     Some(sandbox)
 }
 
 fn run(sandbox: &Sandbox, args: &[&str], status: &str) -> Output {
-    Command::new("/bin/sh").arg("tools/lint.sh").args(args)
-        .current_dir(&sandbox.0).env("PATH", sandbox.0.join("bin"))
-        .env("HOME", sandbox.0.join("home")).env("FAKE_LINT_STATUS", status)
-        .env("GIT_CONFIG_NOSYSTEM", "1").output().unwrap()
+    Command::new("/bin/sh")
+        .arg("tools/lint.sh")
+        .args(args)
+        .current_dir(&sandbox.0)
+        .env("PATH", sandbox.0.join("bin"))
+        .env("HOME", sandbox.0.join("home"))
+        .env("FAKE_LINT_STATUS", status)
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .output()
+        .unwrap()
 }
 
 #[test]

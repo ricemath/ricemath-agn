@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" role="img" aria-labelledby="title desc">
+  <title id="title">From broad-line measurements to the Eddington ratio</title>
+  <desc id="desc">A broad-line width and its required luminosity feed single_epoch_log_mass_msun. Convert the logarithmic result to a linear mass. Separately, a continuum band luminosity feeds bolometric_luminosity_continuum_erg_s. The linear mass and bolometric luminosity feed eddington_ratio. Arrows show data flow, not physical geometry.</desc>
+  <rect width="960" height="610" rx="16" fill="#f8fafc"/>
+  <g font-family="sans-serif" font-size="16" fill="#172b45">
+    <text x="32" y="40" font-size="23" font-weight="bold">Mass and light meet at the Eddington ratio</text>
+    <text x="32" y="69">Call map: arrows show which result supplies the next input.</text>
+    <g fill="#e4effa" stroke="#245785" stroke-width="2">
+      <rect x="30" y="100" width="425" height="74" rx="10"/>
+      <rect x="505" y="100" width="425" height="74" rx="10"/>
+      <rect x="30" y="222" width="425" height="74" rx="10"/>
+      <rect x="505" y="222" width="425" height="74" rx="10"/>
+      <rect x="30" y="344" width="425" height="74" rx="10"/>
+      <rect x="260" y="494" width="440" height="80" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="242" y="130">Broad-line width</text>
+      <text x="242" y="154">and the luminosity required by its set</text>
+      <text x="717" y="130">Continuum band luminosity</text>
+      <text x="717" y="154">and choice of band</text>
+      <text x="242" y="252" font-size="15">single_epoch_log_mass_msun</text>
+      <text x="242" y="277">logarithmic mass</text>
+      <text x="717" y="252" font-size="14">bolometric_luminosity_continuum_erg_s</text>
+      <text x="717" y="277">total luminosity</text>
+      <text x="242" y="375">Convert logarithmic mass</text>
+      <text x="242" y="399">to linear mass in solar masses</text>
+      <text x="480" y="526" font-weight="bold">eddington_ratio</text>
+      <text x="480" y="552">total luminosity / Eddington luminosity</text>
+    </g>
+    <g fill="none" stroke="#245785" stroke-width="3" stroke-linejoin="round">
+      <path d="M242 174 V216 M235 206 L242 216 L249 206"/>
+      <path d="M717 174 V216 M710 206 L717 216 L724 206"/>
+      <path d="M242 296 V338 M235 328 L242 338 L249 328"/>
+      <path d="M242 418 V455 H365 V488 M358 478 L365 488 L372 478"/>
+      <path d="M717 296 V455 H595 V488 M588 478 L595 488 L602 478"/>
+    </g>
+    <text x="35" y="448">linear mass</text>
+    <text x="735" y="386">total luminosity</text>
+  </g>
+</svg>

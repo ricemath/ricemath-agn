@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">From emission lines to outflow power and momentum</title>
+  <desc id="desc">A line ratio feeds electron_density_cm3. Density and a dust-corrected line luminosity feed the appropriate ionised gas mass function, with oxygen abundance also needed for the oxygen line. Gas mass, a supplied velocity and a radius feed mass_outflow_rate_msun_yr. The rate then feeds outflow_kinetic_power_erg_s with velocity and dispersion, or outflow_momentum_rate_dyn with velocity. Arrows show calculation order.</desc>
+  <rect width="960" height="720" rx="16" fill="#f8fafc"/>
+  <g font-family="sans-serif" font-size="16" fill="#172b45">
+    <text x="32" y="40" font-size="23" font-weight="bold">From line measurements to moving gas</text>
+    <text x="32" y="69">Call map: choose the mass function for the measured line.</text>
+    <g fill="#e4effa" stroke="#245785" stroke-width="2">
+      <rect x="30" y="100" width="425" height="80" rx="10"/>
+      <rect x="505" y="100" width="425" height="80" rx="10"/>
+      <rect x="30" y="225" width="425" height="75" rx="10"/>
+      <rect x="260" y="355" width="440" height="80" rx="10"/>
+      <rect x="260" y="490" width="440" height="75" rx="10"/>
+      <rect x="30" y="620" width="425" height="75" rx="10"/>
+      <rect x="505" y="620" width="425" height="75" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="242" y="132">Density-sensitive line ratio</text>
+      <text x="242" y="157">and doublet choice</text>
+      <text x="717" y="132">Dust-corrected line luminosity</text>
+      <text x="717" y="157">plus oxygen abundance for [O III]</text>
+      <text x="242" y="256">electron_density_cm3</text>
+      <text x="242" y="280">electron density</text>
+      <text x="480" y="381">ionised_gas_mass_balmer_msun</text>
+      <text x="480" y="402">or ionised_gas_mass_oiii_msun</text>
+      <text x="480" y="423">gas mass</text>
+      <text x="480" y="521">mass_outflow_rate_msun_yr</text>
+      <text x="480" y="546">mass rate</text>
+      <text x="242" y="651">outflow_kinetic_power_erg_s</text>
+      <text x="242" y="677">also needs speed and dispersion</text>
+      <text x="717" y="651">outflow_momentum_rate_dyn</text>
+      <text x="717" y="677">also needs speed</text>
+    </g>
+    <g fill="none" stroke="#245785" stroke-width="3" stroke-linejoin="round">
+      <path d="M242 180 V219 M235 209 L242 219 L249 209"/>
+      <path d="M242 300 V325 H365 V349 M358 339 L365 349 L372 339"/>
+      <path d="M717 180 V325 H595 V349 M588 339 L595 349 L602 339"/>
+      <path d="M480 435 V484 M473 474 L480 484 L487 474"/>
+      <path d="M480 565 V590 H242 V614 M235 604 L242 614 L249 604"/>
+      <path d="M480 590 H717 V614 M710 604 L717 614 L724 604"/>
+    </g>
+    <text x="505" y="469">Supply speed and radius</text>
+  </g>
+</svg>

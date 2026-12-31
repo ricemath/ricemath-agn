@@ -11,8 +11,6 @@ import java.lang.foreign.SymbolLookup;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,29 +43,7 @@ final class Native {
     }
 
     private static SymbolLookup open() {
-        List<Path> tried = new ArrayList<>();
-        String property = System.getProperty("ricemath.agn.library");
-        String variable = System.getenv("RMJ_LIBRARY");
-        if (property != null) {
-            tried.add(Path.of(property));
-        } else if (variable != null) {
-            tried.add(Path.of(variable));
-        } else {
-            String os = System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT);
-            String file = os.contains("win") ? "ricemath_agn_capi.dll"
-                    : os.contains("mac") ? "libricemath_agn_capi.dylib" : "libricemath_agn_capi.so";
-            for (String profile : new String[] {"release", "debug"}) {
-                tried.add(Path.of("target", profile, file));
-            }
-            tried.add(Path.of(file));
-        }
-        for (Path path : tried) {
-            if (Files.isRegularFile(path)) {
-                return SymbolLookup.libraryLookup(path.toAbsolutePath(), Arena.global());
-            }
-        }
-        throw new IllegalStateException("ricemath agn: the C library was not found; looked in " + tried
-                + "; set -Dricemath.agn.library=PATH");
+        return NativeLibrary.open();
     }
 
     static MethodHandle handle(String symbol, FunctionDescriptor descriptor) {

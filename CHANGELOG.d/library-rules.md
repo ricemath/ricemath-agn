@@ -1,0 +1,2 @@
+- Remove the two source PDFs while retaining their citations, links and verified SHA-256 values in provenance; guard against restoring source PDFs.
+- Add three complete daily-work examples with units and generated output, checked by running the Rust programs.

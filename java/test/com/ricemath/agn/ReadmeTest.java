@@ -30,8 +30,12 @@ public final class ReadmeTest {
             Files.writeString(source, m.group(1), StandardCharsets.UTF_8);
             String java = ProcessHandle.current().info().command().orElse("java");
             ProcessBuilder builder = new ProcessBuilder(java, "--enable-native-access=ALL-UNNAMED",
-                    "-Dricemath.agn.library=" + System.getProperty("ricemath.agn.library"), "-cp",
+                    "-cp",
                     System.getProperty("java.class.path"), source.toString());
+            String library = System.getProperty("ricemath.agn.library");
+            if (library != null) {
+                builder.command().add(2, "-Dricemath.agn.library=" + library);
+            }
             builder.environment().keySet().removeIf(k -> k.startsWith("RICEMATH_"));
             builder.redirectError(ProcessBuilder.Redirect.INHERIT);
             Process process = builder.start();

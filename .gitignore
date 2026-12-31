@@ -41,3 +41,6 @@ swift/.build/
 /perl/pm_to_blib
 /perl/Math-RiceMath-Agn-*/
 /perl/Math-RiceMath-Agn-*.tar.gz
+
+# Source documents are cited and hashed in the register, never tracked.
+/docs/sources/**/*.[pP][dD][fF]

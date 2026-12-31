@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 func checkRow(t *testing.T, id string, got float64, p Propagated, want float64, grad []float64, wantSD float64) {

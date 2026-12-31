@@ -1,0 +1,1 @@
+- The Go module path is ricemath.com/agn, with a package comment in go/doc.go; the Ada package lists its authors and maintainer fields.

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 // onePercent gives each named coefficient a standard deviation of 1 per cent of its value (the assumption of the oracle).

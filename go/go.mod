@@ -1,3 +1,3 @@
-module github.com/ricemath/ricemath-agn/go
+module ricemath.com/agn
 
 go 1.24

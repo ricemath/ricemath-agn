@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ricemath/ricemath-agn/go/internal/fixture"
+	"ricemath.com/agn/internal/fixture"
 )
 
 // TestReplayBolometricMore replays the rows of tests/data/bolometric.tsv for the functions of bolometric_more.go.

@@ -2,6 +2,7 @@ use strict;
 use warnings;
 use Test::More;
 use CPAN::Meta;
+use version ();
 use FindBin qw($Bin);
 
 # Given an unpacked archive, its generated metadata describes the shipped version and licences.
@@ -12,7 +13,7 @@ open my $module, '<', "$Bin/../lib/Math/RiceMath/Agn.pm" or die $!;
 my $body = do { local $/ = undef; <$module> };
 close $module or die $!;
 my ($version) = $body =~ /our \$VERSION = '([^']+)'/;
-is($meta->version, $version, 'archive and module version agree');
+is(version->parse($meta->version)->normal, version->parse($version)->normal, 'archive and module version agree');
 is_deeply([$meta->license], [qw(mit apache_2_0)],                  'both licence choices');
 is_deeply([$meta->authors], ['Kevin J. Rice <info@ricemath.com>'], 'author');
 my $resources = $meta->resources;

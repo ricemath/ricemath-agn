@@ -8,7 +8,7 @@ use Carp           qw(croak);
 use File::Basename qw(dirname);
 use File::Spec;
 use FFI::Platypus 2.00;
-use FFI::CheckLib qw(find_lib);
+use FFI::CheckLib         qw(find_lib);
 use FFI::Platypus::Buffer qw(scalar_to_buffer buffer_to_scalar);
 use FFI::Platypus::Memory qw(calloc free);
 use Math::RiceMath::Agn::Error;
@@ -43,10 +43,8 @@ sub _repository_candidates {
 
 sub ffi {
     return $ffi if $ffi;
-    my @sources = (
-        sub { return $ENV{RICEMATH_CAPI_LIB} // q{} },
-        \&_alien_candidates, \&_system_candidates, \&_repository_candidates,
-    );
+    my @sources =
+        (sub { return $ENV{RICEMATH_CAPI_LIB} // q{} }, \&_alien_candidates, \&_system_candidates, \&_repository_candidates,);
     for my $source (@sources) {
         for my $path ($source->()) {
             next if !defined $path || !-f $path;

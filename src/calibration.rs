@@ -371,10 +371,6 @@ impl VirialCalibration {
     }
 }
 
-#[expect(
-    clippy::unreadable_literal,
-    reason = "numeric code: the form of the formula"
-)]
 impl RadiusLuminosity {
     /// `bentz13_rl_all`: H-beta radius from `lambda L_lambda` at 5100 A, fit "All" (Bentz et al. 2013, Table 14).
     pub const BENTZ13_RL_ALL: Self = radius(

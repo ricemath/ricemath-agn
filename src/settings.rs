@@ -70,10 +70,6 @@ pub struct Constants {
     pub julian_year: Measured<f64>,
 }
 
-#[expect(
-    clippy::unreadable_literal,
-    reason = "numeric code: the form of the formula"
-)]
 impl Constants {
     /// The named set `codata2022_iau2015`.
     pub const CODATA2022_IAU2015: Self = Self {

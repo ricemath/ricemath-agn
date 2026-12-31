@@ -645,7 +645,15 @@ def main() -> None:
                     "load_env_file",
                 },
                 "inputs": [
-                    {"name": n, "unit": input_unit(n), "meaning": input_meaning(n)}
+                    {
+                        "name": n,
+                        "unit": input_unit(n),
+                        "meaning": (
+                            "Balmer gas line: 0 H-beta, 1 H-alpha"
+                            if n == "line" and base == "ionised_gas_mass_balmer_msun"
+                            else input_meaning(n)
+                        ),
+                    }
                     for n in inspect.signature(function).parameters
                 ],
                 "outputs": outputs,

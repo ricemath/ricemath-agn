@@ -25,7 +25,7 @@ fn law<const N: usize>(seed: u64, limits: [(f64, f64); N], check: impl Fn([f64; 
 }
 fn close(what: &str, got: f64, want: f64, tolerance: f64) {
     assert!(
-        (got - want).abs() <= tolerance * want.abs().max(1.0),
+        (got - want).abs() <= tolerance * want.abs(),
         "{what}: {got:e}, not {want:e}"
     );
 }

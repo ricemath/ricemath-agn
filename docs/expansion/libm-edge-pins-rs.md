@@ -20,3 +20,9 @@ Sampled profiles with extreme finite coordinates can collapse percentile widths 
 NaN asymmetry. Gaussian profiles can also collapse at extreme centres. The plain calls now
 reject NaN output fields with the library error; Go and Ada apply the same check.
 Ordinary finite outputs use the original arithmetic. ARM64 runs share the native pin file.
+
+Validation: all 163 pin rows match on native x86-64 and emulated ARM64. The 22
+new tests pass on both targets; the longest new ARM64 test group took under two
+seconds. The existing numeric replay tests, Go profile regressions and Ada replay
+(109 checks) pass. Workspace clippy and the no_std build pass. The whole gate
+is reserved for merge checks and was not run in this session.

@@ -214,3 +214,18 @@ fn generated_forms_inherit_the_plain_citation() {
     let (ok, err) = run(&root, "--check");
     assert!(ok, "{err}");
 }
+
+#[test]
+fn handwritten_number_form_still_needs_a_citation() {
+    if !Path::new("tools").is_dir() {
+        println!("repository check skipped: tools/ is absent");
+        return;
+    }
+    // Given a hand-written form, when citations are checked, then it still needs an entry.
+    fails_with(
+        "handwritten-form",
+        "src/m.rs",
+        |text| text + "\npub fn alpha_f32(x: f32) -> f32 { x }\n",
+        "alpha_f32",
+    );
+}

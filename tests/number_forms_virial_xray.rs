@@ -9,8 +9,8 @@ fn rest_frame_exact_ratio_and_integer_widths() {
         Ok(Fraction::new(20, 1).unwrap())
     );
     assert_eq!(
-        virial::rest_frame_lag_days_ratio(30_i64, 0_i32),
-        Ok(Fraction::new(30, 1).unwrap())
+        virial::rest_frame_lag_days_ratio(i64::MAX, 0_i32),
+        Ok(Fraction::from_int(i64::MAX.into()))
     );
     assert!(virial::rest_frame_lag_days_ratio(0_i32, 0_i32).is_err());
     assert!(virial::rest_frame_lag_days_ratio(30_i32, (1_i64, 0_i64)).is_err());
@@ -36,10 +36,10 @@ fn module_lists_have_examples_and_reasons_for_missing_forms() {
     }
     // Given module lists, when each row is read, then forms and omissions are documented.
     for module in ["virial", "xray"] {
-        let list = std::fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv")))
-            .unwrap();
-        let generated = std::fs::read_to_string(root.join(format!("src/generated/{module}.rs")))
-            .unwrap();
+        let list =
+            std::fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv"))).unwrap();
+        let generated =
+            std::fs::read_to_string(root.join(format!("src/generated/{module}.rs"))).unwrap();
         for row in list.lines().skip(1) {
             let cells: Vec<_> = row.split('\t').collect();
             assert_eq!(cells.len(), 9);

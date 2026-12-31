@@ -1,0 +1,1 @@
+- Add assistant descriptions, units, executable examples and search questions for every plain public Python function; include the catalogue in Python wheels and check it in the gate.

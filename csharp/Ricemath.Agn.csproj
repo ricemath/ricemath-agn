@@ -5,8 +5,24 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>CS1591;CA2255</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PackageId>RiceMath.Agn</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Formulas for active galactic nuclei (black hole mass, accretion, line classes, luminosity functions) with the native library for each platform inside the package. Each number that a paper measured or chose is a setting with a citation.</Description>
+    <Authors>Kevin J. Rice</Authors>
+    <PackageProjectUrl>https://ricemath.com</PackageProjectUrl>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ricemath/ricemath-agn</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>ricemath;agn;astrophysics;black-hole;uncertainty</PackageTags>
+    <IncludeSymbols>false</IncludeSymbols>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src/**/*.cs;generated/**/*.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <!-- NativeDir holds <rid>/native/<file> for each platform; the files go to runtimes/<rid>/native/<file>. -->
+  <ItemGroup Condition="'$(NativeDir)' != ''">
+    <None Include="$(NativeDir)**/*" Pack="true" PackagePath="runtimes/%(RecursiveDir)" Visible="false" />
   </ItemGroup>
 </Project>

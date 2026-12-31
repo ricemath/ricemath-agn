@@ -177,6 +177,8 @@ ruff check --no-cache --config tools/lint/ruff-baseline.toml tools tests
 step "cargo clippy: workspace and simd"
 nice -n 10 cargo clippy --offline --locked -j 2 --workspace --all-targets -- -D warnings
 nice -n 10 cargo clippy --offline --locked -j 2 -p ricemath-agn --all-targets --features simd -- -D warnings
+step "Validation report: each public function is in the report or in the gaps, files current"
+python3 -I tools/validation_report.py --check
 step "cargo test: workspace and simd"
 nice -n 10 cargo test --offline --locked -j 2 --workspace
 nice -n 10 cargo test --offline --locked -j 2 -p ricemath-agn --features simd

@@ -8,6 +8,8 @@ The Fortran package (`fortran/README.md`) has each function below under the same
 
 For numbers with a standard deviation, read the [guide](../guide/numbers-with-an-uncertainty.md).
 
+For the check of each function (source, points, largest difference, limit), read the [validation report](../validation-report.md). A function with no test data against an independent source is in [validation-gaps.tsv](../validation-gaps.tsv).
+
 The first version has the types only. Later versions add the functions.
 
 - `Measured`: a value with a standard deviation (`Measured::exact` has 0). The type is shared by the ricemath libraries (`ricemath-core`, alias `num_core`), so a value goes into another library with no conversion. `Measured::new` gives the shared error; `?` changes it into `UncertainError`.

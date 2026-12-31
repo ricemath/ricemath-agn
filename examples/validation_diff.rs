@@ -65,7 +65,11 @@ fn note(worst: &mut BTreeMap<String, f64>, name: &str, got: f64, want: f64) {
 }
 
 fn read(path: &str) -> String {
-    fs::read_to_string(format!("{}/tests/data/{path}.tsv", env!("CARGO_MANIFEST_DIR"))).unwrap()
+    fs::read_to_string(format!(
+        "{}/tests/data/{path}.tsv",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap()
 }
 
 fn main() {

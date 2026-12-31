@@ -13,3 +13,4 @@ Validation: four lint regressions passed in 0.08 seconds, also passed with an em
 and passed from the unpacked crate with tools/ absent. Strict clippy and the configured ruff check passed.
 All seven Ada runners passed: five AUnit tests, 35 Eddington rows, 169 uncertainty rows,
 109 luminosity-function/outflow checks, 119 remaining-function rows, 228 virial checks and coverage.
+The final `sh tools/lint.sh --all` run passed all 17 bindings in 120.09 seconds.

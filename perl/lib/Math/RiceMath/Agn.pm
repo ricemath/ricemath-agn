@@ -12,7 +12,7 @@ use Math::RiceMath::Agn::Settings;
 use Math::RiceMath::Agn::Uncertain;
 use Math::RiceMath::Agn::Generated;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 our @EXPORT_OK   = (@Math::RiceMath::Agn::Generated::EXPORT_OK, keys %Math::RiceMath::Agn::Generated::CONSTANT);
 our %EXPORT_TAGS = (all => \@EXPORT_OK);

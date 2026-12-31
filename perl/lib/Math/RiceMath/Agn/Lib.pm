@@ -8,35 +8,57 @@ use Carp           qw(croak);
 use File::Basename qw(dirname);
 use File::Spec;
 use FFI::Platypus 2.00;
+use FFI::CheckLib qw(find_lib);
 use FFI::Platypus::Buffer qw(scalar_to_buffer buffer_to_scalar);
 use FFI::Platypus::Memory qw(calloc free);
 use Math::RiceMath::Agn::Error;
 use Math::RiceMath::Agn::Buffer;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 my $ffi;
 my %function;
 
-sub _candidates {
+sub _alien_candidates {
+    return if !eval { require Alien::RiceMath; 1 };
+    my @paths = eval { Alien::RiceMath->dynamic_libs };
+    return @paths;
+}
+
+sub _system_candidates {
+    return find_lib(lib => 'ricemath_agn_capi');
+}
+
+sub _repository_candidates {
     my @found;
-    push @found, $ENV{RICEMATH_CAPI_LIB} if length($ENV{RICEMATH_CAPI_LIB} // q{});
     my $root = File::Spec->catdir(dirname($INC{'Math/RiceMath/Agn/Lib.pm'}), ('..') x 5);
     for my $profile (qw(release debug)) {
-        push @found, File::Spec->catfile($root, 'target', $profile, 'libricemath_agn_capi.so');
-        push @found, File::Spec->catfile($root, '..', 'target', $profile, 'libricemath_agn_capi.so');
+        for my $name (qw(libricemath_agn_capi.so libricemath_agn_capi.dylib ricemath_agn_capi.dll libricemath_agn_capi.dll)) {
+            push @found, File::Spec->catfile($root, 'target', $profile, $name);
+            push @found, File::Spec->catfile($root, '..', 'target', $profile, $name);
+        }
     }
     return @found;
 }
 
 sub ffi {
     return $ffi if $ffi;
-    for my $path (_candidates()) {
-        next if !-f $path;
-        $ffi = FFI::Platypus->new(api => 2, lib => $path);
-        return $ffi;
+    my @sources = (
+        sub { return $ENV{RICEMATH_CAPI_LIB} // q{} },
+        \&_alien_candidates, \&_system_candidates, \&_repository_candidates,
+    );
+    for my $source (@sources) {
+        for my $path ($source->()) {
+            next if !defined $path || !-f $path;
+            my $loaded = eval { FFI::Platypus->new(api => 2, lib => $path) };
+            next if !$loaded || !eval { $loaded->function('rm_agn_settings_size', [] => 'size_t'); 1 };
+            $ffi = $loaded;
+            return $ffi;
+        }
     }
-    croak 'Math::RiceMath::Agn: the C library was not found; set RICEMATH_CAPI_LIB. Looked in: ' . join q{, }, _candidates();
+    croak 'Math::RiceMath::Agn: install the ricemath-agn-capi shared C library and '
+        . 'FFI::Platypus / FFI::CheckLib Perl packages (optionally Alien::RiceMath); '
+        . 'set RICEMATH_CAPI_LIB to the full path of the shared library';
 }
 
 # Gives a function of the C library; $types lists the Platypus types of the arguments.

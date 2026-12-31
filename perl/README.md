@@ -14,8 +14,16 @@ FFI::Platypus. The numbers are the numbers of the C library.
 
 ## How to install
 
-You need Perl 5.20 or later, the module FFI::Platypus, and the shared C library
-`libricemath_agn_capi` built from this source folder (`cargo build -p ricemath-agn-capi`).
+Install the shared C library first, then install the Perl module from CPAN:
+
+```sh
+cpanm Math::RiceMath::Agn
+```
+
+You need Perl 5.20 or later, FFI::Platypus, FFI::CheckLib, and the shared C library
+`libricemath_agn_capi`. Get the source from https://github.com/ricemath/ricemath-agn
+and build it with `nice -n 10 cargo build --offline --locked -j 2 --release -p ricemath-agn-capi`
+after fetching the locked Cargo dependencies. Or install a C library release from that repository.
 Then, in the folder `perl/`:
 
 ```
@@ -25,8 +33,10 @@ make test
 make install
 ```
 
-Set `RICEMATH_CAPI_LIB` to the path of the shared library when it is not in `target/debug` or
-`target/release`.
+Set `RICEMATH_CAPI_LIB` to the full path of the shared library (`.so` on Linux, `.dylib` on
+macOS, or `.dll` on Windows). The loader tries that variable first, then the optional
+`Alien::RiceMath` module, system folders through FFI::CheckLib, and repository target folders.
+Alien::RiceMath is not required. The CPAN archive does not bundle the C library.
 
 ## Example
 
@@ -190,7 +200,7 @@ These functions of the C header are not in Perl. Each has a reason.
 
 ## Release notes
 
-- Version 0.001: first version, with the plain forms, the forms with uncertainty, and the settings.
+- Version 0.1.0: CPAN archive, library discovery, plain and uncertainty forms, and settings.
 
 ---
 **[justanyone.com](https://justanyone.com)** is the home page of Kevin J. Rice, who makes this library.

@@ -3,7 +3,7 @@ package Math::RiceMath::Agn::Uncertain;
 use strict;
 use warnings;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 sub new {
     my ($class, %field) = @_;

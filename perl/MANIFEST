@@ -15,3 +15,8 @@ t/lib/Support.pm
 t/readme.t
 t/replay.t
 t/settings.t
+Changes
+LICENSE
+LICENSE-MIT
+LICENSE-APACHE
+t/loader.t

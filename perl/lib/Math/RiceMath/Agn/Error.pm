@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use overload '""' => \&to_string, 'bool' => sub { 1 }, fallback => 1;
 
-our $VERSION = '0.001';
+our $VERSION = '0.1.0';
 
 sub new {
     my ($class, %field) = @_;

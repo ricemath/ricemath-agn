@@ -65,6 +65,51 @@ fn radius_set(key: &str) -> RadiusLuminosity {
     }
 }
 
+fn evaluate(name: &str, key: &str, a: &[f64], sd: f64) -> (f64, Vec<f64>, f64) {
+    let s = Settings::DEFAULT;
+    match name {
+        "virial_product_msun" => {
+            let p = v::virial_product_msun_propagate(&s, &[a[0], a[1]], &[0.0, 0.0], None).unwrap();
+            assert_eq!(v::virial_product_msun(a[0], a[1]).unwrap(), p.output.value);
+            (p.output.value, p.gradient.to_vec(), 0.0)
+        }
+        "reverberation_log_mass_msun" => {
+            let kind = if key == "fwhm" {
+                LineWidthKind::Fwhm
+            } else {
+                LineWidthKind::LineDispersion
+            };
+            let p = v::reverberation_log_mass_msun_propagate(
+                &s,
+                kind,
+                &[a[0], a[1]],
+                &[0.0, 0.0],
+                None,
+            )
+            .unwrap();
+            (p.output.value, p.gradient.to_vec(), p.output.std_dev)
+        }
+        "virial_log_mass_msun" => {
+            let set = virial_set(key);
+            let p =
+                v::virial_log_mass_msun_propagate(&set, &[a[0], a[1]], &[0.0, 0.0], None).unwrap();
+            let b =
+                v::virial_log_mass_msun_budget(&set, Measured::exact(a[0]), Measured::exact(a[1]))
+                    .unwrap();
+            assert_eq!(b.from_inputs, 0.0);
+            assert!(rel(p.output.std_dev, b.from_settings.max(1e-300)) < 1e-12 || sd == 0.0);
+            (p.output.value, p.gradient.to_vec(), b.from_settings)
+        }
+        _ => {
+            let set = radius_set(key);
+            let p =
+                v::radius_luminosity_log_radius_light_days_propagate(&set, &[a[0]], &[0.0], None)
+                    .unwrap();
+            (p.output.value, p.gradient.to_vec(), p.output.std_dev)
+        }
+    }
+}
+
 #[test]
 fn values_gradients_and_set_deviations_equal_the_oracle() {
     let text = std::fs::read_to_string(concat!(
@@ -80,56 +125,7 @@ fn values_gradients_and_set_deviations_equal_the_oracle() {
         let want = f[3].parse::<f64>().unwrap();
         let grad = nums(f[4]);
         let sd = f[5].parse::<f64>().unwrap();
-        let s = Settings::DEFAULT;
-        let (value, gradient, sets) = match name {
-            "virial_product_msun" => {
-                let p =
-                    v::virial_product_msun_propagate(&s, &[a[0], a[1]], &[0.0, 0.0], None).unwrap();
-                assert_eq!(v::virial_product_msun(a[0], a[1]).unwrap(), p.output.value);
-                (p.output.value, p.gradient.to_vec(), 0.0)
-            }
-            "reverberation_log_mass_msun" => {
-                let kind = if key == "fwhm" {
-                    LineWidthKind::Fwhm
-                } else {
-                    LineWidthKind::LineDispersion
-                };
-                let p = v::reverberation_log_mass_msun_propagate(
-                    &s,
-                    kind,
-                    &[a[0], a[1]],
-                    &[0.0, 0.0],
-                    None,
-                )
-                .unwrap();
-                (p.output.value, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "virial_log_mass_msun" => {
-                let set = virial_set(key);
-                let p = v::virial_log_mass_msun_propagate(&set, &[a[0], a[1]], &[0.0, 0.0], None)
-                    .unwrap();
-                let b = v::virial_log_mass_msun_budget(
-                    &set,
-                    Measured::exact(a[0]),
-                    Measured::exact(a[1]),
-                )
-                .unwrap();
-                assert_eq!(b.from_inputs, 0.0);
-                assert!(rel(p.output.std_dev, b.from_settings.max(1e-300)) < 1e-12 || sd == 0.0);
-                (p.output.value, p.gradient.to_vec(), b.from_settings)
-            }
-            _ => {
-                let set = radius_set(key);
-                let p = v::radius_luminosity_log_radius_light_days_propagate(
-                    &set,
-                    &[a[0]],
-                    &[0.0],
-                    None,
-                )
-                .unwrap();
-                (p.output.value, p.gradient.to_vec(), p.output.std_dev)
-            }
-        };
+        let (value, gradient, sets) = evaluate(name, key, &a, sd);
         assert!(
             rel(value, want) < 1e-12,
             "{name} {key} {a:?}: {value} vs {want}"

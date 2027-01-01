@@ -136,6 +136,18 @@ These links are reading aids, not sources for the formulas or calibration values
 
 ## Calling forms and shared types
 
+For a function named `eddington_ratio`, `eddington_ratio` takes `f64`, `eddington_ratio_f32` takes `f32` and rounds once, `eddington_ratio_u` takes measured numbers, and `eddington_ratio_ratio` takes integers and exact ratios. The ratio result is exact when the formula uses only arithmetic operations and whole powers; otherwise each ratio input is rounded once to `f64`. A 64-bit integer that `f64` cannot hold is an error. The full list is in `docs/number-forms.tsv`.
+
+```rust
+use ricemath_agn::eddington::{eddington_ratio, eddington_ratio_f32, eddington_ratio_ratio, eddington_ratio_u};
+use ricemath_agn::{Measured, Settings};
+
+let plain = eddington_ratio(1.0e45, 1.0e8).unwrap();
+let single_round = eddington_ratio_f32(1.0e45_f32, 1.0e8_f32).unwrap();
+let measured = eddington_ratio_u(&Settings::DEFAULT, Measured::exact(1.0e45), Measured::exact(1.0e8)).unwrap();
+let exact_inputs = eddington_ratio_ratio(1_000_000_000_000_i64, 100_000_000_i64).unwrap();
+```
+
 The Fortran package (`fortran/README.md`) has each function below under the same name; it has `measured` and
 `uncertain` types for the uncertain forms.
 

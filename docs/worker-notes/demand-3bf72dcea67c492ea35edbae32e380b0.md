@@ -1,0 +1,4 @@
+I will inspect the MATLAB generator and existing coverage before changing bindings.
+I will implement or document the 32 named functions without changing Rust or the C header.
+I will add replay coverage in the language folder and regenerate the MATLAB gap list.
+I will run focused checks only; the full gate belongs to merge tests.

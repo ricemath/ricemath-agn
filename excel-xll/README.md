@@ -129,7 +129,7 @@ dimension. A function with a calibration set takes the key of the set as its fir
 | `RMAGN_XRAY_LF_PER_DEX_MPC3` | log_luminosity_2_10_kev_erg_s, redshift, settings | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` | `RMAGN_XRAY_LF_PER_DEX_MPC3_U` |
 | `RMAGN_IRAC_AGN_SELECTED` | flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, settings | `bool`: the wedge of Donley et al. 2012; `irac_wedge` | - |
 
-Left out (the worksheet dispatcher converts scalar formula arguments and the value/std_dev/warning row; the C array and record layouts below have no worksheet conversion):
+Left out (the worksheet dispatcher converts scalar formula arguments and the value/std_dev/warning row; the C array and record layouts below have no worksheet conversion; the forms of this language come with its own task):
 
 - `accretion_rate_msun_yr_f32`
 - `accretion_rate_msun_yr_i64`
@@ -466,338 +466,35 @@ Left out (the worksheet dispatcher converts scalar formula arguments and the val
 
 | C function | Interface reason |
 |---|---|
-| `accretion_rate_msun_yr_f32` | the forms of this language come with its own task |
-| `accretion_rate_msun_yr_i64` | the forms of this language come with its own task |
-| `accretion_rate_msun_yr_ratio` | the forms of this language come with its own task |
-| `accretion_rate_msun_yr_with_f32` | the forms of this language come with its own task |
-| `accretion_rate_msun_yr_with_i64` | the forms of this language come with its own task |
-| `accretion_rate_msun_yr_with_ratio` | the forms of this language come with its own task |
 | `accretion_rate_thin_disc_msun_yr_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `accretion_rate_thin_disc_msun_yr_f32` | the forms of this language come with its own task |
-| `accretion_rate_thin_disc_msun_yr_i64` | the forms of this language come with its own task |
-| `accretion_rate_thin_disc_msun_yr_ratio` | the forms of this language come with its own task |
-| `accretion_rate_thin_disc_msun_yr_with_f32` | the forms of this language come with its own task |
-| `accretion_rate_thin_disc_msun_yr_with_i64` | the forms of this language come with its own task |
-| `accretion_rate_thin_disc_msun_yr_with_ratio` | the forms of this language come with its own task |
-| `alpha_ox_expected_f32` | the forms of this language come with its own task |
-| `alpha_ox_expected_i64` | the forms of this language come with its own task |
-| `alpha_ox_expected_ratio` | the forms of this language come with its own task |
-| `alpha_ox_expected_with_f32` | the forms of this language come with its own task |
-| `alpha_ox_expected_with_i64` | the forms of this language come with its own task |
-| `alpha_ox_expected_with_ratio` | the forms of this language come with its own task |
-| `alpha_ox_f32` | the forms of this language come with its own task |
-| `alpha_ox_i64` | the forms of this language come with its own task |
-| `alpha_ox_ratio` | the forms of this language come with its own task |
-| `alpha_ox_with_f32` | the forms of this language come with its own task |
-| `alpha_ox_with_i64` | the forms of this language come with its own task |
-| `alpha_ox_with_ratio` | the forms of this language come with its own task |
 | `binned_density` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
 | `bolometric_lf_per_dex_mpc3_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `bolometric_lf_per_dex_mpc3_f32` | the forms of this language come with its own task |
-| `bolometric_lf_per_dex_mpc3_i64` | the forms of this language come with its own task |
-| `bolometric_lf_per_dex_mpc3_ratio` | the forms of this language come with its own task |
-| `bolometric_lf_per_dex_mpc3_with_f32` | the forms of this language come with its own task |
-| `bolometric_lf_per_dex_mpc3_with_i64` | the forms of this language come with its own task |
-| `bolometric_lf_per_dex_mpc3_with_ratio` | the forms of this language come with its own task |
 | `bolometric_luminosity_constant_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `bolometric_luminosity_constant_erg_s_f32` | the forms of this language come with its own task |
-| `bolometric_luminosity_constant_erg_s_i64` | the forms of this language come with its own task |
-| `bolometric_luminosity_constant_erg_s_ratio` | the forms of this language come with its own task |
 | `bolometric_luminosity_continuum_erg_s_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `bolometric_luminosity_continuum_erg_s_f32` | the forms of this language come with its own task |
-| `bolometric_luminosity_continuum_erg_s_i64` | the forms of this language come with its own task |
-| `bolometric_luminosity_continuum_erg_s_ratio` | the forms of this language come with its own task |
-| `bolometric_luminosity_continuum_erg_s_with_f32` | the forms of this language come with its own task |
-| `bolometric_luminosity_continuum_erg_s_with_i64` | the forms of this language come with its own task |
-| `bolometric_luminosity_continuum_erg_s_with_ratio` | the forms of this language come with its own task |
-| `bolometric_luminosity_power_law_erg_s_f32` | the forms of this language come with its own task |
-| `bolometric_luminosity_power_law_erg_s_i64` | the forms of this language come with its own task |
-| `bolometric_luminosity_power_law_erg_s_ratio` | the forms of this language come with its own task |
 | `bolometric_luminosity_xray_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `bolometric_luminosity_xray_erg_s_with_f32` | the forms of this language come with its own task |
-| `bolometric_luminosity_xray_erg_s_with_i64` | the forms of this language come with its own task |
-| `bolometric_luminosity_xray_erg_s_with_ratio` | the forms of this language come with its own task |
-| `combined_class_f32` | the forms of this language come with its own task |
-| `combined_class_i64` | the forms of this language come with its own task |
-| `combined_class_ratio` | the forms of this language come with its own task |
-| `combined_class_with_f32` | the forms of this language come with its own task |
-| `combined_class_with_i64` | the forms of this language come with its own task |
-| `combined_class_with_ratio` | the forms of this language come with its own task |
-| `demarcation_excess_dex_f32` | the forms of this language come with its own task |
-| `demarcation_excess_dex_i64` | the forms of this language come with its own task |
-| `demarcation_excess_dex_ratio` | the forms of this language come with its own task |
-| `demarcation_log_ratio_f32` | the forms of this language come with its own task |
-| `demarcation_log_ratio_i64` | the forms of this language come with its own task |
-| `demarcation_log_ratio_ratio` | the forms of this language come with its own task |
 | `dimensionless_accretion_rate_thin_disc_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `dimensionless_accretion_rate_thin_disc_f32` | the forms of this language come with its own task |
-| `dimensionless_accretion_rate_thin_disc_i64` | the forms of this language come with its own task |
-| `dimensionless_accretion_rate_thin_disc_ratio` | the forms of this language come with its own task |
-| `dimensionless_accretion_rate_thin_disc_with_f32` | the forms of this language come with its own task |
-| `dimensionless_accretion_rate_thin_disc_with_i64` | the forms of this language come with its own task |
-| `dimensionless_accretion_rate_thin_disc_with_ratio` | the forms of this language come with its own task |
 | `double_power_law_mag_parameters` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
 | `double_power_law_per_dex_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `double_power_law_per_dex_f32` | the forms of this language come with its own task |
-| `double_power_law_per_dex_i64` | the forms of this language come with its own task |
-| `double_power_law_per_dex_ratio` | the forms of this language come with its own task |
 | `double_power_law_per_mag_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `double_power_law_per_mag_f32` | the forms of this language come with its own task |
-| `double_power_law_per_mag_i64` | the forms of this language come with its own task |
-| `double_power_law_per_mag_ratio` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_f32` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_i64` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_ratio` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_with_f32` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_with_i64` | the forms of this language come with its own task |
-| `eddington_accretion_rate_msun_yr_with_ratio` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_f32` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_i64` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_ratio` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_with_f32` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_with_i64` | the forms of this language come with its own task |
-| `eddington_luminosity_erg_s_with_ratio` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_f32` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_i64` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_ratio` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_with_f32` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_with_i64` | the forms of this language come with its own task |
-| `eddington_luminosity_opacity_erg_s_with_ratio` | the forms of this language come with its own task |
 | `eddington_ratio_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `eddington_ratio_f32` | the forms of this language come with its own task |
-| `eddington_ratio_i64` | the forms of this language come with its own task |
-| `eddington_ratio_ratio` | the forms of this language come with its own task |
-| `eddington_ratio_with_f32` | the forms of this language come with its own task |
-| `eddington_ratio_with_i64` | the forms of this language come with its own task |
-| `eddington_ratio_with_ratio` | the forms of this language come with its own task |
-| `electron_density_cm3_f32` | the forms of this language come with its own task |
-| `electron_density_cm3_i64` | the forms of this language come with its own task |
-| `electron_density_cm3_ratio` | the forms of this language come with its own task |
-| `electron_density_cm3_with_f32` | the forms of this language come with its own task |
-| `electron_density_cm3_with_i64` | the forms of this language come with its own task |
-| `electron_density_cm3_with_ratio` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_f32` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_i64` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_ratio` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_with_f32` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_with_i64` | the forms of this language come with its own task |
-| `electron_scattering_opacity_cm2_g_with_ratio` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_f32` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_i64` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_ratio` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_with_f32` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_with_i64` | the forms of this language come with its own task |
-| `electron_temperature_oiii_k_with_ratio` | the forms of this language come with its own task |
 | `gaussian_sum_velocities` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
 | `hbeta_log_radius_light_days_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `hbeta_log_radius_light_days_f32` | the forms of this language come with its own task |
-| `hbeta_log_radius_light_days_i64` | the forms of this language come with its own task |
-| `hbeta_log_radius_light_days_ratio` | the forms of this language come with its own task |
-| `hbeta_log_radius_light_days_with_f32` | the forms of this language come with its own task |
-| `hbeta_log_radius_light_days_with_i64` | the forms of this language come with its own task |
-| `hbeta_log_radius_light_days_with_ratio` | the forms of this language come with its own task |
 | `host_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `host_log_mass_msun_f32` | the forms of this language come with its own task |
-| `host_log_mass_msun_i64` | the forms of this language come with its own task |
-| `host_log_mass_msun_ratio` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_f32` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_i64` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_ratio` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_with_f32` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_with_i64` | the forms of this language come with its own task |
-| `ionised_gas_mass_balmer_msun_with_ratio` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_f32` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_i64` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_ratio` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_with_f32` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_with_i64` | the forms of this language come with its own task |
-| `ionised_gas_mass_oiii_msun_with_ratio` | the forms of this language come with its own task |
-| `irac_agn_selected_f32` | the forms of this language come with its own task |
-| `irac_agn_selected_i64` | the forms of this language come with its own task |
-| `irac_agn_selected_ratio` | the forms of this language come with its own task |
-| `irac_agn_selected_with_f32` | the forms of this language come with its own task |
-| `irac_agn_selected_with_i64` | the forms of this language come with its own task |
-| `irac_agn_selected_with_ratio` | the forms of this language come with its own task |
 | `log_cavity_power_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `log_cavity_power_erg_s_f32` | the forms of this language come with its own task |
-| `log_cavity_power_erg_s_i64` | the forms of this language come with its own task |
-| `log_cavity_power_erg_s_ratio` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_f32` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_i64` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_ratio` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_with_f32` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_with_i64` | the forms of this language come with its own task |
-| `log_luminosity_2_10_kev_from_mir_erg_s_with_ratio` | the forms of this language come with its own task |
 | `log_luminosity_2_kev_erg_s_hz_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `log_luminosity_2_kev_erg_s_hz_f32` | the forms of this language come with its own task |
-| `log_luminosity_2_kev_erg_s_hz_i64` | the forms of this language come with its own task |
-| `log_luminosity_2_kev_erg_s_hz_ratio` | the forms of this language come with its own task |
-| `log_luminosity_2_kev_erg_s_hz_with_f32` | the forms of this language come with its own task |
-| `log_luminosity_2_kev_erg_s_hz_with_i64` | the forms of this language come with its own task |
-| `log_luminosity_2_kev_erg_s_hz_with_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_k_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_k_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_k_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_v_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_v_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_luminosity_v_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_mass_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_mass_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_bulge_mass_ratio` | the forms of this language come with its own task |
 | `log_mass_msun_from_fundamental_plane_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `log_mass_msun_from_fundamental_plane_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_fundamental_plane_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_fundamental_plane_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_fundamental_plane_with_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_fundamental_plane_with_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_fundamental_plane_with_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_stellar_mass_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_stellar_mass_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_stellar_mass_ratio` | the forms of this language come with its own task |
-| `log_mass_msun_from_velocity_dispersion_f32` | the forms of this language come with its own task |
-| `log_mass_msun_from_velocity_dispersion_i64` | the forms of this language come with its own task |
-| `log_mass_msun_from_velocity_dispersion_ratio` | the forms of this language come with its own task |
 | `log_radio_core_luminosity_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `log_radio_core_luminosity_erg_s_f32` | the forms of this language come with its own task |
-| `log_radio_core_luminosity_erg_s_i64` | the forms of this language come with its own task |
-| `log_radio_core_luminosity_erg_s_ratio` | the forms of this language come with its own task |
-| `log_radio_core_luminosity_erg_s_with_f32` | the forms of this language come with its own task |
-| `log_radio_core_luminosity_erg_s_with_i64` | the forms of this language come with its own task |
-| `log_radio_core_luminosity_erg_s_with_ratio` | the forms of this language come with its own task |
-| `mass_after_growth_msun_f32` | the forms of this language come with its own task |
-| `mass_after_growth_msun_i64` | the forms of this language come with its own task |
-| `mass_after_growth_msun_ratio` | the forms of this language come with its own task |
-| `mass_after_growth_msun_with_f32` | the forms of this language come with its own task |
-| `mass_after_growth_msun_with_i64` | the forms of this language come with its own task |
-| `mass_after_growth_msun_with_ratio` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_f32` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_i64` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_ratio` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_with_f32` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_with_i64` | the forms of this language come with its own task |
-| `mass_outflow_rate_msun_yr_with_ratio` | the forms of this language come with its own task |
 | `nii_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `nii_class_f32` | the forms of this language come with its own task |
-| `nii_class_i64` | the forms of this language come with its own task |
-| `nii_class_ratio` | the forms of this language come with its own task |
-| `nii_class_with_f32` | the forms of this language come with its own task |
-| `nii_class_with_i64` | the forms of this language come with its own task |
-| `nii_class_with_ratio` | the forms of this language come with its own task |
 | `oi_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `oi_class_f32` | the forms of this language come with its own task |
-| `oi_class_i64` | the forms of this language come with its own task |
-| `oi_class_ratio` | the forms of this language come with its own task |
-| `oi_class_with_f32` | the forms of this language come with its own task |
-| `oi_class_with_i64` | the forms of this language come with its own task |
-| `oi_class_with_ratio` | the forms of this language come with its own task |
 | `one_over_va_density` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
-| `outflow_kinetic_power_erg_s_f32` | the forms of this language come with its own task |
-| `outflow_kinetic_power_erg_s_i64` | the forms of this language come with its own task |
-| `outflow_kinetic_power_erg_s_ratio` | the forms of this language come with its own task |
-| `outflow_kinetic_power_erg_s_with_f32` | the forms of this language come with its own task |
-| `outflow_kinetic_power_erg_s_with_i64` | the forms of this language come with its own task |
-| `outflow_kinetic_power_erg_s_with_ratio` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_f32` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_i64` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_ratio` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_with_f32` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_with_i64` | the forms of this language come with its own task |
-| `outflow_max_velocity_km_s_with_ratio` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_f32` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_i64` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_ratio` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_with_f32` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_with_i64` | the forms of this language come with its own task |
-| `outflow_momentum_rate_dyn_with_ratio` | the forms of this language come with its own task |
-| `power_law_band_ratio_f32` | the forms of this language come with its own task |
-| `power_law_band_ratio_i64` | the forms of this language come with its own task |
-| `power_law_band_ratio_ratio` | the forms of this language come with its own task |
 | `profile_velocities` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
-| `radio_loudness_f32` | the forms of this language come with its own task |
-| `radio_loudness_i64` | the forms of this language come with its own task |
-| `radio_loudness_ratio` | the forms of this language come with its own task |
-| `radio_loudness_with_f32` | the forms of this language come with its own task |
-| `radio_loudness_with_i64` | the forms of this language come with its own task |
-| `radio_loudness_with_ratio` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_f32` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_i64` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_ratio` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_with_f32` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_with_i64` | the forms of this language come with its own task |
-| `radio_luminosity_w_hz_with_ratio` | the forms of this language come with its own task |
 | `radius_luminosity_log_radius_light_days_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `radius_luminosity_log_radius_light_days_f32` | the forms of this language come with its own task |
-| `radius_luminosity_log_radius_light_days_i64` | the forms of this language come with its own task |
-| `radius_luminosity_log_radius_light_days_ratio` | the forms of this language come with its own task |
-| `rest_frame_lag_days_f32` | the forms of this language come with its own task |
-| `rest_frame_lag_days_i64` | the forms of this language come with its own task |
-| `rest_frame_lag_days_ratio` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_f32` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_i64` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_ratio` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_with_f32` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_with_i64` | the forms of this language come with its own task |
-| `reverberation_log_mass_msun_with_ratio` | the forms of this language come with its own task |
-| `salpeter_time_yr_f32` | the forms of this language come with its own task |
-| `salpeter_time_yr_i64` | the forms of this language come with its own task |
-| `salpeter_time_yr_ratio` | the forms of this language come with its own task |
-| `salpeter_time_yr_with_f32` | the forms of this language come with its own task |
-| `salpeter_time_yr_with_i64` | the forms of this language come with its own task |
-| `salpeter_time_yr_with_ratio` | the forms of this language come with its own task |
 | `sii_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
-| `sii_class_f32` | the forms of this language come with its own task |
-| `sii_class_i64` | the forms of this language come with its own task |
-| `sii_class_ratio` | the forms of this language come with its own task |
-| `sii_class_with_f32` | the forms of this language come with its own task |
-| `sii_class_with_i64` | the forms of this language come with its own task |
-| `sii_class_with_ratio` | the forms of this language come with its own task |
 | `single_epoch_log_mass_msun_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
 | `single_epoch_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `single_epoch_log_mass_msun_f32` | the forms of this language come with its own task |
-| `single_epoch_log_mass_msun_i64` | the forms of this language come with its own task |
-| `single_epoch_log_mass_msun_ratio` | the forms of this language come with its own task |
-| `single_epoch_log_mass_msun_with_f32` | the forms of this language come with its own task |
-| `single_epoch_log_mass_msun_with_i64` | the forms of this language come with its own task |
-| `single_epoch_log_mass_msun_with_ratio` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_f32` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_i64` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_ratio` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_with_f32` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_with_i64` | the forms of this language come with its own task |
-| `sphere_of_influence_angle_arcsec_with_ratio` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_f32` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_i64` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_ratio` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_with_f32` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_with_i64` | the forms of this language come with its own task |
-| `sphere_of_influence_radius_pc_with_ratio` | the forms of this language come with its own task |
 | `virial_log_mass_msun_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
 | `virial_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `virial_log_mass_msun_f32` | the forms of this language come with its own task |
-| `virial_log_mass_msun_i64` | the forms of this language come with its own task |
-| `virial_log_mass_msun_ratio` | the forms of this language come with its own task |
-| `virial_product_msun_f32` | the forms of this language come with its own task |
-| `virial_product_msun_i64` | the forms of this language come with its own task |
-| `virial_product_msun_ratio` | the forms of this language come with its own task |
-| `virial_product_msun_with_f32` | the forms of this language come with its own task |
-| `virial_product_msun_with_i64` | the forms of this language come with its own task |
-| `virial_product_msun_with_ratio` | the forms of this language come with its own task |
 | `xray_bolometric_correction_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
-| `xray_bolometric_correction_with_f32` | the forms of this language come with its own task |
-| `xray_bolometric_correction_with_i64` | the forms of this language come with its own task |
-| `xray_bolometric_correction_with_ratio` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_f32` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_i64` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_ratio` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_with_f32` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_with_i64` | the forms of this language come with its own task |
-| `xray_lf_per_dex_mpc3_with_ratio` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_f32` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_i64` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_ratio` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_with_f32` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_with_i64` | the forms of this language come with its own task |
-| `xray_luminosity_erg_s_with_ratio` | the forms of this language come with its own task |
 
 ## Release notes
 

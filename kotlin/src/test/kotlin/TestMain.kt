@@ -170,7 +170,8 @@ private fun page() {
     val examples = Regex("```kotlin\n.*?```\n\n```output\n.*?```", RegexOption.DOT_MATCHES_ALL).findAll(text).count()
     check(examples >= 3) { "the page has $examples examples with output" }
     val names = headerNames(root)
-    val omitted = leftOut(root)
+    val omitted = read(root.resolve("kotlin/not-in-this-package.tsv")).lines().filter { it.isNotBlank() }
+        .associate { it.substringBefore('\t') to it.substringAfter('\t') }
     val lost = names.filter { suffixOf(it, names) in listOf("", "_batch") }.filter { name ->
         val numeric = listOf("_f32", "_ratio", "_i64").any { name.endsWith(it) && name.dropLast(it.length) in names }
         val linked = numeric && text.contains("](not-in-this-package.tsv)") &&

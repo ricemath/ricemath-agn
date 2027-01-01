@@ -1,6 +1,7 @@
 /* The settings block and the error record of the C library, as R objects. The block is a raw vector; each call
  * copies it into aligned memory first. No formula and no file access is here: the C library parses the text. */
 #include "rmr.h"
+#include <errno.h>
 
 static size_t s_size = 0, s_align = 1;
 
@@ -196,4 +197,27 @@ SEXP rmr_settings_info_all(void)
     }
     UNPROTECT(1);
     return r;
+}
+
+SEXP rmr_settings_set_fraction(SEXP raw, SEXP key, SEXP num, SEXP den)
+{
+    void *blk = rmr_block(raw);
+    const char *k = rmr_text(key);
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    char *end;
+    errno = 0;
+    int64_t numerator = strtoll(rmr_text(num), &end, 10);
+    if (errno || *end) return rmr_error(RM_AGN_OUT_OF_RANGE, NULL, 0);
+    errno = 0;
+    int64_t denominator = strtoll(rmr_text(den), &end, 10);
+    if (errno || *end) return rmr_error(RM_AGN_OUT_OF_RANGE, NULL, 0);
+    int32_t status = rm_agn_settings_set_fraction(blk, k, strlen(k), numerator, denominator, &d);
+    return status ? rmr_error(status, &d, 0) : keep(blk);
+}
+
+SEXP rmr_settings_validate(SEXP raw)
+{
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    int32_t status = rm_agn_settings_validate(rmr_block(raw), &d);
+    return status ? rmr_error(status, &d, 0) : ScalarLogical(1);
 }

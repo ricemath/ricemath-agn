@@ -230,6 +230,50 @@ RMX_EXPORT XLOPER12* RMAGN_SETTINGS_DESCRIBE(XLOPER12* key) {
     return rmx_describe(k[0] ? k : NULL, buf, sizeof buf, &e) ? fail_with(&e) : res_str(buf);
 }
 
+/* The setters follow SET_DEFAULT: they change the add-in defaults and return zero. */
+RMX_EXPORT XLOPER12* RMAGN_SETTINGS_SET(XLOPER12* key, XLOPER12* value, XLOPER12* std_dev) {
+    char k[128];
+    double v, sd = 0;
+    rmx_err e;
+    if (!str_of(key, k, sizeof k) || !num_of(value, &v) ||
+        (!is_empty(std_dev) && !num_of(std_dev, &sd))) return res_error(xlerrValue);
+    return settings_result(rmx_settings_set((void*)rmx_default_block(), k, v, sd, &e), 0, &e);
+}
+
+RMX_EXPORT XLOPER12* RMAGN_SETTINGS_SET_FRACTION(XLOPER12* key, XLOPER12* num, XLOPER12* den) {
+    char k[128], n[32], d[32];
+    rmx_err e;
+    if (!str_of(key, k, sizeof k) || !str_of(num, n, sizeof n) || !str_of(den, d, sizeof d))
+        return res_error(xlerrValue);
+    return settings_result(rmx_settings_set_fraction((void*)rmx_default_block(), k, n, d, &e), 0, &e);
+}
+
+RMX_EXPORT XLOPER12* RMAGN_SETTINGS_SET_NAMED(XLOPER12* key, XLOPER12* set_key) {
+    char k[128], name[128];
+    rmx_err e;
+    if (!str_of(key, k, sizeof k) || !str_of(set_key, name, sizeof name)) return res_error(xlerrValue);
+    return settings_result(rmx_settings_set_named((void*)rmx_default_block(), k, name, &e), 0, &e);
+}
+
+RMX_EXPORT XLOPER12* RMAGN_SETTINGS_VALIDATE(XLOPER12* settings) {
+    rmx_err e = {0};
+    void* block;
+    if (!settings_of(settings, &block, &e)) return fail_with(&e);
+    int s = rmx_settings_validate(block ? block : rmx_default_block(), &e);
+    rmx_block_free(block);
+    return settings_result(s, 0, &e);
+}
+
+RMX_EXPORT XLOPER12* RMAGN_SETTINGS_FINGERPRINT(XLOPER12* settings) {
+    rmx_err e = {0};
+    void* block;
+    char out[17];
+    if (!settings_of(settings, &block, &e)) return fail_with(&e);
+    int s = rmx_settings_fingerprint(block ? block : rmx_default_block(), out, &e);
+    rmx_block_free(block);
+    return s ? fail_with(&e) : res_str(out);
+}
+
 /* ---- registration ---- */
 static void text12(XLOPER12* x, const char* s) { set_str(x, s); }
 
@@ -251,6 +295,11 @@ static void register_one(XLOPER12* dll, const char* proc, const char* types, con
 }
 
 static const rmx_registration settings_registrations[] = {
+    {"RMAGN_SETTINGS_SET", "QQQQ", "key, value, std_dev"},
+    {"RMAGN_SETTINGS_SET_FRACTION", "QQQQ", "key, num, den"},
+    {"RMAGN_SETTINGS_SET_NAMED", "QQQ", "key, set_key"},
+    {"RMAGN_SETTINGS_VALIDATE", "QQ", "settings"},
+    {"RMAGN_SETTINGS_FINGERPRINT", "QQ", "settings"},
     {"RMAGN_SETTINGS_DEFAULT", "Q", ""},
     {"RMAGN_SETTINGS_FROM_FILE", "QQ", "path"},
     {"RMAGN_SETTINGS_FROM_ENV", "Q", ""},

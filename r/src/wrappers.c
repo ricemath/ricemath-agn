@@ -600,3 +600,498 @@ SEXP rmr_irac_agn_selected(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
     RMR_NOU
     RMR_END
 }
+
+SEXP rmr_accretion_rate_thin_disc_msun_yr_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0) RMR_D(1) RMR_D(2)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_accretion_rate_thin_disc_msun_yr_budget(blk, rmr_m(a0[i], s0[i]), rmr_m(a1[i], s1[i]), rmr_m(a2[i], s2[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_dimensionless_accretion_rate_thin_disc_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0) RMR_D(1) RMR_D(2)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_dimensionless_accretion_rate_thin_disc_budget(blk, rmr_m(a0[i], s0[i]), rmr_m(a1[i], s1[i]), rmr_m(a2[i], s2[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_single_epoch_log_mass_msun_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_E(0) RMR_D(1) RMR_D(2)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_single_epoch_log_mass_msun_budget(blk, a0[i], rmr_m(a1[i], s1[i]), rmr_m(a2[i], s2[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_hbeta_log_radius_light_days_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_hbeta_log_radius_light_days_budget(blk, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_xray_bolometric_correction_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_xray_bolometric_correction_budget(blk, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_bolometric_luminosity_xray_erg_s_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_bolometric_luminosity_xray_erg_s_budget(blk, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_log_luminosity_2_kev_erg_s_hz_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_log_luminosity_2_kev_erg_s_hz_budget(blk, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_log_radio_core_luminosity_erg_s_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0) RMR_D(1)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_log_radio_core_luminosity_erg_s_budget(blk, rmr_m(a0[i], s0[i]), rmr_m(a1[i], s1[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_log_mass_msun_from_fundamental_plane_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0) RMR_D(1)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_log_mass_msun_from_fundamental_plane_budget(blk, rmr_m(a0[i], s0[i]), rmr_m(a1[i], s1[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_virial_log_mass_msun_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0) RMR_D(1)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_virial_log_mass_msun_budget(kp, kl, rmr_m(a0[i], s0[i]), rmr_m(a1[i], s1[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_radius_luminosity_log_radius_light_days_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_radius_luminosity_log_radius_light_days_budget(kp, kl, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_bolometric_luminosity_constant_erg_s_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_bolometric_luminosity_constant_erg_s_budget(kp, kl, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_log_cavity_power_erg_s_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_log_cavity_power_erg_s_budget(kp, kl, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_host_log_mass_msun_budget(SEXP st, SEXP key, SEXP args, SEXP sds, SEXP useu)
+{
+    RMR_BEGIN(REALSXP)
+    SEXP parts = PROTECT(allocMatrix(REALSXP, n, 3));
+    RMR_D(0)
+    RMR_LOOP
+        rm_agn_budget o; memset(&o, 0, sizeof o);
+        status = rm_agn_host_log_mass_msun_budget(kp, kl, rmr_m(a0[i], s0[i]), &o, &d);
+        if (status) { at = i + 1; break; }
+        REAL(val)[i] = o.value; REAL(sd)[i] = o.total;
+        INTEGER(wk)[i] = o.warning_kind;
+        SET_STRING_ELT(wi, i, o.warning_input ? mkCharLenCE(o.warning_input, (int)o.warning_input_len, CE_UTF8) : NA_STRING);
+        REAL(parts)[i] = o.from_inputs; REAL(parts)[n+i] = o.from_settings; REAL(parts)[2*n+i] = o.scatter;
+    }
+    if (status) { UNPROTECT(5); return rmr_error(status, &d, at); }
+    SEXP res = PROTECT(allocVector(VECSXP, 5));
+    SET_VECTOR_ELT(res, 0, val); SET_VECTOR_ELT(res, 1, sd);
+    SET_VECTOR_ELT(res, 2, wk); SET_VECTOR_ELT(res, 3, wi); SET_VECTOR_ELT(res, 4, parts);
+    UNPROTECT(6); return res;
+}
+
+SEXP rmr_profile_velocities(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    rm_agn_line_velocities o; memset(&o, 0, sizeof o);
+    int32_t status = rm_agn_profile_velocities(REAL(VECTOR_ELT(args, 0)), (size_t)XLENGTH(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), (size_t)XLENGTH(VECTOR_ELT(args, 1)), &o, &d);
+    if (status) return rmr_error(status, &d, 0);
+    SEXP result = PROTECT(allocVector(REALSXP, 9));
+    SEXP names = PROTECT(allocVector(STRSXP, 9));
+    REAL(result)[0] = o.v05_km_s; SET_STRING_ELT(names, 0, mkChar("v05_km_s"));
+    REAL(result)[1] = o.v10_km_s; SET_STRING_ELT(names, 1, mkChar("v10_km_s"));
+    REAL(result)[2] = o.v50_km_s; SET_STRING_ELT(names, 2, mkChar("v50_km_s"));
+    REAL(result)[3] = o.v90_km_s; SET_STRING_ELT(names, 3, mkChar("v90_km_s"));
+    REAL(result)[4] = o.v95_km_s; SET_STRING_ELT(names, 4, mkChar("v95_km_s"));
+    REAL(result)[5] = o.w80_km_s; SET_STRING_ELT(names, 5, mkChar("w80_km_s"));
+    REAL(result)[6] = o.w90_km_s; SET_STRING_ELT(names, 6, mkChar("w90_km_s"));
+    REAL(result)[7] = o.offset_km_s; SET_STRING_ELT(names, 7, mkChar("offset_km_s"));
+    REAL(result)[8] = o.asymmetry; SET_STRING_ELT(names, 8, mkChar("asymmetry"));
+    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;
+}
+
+SEXP rmr_gaussian_sum_velocities(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    SEXP a = VECTOR_ELT(args, 0); size_t count = (size_t)XLENGTH(a) / 3;
+    rm_agn_gaussian_component *components = (rm_agn_gaussian_component *)R_alloc(count, sizeof *components);
+    for (size_t i = 0; i < count; i++) {
+        components[i].flux = REAL(a)[3*i]; components[i].velocity_km_s = REAL(a)[3*i+1];
+        components[i].sigma_km_s = REAL(a)[3*i+2];
+    }
+    rm_agn_line_velocities o; memset(&o, 0, sizeof o);
+    int32_t status = rm_agn_gaussian_sum_velocities(components, count, &o, &d);
+    if (status) return rmr_error(status, &d, 0);
+    SEXP result = PROTECT(allocVector(REALSXP, 9));
+    SEXP names = PROTECT(allocVector(STRSXP, 9));
+    REAL(result)[0] = o.v05_km_s; SET_STRING_ELT(names, 0, mkChar("v05_km_s"));
+    REAL(result)[1] = o.v10_km_s; SET_STRING_ELT(names, 1, mkChar("v10_km_s"));
+    REAL(result)[2] = o.v50_km_s; SET_STRING_ELT(names, 2, mkChar("v50_km_s"));
+    REAL(result)[3] = o.v90_km_s; SET_STRING_ELT(names, 3, mkChar("v90_km_s"));
+    REAL(result)[4] = o.v95_km_s; SET_STRING_ELT(names, 4, mkChar("v95_km_s"));
+    REAL(result)[5] = o.w80_km_s; SET_STRING_ELT(names, 5, mkChar("w80_km_s"));
+    REAL(result)[6] = o.w90_km_s; SET_STRING_ELT(names, 6, mkChar("w90_km_s"));
+    REAL(result)[7] = o.offset_km_s; SET_STRING_ELT(names, 7, mkChar("offset_km_s"));
+    REAL(result)[8] = o.asymmetry; SET_STRING_ELT(names, 8, mkChar("asymmetry"));
+    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;
+}
+
+SEXP rmr_double_power_law_mag_parameters(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    rm_agn_mag_parameters o; memset(&o, 0, sizeof o);
+    int32_t status = rm_agn_double_power_law_mag_parameters(asReal(VECTOR_ELT(args, 0)), asReal(VECTOR_ELT(args, 1)), asReal(VECTOR_ELT(args, 2)), &o, &d);
+    if (status) return rmr_error(status, &d, 0);
+    SEXP result = PROTECT(allocVector(REALSXP, 3));
+    SEXP names = PROTECT(allocVector(STRSXP, 3));
+    REAL(result)[0] = o.phi_star_per_mag; SET_STRING_ELT(names, 0, mkChar("phi_star_per_mag"));
+    REAL(result)[1] = o.alpha; SET_STRING_ELT(names, 1, mkChar("alpha"));
+    REAL(result)[2] = o.beta; SET_STRING_ELT(names, 2, mkChar("beta"));
+    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;
+}
+
+SEXP rmr_one_over_va_density(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    rm_agn_uncertain o; memset(&o, 0, sizeof o);
+    int32_t status = rm_agn_one_over_va_density(REAL(VECTOR_ELT(args, 0)), (size_t)XLENGTH(VECTOR_ELT(args, 0)), asReal(VECTOR_ELT(args, 1)), &o, &d);
+    if (status) return rmr_error(status, &d, 0);
+    SEXP result = PROTECT(allocVector(REALSXP, 2));
+    SEXP names = PROTECT(allocVector(STRSXP, 2));
+    REAL(result)[0] = o.value; SET_STRING_ELT(names, 0, mkChar("value"));
+    REAL(result)[1] = o.std_dev; SET_STRING_ELT(names, 1, mkChar("std_dev"));
+    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;
+}
+
+SEXP rmr_binned_density(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    rm_agn_uncertain o; memset(&o, 0, sizeof o);
+    int32_t status = rm_agn_binned_density((uint64_t)asReal(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), (size_t)XLENGTH(VECTOR_ELT(args, 1)), REAL(VECTOR_ELT(args, 2)), (size_t)XLENGTH(VECTOR_ELT(args, 2)), &o, &d);
+    if (status) return rmr_error(status, &d, 0);
+    SEXP result = PROTECT(allocVector(REALSXP, 2));
+    SEXP names = PROTECT(allocVector(STRSXP, 2));
+    REAL(result)[0] = o.value; SET_STRING_ELT(names, 0, mkChar("value"));
+    REAL(result)[1] = o.std_dev; SET_STRING_ELT(names, 1, mkChar("std_dev"));
+    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;
+}
+
+SEXP rmr_virial_log_mass_msun_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_virial_log_mass_msun_batch(rmr_text(key), strlen(rmr_text(key)), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_single_epoch_log_mass_msun_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 1)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_single_epoch_log_mass_msun_batch(rmr_block(st), asInteger(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), REAL(VECTOR_ELT(args, 2)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_eddington_ratio_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_eddington_ratio_batch(rmr_block(st), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_bolometric_luminosity_continuum_erg_s_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 1)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_bolometric_luminosity_continuum_erg_s_batch(rmr_block(st), asInteger(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_nii_class_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(INTSXP, n));
+    int32_t status = rm_agn_nii_class_batch(rmr_block(st), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, INTEGER(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_sii_class_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(INTSXP, n));
+    int32_t status = rm_agn_sii_class_batch(rmr_block(st), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, INTEGER(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_oi_class_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(INTSXP, n));
+    int32_t status = rm_agn_oi_class_batch(rmr_block(st), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, INTEGER(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_double_power_law_per_dex_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_double_power_law_per_dex_batch(REAL(VECTOR_ELT(args, 0)), asReal(VECTOR_ELT(args, 1)), asReal(VECTOR_ELT(args, 2)), asReal(VECTOR_ELT(args, 3)), asReal(VECTOR_ELT(args, 4)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_double_power_law_per_mag_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_double_power_law_per_mag_batch(REAL(VECTOR_ELT(args, 0)), asReal(VECTOR_ELT(args, 1)), asReal(VECTOR_ELT(args, 2)), asReal(VECTOR_ELT(args, 3)), asReal(VECTOR_ELT(args, 4)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}
+
+SEXP rmr_bolometric_lf_per_dex_mpc3_batch(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)
+{
+    (void)st; (void)key; (void)unused; (void)flag;
+    rm_agn_detail d; memset(&d, 0, sizeof d);
+    size_t n = (size_t)XLENGTH(VECTOR_ELT(args, 0)); size_t failed = 0;
+    SEXP result = PROTECT(allocVector(REALSXP, n));
+    int32_t status = rm_agn_bolometric_lf_per_dex_mpc3_batch(rmr_block(st), REAL(VECTOR_ELT(args, 0)), REAL(VECTOR_ELT(args, 1)), n, REAL(result), &failed, &d);
+    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }
+    UNPROTECT(1); return result;
+}

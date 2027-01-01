@@ -247,3 +247,119 @@ xray_lf_per_dex_mpc3 <- function(log_luminosity_2_10_kev_erg_s, redshift, std_de
 irac_agn_selected <- function(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, std_dev = NULL, settings = NULL) {
   .rmr_run(rmr_irac_agn_selected, c("flux_density_ch1", "flux_density_ch2", "flux_density_ch3", "flux_density_ch4"), c("d", "d", "d", "d"), list(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4), std_dev, settings, NULL, TRUE, FALSE, "int")
 }
+
+accretion_rate_thin_disc_msun_yr_budget <- function(luminosity_opt_erg_s, mass_msun, cos_inclination, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_accretion_rate_thin_disc_msun_yr_budget, c("luminosity_opt_erg_s", "mass_msun", "cos_inclination"), c("d", "d", "d"), list(luminosity_opt_erg_s, mass_msun, cos_inclination), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+dimensionless_accretion_rate_thin_disc_budget <- function(luminosity_5100_erg_s, mass_msun, cos_inclination, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_dimensionless_accretion_rate_thin_disc_budget, c("luminosity_5100_erg_s", "mass_msun", "cos_inclination"), c("d", "d", "d"), list(luminosity_5100_erg_s, mass_msun, cos_inclination), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+single_epoch_log_mass_msun_budget <- function(line, line_width_km_s, luminosity_erg_s, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_single_epoch_log_mass_msun_budget, c("line", "line_width_km_s", "luminosity_erg_s"), c("Line", "d", "d"), list(line, line_width_km_s, luminosity_erg_s), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+hbeta_log_radius_light_days_budget <- function(luminosity_5100_erg_s, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_hbeta_log_radius_light_days_budget, c("luminosity_5100_erg_s"), c("d"), list(luminosity_5100_erg_s), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+xray_bolometric_correction_budget <- function(luminosity_bol_erg_s, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_xray_bolometric_correction_budget, c("luminosity_bol_erg_s"), c("d"), list(luminosity_bol_erg_s), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+bolometric_luminosity_xray_erg_s_budget <- function(luminosity_2_10_kev_erg_s, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_bolometric_luminosity_xray_erg_s_budget, c("luminosity_2_10_kev_erg_s"), c("d"), list(luminosity_2_10_kev_erg_s), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+log_luminosity_2_kev_erg_s_hz_budget <- function(log_luminosity_2500_erg_s_hz, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_log_luminosity_2_kev_erg_s_hz_budget, c("log_luminosity_2500_erg_s_hz"), c("d"), list(log_luminosity_2500_erg_s_hz), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+log_radio_core_luminosity_erg_s_budget <- function(log_luminosity_2_10_kev_erg_s, log_mass_msun, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_log_radio_core_luminosity_erg_s_budget, c("log_luminosity_2_10_kev_erg_s", "log_mass_msun"), c("d", "d"), list(log_luminosity_2_10_kev_erg_s, log_mass_msun), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+log_mass_msun_from_fundamental_plane_budget <- function(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s, std_dev = NULL, settings = NULL) {
+  .rmr_run(rmr_log_mass_msun_from_fundamental_plane_budget, c("log_radio_core_luminosity_erg_s", "log_luminosity_2_10_kev_erg_s"), c("d", "d"), list(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s), std_dev, settings, NULL, TRUE, TRUE, "b")
+}
+
+virial_log_mass_msun_budget <- function(set_key, line_width_km_s, luminosity_erg_s, std_dev = NULL) {
+  .rmr_run(rmr_virial_log_mass_msun_budget, c("line_width_km_s", "luminosity_erg_s"), c("d", "d"), list(line_width_km_s, luminosity_erg_s), std_dev, NULL, set_key, FALSE, TRUE, "b")
+}
+
+radius_luminosity_log_radius_light_days_budget <- function(set_key, luminosity_erg_s, std_dev = NULL) {
+  .rmr_run(rmr_radius_luminosity_log_radius_light_days_budget, c("luminosity_erg_s"), c("d"), list(luminosity_erg_s), std_dev, NULL, set_key, FALSE, TRUE, "b")
+}
+
+bolometric_luminosity_constant_erg_s_budget <- function(set_key, luminosity_erg_s, std_dev = NULL) {
+  .rmr_run(rmr_bolometric_luminosity_constant_erg_s_budget, c("luminosity_erg_s"), c("d"), list(luminosity_erg_s), std_dev, NULL, set_key, FALSE, TRUE, "b")
+}
+
+log_cavity_power_erg_s_budget <- function(set_key, log_radio_luminosity_erg_s, std_dev = NULL) {
+  .rmr_run(rmr_log_cavity_power_erg_s_budget, c("log_radio_luminosity_erg_s"), c("d"), list(log_radio_luminosity_erg_s), std_dev, NULL, set_key, FALSE, TRUE, "b")
+}
+
+host_log_mass_msun_budget <- function(set_key, host_property, std_dev = NULL) {
+  .rmr_run(rmr_host_log_mass_msun_budget, c("host_property"), c("d"), list(host_property), std_dev, NULL, set_key, FALSE, TRUE, "b")
+}
+
+profile_velocities <- function(velocity_km_s, flux) {
+  .rmr_extra(rmr_profile_velocities, list(velocity_km_s, flux), c('array', 'array'), NULL, NULL, FALSE, FALSE)
+}
+
+gaussian_sum_velocities <- function(components) {
+  .rmr_extra(rmr_gaussian_sum_velocities, list(components), c('components'), NULL, NULL, FALSE, FALSE)
+}
+
+double_power_law_mag_parameters <- function(phi_star_per_dex, gamma_1, gamma_2) {
+  .rmr_extra(rmr_double_power_law_mag_parameters, list(phi_star_per_dex, gamma_1, gamma_2), c('d', 'd', 'd'), NULL, NULL, FALSE, FALSE)
+}
+
+one_over_va_density <- function(accessible_volumes_mpc3, bin_width) {
+  .rmr_extra(rmr_one_over_va_density, list(accessible_volumes_mpc3, bin_width), c('array', 'd'), NULL, NULL, FALSE, FALSE)
+}
+
+binned_density <- function(count, nodes, accessible_volumes_mpc3) {
+  .rmr_extra(rmr_binned_density, list(count, nodes, accessible_volumes_mpc3), c('count', 'array', 'array'), NULL, NULL, FALSE, FALSE)
+}
+
+virial_log_mass_msun_batch <- function(set_key, line_width_km_s, luminosity_erg_s) {
+  .rmr_extra(rmr_virial_log_mass_msun_batch, list(line_width_km_s, luminosity_erg_s), c('array', 'array'), NULL, set_key, TRUE, FALSE)
+}
+
+single_epoch_log_mass_msun_batch <- function(line, line_width_km_s, luminosity_erg_s, settings = NULL) {
+  .rmr_extra(rmr_single_epoch_log_mass_msun_batch, list(line, line_width_km_s, luminosity_erg_s), c('Line', 'array', 'array'), settings, NULL, TRUE, FALSE)
+}
+
+eddington_ratio_batch <- function(luminosity_bol_erg_s, mass_msun, settings = NULL) {
+  .rmr_extra(rmr_eddington_ratio_batch, list(luminosity_bol_erg_s, mass_msun), c('array', 'array'), settings, NULL, TRUE, FALSE)
+}
+
+bolometric_luminosity_continuum_erg_s_batch <- function(band, luminosity_erg_s, settings = NULL) {
+  .rmr_extra(rmr_bolometric_luminosity_continuum_erg_s_batch, list(band, luminosity_erg_s), c('Band', 'array'), settings, NULL, TRUE, FALSE)
+}
+
+nii_class_batch <- function(log_nii_ha, log_oiii_hb, settings = NULL) {
+  .rmr_extra(rmr_nii_class_batch, list(log_nii_ha, log_oiii_hb), c('array', 'array'), settings, NULL, TRUE, TRUE)
+}
+
+sii_class_batch <- function(log_sii_ha, log_oiii_hb, settings = NULL) {
+  .rmr_extra(rmr_sii_class_batch, list(log_sii_ha, log_oiii_hb), c('array', 'array'), settings, NULL, TRUE, TRUE)
+}
+
+oi_class_batch <- function(log_oi_ha, log_oiii_hb, settings = NULL) {
+  .rmr_extra(rmr_oi_class_batch, list(log_oi_ha, log_oiii_hb), c('array', 'array'), settings, NULL, TRUE, TRUE)
+}
+
+double_power_law_per_dex_batch <- function(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2) {
+  .rmr_extra(rmr_double_power_law_per_dex_batch, list(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2), c('array', 'd', 'd', 'd', 'd'), NULL, NULL, TRUE, FALSE)
+}
+
+double_power_law_per_mag_batch <- function(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta) {
+  .rmr_extra(rmr_double_power_law_per_mag_batch, list(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta), c('array', 'd', 'd', 'd', 'd'), NULL, NULL, TRUE, FALSE)
+}
+
+bolometric_lf_per_dex_mpc3_batch <- function(log_luminosity_bol_erg_s, redshift, settings = NULL) {
+  .rmr_extra(rmr_bolometric_lf_per_dex_mpc3_batch, list(log_luminosity_bol_erg_s, redshift), c('array', 'array'), settings, NULL, TRUE, FALSE)
+}

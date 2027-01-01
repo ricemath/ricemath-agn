@@ -1,0 +1,1 @@
+- Add Excel XLL settings setters, validation and a lossless text fingerprint; document the array and record interface exclusions for all assigned C calls.

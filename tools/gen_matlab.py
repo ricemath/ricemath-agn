@@ -111,11 +111,17 @@ def missing_table(header):
         elif n.endswith("_budget"):
             reason = "The result is a record with three parts; use the uncertain form (two outputs) for the total."
         elif n.endswith("_batch"):
-            reason = "A call for a C array; each plain function already takes arrays element by element."
+            reason = f"the name is ricemath.agn.{n.removesuffix('_batch')} with array arguments; scalar arguments are broadcast."
         elif n in written or n in [f[0] for f in funcs] or any(n == w + sfx for w in written for sfx in ("_with", "_u", "_propagate")):
             continue
         else:
-            reason = "The arguments are tables or records, which a C caller gives with pointers; call the C library for it."
+            reason = {
+                "profile_velocities": "The MEX scalar dispatcher has no marshaller for the two profile slices and the line-velocity result record; call the C library for this aggregate operation.",
+                "gaussian_sum_velocities": "The MEX scalar dispatcher has no marshaller for an array of Gaussian-component records or the line-velocity result record; call the C library for this aggregate operation.",
+                "double_power_law_mag_parameters": "The MEX scalar dispatcher returns one value, not the three-field magnitude-parameter record; call the C library for this conversion.",
+                "one_over_va_density": "The MEX element-wise dispatcher cannot reduce a volume slice to one uncertain density result; call the C library for this aggregate operation.",
+                "binned_density": "The MEX element-wise dispatcher cannot reduce a count and the node and volume slices to one uncertain density result; call the C library for this aggregate operation.",
+            }.get(n, "The arguments are tables or records, which a C caller gives with pointers; call the C library for it.")
         rows.append(f"| `{n}` | {reason} |")
     return "\n".join(rows)
 

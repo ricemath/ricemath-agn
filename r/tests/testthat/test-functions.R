@@ -1,12 +1,14 @@
 ns <- asNamespace("ricemathagn")
 fns <- setdiff(getNamespaceExports("ricemathagn"),
                c("settings", "settings_from_file", "settings_from_env", "set_default_settings", "settings_yaml",
-                 "describe_settings", "settings_get", "settings_set", "ricemath_agn_error"))
+                 "describe_settings", "settings_get", "settings_set", "settings_set_fraction",
+                 "settings_validate", "ricemath_agn_error"))
 
 test_that("there are functions", expect_gte(length(fns), 50))
 
 test_that("each function gives a ricemath_agn_error for one invalid input", {
-  for (name in fns) {
+  for (name in fns[!grepl("_batch$", fns) & !fns %in% c("profile_velocities",
+      "gaussian_sum_velocities", "one_over_va_density", "binned_density")]) {
     fn <- get(name, envir = ns)
     formals_ <- names(formals(fn))
     args <- list()

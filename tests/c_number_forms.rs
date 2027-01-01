@@ -8,6 +8,11 @@ fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
 }
 
 fn check_number_forms(root: &Path) {
+    // The Rust package contains neither the bindings nor the repository tools.
+    // A checkout must still fail if any coverage input is missing.
+    if !root.join("capi").exists() && !root.join("tools").exists() {
+        return;
+    }
     let read = |p: &str| {
         fs::read_to_string(root.join(p)).unwrap_or_else(|error| panic!("{p}: {error}"))
     };
@@ -57,5 +62,14 @@ fn unpacked_crate_does_not_require_c_binding_files() {
     fs::create_dir_all(&root).unwrap();
     assert!(!root.join("capi").exists());
     assert!(!root.join("tools").exists());
+    check_number_forms(&root);
+}
+
+// Given a checkout, when coverage inputs are missing, then the coverage test still fails.
+#[test]
+#[should_panic(expected = "docs/number-forms.tsv:")]
+fn checkout_still_requires_coverage_inputs() {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("c-number-forms-incomplete-checkout");
+    fs::create_dir_all(root.join("tools")).unwrap();
     check_number_forms(&root);
 }

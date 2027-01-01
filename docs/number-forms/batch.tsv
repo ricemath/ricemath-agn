@@ -1,0 +1,13 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+batch_kernel	-	-	-	-	-			no real number
+force_scalar_kernel	-	-	-	-	-			no real number
+virial_log_mass_msun_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+single_epoch_log_mass_msun_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+eddington_ratio_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+bolometric_luminosity_continuum_erg_s_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+nii_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+sii_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+oi_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+double_power_law_per_dex_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+double_power_law_per_mag_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+bolometric_lf_per_dex_mpc3_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form

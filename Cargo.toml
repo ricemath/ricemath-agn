@@ -66,7 +66,7 @@ include = [
     "!/tests/user_pages.rs",
     "!/tests/bibliography.rs",
     "!/tests/exact_numbers_check.rs",
-    "!/tests/tool_present/**", "!/tests/features/**", "!/tests/bibliography/**",
+    "!/tests/features/**", "!/tests/bibliography/**",
 ]
 publish = false
 

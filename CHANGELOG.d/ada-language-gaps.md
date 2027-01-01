@@ -1,0 +1,1 @@
+- Ada adds ten batch calls with caller-owned result arrays, fractional settings and a fingerprint of the Ada settings text. Replay tests cover the generated oracle rows and array error behavior; the Ada coverage test now requires batch declarations.

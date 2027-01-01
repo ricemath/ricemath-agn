@@ -1,5 +1,6 @@
 """Writes the forms with an uncertainty (_u and _propagate) of the Ada modules, the child packages
 `Eddington.Forms`, `Xray.Forms`, `Lf.Forms`, `Outflow.Forms`, `Radio.Forms` and `Scaling.Forms`, in ada/src. The first line of each file says it is generated.
+Also writes `Ricemath_Agn.Batch`, the caller-owned array adapters of the scalar calls.
 The table of functions (name, inputs, limits, output name, pre-check) follows src/; the cores are in the
 parent packages.
 
@@ -509,6 +510,89 @@ def b_render(mod):
     return "\n".join(ads), "\n".join(adb)
 
 
+def batch_files() -> dict[str, str]:
+    """Array adapters reuse the scalar Ada calls and retain per-row diagnostics."""
+    cfg = "Ricemath_Agn.Settings.Settings"
+    signatures = [
+        ("Eddington_Ratio", "Eddington", ["Luminosity_Bol_Erg_S", "Mass_Msun"], [], True),
+        ("Bolometric_Luminosity_Continuum_Erg_S", "Bolometric", ["Luminosity_Erg_S"],
+         [("Band", "Ricemath_Agn.Bolometric.Continuum_Band")], True),
+        ("Virial_Log_Mass_Msun", "Virial", ["Line_Width_Km_S", "Luminosity_Erg_S"],
+         [("Set", "Ricemath_Agn.Virial.Virial_Calibration")], False),
+        ("Single_Epoch_Log_Mass_Msun", "Virial", ["Line_Width_Km_S", "Luminosity_Erg_S"],
+         [("Line", "Ricemath_Agn.Virial.Broad_Line")], True),
+        ("Nii_Class", "Diagnostics", ["Log_Nii_Ha", "Log_Oiii_Hb"], [], True),
+        ("Sii_Class", "Diagnostics", ["Log_Sii_Ha", "Log_Oiii_Hb"], [], True),
+        ("Oi_Class", "Diagnostics", ["Log_Oi_Ha", "Log_Oiii_Hb"], [], True),
+        ("Double_Power_Law_Per_Dex", "Lf", ["Log_Luminosity"],
+         [(n, "Real") for n in ("Log_Luminosity_Star", "Phi_Star", "Gamma_1", "Gamma_2")], False),
+        ("Double_Power_Law_Per_Mag", "Lf", ["Absolute_Magnitude"],
+         [(n, "Real") for n in ("Magnitude_Star", "Phi_Star_Per_Mag", "Alpha", "Beta")], False),
+        ("Bolometric_Lf_Per_Dex_Mpc3", "Lf", ["Log_Luminosity_Bol_Erg_S", "Redshift"], [], True),
+    ]
+    imports = "\n".join(f"with Ricemath_Agn.{m};" for m in
+                        ("Bolometric", "Diagnostics", "Settings", "Uncertain", "Virial"))
+    ads = [HEAD + imports, """--  Caller-owned arrays: equal lengths; independent lower bounds.
+--  Length failure leaves Values unchanged. Otherwise every row is evaluated,
+--  including rows after the first error. Failed_Index is a zero-based offset
+--  and is meaningful only when Status /= Ok. Empty arrays succeed.
+package Ricemath_Agn.Batch is
+   subtype Real_Array is Ricemath_Agn.Uncertain.Real_Array;
+   type Result_Array is array (Positive range <>) of Result;
+   type Class_Result_Array is array (Positive range <>) of
+     Ricemath_Agn.Diagnostics.Class_Result;
+   type Batch_Status is record
+      Status : Status_Kind := Ok;
+      Failed_Index : Natural := 0;
+      Argument : Text;
+      Reason : Text;
+   end record;
+"""]
+    adb = [HEAD + "with Ricemath_Agn.Eddington;\nwith Ricemath_Agn.Lf;\n",
+           "package body Ricemath_Agn.Batch is\n"]
+    for name, module, arrays, extra, settings in signatures:
+        classes = module == "Diagnostics"
+        params = [f"{n} : {t}" for n, t in extra] + [f"{n} : Real_Array" for n in arrays]
+        params += ["Values : in out " + ("Class_Result_Array" if classes else "Result_Array")]
+        if settings:
+            params += [f"S : {cfg} := Ricemath_Agn.Settings.Current_Default"]
+        signature = (f"   function {name}_Batch\n     ("
+                     + ";\n      ".join(params) + ") return Batch_Status")
+        ads.append(signature + ";\n")
+        length_checks = " or else ".join(f"{a}'Length /= Values'Length" for a in arrays)
+        arguments = [f"{a} ({a}'First + Offset)" for a in arrays]
+        if name.startswith("Double_Power"):
+            arguments += [n for n, _ in extra]
+        else:
+            arguments = [n for n, _ in extra] + arguments
+        if settings:
+            arguments.append("S")
+        call = f"Ricemath_Agn.{module}.{name} (" + ", ".join(arguments) + ")"
+        adb.append(signature + f""" is
+      Summary : Batch_Status;
+   begin
+      if {length_checks} then
+         return (Out_Of_Range, 0, U ("length"), U ("batch arrays must have equal lengths"));
+      end if;
+      for I in Values'Range loop
+         declare
+            Offset : constant Natural := I - Values'First;
+         begin
+            Values (I) := {call};
+            if Summary.Status = Ok and then Values (I).Status /= Ok then
+               Summary := (Values (I).Status, Offset, Values (I).Argument, Values (I).Reason);
+            end if;
+         end;
+      end loop;
+      return Summary;
+   end {name}_Batch;
+""")
+    ads.append("end Ricemath_Agn.Batch;\n")
+    adb.append("end Ricemath_Agn.Batch;\n")
+    return {f"ada/src/ricemath_agn-batch.{ext}": "\n".join(body)
+            for ext, body in [("ads", ads), ("adb", adb)]}
+
+
 def main():
     check = "--check" in sys.argv
     bad = False
@@ -522,6 +606,14 @@ def main():
                     bad = True
             else:
                 path.write_text(text)
+    for filename, body in batch_files().items():
+        path = ROOT / filename
+        if check:
+            if not path.exists() or path.read_text() != body:
+                print(f"gen_ada_forms: {path.name} differs", file=sys.stderr)
+                bad = True
+        else:
+            path.write_text(body)
     return 1 if bad else 0
 
 

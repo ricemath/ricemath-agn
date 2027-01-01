@@ -3,6 +3,7 @@
  *        host_test readme <README.md>          evaluates the example of the user page */
 #include "../src/core.h"
 #include <math.h>
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -196,6 +197,145 @@ static void config_cases(const char* root) {
     free(text);
 }
 
+/* Given the repository settings data, setters must replay its values and named sets. */
+static void settings_replay(const char* root) {
+    char path[512];
+    snprintf(path, sizeof path, "%s/spec/settings.tsv", root);
+    char* text = slurp(path);
+    CHECK(text != NULL, "cannot read settings data");
+    if (!text) return;
+    void* block = rmx_block_new();
+    rmx_err e;
+    int numeric = 0, named = 0, fractional = 0;
+    char* save = NULL;
+    for (char* line = strtok_r(text, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+        if (*line == '#') continue;
+        char* f[12];
+        if (fields(line, f, 12) < 4) continue;
+        if (strcmp(f[1], "set") == 0) {
+            CHECK(rmx_settings_set_named(block, f[0], f[2], &e) == 0, "%s: set_named %s", f[0], e.kind);
+            named++;
+        } else if (strcmp(f[1], "number") == 0) {
+            double value = strtod(f[2], NULL), sd = strtod(f[3], NULL), got, gs;
+            char* slash = strchr(f[2], '/');
+            if (slash) {
+                *slash = 0;
+                value = strtod(f[2], NULL) / strtod(slash + 1, NULL);
+                CHECK(rmx_settings_set_fraction(block, f[0], f[2], slash + 1, &e) == 0,
+                      "%s: fraction %s", f[0], e.kind);
+                CHECK(rmx_get(block, f[0], &got, &gs, &e) == 0 && got == value && gs == 0,
+                      "%s: fraction replay", f[0]);
+                fractional++;
+            }
+            CHECK(rmx_settings_set(block, f[0], value, sd, &e) == 0, "%s: set %s", f[0], e.kind);
+            CHECK(rmx_get(block, f[0], &got, &gs, &e) == 0 && got == value && gs == sd,
+                  "%s: numeric replay", f[0]);
+            numeric++;
+        }
+        CHECK(rmx_settings_validate(block, &e) == 0, "%s: validate %s", f[0], e.kind);
+        uint64_t direct;
+        rm_agn_detail d;
+        char fingerprint[17];
+        CHECK(rm_agn_settings_fingerprint(block, &direct, &d) == 0 &&
+              rmx_settings_fingerprint(block, fingerprint, &e) == 0 &&
+              strlen(fingerprint) == 16 && strtoumax(fingerprint, NULL, 16) == direct,
+              "%s: lossless fingerprint", f[0]);
+    }
+    CHECK(numeric > 0 && named > 0 && fractional > 0, "settings replay must cover all three setter forms");
+    printf("replayed %d numeric settings, %d fractions, %d named sets\n", numeric, fractional, named);
+    rmx_block_free(block);
+    free(text);
+}
+
+/* Replay generated settings examples without typing their fixture values into this test. */
+static void settings_oracle_replay(const char* root) {
+    char path[512];
+    snprintf(path, sizeof path, "%s/tests/data/plain_api.tsv", root);
+    char* text = slurp(path);
+    CHECK(text != NULL, "cannot read generated plain API data");
+    if (!text) return;
+    void* block = rmx_block_new();
+    rmx_err e;
+    int replayed = 0;
+    char* save = NULL;
+    for (char* line = strtok_r(text, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+        char* expected = strchr(line, '\t');
+        char* call;
+        char key[128], name[128];
+        double value, sd, want, ws, got, gs;
+        if (!expected) continue;
+        if ((call = strstr(line, "s.set(\"")) != NULL) {
+            if (sscanf(call, "s.set(\"%127[^\"]\", Measured::new(%lf,%lf)", key, &value, &sd) != 3) continue;
+            CHECK(rmx_settings_set(block, key, value, sd, &e) == 0, "oracle numeric setter");
+        } else if ((call = strstr(line, "s.set_fraction(\"")) != NULL) {
+            int64_t num, den;
+            char n[32], d[32];
+            if (sscanf(call, "s.set_fraction(\"%127[^\"]\",%" SCNd64 ",%" SCNd64 ")", key, &num, &den) != 3) continue;
+            snprintf(n, sizeof n, "%" PRId64, num);
+            snprintf(d, sizeof d, "%" PRId64, den);
+            CHECK(rmx_settings_set_fraction(block, key, n, d, &e) == 0, "oracle fraction setter");
+        } else if ((call = strstr(line, "s.set_named(\"")) != NULL) {
+            if (sscanf(call, "s.set_named(\"%127[^\"]\", \"%127[^\"]\")", key, name) != 2) continue;
+            CHECK(rmx_settings_set_named(block, key, name, &e) == 0, "oracle named setter");
+            char yaml[65536], needle[160];
+            snprintf(needle, sizeof needle, "set: %s", name);
+            CHECK(rmx_yaml(block, yaml, sizeof yaml, &e) == 0 && strstr(yaml, needle) != NULL &&
+                  strstr(expected, name) != NULL, "oracle named result");
+            replayed++;
+            continue;
+        } else continue;
+        char* measured = strstr(expected, "Measured { value: ");
+        CHECK(measured && sscanf(measured, "Measured { value: %lf, std_dev: %lf", &want, &ws) == 2 &&
+              rmx_get(block, key, &got, &gs, &e) == 0 && got == want && gs == ws, "oracle measured result");
+        CHECK(rmx_settings_validate(block, &e) == 0, "oracle settings validate");
+        replayed++;
+    }
+    CHECK(replayed == 3, "expected three generated settings examples, got %d", replayed);
+    printf("replayed %d generated settings examples\n", replayed);
+    rmx_block_free(block);
+    free(text);
+}
+
+/* Given invalid setters, errors preserve the settings; integer limits never round through double. */
+static void settings_edges(void) {
+    void* block = rmx_block_new();
+    rmx_err e;
+    char before[17], after[17];
+    CHECK(rmx_settings_fingerprint(block, before, &e) == 0, "initial fingerprint");
+    CHECK(rmx_settings_set(block, "no_such_key", 0, 0, &e) != 0 && strcmp(e.kind, "UnknownKey") == 0, "unknown numeric key");
+    CHECK(rmx_settings_set(block, "radiative_efficiency", NAN, 0, &e) != 0, "nonfinite setting");
+    CHECK(rmx_settings_set(block, "radiative_efficiency", 0, -1, &e) != 0, "negative uncertainty");
+    CHECK(rmx_settings_set_named(block, "virial_hbeta", "no_such_set", &e) != 0 && strcmp(e.kind, "UnknownSet") == 0,
+          "unknown named set");
+    CHECK(rmx_settings_set_fraction(block, "radiative_efficiency", "", "1", &e) != 0, "empty numerator");
+    CHECK(rmx_settings_set_fraction(block, "radiative_efficiency", "1.5", "2", &e) != 0, "fractional integer text");
+    CHECK(rmx_settings_set_fraction(block, "radiative_efficiency", "1", "0", &e) != 0, "zero denominator");
+    CHECK(rmx_settings_set_fraction(block, "radiative_efficiency", " 1", "2", &e) != 0, "whitespace integer text");
+    CHECK(rmx_settings_set_fraction(block, "radiative_efficiency", "+", "2", &e) != 0, "sign without digits");
+    CHECK(rmx_settings_fingerprint(block, after, &e) == 0 && strcmp(before, after) == 0, "failed setters preserve settings");
+    char max[32], min[32], overflow[40];
+    snprintf(max, sizeof max, "%" PRId64, INT64_MAX);
+    snprintf(min, sizeof min, "%" PRId64, INT64_MIN);
+    snprintf(overflow, sizeof overflow, "%s0", max);
+    CHECK(rmx_settings_set_fraction(block, "log_virial_factor_fwhm", overflow, max, &e) != 0, "integer overflow");
+    const char* numerators[] = {max, min};
+    for (size_t i = 0; i < sizeof numerators / sizeof numerators[0]; i++) {
+        void* direct = rmx_block_clone(block);
+        rm_agn_detail d;
+        const char* key = "log_virial_factor_fwhm";
+        int want = rm_agn_settings_set_fraction(direct, key, strlen(key),
+                                                i == 0 ? INT64_MAX : INT64_MIN, INT64_MAX, &d);
+        int got = rmx_settings_set_fraction(block, key, numerators[i], max, &e);
+        CHECK(got == want, "integer limits preserve the C status: got %d want %d", got, want);
+        CHECK(rmx_settings_fingerprint(block, before, &e) == 0 &&
+              rmx_settings_fingerprint(direct, after, &e) == 0 && strcmp(before, after) == 0,
+              "integer limits preserve the C settings result");
+        rmx_block_free(direct);
+    }
+    CHECK(rmx_settings_validate(block, &e) == 0, "validate after integer limit calls");
+    rmx_block_free(block);
+}
+
 static void settings_calls(void) {
     rmx_err e;
     char buf[65536];
@@ -315,6 +455,9 @@ int main(int argc, char** argv) {
     invalid();
     config_cases(argv[1]);
     settings_calls();
+    settings_replay(argv[1]);
+    settings_edges();
+    settings_oracle_replay(argv[1]);
     uncertain();
     printf(failures ? "excel-xll host test: %d failures\n" : "excel-xll host test: all passed\n", failures);
     return failures != 0;

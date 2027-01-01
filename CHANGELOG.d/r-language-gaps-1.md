@@ -1,0 +1,2 @@
+- Add the R uncertainty budgets, C batch calls, profile and density records, exact fraction settings and settings validation, with oracle fixture replays.
+- Reject unsupported C parameter declarations and missing result records explicitly in the R generator.

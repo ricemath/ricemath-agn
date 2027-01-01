@@ -33,6 +33,8 @@ type Uncertain struct {
 type Propagated struct {
 	Output   Uncertain
 	Gradient []float64
+
+	varInputs, varSettings float64 // the two parts of the variance, for the budget forms
 }
 
 const (
@@ -221,5 +223,6 @@ func propagate(limits []limit, calibration [][2]float64, values, stdDevs []float
 	if err := finite(sd, out); err != nil {
 		return Propagated{}, err
 	}
-	return Propagated{Output: Uncertain{Value: c.value, StdDev: sd, Warning: warning}, Gradient: c.grad}, nil
+	return Propagated{Output: Uncertain{Value: c.value, StdDev: sd, Warning: warning}, Gradient: c.grad,
+		varInputs: varInputs, varSettings: varSettings}, nil
 }

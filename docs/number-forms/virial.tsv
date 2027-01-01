@@ -1,0 +1,12 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+rest_frame_lag_days	yes	rounded	yes	exact	yes	lag_observed_days / (1 + redshift)	30.0, 0.5	
+virial_product_msun	yes	rounded	yes	rounded	yes		1.0, 1000.0	
+virial_product_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 2.0, 1000.0	uncertain: available through virial_product_msun_u with caller settings
+reverberation_log_mass_msun	yes	rounded	yes	rounded	yes		LineWidthKind::LineDispersion, 20.0, 3000.0	
+reverberation_log_mass_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, LineWidthKind::Fwhm, 1.0, 1000.0	uncertain: available through reverberation_log_mass_msun_u with caller settings
+virial_log_mass_msun	yes	rounded	yes	rounded	yes		&VirialCalibration::VP06_HBETA_FWHM_L5100, 4000.0, 1.0e16	
+single_epoch_log_mass_msun	yes	rounded	yes	rounded	yes		BroadLine::HBeta, 4000.0, 1.0e16	
+single_epoch_log_mass_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, BroadLine::MgII, 4000.0, 1.0e16	uncertain: available through single_epoch_log_mass_msun_u with caller settings
+radius_luminosity_log_radius_light_days	yes	rounded	yes	rounded	yes		&RadiusLuminosity::BENTZ13_RL_ALL, 1.0e16	
+hbeta_log_radius_light_days	yes	rounded	yes	rounded	yes		1.0e16	
+hbeta_log_radius_light_days_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e16	uncertain: available through hbeta_log_radius_light_days_u with caller settings

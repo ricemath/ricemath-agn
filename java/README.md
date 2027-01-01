@@ -267,312 +267,110 @@ valid rows are still written. The call then throws `AgnException`, whose `failed
 
 ## Number forms of the C library
 
-The forms `_f32`, `_ratio` and `_i64` are not in this package. Each line names one function with its reason.
+The forms `_f32`, `_ratio` and `_i64` are not in this package. Each line groups the forms of one function with their shared reason.
 
 - `eddington_ratio_with` reason: the forms of this language come with its own task
-- `bolometric_luminosity_constant_erg_s_f32` reason: the forms of this language come with its own task
-- `bolometric_luminosity_constant_erg_s_ratio` reason: the forms of this language come with its own task
-- `bolometric_luminosity_constant_erg_s_i64` reason: the forms of this language come with its own task
-- `bolometric_luminosity_power_law_erg_s_f32` reason: the forms of this language come with its own task
-- `bolometric_luminosity_power_law_erg_s_ratio` reason: the forms of this language come with its own task
-- `bolometric_luminosity_power_law_erg_s_i64` reason: the forms of this language come with its own task
-- `xray_bolometric_correction_with_f32` reason: the forms of this language come with its own task
-- `xray_bolometric_correction_with_ratio` reason: the forms of this language come with its own task
-- `xray_bolometric_correction_with_i64` reason: the forms of this language come with its own task
-- `bolometric_luminosity_xray_erg_s_with_f32` reason: the forms of this language come with its own task
-- `bolometric_luminosity_xray_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `bolometric_luminosity_xray_erg_s_with_i64` reason: the forms of this language come with its own task
-- `alpha_ox_f32` reason: the forms of this language come with its own task
-- `alpha_ox_ratio` reason: the forms of this language come with its own task
-- `alpha_ox_i64` reason: the forms of this language come with its own task
-- `alpha_ox_with_f32` reason: the forms of this language come with its own task
-- `alpha_ox_with_ratio` reason: the forms of this language come with its own task
-- `alpha_ox_with_i64` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_f32` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_ratio` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_i64` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_with_f32` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `bolometric_luminosity_continuum_erg_s_with_i64` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_f32` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_ratio` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_i64` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_with_f32` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_with_ratio` reason: the forms of this language come with its own task
-- `log_luminosity_2_kev_erg_s_hz_with_i64` reason: the forms of this language come with its own task
-- `alpha_ox_expected_f32` reason: the forms of this language come with its own task
-- `alpha_ox_expected_ratio` reason: the forms of this language come with its own task
-- `alpha_ox_expected_i64` reason: the forms of this language come with its own task
-- `alpha_ox_expected_with_f32` reason: the forms of this language come with its own task
-- `alpha_ox_expected_with_ratio` reason: the forms of this language come with its own task
-- `alpha_ox_expected_with_i64` reason: the forms of this language come with its own task
-- `demarcation_log_ratio_f32` reason: the forms of this language come with its own task
-- `demarcation_log_ratio_ratio` reason: the forms of this language come with its own task
-- `demarcation_log_ratio_i64` reason: the forms of this language come with its own task
-- `demarcation_excess_dex_f32` reason: the forms of this language come with its own task
-- `demarcation_excess_dex_ratio` reason: the forms of this language come with its own task
-- `demarcation_excess_dex_i64` reason: the forms of this language come with its own task
-- `nii_class_f32` reason: the forms of this language come with its own task
-- `nii_class_ratio` reason: the forms of this language come with its own task
-- `nii_class_i64` reason: the forms of this language come with its own task
-- `nii_class_with_f32` reason: the forms of this language come with its own task
-- `nii_class_with_ratio` reason: the forms of this language come with its own task
-- `nii_class_with_i64` reason: the forms of this language come with its own task
-- `sii_class_f32` reason: the forms of this language come with its own task
-- `sii_class_ratio` reason: the forms of this language come with its own task
-- `sii_class_i64` reason: the forms of this language come with its own task
-- `sii_class_with_f32` reason: the forms of this language come with its own task
-- `sii_class_with_ratio` reason: the forms of this language come with its own task
-- `sii_class_with_i64` reason: the forms of this language come with its own task
-- `oi_class_f32` reason: the forms of this language come with its own task
-- `oi_class_ratio` reason: the forms of this language come with its own task
-- `oi_class_i64` reason: the forms of this language come with its own task
-- `oi_class_with_f32` reason: the forms of this language come with its own task
-- `oi_class_with_ratio` reason: the forms of this language come with its own task
-- `oi_class_with_i64` reason: the forms of this language come with its own task
-- `combined_class_f32` reason: the forms of this language come with its own task
-- `combined_class_ratio` reason: the forms of this language come with its own task
-- `combined_class_i64` reason: the forms of this language come with its own task
-- `combined_class_with_f32` reason: the forms of this language come with its own task
-- `combined_class_with_ratio` reason: the forms of this language come with its own task
-- `combined_class_with_i64` reason: the forms of this language come with its own task
-- `electron_density_cm3_f32` reason: the forms of this language come with its own task
-- `electron_density_cm3_ratio` reason: the forms of this language come with its own task
-- `electron_density_cm3_i64` reason: the forms of this language come with its own task
-- `electron_density_cm3_with_f32` reason: the forms of this language come with its own task
-- `electron_density_cm3_with_ratio` reason: the forms of this language come with its own task
-- `electron_density_cm3_with_i64` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_f32` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_ratio` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_i64` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_with_f32` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_with_ratio` reason: the forms of this language come with its own task
-- `electron_temperature_oiii_k_with_i64` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_f32` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_ratio` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_i64` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_with_f32` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `eddington_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_f32` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_ratio` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_i64` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_with_f32` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `eddington_luminosity_opacity_erg_s_with_i64` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_f32` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_ratio` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_i64` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_with_f32` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_with_ratio` reason: the forms of this language come with its own task
-- `electron_scattering_opacity_cm2_g_with_i64` reason: the forms of this language come with its own task
-- `eddington_ratio_f32` reason: the forms of this language come with its own task
-- `eddington_ratio_ratio` reason: the forms of this language come with its own task
-- `eddington_ratio_i64` reason: the forms of this language come with its own task
-- `eddington_ratio_with_f32` reason: the forms of this language come with its own task
-- `eddington_ratio_with_ratio` reason: the forms of this language come with its own task
-- `eddington_ratio_with_i64` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_f32` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_ratio` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_i64` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_with_f32` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_with_ratio` reason: the forms of this language come with its own task
-- `accretion_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_f32` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_ratio` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_i64` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_with_f32` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_with_ratio` reason: the forms of this language come with its own task
-- `eddington_accretion_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
-- `salpeter_time_yr_f32` reason: the forms of this language come with its own task
-- `salpeter_time_yr_ratio` reason: the forms of this language come with its own task
-- `salpeter_time_yr_i64` reason: the forms of this language come with its own task
-- `salpeter_time_yr_with_f32` reason: the forms of this language come with its own task
-- `salpeter_time_yr_with_ratio` reason: the forms of this language come with its own task
-- `salpeter_time_yr_with_i64` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_f32` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_ratio` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_i64` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_with_f32` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_with_ratio` reason: the forms of this language come with its own task
-- `mass_after_growth_msun_with_i64` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_f32` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_ratio` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_i64` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_with_f32` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_with_ratio` reason: the forms of this language come with its own task
-- `accretion_rate_thin_disc_msun_yr_with_i64` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_f32` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_ratio` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_i64` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_with_f32` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_with_ratio` reason: the forms of this language come with its own task
-- `dimensionless_accretion_rate_thin_disc_with_i64` reason: the forms of this language come with its own task
-- `double_power_law_per_dex_f32` reason: the forms of this language come with its own task
-- `double_power_law_per_dex_ratio` reason: the forms of this language come with its own task
-- `double_power_law_per_dex_i64` reason: the forms of this language come with its own task
-- `double_power_law_per_mag_f32` reason: the forms of this language come with its own task
-- `double_power_law_per_mag_ratio` reason: the forms of this language come with its own task
-- `double_power_law_per_mag_i64` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_f32` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_ratio` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_i64` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_with_f32` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_with_ratio` reason: the forms of this language come with its own task
-- `bolometric_lf_per_dex_mpc3_with_i64` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_f32` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_ratio` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_i64` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_with_f32` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_with_ratio` reason: the forms of this language come with its own task
-- `xray_lf_per_dex_mpc3_with_i64` reason: the forms of this language come with its own task
-- `irac_agn_selected_f32` reason: the forms of this language come with its own task
-- `irac_agn_selected_ratio` reason: the forms of this language come with its own task
-- `irac_agn_selected_i64` reason: the forms of this language come with its own task
-- `irac_agn_selected_with_f32` reason: the forms of this language come with its own task
-- `irac_agn_selected_with_ratio` reason: the forms of this language come with its own task
-- `irac_agn_selected_with_i64` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_f32` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_ratio` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_i64` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_with_f32` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_with_ratio` reason: the forms of this language come with its own task
-- `outflow_max_velocity_km_s_with_i64` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_f32` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_ratio` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_i64` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_with_f32` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_with_ratio` reason: the forms of this language come with its own task
-- `ionised_gas_mass_balmer_msun_with_i64` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_f32` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_ratio` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_i64` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_with_f32` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_with_ratio` reason: the forms of this language come with its own task
-- `ionised_gas_mass_oiii_msun_with_i64` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_f32` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_ratio` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_i64` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_with_f32` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_with_ratio` reason: the forms of this language come with its own task
-- `mass_outflow_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_f32` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_ratio` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_i64` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_with_f32` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `outflow_kinetic_power_erg_s_with_i64` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_f32` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_ratio` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_i64` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_with_f32` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_with_ratio` reason: the forms of this language come with its own task
-- `outflow_momentum_rate_dyn_with_i64` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_f32` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_ratio` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_i64` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_with_f32` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_with_ratio` reason: the forms of this language come with its own task
-- `radio_luminosity_w_hz_with_i64` reason: the forms of this language come with its own task
-- `radio_loudness_f32` reason: the forms of this language come with its own task
-- `radio_loudness_ratio` reason: the forms of this language come with its own task
-- `radio_loudness_i64` reason: the forms of this language come with its own task
-- `radio_loudness_with_f32` reason: the forms of this language come with its own task
-- `radio_loudness_with_ratio` reason: the forms of this language come with its own task
-- `radio_loudness_with_i64` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_f32` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_ratio` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_i64` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_with_f32` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `log_radio_core_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_with_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_with_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_fundamental_plane_with_i64` reason: the forms of this language come with its own task
-- `log_cavity_power_erg_s_f32` reason: the forms of this language come with its own task
-- `log_cavity_power_erg_s_ratio` reason: the forms of this language come with its own task
-- `log_cavity_power_erg_s_i64` reason: the forms of this language come with its own task
-- `host_log_mass_msun_f32` reason: the forms of this language come with its own task
-- `host_log_mass_msun_ratio` reason: the forms of this language come with its own task
-- `host_log_mass_msun_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_velocity_dispersion_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_velocity_dispersion_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_velocity_dispersion_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_mass_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_mass_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_mass_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_k_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_k_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_k_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_v_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_v_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_bulge_luminosity_v_i64` reason: the forms of this language come with its own task
-- `log_mass_msun_from_stellar_mass_f32` reason: the forms of this language come with its own task
-- `log_mass_msun_from_stellar_mass_ratio` reason: the forms of this language come with its own task
-- `log_mass_msun_from_stellar_mass_i64` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_f32` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_ratio` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_i64` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_with_f32` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_with_ratio` reason: the forms of this language come with its own task
-- `sphere_of_influence_radius_pc_with_i64` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_f32` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_ratio` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_i64` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_with_f32` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_with_ratio` reason: the forms of this language come with its own task
-- `sphere_of_influence_angle_arcsec_with_i64` reason: the forms of this language come with its own task
-- `rest_frame_lag_days_f32` reason: the forms of this language come with its own task
-- `rest_frame_lag_days_ratio` reason: the forms of this language come with its own task
-- `rest_frame_lag_days_i64` reason: the forms of this language come with its own task
-- `virial_product_msun_f32` reason: the forms of this language come with its own task
-- `virial_product_msun_ratio` reason: the forms of this language come with its own task
-- `virial_product_msun_i64` reason: the forms of this language come with its own task
-- `virial_product_msun_with_f32` reason: the forms of this language come with its own task
-- `virial_product_msun_with_ratio` reason: the forms of this language come with its own task
-- `virial_product_msun_with_i64` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_f32` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_ratio` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_i64` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_with_f32` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_with_ratio` reason: the forms of this language come with its own task
-- `reverberation_log_mass_msun_with_i64` reason: the forms of this language come with its own task
-- `virial_log_mass_msun_f32` reason: the forms of this language come with its own task
-- `virial_log_mass_msun_ratio` reason: the forms of this language come with its own task
-- `virial_log_mass_msun_i64` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_f32` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_ratio` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_i64` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_with_f32` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_with_ratio` reason: the forms of this language come with its own task
-- `single_epoch_log_mass_msun_with_i64` reason: the forms of this language come with its own task
-- `radius_luminosity_log_radius_light_days_f32` reason: the forms of this language come with its own task
-- `radius_luminosity_log_radius_light_days_ratio` reason: the forms of this language come with its own task
-- `radius_luminosity_log_radius_light_days_i64` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_f32` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_ratio` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_i64` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_with_f32` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_with_ratio` reason: the forms of this language come with its own task
-- `hbeta_log_radius_light_days_with_i64` reason: the forms of this language come with its own task
-- `power_law_band_ratio_f32` reason: the forms of this language come with its own task
-- `power_law_band_ratio_ratio` reason: the forms of this language come with its own task
-- `power_law_band_ratio_i64` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_f32` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_ratio` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_i64` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_with_f32` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `xray_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_f32` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_ratio` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_i64` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_with_f32` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_with_ratio` reason: the forms of this language come with its own task
-- `log_luminosity_2_10_kev_from_mir_erg_s_with_i64` reason: the forms of this language come with its own task
+- `bolometric_luminosity_constant_erg_s_f32`, `bolometric_luminosity_constant_erg_s_ratio`, `bolometric_luminosity_constant_erg_s_i64` reason: the forms of this language come with its own task
+- `bolometric_luminosity_power_law_erg_s_f32`, `bolometric_luminosity_power_law_erg_s_ratio`, `bolometric_luminosity_power_law_erg_s_i64` reason: the forms of this language come with its own task
+- `xray_bolometric_correction_with_f32`, `xray_bolometric_correction_with_ratio`, `xray_bolometric_correction_with_i64` reason: the forms of this language come with its own task
+- `bolometric_luminosity_xray_erg_s_with_f32`, `bolometric_luminosity_xray_erg_s_with_ratio`, `bolometric_luminosity_xray_erg_s_with_i64` reason: the forms of this language come with its own task
+- `alpha_ox_f32`, `alpha_ox_ratio`, `alpha_ox_i64` reason: the forms of this language come with its own task
+- `alpha_ox_with_f32`, `alpha_ox_with_ratio`, `alpha_ox_with_i64` reason: the forms of this language come with its own task
+- `bolometric_luminosity_continuum_erg_s_f32`, `bolometric_luminosity_continuum_erg_s_ratio`, `bolometric_luminosity_continuum_erg_s_i64` reason: the forms of this language come with its own task
+- `bolometric_luminosity_continuum_erg_s_with_f32`, `bolometric_luminosity_continuum_erg_s_with_ratio`, `bolometric_luminosity_continuum_erg_s_with_i64` reason: the forms of this language come with its own task
+- `log_luminosity_2_kev_erg_s_hz_f32`, `log_luminosity_2_kev_erg_s_hz_ratio`, `log_luminosity_2_kev_erg_s_hz_i64` reason: the forms of this language come with its own task
+- `log_luminosity_2_kev_erg_s_hz_with_f32`, `log_luminosity_2_kev_erg_s_hz_with_ratio`, `log_luminosity_2_kev_erg_s_hz_with_i64` reason: the forms of this language come with its own task
+- `alpha_ox_expected_f32`, `alpha_ox_expected_ratio`, `alpha_ox_expected_i64` reason: the forms of this language come with its own task
+- `alpha_ox_expected_with_f32`, `alpha_ox_expected_with_ratio`, `alpha_ox_expected_with_i64` reason: the forms of this language come with its own task
+- `demarcation_log_ratio_f32`, `demarcation_log_ratio_ratio`, `demarcation_log_ratio_i64` reason: the forms of this language come with its own task
+- `demarcation_excess_dex_f32`, `demarcation_excess_dex_ratio`, `demarcation_excess_dex_i64` reason: the forms of this language come with its own task
+- `nii_class_f32`, `nii_class_ratio`, `nii_class_i64` reason: the forms of this language come with its own task
+- `nii_class_with_f32`, `nii_class_with_ratio`, `nii_class_with_i64` reason: the forms of this language come with its own task
+- `sii_class_f32`, `sii_class_ratio`, `sii_class_i64` reason: the forms of this language come with its own task
+- `sii_class_with_f32`, `sii_class_with_ratio`, `sii_class_with_i64` reason: the forms of this language come with its own task
+- `oi_class_f32`, `oi_class_ratio`, `oi_class_i64` reason: the forms of this language come with its own task
+- `oi_class_with_f32`, `oi_class_with_ratio`, `oi_class_with_i64` reason: the forms of this language come with its own task
+- `combined_class_f32`, `combined_class_ratio`, `combined_class_i64` reason: the forms of this language come with its own task
+- `combined_class_with_f32`, `combined_class_with_ratio`, `combined_class_with_i64` reason: the forms of this language come with its own task
+- `electron_density_cm3_f32`, `electron_density_cm3_ratio`, `electron_density_cm3_i64` reason: the forms of this language come with its own task
+- `electron_density_cm3_with_f32`, `electron_density_cm3_with_ratio`, `electron_density_cm3_with_i64` reason: the forms of this language come with its own task
+- `electron_temperature_oiii_k_f32`, `electron_temperature_oiii_k_ratio`, `electron_temperature_oiii_k_i64` reason: the forms of this language come with its own task
+- `electron_temperature_oiii_k_with_f32`, `electron_temperature_oiii_k_with_ratio`, `electron_temperature_oiii_k_with_i64` reason: the forms of this language come with its own task
+- `eddington_luminosity_erg_s_f32`, `eddington_luminosity_erg_s_ratio`, `eddington_luminosity_erg_s_i64` reason: the forms of this language come with its own task
+- `eddington_luminosity_erg_s_with_f32`, `eddington_luminosity_erg_s_with_ratio`, `eddington_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
+- `eddington_luminosity_opacity_erg_s_f32`, `eddington_luminosity_opacity_erg_s_ratio`, `eddington_luminosity_opacity_erg_s_i64` reason: the forms of this language come with its own task
+- `eddington_luminosity_opacity_erg_s_with_f32`, `eddington_luminosity_opacity_erg_s_with_ratio`, `eddington_luminosity_opacity_erg_s_with_i64` reason: the forms of this language come with its own task
+- `electron_scattering_opacity_cm2_g_f32`, `electron_scattering_opacity_cm2_g_ratio`, `electron_scattering_opacity_cm2_g_i64` reason: the forms of this language come with its own task
+- `electron_scattering_opacity_cm2_g_with_f32`, `electron_scattering_opacity_cm2_g_with_ratio`, `electron_scattering_opacity_cm2_g_with_i64` reason: the forms of this language come with its own task
+- `eddington_ratio_f32`, `eddington_ratio_ratio`, `eddington_ratio_i64` reason: the forms of this language come with its own task
+- `eddington_ratio_with_f32`, `eddington_ratio_with_ratio`, `eddington_ratio_with_i64` reason: the forms of this language come with its own task
+- `accretion_rate_msun_yr_f32`, `accretion_rate_msun_yr_ratio`, `accretion_rate_msun_yr_i64` reason: the forms of this language come with its own task
+- `accretion_rate_msun_yr_with_f32`, `accretion_rate_msun_yr_with_ratio`, `accretion_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
+- `eddington_accretion_rate_msun_yr_f32`, `eddington_accretion_rate_msun_yr_ratio`, `eddington_accretion_rate_msun_yr_i64` reason: the forms of this language come with its own task
+- `eddington_accretion_rate_msun_yr_with_f32`, `eddington_accretion_rate_msun_yr_with_ratio`, `eddington_accretion_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
+- `salpeter_time_yr_f32`, `salpeter_time_yr_ratio`, `salpeter_time_yr_i64` reason: the forms of this language come with its own task
+- `salpeter_time_yr_with_f32`, `salpeter_time_yr_with_ratio`, `salpeter_time_yr_with_i64` reason: the forms of this language come with its own task
+- `mass_after_growth_msun_f32`, `mass_after_growth_msun_ratio`, `mass_after_growth_msun_i64` reason: the forms of this language come with its own task
+- `mass_after_growth_msun_with_f32`, `mass_after_growth_msun_with_ratio`, `mass_after_growth_msun_with_i64` reason: the forms of this language come with its own task
+- `accretion_rate_thin_disc_msun_yr_f32`, `accretion_rate_thin_disc_msun_yr_ratio`, `accretion_rate_thin_disc_msun_yr_i64` reason: the forms of this language come with its own task
+- `accretion_rate_thin_disc_msun_yr_with_f32`, `accretion_rate_thin_disc_msun_yr_with_ratio`, `accretion_rate_thin_disc_msun_yr_with_i64` reason: the forms of this language come with its own task
+- `dimensionless_accretion_rate_thin_disc_f32`, `dimensionless_accretion_rate_thin_disc_ratio`, `dimensionless_accretion_rate_thin_disc_i64` reason: the forms of this language come with its own task
+- `dimensionless_accretion_rate_thin_disc_with_f32`, `dimensionless_accretion_rate_thin_disc_with_ratio`, `dimensionless_accretion_rate_thin_disc_with_i64` reason: the forms of this language come with its own task
+- `double_power_law_per_dex_f32`, `double_power_law_per_dex_ratio`, `double_power_law_per_dex_i64` reason: the forms of this language come with its own task
+- `double_power_law_per_mag_f32`, `double_power_law_per_mag_ratio`, `double_power_law_per_mag_i64` reason: the forms of this language come with its own task
+- `bolometric_lf_per_dex_mpc3_f32`, `bolometric_lf_per_dex_mpc3_ratio`, `bolometric_lf_per_dex_mpc3_i64` reason: the forms of this language come with its own task
+- `bolometric_lf_per_dex_mpc3_with_f32`, `bolometric_lf_per_dex_mpc3_with_ratio`, `bolometric_lf_per_dex_mpc3_with_i64` reason: the forms of this language come with its own task
+- `xray_lf_per_dex_mpc3_f32`, `xray_lf_per_dex_mpc3_ratio`, `xray_lf_per_dex_mpc3_i64` reason: the forms of this language come with its own task
+- `xray_lf_per_dex_mpc3_with_f32`, `xray_lf_per_dex_mpc3_with_ratio`, `xray_lf_per_dex_mpc3_with_i64` reason: the forms of this language come with its own task
+- `irac_agn_selected_f32`, `irac_agn_selected_ratio`, `irac_agn_selected_i64` reason: the forms of this language come with its own task
+- `irac_agn_selected_with_f32`, `irac_agn_selected_with_ratio`, `irac_agn_selected_with_i64` reason: the forms of this language come with its own task
+- `outflow_max_velocity_km_s_f32`, `outflow_max_velocity_km_s_ratio`, `outflow_max_velocity_km_s_i64` reason: the forms of this language come with its own task
+- `outflow_max_velocity_km_s_with_f32`, `outflow_max_velocity_km_s_with_ratio`, `outflow_max_velocity_km_s_with_i64` reason: the forms of this language come with its own task
+- `ionised_gas_mass_balmer_msun_f32`, `ionised_gas_mass_balmer_msun_ratio`, `ionised_gas_mass_balmer_msun_i64` reason: the forms of this language come with its own task
+- `ionised_gas_mass_balmer_msun_with_f32`, `ionised_gas_mass_balmer_msun_with_ratio`, `ionised_gas_mass_balmer_msun_with_i64` reason: the forms of this language come with its own task
+- `ionised_gas_mass_oiii_msun_f32`, `ionised_gas_mass_oiii_msun_ratio`, `ionised_gas_mass_oiii_msun_i64` reason: the forms of this language come with its own task
+- `ionised_gas_mass_oiii_msun_with_f32`, `ionised_gas_mass_oiii_msun_with_ratio`, `ionised_gas_mass_oiii_msun_with_i64` reason: the forms of this language come with its own task
+- `mass_outflow_rate_msun_yr_f32`, `mass_outflow_rate_msun_yr_ratio`, `mass_outflow_rate_msun_yr_i64` reason: the forms of this language come with its own task
+- `mass_outflow_rate_msun_yr_with_f32`, `mass_outflow_rate_msun_yr_with_ratio`, `mass_outflow_rate_msun_yr_with_i64` reason: the forms of this language come with its own task
+- `outflow_kinetic_power_erg_s_f32`, `outflow_kinetic_power_erg_s_ratio`, `outflow_kinetic_power_erg_s_i64` reason: the forms of this language come with its own task
+- `outflow_kinetic_power_erg_s_with_f32`, `outflow_kinetic_power_erg_s_with_ratio`, `outflow_kinetic_power_erg_s_with_i64` reason: the forms of this language come with its own task
+- `outflow_momentum_rate_dyn_f32`, `outflow_momentum_rate_dyn_ratio`, `outflow_momentum_rate_dyn_i64` reason: the forms of this language come with its own task
+- `outflow_momentum_rate_dyn_with_f32`, `outflow_momentum_rate_dyn_with_ratio`, `outflow_momentum_rate_dyn_with_i64` reason: the forms of this language come with its own task
+- `radio_luminosity_w_hz_f32`, `radio_luminosity_w_hz_ratio`, `radio_luminosity_w_hz_i64` reason: the forms of this language come with its own task
+- `radio_luminosity_w_hz_with_f32`, `radio_luminosity_w_hz_with_ratio`, `radio_luminosity_w_hz_with_i64` reason: the forms of this language come with its own task
+- `radio_loudness_f32`, `radio_loudness_ratio`, `radio_loudness_i64` reason: the forms of this language come with its own task
+- `radio_loudness_with_f32`, `radio_loudness_with_ratio`, `radio_loudness_with_i64` reason: the forms of this language come with its own task
+- `log_radio_core_luminosity_erg_s_f32`, `log_radio_core_luminosity_erg_s_ratio`, `log_radio_core_luminosity_erg_s_i64` reason: the forms of this language come with its own task
+- `log_radio_core_luminosity_erg_s_with_f32`, `log_radio_core_luminosity_erg_s_with_ratio`, `log_radio_core_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_fundamental_plane_f32`, `log_mass_msun_from_fundamental_plane_ratio`, `log_mass_msun_from_fundamental_plane_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_fundamental_plane_with_f32`, `log_mass_msun_from_fundamental_plane_with_ratio`, `log_mass_msun_from_fundamental_plane_with_i64` reason: the forms of this language come with its own task
+- `log_cavity_power_erg_s_f32`, `log_cavity_power_erg_s_ratio`, `log_cavity_power_erg_s_i64` reason: the forms of this language come with its own task
+- `host_log_mass_msun_f32`, `host_log_mass_msun_ratio`, `host_log_mass_msun_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_velocity_dispersion_f32`, `log_mass_msun_from_velocity_dispersion_ratio`, `log_mass_msun_from_velocity_dispersion_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_bulge_mass_f32`, `log_mass_msun_from_bulge_mass_ratio`, `log_mass_msun_from_bulge_mass_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_bulge_luminosity_k_f32`, `log_mass_msun_from_bulge_luminosity_k_ratio`, `log_mass_msun_from_bulge_luminosity_k_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_bulge_luminosity_v_f32`, `log_mass_msun_from_bulge_luminosity_v_ratio`, `log_mass_msun_from_bulge_luminosity_v_i64` reason: the forms of this language come with its own task
+- `log_mass_msun_from_stellar_mass_f32`, `log_mass_msun_from_stellar_mass_ratio`, `log_mass_msun_from_stellar_mass_i64` reason: the forms of this language come with its own task
+- `sphere_of_influence_radius_pc_f32`, `sphere_of_influence_radius_pc_ratio`, `sphere_of_influence_radius_pc_i64` reason: the forms of this language come with its own task
+- `sphere_of_influence_radius_pc_with_f32`, `sphere_of_influence_radius_pc_with_ratio`, `sphere_of_influence_radius_pc_with_i64` reason: the forms of this language come with its own task
+- `sphere_of_influence_angle_arcsec_f32`, `sphere_of_influence_angle_arcsec_ratio`, `sphere_of_influence_angle_arcsec_i64` reason: the forms of this language come with its own task
+- `sphere_of_influence_angle_arcsec_with_f32`, `sphere_of_influence_angle_arcsec_with_ratio`, `sphere_of_influence_angle_arcsec_with_i64` reason: the forms of this language come with its own task
+- `rest_frame_lag_days_f32`, `rest_frame_lag_days_ratio`, `rest_frame_lag_days_i64` reason: the forms of this language come with its own task
+- `virial_product_msun_f32`, `virial_product_msun_ratio`, `virial_product_msun_i64` reason: the forms of this language come with its own task
+- `virial_product_msun_with_f32`, `virial_product_msun_with_ratio`, `virial_product_msun_with_i64` reason: the forms of this language come with its own task
+- `reverberation_log_mass_msun_f32`, `reverberation_log_mass_msun_ratio`, `reverberation_log_mass_msun_i64` reason: the forms of this language come with its own task
+- `reverberation_log_mass_msun_with_f32`, `reverberation_log_mass_msun_with_ratio`, `reverberation_log_mass_msun_with_i64` reason: the forms of this language come with its own task
+- `virial_log_mass_msun_f32`, `virial_log_mass_msun_ratio`, `virial_log_mass_msun_i64` reason: the forms of this language come with its own task
+- `single_epoch_log_mass_msun_f32`, `single_epoch_log_mass_msun_ratio`, `single_epoch_log_mass_msun_i64` reason: the forms of this language come with its own task
+- `single_epoch_log_mass_msun_with_f32`, `single_epoch_log_mass_msun_with_ratio`, `single_epoch_log_mass_msun_with_i64` reason: the forms of this language come with its own task
+- `radius_luminosity_log_radius_light_days_f32`, `radius_luminosity_log_radius_light_days_ratio`, `radius_luminosity_log_radius_light_days_i64` reason: the forms of this language come with its own task
+- `hbeta_log_radius_light_days_f32`, `hbeta_log_radius_light_days_ratio`, `hbeta_log_radius_light_days_i64` reason: the forms of this language come with its own task
+- `hbeta_log_radius_light_days_with_f32`, `hbeta_log_radius_light_days_with_ratio`, `hbeta_log_radius_light_days_with_i64` reason: the forms of this language come with its own task
+- `power_law_band_ratio_f32`, `power_law_band_ratio_ratio`, `power_law_band_ratio_i64` reason: the forms of this language come with its own task
+- `xray_luminosity_erg_s_f32`, `xray_luminosity_erg_s_ratio`, `xray_luminosity_erg_s_i64` reason: the forms of this language come with its own task
+- `xray_luminosity_erg_s_with_f32`, `xray_luminosity_erg_s_with_ratio`, `xray_luminosity_erg_s_with_i64` reason: the forms of this language come with its own task
+- `log_luminosity_2_10_kev_from_mir_erg_s_f32`, `log_luminosity_2_10_kev_from_mir_erg_s_ratio`, `log_luminosity_2_10_kev_from_mir_erg_s_i64` reason: the forms of this language come with its own task
+- `log_luminosity_2_10_kev_from_mir_erg_s_with_f32`, `log_luminosity_2_10_kev_from_mir_erg_s_with_ratio`, `log_luminosity_2_10_kev_from_mir_erg_s_with_i64` reason: the forms of this language come with its own task
 
 ## Release notes
 

@@ -12,5 +12,5 @@
   <DefaultSettings><SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/></DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <CustomFunctions namespace="RICEMATH.AGN" functions="functions.json" script="functions.js"/>
-  <!-- 120 functions in functions.json. -->
+  <!-- 148 functions in functions.json. -->
 </OfficeApp>

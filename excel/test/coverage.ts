@@ -26,6 +26,11 @@ export function missing(header: string, ids: ReadonlySet<string>, readme: string
     const id = base.toUpperCase();
     if ((forms.has("plain") || forms.has("with")) && !ids.has(id) && !reasonOf(base)) out.push(id);
     if (forms.has("u") && !ids.has(`${id}_U`) && !reasonOf(base)) out.push(`${id}_U`);
+    for (const form of ["budget", "batch"]) {
+      if (forms.has(form) && !ids.has(`${id}_${form.toUpperCase()}`) && !reasonOf(`${base}_${form}`)) {
+        out.push(`${id}_${form.toUpperCase()}`);
+      }
+    }
     if (forms.has("propagate") && !reasonOf(`${base}_propagate`)) out.push(`${id}_PROPAGATE`);
   }
   return out;

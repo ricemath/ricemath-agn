@@ -12,6 +12,7 @@ export interface Spec {
   js: string;
   params: Param[];
   out: string;
+  mode?: "budget" | "batch";
   plain: boolean;
   u: boolean;
   propagate: boolean;

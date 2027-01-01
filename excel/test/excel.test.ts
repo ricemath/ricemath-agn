@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ExcelError, SPECS, functions, invoke, register, start } from "../src/index.ts";
+import * as agn from "../../wasm/js/index.js";
 import { headerForms, missing } from "./coverage.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -97,6 +98,77 @@ test("reference data: each result agrees with the generator value at 1e-12", () 
   assert.ok(rows > 100, `only ${rows} rows replayed`);
 });
 
+test("budget and batch forms replay every generated plain API fixture", () => {
+  // Given oracle-generated cases, when each new form runs, then values and cell shapes agree.
+  const seen = new Set<string>();
+  const defaults = new Map(text("spec/settings.tsv").split("\n").map((l) => l.split("\t"))
+    .filter((r) => r[1] === "set").map((r) => [r[0], r[2]]));
+  const exports = agn as unknown as Record<string, Record<string, number>>;
+  const argument = (raw: string): unknown => {
+    const value = raw.trim();
+    if (value.startsWith("&Settings::DEFAULT.")) {
+      const key = value.slice("&Settings::DEFAULT.".length);
+      return defaults.get(key);
+    }
+    if (value.includes("::")) {
+      const [type = "", field = ""] = value.split("::");
+      const names: Record<string, string> = { BroadLine: "Line", ContinuumBand: "Band" };
+      const values = exports[names[type] ?? type] ?? {};
+      const found = Object.keys(values).find((k) => k.toLowerCase() === field.replace("Angstrom", "").toLowerCase());
+      return found === undefined ? undefined : values[found];
+    }
+    return Number(value.replaceAll("_", ""));
+  };
+  for (const line of text("tests/data/plain_api.tsv").trim().split("\n")) {
+    const m = /^(\w+)\((.*)\)\tOk\((.*)\)$/.exec(line);
+    if (!m) continue;
+    const [, base = "", raw = "", expected = ""] = m;
+    const args = raw.split(",").map(argument);
+    if (args.some((a) => a === undefined || (typeof a === "number" && !Number.isFinite(a)))) continue;
+    const classKey = Object.keys(exports.Class ?? {}).find((k) => k.toLowerCase() === expected.toLowerCase());
+    const want = classKey ? exports.Class?.[classKey] : Number(expected);
+    if (want === undefined || !Number.isFinite(want)) continue;
+    for (const spec of SPECS.filter((s) => s.mode && s.name === `${base}_${s.mode}`)) {
+      assert.equal(args.length, spec.params.length, spec.name);
+      const close = (got: unknown, value: number): void => {
+        assert.ok(typeof got === "number" && Math.abs(got - value) <= 1e-12 * Math.max(Math.abs(value), 1), spec.name);
+      };
+      if (spec.mode === "budget") {
+        const sd = spec.params.filter((p) => p.measured).map(() => 0);
+        const row = (call(spec.excel, ...args, ...sd) as unknown[][])[0];
+        assert.ok(row && row.length === 6);
+        close(row[0], want);
+        assert.equal(row[1], 0);
+        close(row[4], Math.hypot(row[1] as number, row[2] as number, row[3] as number));
+        const uncertain = (call(`${base.toUpperCase()}_U`, ...args, ...sd) as unknown[][])[0];
+        close(Math.hypot(row[1] as number, row[2] as number), uncertain?.[1] as number);
+        const nonzero = spec.params.filter((p) => p.measured).map((p) => Math.abs(args[spec.params.indexOf(p)] as number) / 100);
+        const changed = (call(spec.excel, ...args, ...nonzero) as unknown[][])[0];
+        const u = (call(`${base.toUpperCase()}_U`, ...args, ...nonzero) as unknown[][])[0];
+        assert.ok(changed);
+        close(Math.hypot(changed[1] as number, changed[2] as number), u?.[1] as number);
+        assert.equal(thrown(() => call(spec.excel, ...args, ...sd.map(() => -1))).code, "#NUM!");
+      } else {
+        const ranges = args.map((a, i) => spec.params[i]?.kind === "a" ? [[a], [a]] : a);
+        const rows = call(spec.excel, ...ranges) as number[][];
+        assert.equal(rows.length, 2);
+        for (const row of rows) { assert.equal(row.length, 1); close(row[0], want); }
+        const empty = args.map((a, i) => spec.params[i]?.kind === "a" ? [] : a);
+        assert.deepEqual(call(spec.excel, ...empty), []);
+        const first = spec.params.findIndex((p) => p.kind === "a");
+        const blank = [...ranges]; blank[first] = [[null], [args[first]]];
+        assert.equal(thrown(() => call(spec.excel, ...blank)).code, "#VALUE!");
+        if (spec.params.filter((p) => p.kind === "a").length > 1) {
+          const short = [...ranges]; short[first] = [];
+          assert.equal(thrown(() => call(spec.excel, ...short)).code, "#VALUE!");
+        }
+      }
+      seen.add(spec.name);
+    }
+  }
+  assert.deepEqual([...seen].sort(), SPECS.filter((s) => s.mode).map((s) => s.name).sort());
+});
+
 test("an invalid input gives the error kind and the argument name, and the process goes on", () => {
   for (const spec of SPECS.filter((s) => s.plain && s.params.every((p) => p.kind === "d"))) {
     const bad = spec.params.map(() => Number.NaN);
@@ -163,6 +235,47 @@ test("settings: defaults, set the default, settings argument, YAML and describe"
   const rows = call("SETTINGS_DESCRIBE") as unknown[][];
   assert.ok(rows.length > 10 && rows.every((r) => r.length === 3));
   assert.equal(thrown(() => call("SETTINGS_FROM_YAML", "agn:\n  constants.gravity: 1\n")).code, "#VALUE!");
+});
+
+test("settings wrappers preserve cached inputs, exact fingerprints and config case values", () => {
+  // Given shared config text, when a cell changes a setting, then other cells retain their settings.
+  const initial = call("SETTINGS_DEFAULT") as string;
+  const native = agn.Settings.fromYaml(initial);
+  try { assert.equal(call("SETTINGS_FINGERPRINT", initial), native.fingerprint().toString()); }
+  finally { native.free(); }
+  const cases = text("spec/config_cases.tsv").split("\n");
+  let replayed = 0;
+  for (const line of cases) {
+    if (!line || line.startsWith("#")) continue;
+    const [, form, raw = "", expect = "", checks = ""] = line.split("\t");
+    if (!expect.startsWith("ok")) continue;
+    const config = raw.replace(/\\n/g, "\n").replace(/\\r/g, "\r").replace(/\\t/g, "\t");
+    const configured = call(form === "yaml" ? "SETTINGS_FROM_YAML" : "SETTINGS_FROM_ENV", config);
+    for (const pair of checks.split(";").filter(Boolean)) {
+      const [key = "", rest = ""] = pair.split("=");
+      const [value = "", sd = "0"] = rest.split(" ");
+      if (!Number.isFinite(Number(value))) continue;
+      const got = call("SETTINGS_GET", key, configured);
+      assert.deepEqual(got, [[Number(value), Number(sd)]]);
+      const changed = call("SETTINGS_SET", key, Number(value), Number(sd), initial);
+      assert.deepEqual(call("SETTINGS_GET", key, changed), got);
+      assert.equal(call("SETTINGS_DEFAULT"), initial);
+      replayed += 1;
+    }
+  }
+  assert.ok(replayed > 0);
+  const [key, , set] = text("spec/settings.tsv").split("\n").map((l) => l.split("\t")).find((r) => r[1] === "set") ?? [];
+  assert.ok(key && set);
+  const named = call("SETTINGS_SET_NAMED", key, set, initial);
+  assert.equal(call("SETTINGS_FINGERPRINT", named), call("SETTINGS_FINGERPRINT", initial));
+  assert.equal(thrown(() => call("SETTINGS_GET", "unknown", initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET", "unknown", 0, 0, initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET_NAMED", key, "unknown", initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET", key, "text", 0, initial)).code, "#VALUE!");
+  for (const spec of SPECS.filter((s) => s.mode)) {
+    const copy = new Set(ids); copy.delete(spec.excel);
+    assert.ok(missing(header, copy, readme).includes(spec.excel));
+  }
 });
 
 test("register gives each function to the host, and an error becomes a host error", () => {

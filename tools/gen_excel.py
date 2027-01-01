@@ -91,6 +91,20 @@ def build_specs():
             "propagate": name in propagate, "reason": reason,
             "module": "", "description": comments.get(name, comments.get(name + "_u", "")),
         })
+    for name, forms in sorted(calls.items()):
+        for mode in ("budget", "batch"):
+            if mode not in forms:
+                continue
+            own = forms[mode]
+            params = [{"name": n, "kind": "d" if k == "m" else "a" if k == "A" else k, "measured": k == "m"}
+                      for n, k in own["p"] if k != "s"]
+            specs.append({
+                "name": name + "_" + mode, "excel": (name + "_" + mode).upper(),
+                "js": _wasm.camel(name) + mode.capitalize(), "params": params,
+                "out": own["o"], "plain": True, "u": False, "mode": mode,
+                "propagate": False, "reason": "", "module": "",
+                "description": comments.get(name + "_" + mode, ""),
+            })
     return specs
 
 
@@ -103,13 +117,17 @@ def custom_functions(specs):
             out.append(entry(s, s["excel"] + "_U", s["params"], True))
     for fid, desc, params in SETTINGS_FUNCTIONS:
         out.append({"id": fid, "name": fid, "description": desc,
-                    "parameters": [{"name": p, "description": "text", "type": "string", "optional": True}
+                    "parameters": [{"name": p, "description": p, "type": "number" if p in ("value", "std_dev") else "string", "optional": p in ("config_text", "env_text", "std_dev")}
                                    for p in params],
                     "result": {"dimensionality": "matrix"}, "options": {}})
     return {"functions": out}
 
 
 SETTINGS_FUNCTIONS = [
+    ("SETTINGS_FINGERPRINT", "The settings fingerprint as decimal text (all 64 bits).", ["config_text"]),
+    ("SETTINGS_GET", "The value and standard deviation of a numeric setting.", ["key", "config_text"]),
+    ("SETTINGS_SET", "Returns YAML with a numeric setting changed; value and std_dev are numbers.", ["key", "value", "std_dev", "config_text"]),
+    ("SETTINGS_SET_NAMED", "Returns YAML with a named calibration selected.", ["key", "set_key", "config_text"]),
     ("SETTINGS_DEFAULT", "The settings of the library as YAML text, with no change.", []),
     ("SETTINGS_FROM_YAML", "The settings after config text in YAML, as YAML text.", ["config_text"]),
     ("SETTINGS_FROM_ENV", "The settings after environment lines NAME=value (RICEMATH_AGN_*), as YAML text.", ["env_text"]),
@@ -127,14 +145,14 @@ def entry(s, fid, params, uncertain):
         if p["kind"] == "a":
             item["dimensionality"] = "matrix"
         parameters.append(item)
-    if uncertain:
+    if uncertain or s.get("mode") == "budget":
         for p in params:
             if p["measured"]:
                 parameters.append({"name": p["name"] + "_sd", "description": "standard deviation", "type": "number"})
     parameters.append({"name": "settings", "description": "config text (optional)", "type": "string",
                        "optional": True})
     return {"id": fid, "name": fid, "description": s["description"], "parameters": parameters,
-            "result": {"dimensionality": "matrix" if uncertain or s["out"] in ("u", "v", "p") else "scalar"},
+            "result": {"dimensionality": "matrix" if uncertain or s.get("mode") or s["out"] in ("u", "v", "p") else "scalar"},
             "options": {}}
 
 
@@ -163,6 +181,11 @@ def readme(specs):
     for s in specs:
         r, rng = words.get(s["name"], (s["description"], ""))
         inputs = ", ".join(p["name"] for p in s["params"])
+        if s.get("mode") == "budget":
+            inputs += ", " + ", ".join(p["name"] + "_sd" for p in s["params"] if p["measured"])
+            r, rng = "value, from_inputs, from_settings, scatter, total, note in one row", "as the plain function"
+        elif s.get("mode") == "batch":
+            r, rng = "one result per row from equal-length input ranges", "as the plain function"
         if s["plain"]:
             rows.append(f"| `RICEMATH.AGN.{s['excel']}({inputs})` | {r} | {rng} |")
         if s["u"]:
@@ -170,10 +193,27 @@ def readme(specs):
             rows.append(f"| `RICEMATH.AGN.{s['excel']}_U({inputs}, {sds})` | value, std_dev, note in one row | as the plain function |")
         if s["reason"]:
             open_items.append(f"- `{s['name']}`: {s['reason']}.")
+    for line in read("docs/language-coverage.md").splitlines():
+        cells = [c.strip() for c in line.strip("| ").split("|", 2)]
+        if len(cells) == 3 and cells[0] == "excel" and cells[1].startswith("settings_"):
+            open_items.append(f"- `{cells[1]}`: {cells[2]}")
     props = [f"- `{s['name']}_propagate`: the JavaScript package of wasm/js/ has no call for the form with "
              f"correlated inputs. For independent errors use `RICEMATH.AGN.{s['excel']}_U`." for s in specs if s["propagate"]]
     notwritten = "\n".join(open_items + props) or "- None."
-    return TEMPLATE.replace("@FUNCTIONS@", "\n".join(rows)).replace("@NOTWRITTEN@", notwritten)
+    settings_rows = (
+        "| `RICEMATH.AGN.SETTINGS_FINGERPRINT([config_text])` | the 64-bit fingerprint as decimal text |\n"
+        "| `RICEMATH.AGN.SETTINGS_GET(key, [config_text])` | value and standard deviation in one row |\n"
+        "| `RICEMATH.AGN.SETTINGS_SET(key, value, [std_dev], [config_text])` | YAML text with the numeric setting changed |\n"
+        "| `RICEMATH.AGN.SETTINGS_SET_NAMED(key, set_key, [config_text])` | YAML text with the named calibration selected |"
+    )
+    extra = """Budget functions take the plain inputs, then their standard deviations, then optional settings text.
+They return six cells: value, from_inputs, from_settings, scatter, total and note.
+Batch functions take equal-length ranges and return a column, including an empty column for empty ranges.
+A blank or invalid batch input gives a cell error; ranges keep every row in its original position.
+
+"""
+    return TEMPLATE.replace("@FUNCTIONS@", "\n".join(rows)).replace("@NOTWRITTEN@", notwritten).replace(
+        "\n## Functions\n", settings_rows + "\n\n## Functions\n\n" + extra)
 
 
 TEMPLATE = read("tools/excel_readme.tpl")

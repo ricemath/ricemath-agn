@@ -120,7 +120,8 @@ def number_forms_of(n, has_with, names, rows):
     stem = n + ("_with" if has_with else "")
     row = rows.get(stem, {})
     return [k for k, suffix, _ in NUMBER_FORMS
-            if stem + suffix in names and row.get(k, "-") not in ("-", "")]
+            if stem + suffix in names and row.get(k, "-") not in ("-", "")] + (
+        ["exact"] if row.get("ratio") == "exact" else [])
 
 
 def collect(items):

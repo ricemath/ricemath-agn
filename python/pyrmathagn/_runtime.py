@@ -191,7 +191,10 @@ class Func:
         """One call of a number form: form is f32, ratio or i64."""
         detail = _ffi.Detail()
         plain_out = self.out.split(":")[0]
-        if plain_out == "d":
+        exact = form != "f32" and "exact" in self.forms
+        if exact:
+            out = _ffi.Ratio()
+        elif plain_out == "d":
             out = {"f32": _c.c_float, "ratio": _c.c_double, "i64": _c.c_double}[form]()
         else:
             out = _c.c_int32()
@@ -222,6 +225,8 @@ class Func:
         status = fn(*args, _c.byref(out), _c.byref(detail))
         if status != 0:
             _raise(status, detail)
+        if exact:
+            return Fraction(out.num, out.den)
         if plain_out != "d":
             return bool(out.value) if self.out == "bool" else Class(out.value)
         if form == "f32":

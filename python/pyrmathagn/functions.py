@@ -284,7 +284,7 @@ def rest_frame_lag_days(lag_observed_days: Number, redshift: Number, *, correlat
     Example: pyrmathagn.rest_frame_lag_days(lag_observed_days=1.0, redshift=1.0)"""
     return _F_rest_frame_lag_days.call((lag_observed_days, redshift, ), None, None, correlation, False)
 
-_F_rest_frame_lag_days = Func('rest_frame_lag_days', ('d', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
+_F_rest_frame_lag_days = Func('rest_frame_lag_days', ('d', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64', 'exact'), 'd')
 
 
 def virial_product_msun(lag_days: Number, line_width_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:

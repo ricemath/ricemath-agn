@@ -7,8 +7,8 @@ with Ada.Strings.Fixed;
 with Ada.Text_IO;
 
 --  Coverage test: each function of the C header is counted by its full name
---  (the endings _u, _propagate, _with and _budget are not removed; only the
---  _batch forms are left out: "Not in Ada: use a loop"). The module of a
+--  (the endings _u, _propagate, _with, _budget and _batch are not removed).
+--  The module of a
 --  function is the file of src/ that declares it. The list Open_Modules holds
 --  the modules that are still open. The test fails when a function of a
 --  module that is not on the list is missing, and when a complete module is
@@ -29,10 +29,6 @@ procedure Test_Coverage is
 
    function Is_Name_Char (C : Character) return Boolean is
      (C in 'a' .. 'z' or else C in '0' .. '9' or else C = '_');
-
-   function Ends (S, Suffix : String) return Boolean is
-     (S'Length >= Suffix'Length
-      and then S (S'Last - Suffix'Length + 1 .. S'Last) = Suffix);
 
    --  The function name -> module (file of src/) for each "pub fn".
    function Rust_Modules (Dir : String) return Maps.Map is
@@ -175,9 +171,7 @@ procedure Test_Coverage is
          raise Empty_Header;
       end if;
       for Name of Names loop
-         if Ends (Name, "_batch") then
-            null;  --  "Not in Ada: use a loop"
-         elsif not Modules.Contains (Name) then
+         if not Modules.Contains (Name) then
             if not (Name'Length >= 9 and then Name (Name'First .. Name'First + 8) = "settings_") then
                Result.Include ("no module in src/ for " & Name);
             end if;
@@ -247,6 +241,7 @@ begin
    end;
    --  2. A copy of ada/ without one function of a complete module: named.
    Check_Removed ("eddington_luminosity_erg_s");
+   Check_Removed ("eddington_ratio_batch");
    Check_Removed ("eddington_luminosity_erg_s_u");
    Check_Removed ("eddington_luminosity_erg_s_propagate");
    Check_Removed ("eddington_luminosity_erg_s_with");

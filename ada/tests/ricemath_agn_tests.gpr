@@ -7,7 +7,7 @@ project Ricemath_Agn_Tests is
    for Object_Dir use "obj/" & Ricemath_Agn_Tests_Config.Build_Profile;
    for Create_Missing_Dirs use "True";
    for Exec_Dir use "bin";
-   for Main use ("test_settings.adb", "test_replay.adb", "test_replay_forms.adb", "test_replay_lf_outflow.adb", "test_replay_rest.adb", "test_replay_virial.adb", "test_coverage.adb");
+   for Main use ("test_settings.adb", "test_replay.adb", "test_replay_forms.adb", "test_replay_lf_outflow.adb", "test_replay_rest.adb", "test_replay_virial.adb", "test_coverage.adb", "test_replay_batch.adb");
 
    package Compiler is
       for Default_Switches ("Ada") use

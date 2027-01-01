@@ -1,0 +1,1 @@
+- Record the Perl package's existing FFI reasons for 14 budget and 10 batch calls in the shared language coverage table, and remove those 24 names from the Perl gap list.

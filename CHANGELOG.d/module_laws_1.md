@@ -1,0 +1,1 @@
+- Add fixed-seed validation symmetry laws for four calibration modules, cite the existing X-ray law and explain the lookup-only outflow calibration module.

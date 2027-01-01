@@ -1,0 +1,1 @@
+- Uncertainty covariance overflow now uses a scaled calculation instead of turning a NaN variance into zero.

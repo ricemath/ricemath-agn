@@ -115,6 +115,8 @@ pub(crate) struct Parts<const N: usize> {
     pub(crate) grad: [f64; N],
     pub(crate) var_inputs: f64,
     pub(crate) var_settings: f64,
+    pub(crate) std_inputs: [f64; N],
+    pub(crate) correlation: Option<[[f64; N]; N]>,
     pub(crate) warning: Option<Warning>,
 }
 
@@ -222,8 +224,10 @@ pub(crate) fn parts<const N: usize>(
     Ok(Parts {
         value: c.value,
         grad: c.grad,
-        var_inputs: var_inputs,
+        var_inputs,
         var_settings,
+        std_inputs: *std_devs,
+        correlation: correlation.copied(),
         warning,
     })
 }
@@ -236,7 +240,12 @@ pub(crate) fn propagated<const N: usize>(
         finite(libm::sqrt((p.var_inputs + p.var_settings).max(0.0)), out)?
     } else {
         finite(
-            crate::eddington::variance_std_dev(&p.grad, &[], None, p.var_inputs),
+            crate::eddington::variance_std_dev(
+                &p.grad,
+                &p.std_inputs,
+                p.correlation.as_ref(),
+                p.var_inputs,
+            ),
             out,
         )?
     };

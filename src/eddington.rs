@@ -155,7 +155,7 @@ fn propagate<const N: usize>(
     check_limits(limits, values)?;
     let c = core(s, values);
     finite(c.value, out)?;
-    let var = covariance_variance(&c.grad, std_devs, correlation);
+    let mut var = covariance_variance(&c.grad, std_devs, correlation);
     for &(sd, d) in &c.sets {
         var += (d * sd) * (d * sd);
     }
@@ -234,9 +234,7 @@ pub(crate) fn variance_std_dev<const N: usize>(
                 None => 0.0,
             };
             if std_devs[i] != 0.0 && std_devs[j] != 0.0 && r != 0.0 {
-                scaled += (slopes[i] * std_devs[i] / scale)
-                    * (slopes[j] * std_devs[j] / scale)
-                    * r;
+                scaled += (slopes[i] * std_devs[i] / scale) * (slopes[j] * std_devs[j] / scale) * r;
             }
         }
     }

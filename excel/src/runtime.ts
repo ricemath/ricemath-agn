@@ -20,7 +20,7 @@ const NUM_KINDS = new Set(["OutOfRange", "NotFinite", "BadStdDev", "BadCorrelati
 function fail(error: unknown): never {
   if (error instanceof ExcelError) throw error;
   if (error instanceof agn.AgnError) {
-    throw new ExcelError(NUM_KINDS.has(error.kind) ? "#NUM!" : "#VALUE!", error.message);
+    throw new ExcelError(NUM_KINDS.has(error.kind) ? "#NUM!" : "#VALUE!", error.message + (error.index === undefined ? "" : `; row ${error.index}`));
   }
   throw error;
 }
@@ -77,6 +77,7 @@ function convert(param: Param, value: unknown): unknown {
 
 function shape(out: unknown): Result {
   if (typeof out === "number") return out;
+  if (ArrayBuffer.isView(out)) return Array.from(out as Float64Array | Int32Array, (v) => [v]);
   if (Array.isArray(out)) return out.map((v) => [v as Cell]);
   const o = out as Record<string, unknown>;
   if ("fromInputs" in o) return [[o.value as number, o.fromInputs as number,

@@ -1,17 +1,16 @@
 //! Helpers of the tests of the calls with uncertainty: reference rows, the C calls and the comparison with
 //! the Rust results (bits of the values, the standard deviations, the gradients and the warnings).
 #![expect(
-    clippy::indexing_slicing,
     clippy::unwrap_used,
-    unreachable_pub,
-    clippy::float_cmp_const,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
+    reason = "Reference-data helpers must fail the test immediately when a fixture or calibration key cannot be read."
+)]
+#![expect(
+    dead_code,
+    reason = "This shared module is compiled separately by test binaries that use different subsets of its helpers."
 )]
 #![expect(
     unsafe_code,
-    dead_code,
-    clippy::borrow_as_ptr,
-    reason = "numeric code: the form of the formula"
+    reason = "Testing C warning text requires reading the returned raw pointer for its documented length."
 )]
 
 use core::ffi::c_void;
@@ -29,21 +28,21 @@ use ricemath_agn_capi::types::{
     rm_agn_budget, rm_agn_detail, rm_agn_measured, rm_agn_uncertain,
 };
 
-pub const SENTINEL: f64 = 12345.678;
+pub(super) const SENTINEL: f64 = 12345.678;
 
-pub fn sp(s: &Settings) -> *const c_void {
+pub(super) fn sp(s: &Settings) -> *const c_void {
     ptr::from_ref(s).cast()
 }
 
-pub fn nums(t: &str) -> Vec<f64> {
+pub(super) fn nums(t: &str) -> Vec<f64> {
     t.split(';').map(|v| v.parse().unwrap()).collect()
 }
 
-pub fn meas(value: f64, std_dev: f64) -> rm_agn_measured {
+pub(super) fn meas(value: f64, std_dev: f64) -> rm_agn_measured {
     rm_agn_measured { value, std_dev }
 }
 
-pub fn curve(key: &str) -> Demarcation {
+pub(super) fn curve(key: &str) -> Demarcation {
     DemarcationHyperbola::by_key(key).map_or_else(
         || Demarcation::Line(DemarcationLine::by_key(key).unwrap()),
         Demarcation::Hyperbola,
@@ -52,7 +51,7 @@ pub fn curve(key: &str) -> Demarcation {
 
 /// The rows of the reference files for one function: `[function, key, inputs]`. A function with no row
 /// there (the outflow scalars are named by case) gets fixed inputs of the right size on first use.
-pub fn rows_of(function: &str) -> Vec<Vec<String>> {
+pub(super) fn rows_of(function: &str) -> Vec<Vec<String>> {
     let mut rows = Vec::new();
     let dir = format!("{}/../tests/data", env!("CARGO_MANIFEST_DIR"));
     for file in [
@@ -69,14 +68,15 @@ pub fn rows_of(function: &str) -> Vec<Vec<String>> {
         let text = fs::read_to_string(format!("{dir}/{file}.tsv")).unwrap();
         for l in text.lines().skip(1) {
             let c: Vec<&str> = l.split('\t').collect();
-            let joined = if c.len() > 3 {
-                format!("{};{};{}", c[1], c[2], c[3])
+            let joined = if let [_, first, second, third, ..] = c.as_slice() {
+                format!("{first};{second};{third}")
             } else {
                 String::new()
             };
+            let column = |index| *c.get(index).unwrap();
             let row = match file {
-                "eddington" => vec![c[1], c[2], c[3]],
-                "lf" => vec![c[0], "-", c[1]],
+                "eddington" => vec![column(1), column(2), column(3)],
+                "lf" => vec![column(0), "-", column(1)],
                 "thin_disc" if function == "accretion_rate_thin_disc_msun_yr" => {
                     vec![function, "-", joined.as_str()]
                 }
@@ -86,9 +86,9 @@ pub fn rows_of(function: &str) -> Vec<Vec<String>> {
                     vec![function, "-", joined.as_str()]
                 }
                 "thin_disc" | "thin_disc_dimensionless" => continue,
-                _ => vec![c[0], c[1], c[2]],
+                _ => vec![column(0), column(1), column(2)],
             };
-            if row[0] == function {
+            if row.first() == Some(&function) {
                 rows.push(row.into_iter().map(str::to_string).collect());
             }
         }
@@ -102,17 +102,21 @@ pub fn rows_of(function: &str) -> Vec<Vec<String>> {
     rows
 }
 
-pub fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) {
+pub(super) fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) {
     let mut o = SENTINEL;
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     if st != RM_AGN_OK {
-        assert_eq!(o, SENTINEL, "an error leaves the output unchanged");
+        assert_eq!(
+            o.to_bits(),
+            SENTINEL.to_bits(),
+            "an error leaves the output unchanged"
+        );
     }
     (st, o)
 }
 
-pub fn run_u(
+pub(super) fn run_u(
     f: impl FnOnce(*mut rm_agn_uncertain, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_uncertain, rm_agn_detail) {
     let mut o = Uncertain {
@@ -122,11 +126,11 @@ pub fn run_u(
     }
     .into();
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     (st, o, d)
 }
 
-pub fn run_b(
+pub(super) fn run_b(
     f: impl FnOnce(*mut rm_agn_budget, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_budget, rm_agn_detail) {
     let mut o: rm_agn_budget = Budget {
@@ -139,11 +143,11 @@ pub fn run_b(
     }
     .into();
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     (st, o, d)
 }
 
-pub fn run_p<const N: usize>(
+pub(super) fn run_p<const N: usize>(
     f: impl FnOnce(*mut rm_agn_uncertain, *mut f64, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_uncertain, [f64; N], rm_agn_detail) {
     let mut o = Uncertain {
@@ -154,7 +158,7 @@ pub fn run_p<const N: usize>(
     .into();
     let mut g = [SENTINEL; N];
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, g.as_mut_ptr(), &mut d);
+    let st = f(&raw mut o, g.as_mut_ptr(), &raw mut d);
     (st, o, g, d)
 }
 
@@ -176,7 +180,7 @@ fn failed(e: &UncertainError, st: i32, d: &rm_agn_detail, what: &str) {
 }
 
 /// Compares a `_u` result; returns true when Rust gave a value.
-pub fn cmp_u(
+pub(super) fn cmp_u(
     r: Result<Uncertain<f64>, UncertainError>,
     st: i32,
     o: &rm_agn_uncertain,
@@ -205,7 +209,7 @@ pub fn cmp_u(
     }
 }
 
-pub fn cmp_p<const N: usize>(
+pub(super) fn cmp_p<const N: usize>(
     r: Result<Propagated<f64, N>, UncertainError>,
     st: i32,
     o: &rm_agn_uncertain,
@@ -231,7 +235,7 @@ pub fn cmp_p<const N: usize>(
         Err(e) => {
             failed(&e, st, d, what);
             assert!(
-                g.iter().all(|x| *x == SENTINEL),
+                g.iter().all(|x| x.to_bits() == SENTINEL.to_bits()),
                 "{what}: gradient untouched on error"
             );
             false
@@ -239,7 +243,7 @@ pub fn cmp_p<const N: usize>(
     }
 }
 
-pub fn cmp_b(
+pub(super) fn cmp_b(
     r: Result<Budget<f64>, UncertainError>,
     st: i32,
     o: &rm_agn_budget,
@@ -269,6 +273,6 @@ pub fn cmp_b(
     }
 }
 
-pub fn exact(m: f64) -> Measured<f64> {
+pub(super) fn exact(m: f64) -> Measured<f64> {
     Measured::exact(m)
 }

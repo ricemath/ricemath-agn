@@ -36,3 +36,40 @@ fn java_batch_bindings_are_generated_and_replayed() {
         );
     }
 }
+
+#[test]
+fn kotlin_generator_maps_java_batch_types() {
+    // Given Java batch bindings, when Kotlin wrappers are rendered, then their types use Kotlin syntax.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("tools/gen_kotlin.py").is_file() {
+        eprintln!("tools/ is absent from the crate package; skipping repository check");
+        return;
+    }
+    let output = std::process::Command::new("python3")
+        .args([
+            "-I",
+            "-c",
+            r#"import runpy
+m = runpy.run_path('tools/gen_kotlin.py')
+assert m['kotlin_type']('void', set()) == 'Unit'
+assert m['kotlin_type']('AgnClass[]', set()) == 'Array<AgnClass>'
+methods, nested = m['parse_java']()
+text = m['wrappers_text'](methods, nested)
+assert '): void' not in text
+assert 'AgnClass[]' not in text
+for name in methods:
+    if name.endswith('_batch'):
+        wrapper = '\n'.join(m['wrapper'](name, methods[name], nested))
+        assert '): Unit =' in wrapper, name
+        assert f'Agn.{name}(' in wrapper, name
+"#,
+        ])
+        .current_dir(root)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}

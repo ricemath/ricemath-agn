@@ -1,0 +1,1 @@
+- MATLAB exposes settings fingerprints as uint64, exact fraction assignment and settings validation; documents all ten array-call names and the budget and aggregate interfaces excluded by the MEX dispatcher.

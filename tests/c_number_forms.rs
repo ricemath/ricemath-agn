@@ -4,7 +4,13 @@ use std::{collections::BTreeMap, fs, path::Path};
 #[test]
 fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let read = |p: &str| fs::read_to_string(root.join(p)).unwrap();
+    check_number_forms(root);
+}
+
+fn check_number_forms(root: &Path) {
+    let read = |p: &str| {
+        fs::read_to_string(root.join(p)).unwrap_or_else(|error| panic!("{p}: {error}"))
+    };
     let index = read("docs/number-forms.tsv");
     let manifest = read("docs/c-number-forms.tsv");
     let header = read("capi/include/ricemath_agn.h");
@@ -42,4 +48,14 @@ fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
             }
         }
     }
+}
+
+// Given an unpacked Rust package, when C coverage runs, then absent repository files are not required.
+#[test]
+fn unpacked_crate_does_not_require_c_binding_files() {
+    let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join("c-number-forms-package");
+    fs::create_dir_all(&root).unwrap();
+    assert!(!root.join("capi").exists());
+    assert!(!root.join("tools").exists());
+    check_number_forms(&root);
 }

@@ -310,7 +310,7 @@ def self_test() -> int:
         )
         if kept(files) != want
     ]
-    for lang in [*LANGUAGES, "rust", ""]:
+    for lang in (*LANGUAGES, "rust", ""):
         langs = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
         errors.extend(check_shortened(text, lang, langs or set()))
     synthetic = (

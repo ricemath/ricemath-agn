@@ -1,0 +1,1 @@
+- Generate C float, checked integer and ratio forms from the shared number-form index, with exact lag results and binding coverage.

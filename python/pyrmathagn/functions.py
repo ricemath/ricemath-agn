@@ -108,7 +108,7 @@ def eddington_luminosity_erg_s(mass_msun: Number, *, settings: Settings | Mappin
     Example: pyrmathagn.eddington_luminosity_erg_s(mass_msun=1.0)"""
     return _F_eddington_luminosity_erg_s.call((mass_msun, ), None, settings, correlation, False)
 
-_F_eddington_luminosity_erg_s = Func('eddington_luminosity_erg_s', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_eddington_luminosity_erg_s = Func('eddington_luminosity_erg_s', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def eddington_luminosity_opacity_erg_s(mass_msun: Number, opacity_cm2_g: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -125,7 +125,7 @@ def eddington_luminosity_opacity_erg_s(mass_msun: Number, opacity_cm2_g: Number,
     Example: pyrmathagn.eddington_luminosity_opacity_erg_s(mass_msun=1.0, opacity_cm2_g=1.0)"""
     return _F_eddington_luminosity_opacity_erg_s.call((mass_msun, opacity_cm2_g, ), None, settings, correlation, False)
 
-_F_eddington_luminosity_opacity_erg_s = Func('eddington_luminosity_opacity_erg_s', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_eddington_luminosity_opacity_erg_s = Func('eddington_luminosity_opacity_erg_s', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def electron_scattering_opacity_cm2_g(hydrogen_mass_fraction: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -142,7 +142,7 @@ def electron_scattering_opacity_cm2_g(hydrogen_mass_fraction: Number, *, setting
     Example: pyrmathagn.electron_scattering_opacity_cm2_g(hydrogen_mass_fraction=1.0)"""
     return _F_electron_scattering_opacity_cm2_g.call((hydrogen_mass_fraction, ), None, settings, correlation, False)
 
-_F_electron_scattering_opacity_cm2_g = Func('electron_scattering_opacity_cm2_g', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_electron_scattering_opacity_cm2_g = Func('electron_scattering_opacity_cm2_g', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def eddington_ratio(luminosity_bol_erg_s: Number, mass_msun: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -159,7 +159,7 @@ def eddington_ratio(luminosity_bol_erg_s: Number, mass_msun: Number, *, settings
     Example: pyrmathagn.eddington_ratio(luminosity_bol_erg_s=1.0, mass_msun=1.0)"""
     return _F_eddington_ratio.call((luminosity_bol_erg_s, mass_msun, ), None, settings, correlation, False)
 
-_F_eddington_ratio = Func('eddington_ratio', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_eddington_ratio = Func('eddington_ratio', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def accretion_rate_msun_yr(luminosity_bol_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -176,7 +176,7 @@ def accretion_rate_msun_yr(luminosity_bol_erg_s: Number, *, settings: Settings |
     Example: pyrmathagn.accretion_rate_msun_yr(luminosity_bol_erg_s=1.0)"""
     return _F_accretion_rate_msun_yr.call((luminosity_bol_erg_s, ), None, settings, correlation, False)
 
-_F_accretion_rate_msun_yr = Func('accretion_rate_msun_yr', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_accretion_rate_msun_yr = Func('accretion_rate_msun_yr', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def eddington_accretion_rate_msun_yr(mass_msun: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -193,7 +193,7 @@ def eddington_accretion_rate_msun_yr(mass_msun: Number, *, settings: Settings | 
     Example: pyrmathagn.eddington_accretion_rate_msun_yr(mass_msun=1.0)"""
     return _F_eddington_accretion_rate_msun_yr.call((mass_msun, ), None, settings, correlation, False)
 
-_F_eddington_accretion_rate_msun_yr = Func('eddington_accretion_rate_msun_yr', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_eddington_accretion_rate_msun_yr = Func('eddington_accretion_rate_msun_yr', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def salpeter_time_yr(eddington_ratio: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -210,7 +210,7 @@ def salpeter_time_yr(eddington_ratio: Number, *, settings: Settings | Mapping[st
     Example: pyrmathagn.salpeter_time_yr(eddington_ratio=1.0)"""
     return _F_salpeter_time_yr.call((eddington_ratio, ), None, settings, correlation, False)
 
-_F_salpeter_time_yr = Func('salpeter_time_yr', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_salpeter_time_yr = Func('salpeter_time_yr', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def mass_after_growth_msun(mass_msun: Number, eddington_ratio: Number, time_yr: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -227,7 +227,7 @@ def mass_after_growth_msun(mass_msun: Number, eddington_ratio: Number, time_yr: 
     Example: pyrmathagn.mass_after_growth_msun(mass_msun=1.0, eddington_ratio=1.0, time_yr=1.0)"""
     return _F_mass_after_growth_msun.call((mass_msun, eddington_ratio, time_yr, ), None, settings, correlation, False)
 
-_F_mass_after_growth_msun = Func('mass_after_growth_msun', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_mass_after_growth_msun = Func('mass_after_growth_msun', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s: Number, mass_msun: Number, cos_inclination: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -246,7 +246,7 @@ def accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s: Number, mass_msun: Nu
     Example: pyrmathagn.accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s=1.0, mass_msun=1.0, cos_inclination=1.0)"""
     return _F_accretion_rate_thin_disc_msun_yr.call((luminosity_opt_erg_s, mass_msun, cos_inclination, ), None, settings, correlation, budget)
 
-_F_accretion_rate_thin_disc_msun_yr = Func('accretion_rate_thin_disc_msun_yr', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_accretion_rate_thin_disc_msun_yr = Func('accretion_rate_thin_disc_msun_yr', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def accretion_rate_thin_disc_msun_yr_budget(luminosity_opt_erg_s: Number, mass_msun: Number, cos_inclination: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -266,7 +266,7 @@ def dimensionless_accretion_rate_thin_disc(luminosity_5100_erg_s: Number, mass_m
     Example: pyrmathagn.dimensionless_accretion_rate_thin_disc(luminosity_5100_erg_s=1.0, mass_msun=1.0, cos_inclination=1.0)"""
     return _F_dimensionless_accretion_rate_thin_disc.call((luminosity_5100_erg_s, mass_msun, cos_inclination, ), None, settings, correlation, budget)
 
-_F_dimensionless_accretion_rate_thin_disc = Func('dimensionless_accretion_rate_thin_disc', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_dimensionless_accretion_rate_thin_disc = Func('dimensionless_accretion_rate_thin_disc', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def dimensionless_accretion_rate_thin_disc_budget(luminosity_5100_erg_s: Number, mass_msun: Number, cos_inclination: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -284,7 +284,7 @@ def rest_frame_lag_days(lag_observed_days: Number, redshift: Number, *, correlat
     Example: pyrmathagn.rest_frame_lag_days(lag_observed_days=1.0, redshift=1.0)"""
     return _F_rest_frame_lag_days.call((lag_observed_days, redshift, ), None, None, correlation, False)
 
-_F_rest_frame_lag_days = Func('rest_frame_lag_days', ('d', 'd'), False, ('u', 'propagate'), 'd')
+_F_rest_frame_lag_days = Func('rest_frame_lag_days', ('d', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def virial_product_msun(lag_days: Number, line_width_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -297,7 +297,7 @@ def virial_product_msun(lag_days: Number, line_width_km_s: Number, *, settings: 
     Example: pyrmathagn.virial_product_msun(lag_days=1.0, line_width_km_s=1.0)"""
     return _F_virial_product_msun.call((lag_days, line_width_km_s, ), None, settings, correlation, False)
 
-_F_virial_product_msun = Func('virial_product_msun', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_virial_product_msun = Func('virial_product_msun', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def reverberation_log_mass_msun(width_kind: WidthKind, lag_days: Number, line_width_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -310,7 +310,7 @@ def reverberation_log_mass_msun(width_kind: WidthKind, lag_days: Number, line_wi
     Example: pyrmathagn.reverberation_log_mass_msun(width_kind=pyrmathagn.WidthKind(0), lag_days=1.0, line_width_km_s=1.0)"""
     return _F_reverberation_log_mass_msun.call((width_kind, lag_days, line_width_km_s, ), None, settings, correlation, False)
 
-_F_reverberation_log_mass_msun = Func('reverberation_log_mass_msun', ('WidthKind', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_reverberation_log_mass_msun = Func('reverberation_log_mass_msun', ('WidthKind', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def single_epoch_log_mass_msun(line: Line, line_width_km_s: Number, luminosity_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -325,7 +325,7 @@ def single_epoch_log_mass_msun(line: Line, line_width_km_s: Number, luminosity_e
     Example: pyrmathagn.single_epoch_log_mass_msun(line=pyrmathagn.Line(0), line_width_km_s=1.0, luminosity_erg_s=1.0)"""
     return _F_single_epoch_log_mass_msun.call((line, line_width_km_s, luminosity_erg_s, ), None, settings, correlation, budget)
 
-_F_single_epoch_log_mass_msun = Func('single_epoch_log_mass_msun', ('Line', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_single_epoch_log_mass_msun = Func('single_epoch_log_mass_msun', ('Line', 'd', 'd'), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def single_epoch_log_mass_msun_budget(line: Line, line_width_km_s: Number, luminosity_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -345,7 +345,7 @@ def hbeta_log_radius_light_days(luminosity_5100_erg_s: Number, *, settings: Sett
     Example: pyrmathagn.hbeta_log_radius_light_days(luminosity_5100_erg_s=1.0)"""
     return _F_hbeta_log_radius_light_days.call((luminosity_5100_erg_s, ), None, settings, correlation, budget)
 
-_F_hbeta_log_radius_light_days = Func('hbeta_log_radius_light_days', ('d',), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_hbeta_log_radius_light_days = Func('hbeta_log_radius_light_days', ('d',), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def hbeta_log_radius_light_days_budget(luminosity_5100_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -365,7 +365,7 @@ def xray_bolometric_correction(luminosity_bol_erg_s: Number, *, settings: Settin
     Example: pyrmathagn.xray_bolometric_correction(luminosity_bol_erg_s=1.0)"""
     return _F_xray_bolometric_correction.call((luminosity_bol_erg_s, ), None, settings, correlation, budget)
 
-_F_xray_bolometric_correction = Func('xray_bolometric_correction', ('d',), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_xray_bolometric_correction = Func('xray_bolometric_correction', ('d',), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def xray_bolometric_correction_budget(luminosity_bol_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -385,7 +385,7 @@ def bolometric_luminosity_xray_erg_s(luminosity_2_10_kev_erg_s: Number, *, setti
     Example: pyrmathagn.bolometric_luminosity_xray_erg_s(luminosity_2_10_kev_erg_s=1.0)"""
     return _F_bolometric_luminosity_xray_erg_s.call((luminosity_2_10_kev_erg_s, ), None, settings, correlation, budget)
 
-_F_bolometric_luminosity_xray_erg_s = Func('bolometric_luminosity_xray_erg_s', ('d',), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_bolometric_luminosity_xray_erg_s = Func('bolometric_luminosity_xray_erg_s', ('d',), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def bolometric_luminosity_xray_erg_s_budget(luminosity_2_10_kev_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -403,7 +403,7 @@ def alpha_ox(luminosity_2500_erg_s_hz: Number, luminosity_2_kev_erg_s_hz: Number
     Example: pyrmathagn.alpha_ox(luminosity_2500_erg_s_hz=1.0, luminosity_2_kev_erg_s_hz=1.0)"""
     return _F_alpha_ox.call((luminosity_2500_erg_s_hz, luminosity_2_kev_erg_s_hz, ), None, settings, correlation, False)
 
-_F_alpha_ox = Func('alpha_ox', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_alpha_ox = Func('alpha_ox', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def bolometric_luminosity_continuum_erg_s(band: Band, luminosity_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -416,7 +416,7 @@ def bolometric_luminosity_continuum_erg_s(band: Band, luminosity_erg_s: Number, 
     Example: pyrmathagn.bolometric_luminosity_continuum_erg_s(band=pyrmathagn.Band(0), luminosity_erg_s=1.0)"""
     return _F_bolometric_luminosity_continuum_erg_s.call((band, luminosity_erg_s, ), None, settings, correlation, False)
 
-_F_bolometric_luminosity_continuum_erg_s = Func('bolometric_luminosity_continuum_erg_s', ('Band', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_bolometric_luminosity_continuum_erg_s = Func('bolometric_luminosity_continuum_erg_s', ('Band', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -431,7 +431,7 @@ def log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz: Number, *, setti
     Example: pyrmathagn.log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz=1.0)"""
     return _F_log_luminosity_2_kev_erg_s_hz.call((log_luminosity_2500_erg_s_hz, ), None, settings, correlation, budget)
 
-_F_log_luminosity_2_kev_erg_s_hz = Func('log_luminosity_2_kev_erg_s_hz', ('d',), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_log_luminosity_2_kev_erg_s_hz = Func('log_luminosity_2_kev_erg_s_hz', ('d',), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_luminosity_2_kev_erg_s_hz_budget(log_luminosity_2500_erg_s_hz: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -449,7 +449,7 @@ def alpha_ox_expected(log_luminosity_2500_erg_s_hz: Number, *, settings: Setting
     Example: pyrmathagn.alpha_ox_expected(log_luminosity_2500_erg_s_hz=1.0)"""
     return _F_alpha_ox_expected.call((log_luminosity_2500_erg_s_hz, ), None, settings, correlation, False)
 
-_F_alpha_ox_expected = Func('alpha_ox_expected', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_alpha_ox_expected = Func('alpha_ox_expected', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def power_law_band_ratio(photon_index: Number, from_low_kev: Number, from_high_kev: Number, to_low_kev: Number, to_high_kev: Number, *, correlation: Matrix = None) -> float | Uncertain:
@@ -462,7 +462,7 @@ def power_law_band_ratio(photon_index: Number, from_low_kev: Number, from_high_k
     Example: pyrmathagn.power_law_band_ratio(photon_index=1.0, from_low_kev=1.0, from_high_kev=1.0, to_low_kev=1.0, to_high_kev=1.0)"""
     return _F_power_law_band_ratio.call((photon_index, from_low_kev, from_high_kev, to_low_kev, to_high_kev, ), None, None, correlation, False)
 
-_F_power_law_band_ratio = Func('power_law_band_ratio', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate'), 'd')
+_F_power_law_band_ratio = Func('power_law_band_ratio', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def xray_luminosity_erg_s(flux_erg_s_cm2: Number, luminosity_distance_mpc: Number, redshift: Number, photon_index: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -475,7 +475,7 @@ def xray_luminosity_erg_s(flux_erg_s_cm2: Number, luminosity_distance_mpc: Numbe
     Example: pyrmathagn.xray_luminosity_erg_s(flux_erg_s_cm2=1.0, luminosity_distance_mpc=1.0, redshift=1.0, photon_index=1.0)"""
     return _F_xray_luminosity_erg_s.call((flux_erg_s_cm2, luminosity_distance_mpc, redshift, photon_index, ), None, settings, correlation, False)
 
-_F_xray_luminosity_erg_s = Func('xray_luminosity_erg_s', ('d', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_xray_luminosity_erg_s = Func('xray_luminosity_erg_s', ('d', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -488,7 +488,7 @@ def log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s: Number, *,
     Example: pyrmathagn.log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s=1.0)"""
     return _F_log_luminosity_2_10_kev_from_mir_erg_s.call((log_luminosity_12um_erg_s, ), None, settings, correlation, False)
 
-_F_log_luminosity_2_10_kev_from_mir_erg_s = Func('log_luminosity_2_10_kev_from_mir_erg_s', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_log_luminosity_2_10_kev_from_mir_erg_s = Func('log_luminosity_2_10_kev_from_mir_erg_s', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def radio_luminosity_w_hz(flux_density_jy: Number, luminosity_distance_mpc: Number, redshift: Number, spectral_index: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -501,7 +501,7 @@ def radio_luminosity_w_hz(flux_density_jy: Number, luminosity_distance_mpc: Numb
     Example: pyrmathagn.radio_luminosity_w_hz(flux_density_jy=1.0, luminosity_distance_mpc=1.0, redshift=1.0, spectral_index=1.0)"""
     return _F_radio_luminosity_w_hz.call((flux_density_jy, luminosity_distance_mpc, redshift, spectral_index, ), None, settings, correlation, False)
 
-_F_radio_luminosity_w_hz = Func('radio_luminosity_w_hz', ('d', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_radio_luminosity_w_hz = Func('radio_luminosity_w_hz', ('d', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def radio_loudness(flux_density_radio_jy: Number, frequency_ghz: Number, redshift: Number, spectral_index: Number, flux_density_2500_jy: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -514,7 +514,7 @@ def radio_loudness(flux_density_radio_jy: Number, frequency_ghz: Number, redshif
     Example: pyrmathagn.radio_loudness(flux_density_radio_jy=1.0, frequency_ghz=1.0, redshift=1.0, spectral_index=1.0, flux_density_2500_jy=1.0)"""
     return _F_radio_loudness.call((flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy, ), None, settings, correlation, False)
 
-_F_radio_loudness = Func('radio_loudness', ('d', 'd', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_radio_loudness = Func('radio_loudness', ('d', 'd', 'd', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s: Number, log_mass_msun: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -529,7 +529,7 @@ def log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s: Number, log_m
     Example: pyrmathagn.log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s=1.0, log_mass_msun=1.0)"""
     return _F_log_radio_core_luminosity_erg_s.call((log_luminosity_2_10_kev_erg_s, log_mass_msun, ), None, settings, correlation, budget)
 
-_F_log_radio_core_luminosity_erg_s = Func('log_radio_core_luminosity_erg_s', ('d', 'd'), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_log_radio_core_luminosity_erg_s = Func('log_radio_core_luminosity_erg_s', ('d', 'd'), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_radio_core_luminosity_erg_s_budget(log_luminosity_2_10_kev_erg_s: Number, log_mass_msun: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -549,7 +549,7 @@ def log_mass_msun_from_fundamental_plane(log_radio_core_luminosity_erg_s: Number
     Example: pyrmathagn.log_mass_msun_from_fundamental_plane(log_radio_core_luminosity_erg_s=1.0, log_luminosity_2_10_kev_erg_s=1.0)"""
     return _F_log_mass_msun_from_fundamental_plane.call((log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s, ), None, settings, correlation, budget)
 
-_F_log_mass_msun_from_fundamental_plane = Func('log_mass_msun_from_fundamental_plane', ('d', 'd'), False, ('settings', 'u', 'propagate', 'budget'), 'd')
+_F_log_mass_msun_from_fundamental_plane = Func('log_mass_msun_from_fundamental_plane', ('d', 'd'), False, ('settings', 'u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_mass_msun_from_fundamental_plane_budget(log_radio_core_luminosity_erg_s: Number, log_luminosity_2_10_kev_erg_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Budget:
@@ -569,7 +569,7 @@ def virial_log_mass_msun(set_key: str, line_width_km_s: Number, luminosity_erg_s
     Example: pyrmathagn.virial_log_mass_msun(set_key=KEY, line_width_km_s=1.0, luminosity_erg_s=1.0)"""
     return _F_virial_log_mass_msun.call((line_width_km_s, luminosity_erg_s, ), set_key, None, correlation, budget)
 
-_F_virial_log_mass_msun = Func('virial_log_mass_msun', ('d', 'd'), True, ('u', 'propagate', 'budget'), 'd')
+_F_virial_log_mass_msun = Func('virial_log_mass_msun', ('d', 'd'), True, ('u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def virial_log_mass_msun_budget(set_key: str, line_width_km_s: Number, luminosity_erg_s: Number) -> Budget:
@@ -589,7 +589,7 @@ def radius_luminosity_log_radius_light_days(set_key: str, luminosity_erg_s: Numb
     Example: pyrmathagn.radius_luminosity_log_radius_light_days(set_key=KEY, luminosity_erg_s=1.0)"""
     return _F_radius_luminosity_log_radius_light_days.call((luminosity_erg_s, ), set_key, None, correlation, budget)
 
-_F_radius_luminosity_log_radius_light_days = Func('radius_luminosity_log_radius_light_days', ('d',), True, ('u', 'propagate', 'budget'), 'd')
+_F_radius_luminosity_log_radius_light_days = Func('radius_luminosity_log_radius_light_days', ('d',), True, ('u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def radius_luminosity_log_radius_light_days_budget(set_key: str, luminosity_erg_s: Number) -> Budget:
@@ -609,7 +609,7 @@ def bolometric_luminosity_constant_erg_s(set_key: str, luminosity_erg_s: Number,
     Example: pyrmathagn.bolometric_luminosity_constant_erg_s(set_key=KEY, luminosity_erg_s=1.0)"""
     return _F_bolometric_luminosity_constant_erg_s.call((luminosity_erg_s, ), set_key, None, correlation, budget)
 
-_F_bolometric_luminosity_constant_erg_s = Func('bolometric_luminosity_constant_erg_s', ('d',), True, ('u', 'propagate', 'budget'), 'd')
+_F_bolometric_luminosity_constant_erg_s = Func('bolometric_luminosity_constant_erg_s', ('d',), True, ('u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def bolometric_luminosity_constant_erg_s_budget(set_key: str, luminosity_erg_s: Number) -> Budget:
@@ -627,7 +627,7 @@ def bolometric_luminosity_power_law_erg_s(set_key: str, luminosity_erg_s: Number
     Example: pyrmathagn.bolometric_luminosity_power_law_erg_s(set_key=KEY, luminosity_erg_s=1.0)"""
     return _F_bolometric_luminosity_power_law_erg_s.call((luminosity_erg_s, ), set_key, None, correlation, False)
 
-_F_bolometric_luminosity_power_law_erg_s = Func('bolometric_luminosity_power_law_erg_s', ('d',), True, ('u', 'propagate'), 'd')
+_F_bolometric_luminosity_power_law_erg_s = Func('bolometric_luminosity_power_law_erg_s', ('d',), True, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_cavity_power_erg_s(set_key: str, log_radio_luminosity_erg_s: Number, *, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -642,7 +642,7 @@ def log_cavity_power_erg_s(set_key: str, log_radio_luminosity_erg_s: Number, *, 
     Example: pyrmathagn.log_cavity_power_erg_s(set_key=KEY, log_radio_luminosity_erg_s=1.0)"""
     return _F_log_cavity_power_erg_s.call((log_radio_luminosity_erg_s, ), set_key, None, correlation, budget)
 
-_F_log_cavity_power_erg_s = Func('log_cavity_power_erg_s', ('d',), True, ('u', 'propagate', 'budget'), 'd')
+_F_log_cavity_power_erg_s = Func('log_cavity_power_erg_s', ('d',), True, ('u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def log_cavity_power_erg_s_budget(set_key: str, log_radio_luminosity_erg_s: Number) -> Budget:
@@ -658,7 +658,7 @@ def log_mass_msun_from_velocity_dispersion(velocity_dispersion_km_s: Number) -> 
     Example: pyrmathagn.log_mass_msun_from_velocity_dispersion(velocity_dispersion_km_s=1.0)"""
     return _F_log_mass_msun_from_velocity_dispersion.call((velocity_dispersion_km_s, ), None, None, None, False)
 
-_F_log_mass_msun_from_velocity_dispersion = Func('log_mass_msun_from_velocity_dispersion', ('d',), False, (), 'd')
+_F_log_mass_msun_from_velocity_dispersion = Func('log_mass_msun_from_velocity_dispersion', ('d',), False, ('f32', 'ratio', 'i64'), 'd')
 
 
 def log_mass_msun_from_bulge_mass(bulge_mass_msun: Number) -> float | Uncertain:
@@ -669,7 +669,7 @@ def log_mass_msun_from_bulge_mass(bulge_mass_msun: Number) -> float | Uncertain:
     Example: pyrmathagn.log_mass_msun_from_bulge_mass(bulge_mass_msun=1.0)"""
     return _F_log_mass_msun_from_bulge_mass.call((bulge_mass_msun, ), None, None, None, False)
 
-_F_log_mass_msun_from_bulge_mass = Func('log_mass_msun_from_bulge_mass', ('d',), False, (), 'd')
+_F_log_mass_msun_from_bulge_mass = Func('log_mass_msun_from_bulge_mass', ('d',), False, ('f32', 'ratio', 'i64'), 'd')
 
 
 def log_mass_msun_from_bulge_luminosity_k(bulge_luminosity_k_lsun: Number) -> float | Uncertain:
@@ -680,7 +680,7 @@ def log_mass_msun_from_bulge_luminosity_k(bulge_luminosity_k_lsun: Number) -> fl
     Example: pyrmathagn.log_mass_msun_from_bulge_luminosity_k(bulge_luminosity_k_lsun=1.0)"""
     return _F_log_mass_msun_from_bulge_luminosity_k.call((bulge_luminosity_k_lsun, ), None, None, None, False)
 
-_F_log_mass_msun_from_bulge_luminosity_k = Func('log_mass_msun_from_bulge_luminosity_k', ('d',), False, (), 'd')
+_F_log_mass_msun_from_bulge_luminosity_k = Func('log_mass_msun_from_bulge_luminosity_k', ('d',), False, ('f32', 'ratio', 'i64'), 'd')
 
 
 def log_mass_msun_from_bulge_luminosity_v(bulge_luminosity_v_lsun: Number) -> float | Uncertain:
@@ -691,7 +691,7 @@ def log_mass_msun_from_bulge_luminosity_v(bulge_luminosity_v_lsun: Number) -> fl
     Example: pyrmathagn.log_mass_msun_from_bulge_luminosity_v(bulge_luminosity_v_lsun=1.0)"""
     return _F_log_mass_msun_from_bulge_luminosity_v.call((bulge_luminosity_v_lsun, ), None, None, None, False)
 
-_F_log_mass_msun_from_bulge_luminosity_v = Func('log_mass_msun_from_bulge_luminosity_v', ('d',), False, (), 'd')
+_F_log_mass_msun_from_bulge_luminosity_v = Func('log_mass_msun_from_bulge_luminosity_v', ('d',), False, ('f32', 'ratio', 'i64'), 'd')
 
 
 def log_mass_msun_from_stellar_mass(stellar_mass_msun: Number) -> float | Uncertain:
@@ -702,7 +702,7 @@ def log_mass_msun_from_stellar_mass(stellar_mass_msun: Number) -> float | Uncert
     Example: pyrmathagn.log_mass_msun_from_stellar_mass(stellar_mass_msun=1.0)"""
     return _F_log_mass_msun_from_stellar_mass.call((stellar_mass_msun, ), None, None, None, False)
 
-_F_log_mass_msun_from_stellar_mass = Func('log_mass_msun_from_stellar_mass', ('d',), False, (), 'd')
+_F_log_mass_msun_from_stellar_mass = Func('log_mass_msun_from_stellar_mass', ('d',), False, ('f32', 'ratio', 'i64'), 'd')
 
 
 def sphere_of_influence_radius_pc(mass_msun: Number, velocity_dispersion_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -715,7 +715,7 @@ def sphere_of_influence_radius_pc(mass_msun: Number, velocity_dispersion_km_s: N
     Example: pyrmathagn.sphere_of_influence_radius_pc(mass_msun=1.0, velocity_dispersion_km_s=1.0)"""
     return _F_sphere_of_influence_radius_pc.call((mass_msun, velocity_dispersion_km_s, ), None, settings, correlation, False)
 
-_F_sphere_of_influence_radius_pc = Func('sphere_of_influence_radius_pc', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_sphere_of_influence_radius_pc = Func('sphere_of_influence_radius_pc', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def sphere_of_influence_angle_arcsec(mass_msun: Number, velocity_dispersion_km_s: Number, distance_mpc: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -728,7 +728,7 @@ def sphere_of_influence_angle_arcsec(mass_msun: Number, velocity_dispersion_km_s
     Example: pyrmathagn.sphere_of_influence_angle_arcsec(mass_msun=1.0, velocity_dispersion_km_s=1.0, distance_mpc=1.0)"""
     return _F_sphere_of_influence_angle_arcsec.call((mass_msun, velocity_dispersion_km_s, distance_mpc, ), None, settings, correlation, False)
 
-_F_sphere_of_influence_angle_arcsec = Func('sphere_of_influence_angle_arcsec', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_sphere_of_influence_angle_arcsec = Func('sphere_of_influence_angle_arcsec', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def host_log_mass_msun(set_key: str, host_property: Number, *, correlation: Matrix = None, budget: bool = False) -> float | Uncertain:
@@ -743,7 +743,7 @@ def host_log_mass_msun(set_key: str, host_property: Number, *, correlation: Matr
     Example: pyrmathagn.host_log_mass_msun(set_key=KEY, host_property=1.0)"""
     return _F_host_log_mass_msun.call((host_property, ), set_key, None, correlation, budget)
 
-_F_host_log_mass_msun = Func('host_log_mass_msun', ('d',), True, ('u', 'propagate', 'budget'), 'd')
+_F_host_log_mass_msun = Func('host_log_mass_msun', ('d',), True, ('u', 'propagate', 'budget', 'f32', 'ratio', 'i64'), 'd')
 
 
 def host_log_mass_msun_budget(set_key: str, host_property: Number) -> Budget:
@@ -761,7 +761,7 @@ def demarcation_log_ratio(set_key: str, log_x: Number, *, correlation: Matrix = 
     Example: pyrmathagn.demarcation_log_ratio(set_key=KEY, log_x=1.0)"""
     return _F_demarcation_log_ratio.call((log_x, ), set_key, None, correlation, False)
 
-_F_demarcation_log_ratio = Func('demarcation_log_ratio', ('d',), True, ('u', 'propagate'), 'd')
+_F_demarcation_log_ratio = Func('demarcation_log_ratio', ('d',), True, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def demarcation_excess_dex(set_key: str, log_x: Number, log_y: Number, *, correlation: Matrix = None) -> float | Uncertain:
@@ -774,7 +774,7 @@ def demarcation_excess_dex(set_key: str, log_x: Number, log_y: Number, *, correl
     Example: pyrmathagn.demarcation_excess_dex(set_key=KEY, log_x=1.0, log_y=1.0)"""
     return _F_demarcation_excess_dex.call((log_x, log_y, ), set_key, None, correlation, False)
 
-_F_demarcation_excess_dex = Func('demarcation_excess_dex', ('d', 'd'), True, ('u', 'propagate'), 'd')
+_F_demarcation_excess_dex = Func('demarcation_excess_dex', ('d', 'd'), True, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def nii_class(log_nii_ha: Number, log_oiii_hb: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Class:
@@ -785,7 +785,7 @@ def nii_class(log_nii_ha: Number, log_oiii_hb: Number, *, settings: Settings | M
     Example: pyrmathagn.nii_class(log_nii_ha=1.0, log_oiii_hb=1.0)"""
     return _F_nii_class.call((log_nii_ha, log_oiii_hb, ), None, settings, None, False)
 
-_F_nii_class = Func('nii_class', ('d', 'd'), False, ('settings',), 'enum:Class')
+_F_nii_class = Func('nii_class', ('d', 'd'), False, ('settings', 'f32', 'ratio', 'i64'), 'enum:Class')
 
 
 def sii_class(log_sii_ha: Number, log_oiii_hb: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Class:
@@ -796,7 +796,7 @@ def sii_class(log_sii_ha: Number, log_oiii_hb: Number, *, settings: Settings | M
     Example: pyrmathagn.sii_class(log_sii_ha=1.0, log_oiii_hb=1.0)"""
     return _F_sii_class.call((log_sii_ha, log_oiii_hb, ), None, settings, None, False)
 
-_F_sii_class = Func('sii_class', ('d', 'd'), False, ('settings',), 'enum:Class')
+_F_sii_class = Func('sii_class', ('d', 'd'), False, ('settings', 'f32', 'ratio', 'i64'), 'enum:Class')
 
 
 def oi_class(log_oi_ha: Number, log_oiii_hb: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Class:
@@ -807,7 +807,7 @@ def oi_class(log_oi_ha: Number, log_oiii_hb: Number, *, settings: Settings | Map
     Example: pyrmathagn.oi_class(log_oi_ha=1.0, log_oiii_hb=1.0)"""
     return _F_oi_class.call((log_oi_ha, log_oiii_hb, ), None, settings, None, False)
 
-_F_oi_class = Func('oi_class', ('d', 'd'), False, ('settings',), 'enum:Class')
+_F_oi_class = Func('oi_class', ('d', 'd'), False, ('settings', 'f32', 'ratio', 'i64'), 'enum:Class')
 
 
 def combined_class(log_nii_ha: Number, log_sii_ha: Number, log_oi_ha: Number, log_oiii_hb: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> Class:
@@ -818,7 +818,7 @@ def combined_class(log_nii_ha: Number, log_sii_ha: Number, log_oi_ha: Number, lo
     Example: pyrmathagn.combined_class(log_nii_ha=1.0, log_sii_ha=1.0, log_oi_ha=1.0, log_oiii_hb=1.0)"""
     return _F_combined_class.call((log_nii_ha, log_sii_ha, log_oi_ha, log_oiii_hb, ), None, settings, None, False)
 
-_F_combined_class = Func('combined_class', ('d', 'd', 'd', 'd'), False, ('settings',), 'enum:Class')
+_F_combined_class = Func('combined_class', ('d', 'd', 'd', 'd'), False, ('settings', 'f32', 'ratio', 'i64'), 'enum:Class')
 
 
 def electron_density_cm3(doublet: Doublet, ratio: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -831,7 +831,7 @@ def electron_density_cm3(doublet: Doublet, ratio: Number, *, settings: Settings 
     Example: pyrmathagn.electron_density_cm3(doublet=pyrmathagn.Doublet(0), ratio=1.0)"""
     return _F_electron_density_cm3.call((doublet, ratio, ), None, settings, correlation, False)
 
-_F_electron_density_cm3 = Func('electron_density_cm3', ('Doublet', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_electron_density_cm3 = Func('electron_density_cm3', ('Doublet', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def electron_temperature_oiii_k(ratio: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -844,7 +844,7 @@ def electron_temperature_oiii_k(ratio: Number, *, settings: Settings | Mapping[s
     Example: pyrmathagn.electron_temperature_oiii_k(ratio=1.0)"""
     return _F_electron_temperature_oiii_k.call((ratio, ), None, settings, correlation, False)
 
-_F_electron_temperature_oiii_k = Func('electron_temperature_oiii_k', ('d',), False, ('settings', 'u', 'propagate'), 'd')
+_F_electron_temperature_oiii_k = Func('electron_temperature_oiii_k', ('d',), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def outflow_max_velocity_km_s(velocity_shift_km_s: Number, sigma_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -861,7 +861,7 @@ def outflow_max_velocity_km_s(velocity_shift_km_s: Number, sigma_km_s: Number, *
     Example: pyrmathagn.outflow_max_velocity_km_s(velocity_shift_km_s=1.0, sigma_km_s=1.0)"""
     return _F_outflow_max_velocity_km_s.call((velocity_shift_km_s, sigma_km_s, ), None, settings, correlation, False)
 
-_F_outflow_max_velocity_km_s = Func('outflow_max_velocity_km_s', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_outflow_max_velocity_km_s = Func('outflow_max_velocity_km_s', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def ionised_gas_mass_balmer_msun(line: Line, luminosity_erg_s: Number, density_cm3: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -878,7 +878,7 @@ def ionised_gas_mass_balmer_msun(line: Line, luminosity_erg_s: Number, density_c
     Example: pyrmathagn.ionised_gas_mass_balmer_msun(line=pyrmathagn.Line(0), luminosity_erg_s=1.0, density_cm3=1.0)"""
     return _F_ionised_gas_mass_balmer_msun.call((line, luminosity_erg_s, density_cm3, ), None, settings, correlation, False)
 
-_F_ionised_gas_mass_balmer_msun = Func('ionised_gas_mass_balmer_msun', ('Line', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_ionised_gas_mass_balmer_msun = Func('ionised_gas_mass_balmer_msun', ('Line', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def ionised_gas_mass_oiii_msun(luminosity_erg_s: Number, density_cm3: Number, log_oxygen_to_solar: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -895,7 +895,7 @@ def ionised_gas_mass_oiii_msun(luminosity_erg_s: Number, density_cm3: Number, lo
     Example: pyrmathagn.ionised_gas_mass_oiii_msun(luminosity_erg_s=1.0, density_cm3=1.0, log_oxygen_to_solar=1.0)"""
     return _F_ionised_gas_mass_oiii_msun.call((luminosity_erg_s, density_cm3, log_oxygen_to_solar, ), None, settings, correlation, False)
 
-_F_ionised_gas_mass_oiii_msun = Func('ionised_gas_mass_oiii_msun', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_ionised_gas_mass_oiii_msun = Func('ionised_gas_mass_oiii_msun', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def mass_outflow_rate_msun_yr(mass_msun: Number, velocity_km_s: Number, radius_kpc: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -912,7 +912,7 @@ def mass_outflow_rate_msun_yr(mass_msun: Number, velocity_km_s: Number, radius_k
     Example: pyrmathagn.mass_outflow_rate_msun_yr(mass_msun=1.0, velocity_km_s=1.0, radius_kpc=1.0)"""
     return _F_mass_outflow_rate_msun_yr.call((mass_msun, velocity_km_s, radius_kpc, ), None, settings, correlation, False)
 
-_F_mass_outflow_rate_msun_yr = Func('mass_outflow_rate_msun_yr', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_mass_outflow_rate_msun_yr = Func('mass_outflow_rate_msun_yr', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def outflow_kinetic_power_erg_s(mass_rate_msun_yr: Number, velocity_km_s: Number, sigma_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -929,7 +929,7 @@ def outflow_kinetic_power_erg_s(mass_rate_msun_yr: Number, velocity_km_s: Number
     Example: pyrmathagn.outflow_kinetic_power_erg_s(mass_rate_msun_yr=1.0, velocity_km_s=1.0, sigma_km_s=1.0)"""
     return _F_outflow_kinetic_power_erg_s.call((mass_rate_msun_yr, velocity_km_s, sigma_km_s, ), None, settings, correlation, False)
 
-_F_outflow_kinetic_power_erg_s = Func('outflow_kinetic_power_erg_s', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_outflow_kinetic_power_erg_s = Func('outflow_kinetic_power_erg_s', ('d', 'd', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def outflow_momentum_rate_dyn(mass_rate_msun_yr: Number, velocity_km_s: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -946,7 +946,7 @@ def outflow_momentum_rate_dyn(mass_rate_msun_yr: Number, velocity_km_s: Number, 
     Example: pyrmathagn.outflow_momentum_rate_dyn(mass_rate_msun_yr=1.0, velocity_km_s=1.0)"""
     return _F_outflow_momentum_rate_dyn.call((mass_rate_msun_yr, velocity_km_s, ), None, settings, correlation, False)
 
-_F_outflow_momentum_rate_dyn = Func('outflow_momentum_rate_dyn', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_outflow_momentum_rate_dyn = Func('outflow_momentum_rate_dyn', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def double_power_law_per_dex(log_luminosity: Number, log_luminosity_star: Number, phi_star: Number, gamma_1: Number, gamma_2: Number, *, correlation: Matrix = None) -> float | Uncertain:
@@ -959,7 +959,7 @@ def double_power_law_per_dex(log_luminosity: Number, log_luminosity_star: Number
     Example: pyrmathagn.double_power_law_per_dex(log_luminosity=1.0, log_luminosity_star=1.0, phi_star=1.0, gamma_1=1.0, gamma_2=1.0)"""
     return _F_double_power_law_per_dex.call((log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2, ), None, None, correlation, False)
 
-_F_double_power_law_per_dex = Func('double_power_law_per_dex', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate'), 'd')
+_F_double_power_law_per_dex = Func('double_power_law_per_dex', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def double_power_law_per_mag(absolute_magnitude: Number, magnitude_star: Number, phi_star_per_mag: Number, alpha: Number, beta: Number, *, correlation: Matrix = None) -> float | Uncertain:
@@ -972,7 +972,7 @@ def double_power_law_per_mag(absolute_magnitude: Number, magnitude_star: Number,
     Example: pyrmathagn.double_power_law_per_mag(absolute_magnitude=1.0, magnitude_star=1.0, phi_star_per_mag=1.0, alpha=1.0, beta=1.0)"""
     return _F_double_power_law_per_mag.call((absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta, ), None, None, correlation, False)
 
-_F_double_power_law_per_mag = Func('double_power_law_per_mag', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate'), 'd')
+_F_double_power_law_per_mag = Func('double_power_law_per_mag', ('d', 'd', 'd', 'd', 'd'), False, ('u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s: Number, redshift: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -985,7 +985,7 @@ def bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s: Number, redshift: Numbe
     Example: pyrmathagn.bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s=1.0, redshift=1.0)"""
     return _F_bolometric_lf_per_dex_mpc3.call((log_luminosity_bol_erg_s, redshift, ), None, settings, correlation, False)
 
-_F_bolometric_lf_per_dex_mpc3 = Func('bolometric_lf_per_dex_mpc3', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_bolometric_lf_per_dex_mpc3 = Func('bolometric_lf_per_dex_mpc3', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s: Number, redshift: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None, correlation: Matrix = None) -> float | Uncertain:
@@ -998,7 +998,7 @@ def xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s: Number, redshift: Number
     Example: pyrmathagn.xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s=1.0, redshift=1.0)"""
     return _F_xray_lf_per_dex_mpc3.call((log_luminosity_2_10_kev_erg_s, redshift, ), None, settings, correlation, False)
 
-_F_xray_lf_per_dex_mpc3 = Func('xray_lf_per_dex_mpc3', ('d', 'd'), False, ('settings', 'u', 'propagate'), 'd')
+_F_xray_lf_per_dex_mpc3 = Func('xray_lf_per_dex_mpc3', ('d', 'd'), False, ('settings', 'u', 'propagate', 'f32', 'ratio', 'i64'), 'd')
 
 
 def irac_agn_selected(flux_density_ch1: Number, flux_density_ch2: Number, flux_density_ch3: Number, flux_density_ch4: Number, *, settings: Settings | Mapping[str, SettingValue] | None = None) -> bool:
@@ -1009,7 +1009,7 @@ def irac_agn_selected(flux_density_ch1: Number, flux_density_ch2: Number, flux_d
     Example: pyrmathagn.irac_agn_selected(flux_density_ch1=1.0, flux_density_ch2=1.0, flux_density_ch3=1.0, flux_density_ch4=1.0)"""
     return _F_irac_agn_selected.call((flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, ), None, settings, None, False)
 
-_F_irac_agn_selected = Func('irac_agn_selected', ('d', 'd', 'd', 'd'), False, ('settings',), 'bool')
+_F_irac_agn_selected = Func('irac_agn_selected', ('d', 'd', 'd', 'd'), False, ('settings', 'f32', 'ratio', 'i64'), 'bool')
 
 
 PUBLIC: Final[tuple[str, ...]] = ('accretion_rate_msun_yr', 'accretion_rate_thin_disc_msun_yr', 'accretion_rate_thin_disc_msun_yr_budget', 'alpha_ox', 'alpha_ox_expected', 'bolometric_lf_per_dex_mpc3', 'bolometric_luminosity_constant_erg_s', 'bolometric_luminosity_constant_erg_s_budget', 'bolometric_luminosity_continuum_erg_s', 'bolometric_luminosity_power_law_erg_s', 'bolometric_luminosity_xray_erg_s', 'bolometric_luminosity_xray_erg_s_budget', 'calibrations', 'combined_class', 'demarcation_excess_dex', 'demarcation_log_ratio', 'dimensionless_accretion_rate_thin_disc', 'dimensionless_accretion_rate_thin_disc_budget', 'double_power_law_per_dex', 'double_power_law_per_mag', 'eddington_accretion_rate_msun_yr', 'eddington_luminosity_erg_s', 'eddington_luminosity_opacity_erg_s', 'eddington_ratio', 'electron_density_cm3', 'electron_scattering_opacity_cm2_g', 'electron_temperature_oiii_k', 'hbeta_log_radius_light_days', 'hbeta_log_radius_light_days_budget', 'host_log_mass_msun', 'host_log_mass_msun_budget', 'ionised_gas_mass_balmer_msun', 'ionised_gas_mass_oiii_msun', 'irac_agn_selected', 'log_cavity_power_erg_s', 'log_cavity_power_erg_s_budget', 'log_luminosity_2_10_kev_from_mir_erg_s', 'log_luminosity_2_kev_erg_s_hz', 'log_luminosity_2_kev_erg_s_hz_budget', 'log_mass_msun_from_bulge_luminosity_k', 'log_mass_msun_from_bulge_luminosity_v', 'log_mass_msun_from_bulge_mass', 'log_mass_msun_from_fundamental_plane', 'log_mass_msun_from_fundamental_plane_budget', 'log_mass_msun_from_stellar_mass', 'log_mass_msun_from_velocity_dispersion', 'log_radio_core_luminosity_erg_s', 'log_radio_core_luminosity_erg_s_budget', 'mass_after_growth_msun', 'mass_outflow_rate_msun_yr', 'nii_class', 'oi_class', 'outflow_kinetic_power_erg_s', 'outflow_max_velocity_km_s', 'outflow_momentum_rate_dyn', 'power_law_band_ratio', 'radio_loudness', 'radio_luminosity_w_hz', 'radius_luminosity_log_radius_light_days', 'radius_luminosity_log_radius_light_days_budget', 'rest_frame_lag_days', 'reverberation_log_mass_msun', 'salpeter_time_yr', 'sii_class', 'single_epoch_log_mass_msun', 'single_epoch_log_mass_msun_budget', 'sphere_of_influence_angle_arcsec', 'sphere_of_influence_radius_pc', 'virial_log_mass_msun', 'virial_log_mass_msun_budget', 'virial_product_msun', 'xray_bolometric_correction', 'xray_bolometric_correction_budget', 'xray_lf_per_dex_mpc3', 'xray_luminosity_erg_s')

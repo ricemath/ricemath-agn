@@ -214,6 +214,8 @@ class Func:
             elif form == "f32":
                 args.append(float(v))
             elif form == "i64":
+                if not -_I64 <= v < _I64:
+                    raise AgnError("OutOfRange", 0, "", f"{v} does not fit in 64 bits")
                 args.append(int(v))
             else:
                 args.append(_as_ratio(v))

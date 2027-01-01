@@ -1,0 +1,1 @@
+- Remove seventeen lint exceptions from the C batch tests, settings tests and shared uncertainty-test helpers while preserving library APIs and numeric results.

@@ -20,7 +20,7 @@ const NUM_KINDS = new Set(["OutOfRange", "NotFinite", "BadStdDev", "BadCorrelati
 function fail(error: unknown): never {
   if (error instanceof ExcelError) throw error;
   if (error instanceof agn.AgnError) {
-    throw new ExcelError(NUM_KINDS.has(error.kind) ? "#NUM!" : "#VALUE!", error.message);
+    throw new ExcelError(NUM_KINDS.has(error.kind) ? "#NUM!" : "#VALUE!", error.message + (error.index === undefined ? "" : `; row ${error.index}`));
   }
   throw error;
 }
@@ -77,7 +77,11 @@ function convert(param: Param, value: unknown): unknown {
 
 function shape(out: unknown): Result {
   if (typeof out === "number") return out;
+  if (ArrayBuffer.isView(out)) return Array.from(out as Float64Array | Int32Array, (v) => [v]);
+  if (Array.isArray(out)) return out.map((v) => [v as Cell]);
   const o = out as Record<string, unknown>;
+  if ("fromInputs" in o) return [[o.value as number, o.fromInputs as number,
+    o.fromSettings as number, o.scatter as number, o.total as number, note(o.warning as never)]];
   if ("stdDev" in o) return [[o.value as number, o.stdDev as number, note(o.warning as never)]];
   return [Object.values(o).map((v) => v as Cell)];
 }
@@ -86,12 +90,19 @@ function shape(out: unknown): Result {
 export function invoke(spec: Spec, uncertain: boolean, args: unknown[]): Result {
   try {
     const n = spec.params.length;
-    const values = spec.params.map((p, i) => convert(p, args[i]));
-    const measured = uncertain ? spec.params.filter((p) => p.measured) : [];
+    const values = spec.params.map((p, i) => {
+      if (spec.mode === "batch" && p.kind === "a") {
+        const cells = Array.isArray(args[i]) ? (args[i] as unknown[]).flat() : [args[i]];
+        return cells.map((v) => num(v, p.name));
+      }
+      return convert(p, args[i]);
+    });
+    const withErrors = uncertain || spec.mode === "budget";
+    const measured = withErrors ? spec.params.filter((p) => p.measured) : [];
     const sds = measured.map((p, i) => num(args[n + i], `${p.name}_sd`));
     const settings = settingsFrom(args[n + measured.length]);
     let k = 0;
-    const inputs = spec.params.map((p, i) => (uncertain && p.measured
+    const inputs = spec.params.map((p, i) => (withErrors && p.measured
       ? { value: values[i], stdDev: sds[k++] } : values[i]));
     const fn = library[spec.js];
     if (fn === undefined) throw new ExcelError("#VALUE!", `${spec.name}: no such function`);
@@ -130,6 +141,33 @@ export function buildFunctions(): Map<string, Fn> {
       return fail(error);
     }
   };
+  const text = (v: unknown, name: string): string => {
+    if (typeof v !== "string") throw new ExcelError("#VALUE!", `${name}: text is needed`);
+    return v;
+  };
+  // Setters copy the settings: cached objects and the default are never mutated by a cell.
+  const copy = (t: unknown): agn.Settings => agn.Settings.fromYaml(yaml(settingsFrom(t)));
+  map.set("SETTINGS_FINGERPRINT", (t) => guard(() => {
+    const s = copy(t);
+    try { return s.fingerprint().toString(); } finally { s.free(); }
+  }));
+  map.set("SETTINGS_GET", (key, t) => guard(() => {
+    const s = copy(t);
+    try {
+      const m = s.get(text(key, "key"));
+      return [[m.value, m.stdDev]];
+    } finally { s.free(); }
+  }));
+  map.set("SETTINGS_SET", (key, value, sd = 0, t) => guard(() => {
+    const s = copy(t);
+    try { return s.set(text(key, "key"), num(value, "value"), num(sd, "std_dev")).yaml(); }
+    finally { s.free(); }
+  }));
+  map.set("SETTINGS_SET_NAMED", (key, setKey, t) => guard(() => {
+    const s = copy(t);
+    try { return s.setNamed(text(key, "key"), text(setKey, "set_key")).yaml(); }
+    finally { s.free(); }
+  }));
   map.set("SETTINGS_DEFAULT", () => guard(() => yaml(null)));
   map.set("SETTINGS_FROM_YAML", (t) => guard(() => yaml(agn.Settings.fromYaml(String(t)))));
   map.set("SETTINGS_FROM_ENV", (t) => guard(() => yaml(agn.Settings.fromEnvText(String(t)))));

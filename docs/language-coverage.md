@@ -6,6 +6,12 @@ The language packages use the same C library, but some calls have names that fit
 
 | language | function | reason |
 |---|---|---|
+| excel | *_with | the name is the base worksheet function with the final settings text argument; see `excel/src/runtime.ts`. |
+| excel | settings_apply_yaml | the name is `RICEMATH.AGN.SETTINGS_FROM_YAML` for applying YAML to default settings; worksheets pass settings as YAML text rather than mutable C handles. |
+| excel | settings_info | the WebAssembly JavaScript bridge exposes setting values, but has no binding for the C metadata records (unit, citation, locator and exact flag); `SETTINGS_DESCRIBE` lists values and standard deviations only. |
+| excel | settings_info_count | the WebAssembly JavaScript bridge has no binding for the C metadata record list or its count; the row count of `SETTINGS_DESCRIBE` counts values rather than metadata records. |
+| excel | settings_set_fraction | the JavaScript Settings bridge has no exact integer fraction setter; Excel numeric cells cannot preserve the C setter's full integer range. Pass exact fraction text through `SETTINGS_FROM_YAML` instead. |
+| excel | settings_validate | the JavaScript Settings bridge has no binding for the standalone C validator; settings text is checked by `SETTINGS_FROM_YAML` and individual changes by the worksheet setters. |
 | python | *_with | the name is the base function with the `settings=` argument; see `python/pyrmathagn/_runtime.py`. |
 | python | *_u | the name is the base function with measured arguments; see `python/pyrmathagn/_runtime.py`. |
 | python | *_propagate | the name is the base function with the `correlation=` argument; see `python/pyrmathagn/_runtime.py`. |
@@ -70,7 +76,6 @@ The language packages use the same C library, but some calls have names that fit
 | perl | *_propagate | the name is the base function with the `correlation` option; see `perl/lib/Math/RiceMath/Agn.pm`. |
 | go | *_with | the name is the base function in CamelCase with a leading `Settings` argument; see `go/eddington.go` and the other formula modules. |
 | java | *_with | the name is the base function overloaded with a final `Settings` argument; see `java/generated/com/ricemath/agn/Agn.java`. |
-| excel | *_with | the name is the base worksheet function with the final settings text argument; see `excel/src/runtime.ts`. |
 | wasm | *_with | the name is the base function in camelCase with a final `Settings` argument; see `wasm/js/runtime.js`. |
 | wasm | *_u | the name is the base function in camelCase with measured arguments; see `wasm/js/runtime.js`. |
 | ada | settings_default | the name is `Ricemath_Agn.Settings.Default_Settings`. |

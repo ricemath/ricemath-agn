@@ -2,7 +2,7 @@
 # Visual Basic: build the example and the tests over the C# assembly, run both.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-command -v dotnet >/dev/null 2>&1 || { echo "SKIPPED: Visual Basic: dotnet is not installed, nothing was tested"; exit 0; }
+command -v dotnet >/dev/null 2>&1 || { echo "MISSING TOOL: dotnet" >&2; exit 1; }
 
 out="target/vb"
 mkdir -p "$out/nosrc"

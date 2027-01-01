@@ -65,8 +65,18 @@ Excel cannot read a file, so give the text of the file in a cell.
 | `RICEMATH.AGN.SETTINGS_SET_DEFAULT(config_text)` | sets the settings of each function that has no settings argument; an empty text goes back to the defaults |
 | `RICEMATH.AGN.SETTINGS_YAML([config_text])` | writes the settings as YAML text |
 | `RICEMATH.AGN.SETTINGS_DESCRIBE([config_text])` | rows of key, value and standard deviation |
+| `RICEMATH.AGN.SETTINGS_FINGERPRINT([config_text])` | the 64-bit fingerprint as decimal text |
+| `RICEMATH.AGN.SETTINGS_GET(key, [config_text])` | value and standard deviation in one row |
+| `RICEMATH.AGN.SETTINGS_SET(key, value, [std_dev], [config_text])` | YAML text with the numeric setting changed |
+| `RICEMATH.AGN.SETTINGS_SET_NAMED(key, set_key, [config_text])` | YAML text with the named calibration selected |
 
 ## Functions
+
+Budget functions take the plain inputs, then their standard deviations, then optional settings text.
+They return six cells: value, from_inputs, from_settings, scatter, total and note.
+Batch functions take equal-length ranges and return a column, including an empty column for empty ranges.
+A blank or invalid batch input gives a cell error; ranges keep every row in its original position.
+
 
 Units are in the names of the inputs. A range of cells is a list of numbers.
 
@@ -186,10 +196,39 @@ Units are in the names of the inputs. A range of cells is a list of numbers.
 | `RICEMATH.AGN.XRAY_LF_PER_DEX_MPC3_U(log_luminosity_2_10_kev_erg_s, redshift, log_luminosity_2_10_kev_erg_s_sd, redshift_sd)` | value, std_dev, note in one row | as the plain function |
 | `RICEMATH.AGN.XRAY_LUMINOSITY_ERG_S(flux_erg_s_cm2, luminosity_distance_mpc, redshift, photon_index)` | `4 pi D^2 F (1+z)^(G-2)` | erg/s |
 | `RICEMATH.AGN.XRAY_LUMINOSITY_ERG_S_U(flux_erg_s_cm2, luminosity_distance_mpc, redshift, photon_index, flux_erg_s_cm2_sd, luminosity_distance_mpc_sd, redshift_sd, photon_index_sd)` | value, std_dev, note in one row | as the plain function |
+| `RICEMATH.AGN.ACCRETION_RATE_THIN_DISC_MSUN_YR_BUDGET(luminosity_opt_erg_s, mass_msun, cos_inclination, luminosity_opt_erg_s_sd, mass_msun_sd, cos_inclination_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.BOLOMETRIC_LF_PER_DEX_MPC3_BATCH(log_luminosity_bol_erg_s, redshift)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_BUDGET(set_key, luminosity_erg_s, luminosity_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_BATCH(band, luminosity_erg_s)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_BUDGET(luminosity_2_10_kev_erg_s, luminosity_2_10_kev_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_BUDGET(luminosity_5100_erg_s, mass_msun, cos_inclination, luminosity_5100_erg_s_sd, mass_msun_sd, cos_inclination_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.DOUBLE_POWER_LAW_PER_DEX_BATCH(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.DOUBLE_POWER_LAW_PER_MAG_BATCH(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.EDDINGTON_RATIO_BATCH(luminosity_bol_erg_s, mass_msun)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.HBETA_LOG_RADIUS_LIGHT_DAYS_BUDGET(luminosity_5100_erg_s, luminosity_5100_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.HOST_LOG_MASS_MSUN_BUDGET(set_key, host_property, host_property_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.LOG_CAVITY_POWER_ERG_S_BUDGET(set_key, log_radio_luminosity_erg_s, log_radio_luminosity_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.LOG_LUMINOSITY_2_KEV_ERG_S_HZ_BUDGET(log_luminosity_2500_erg_s_hz, log_luminosity_2500_erg_s_hz_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_BUDGET(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s, log_radio_core_luminosity_erg_s_sd, log_luminosity_2_10_kev_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.LOG_RADIO_CORE_LUMINOSITY_ERG_S_BUDGET(log_luminosity_2_10_kev_erg_s, log_mass_msun, log_luminosity_2_10_kev_erg_s_sd, log_mass_msun_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.NII_CLASS_BATCH(log_nii_ha, log_oiii_hb)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.OI_CLASS_BATCH(log_oi_ha, log_oiii_hb)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_BUDGET(set_key, luminosity_erg_s, luminosity_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.SII_CLASS_BATCH(log_sii_ha, log_oiii_hb)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.SINGLE_EPOCH_LOG_MASS_MSUN_BUDGET(line, line_width_km_s, luminosity_erg_s, line_width_km_s_sd, luminosity_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.SINGLE_EPOCH_LOG_MASS_MSUN_BATCH(line, line_width_km_s, luminosity_erg_s)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.VIRIAL_LOG_MASS_MSUN_BUDGET(set_key, line_width_km_s, luminosity_erg_s, line_width_km_s_sd, luminosity_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
+| `RICEMATH.AGN.VIRIAL_LOG_MASS_MSUN_BATCH(set_key, line_width_km_s, luminosity_erg_s)` | one result per row from equal-length input ranges | as the plain function |
+| `RICEMATH.AGN.XRAY_BOLOMETRIC_CORRECTION_BUDGET(luminosity_bol_erg_s, luminosity_bol_erg_s_sd)` | value, from_inputs, from_settings, scatter, total, note in one row | as the plain function |
 
 ## Functions that are not in Excel
 
 - `gaussian_sum_velocities`: its input is a table of Gaussian line components, which a cell cannot hold; use the JavaScript package.
+- `settings_apply_yaml`: the name is `RICEMATH.AGN.SETTINGS_FROM_YAML` for applying YAML to default settings; worksheets pass settings as YAML text rather than mutable C handles.
+- `settings_info`: the WebAssembly JavaScript bridge exposes setting values, but has no binding for the C metadata records (unit, citation, locator and exact flag); `SETTINGS_DESCRIBE` lists values and standard deviations only.
+- `settings_info_count`: the WebAssembly JavaScript bridge has no binding for the C metadata record list or its count; the row count of `SETTINGS_DESCRIBE` counts values rather than metadata records.
+- `settings_set_fraction`: the JavaScript Settings bridge has no exact integer fraction setter; Excel numeric cells cannot preserve the C setter's full integer range. Pass exact fraction text through `SETTINGS_FROM_YAML` instead.
+- `settings_validate`: the JavaScript Settings bridge has no binding for the standalone C validator; settings text is checked by `SETTINGS_FROM_YAML` and individual changes by the worksheet setters.
 - `accretion_rate_msun_yr_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ACCRETION_RATE_MSUN_YR_U`.
 - `accretion_rate_thin_disc_msun_yr_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ACCRETION_RATE_THIN_DISC_MSUN_YR_U`.
 - `alpha_ox_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ALPHA_OX_U`.

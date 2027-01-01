@@ -3,7 +3,7 @@
 # then runs the example and compares its output with the page swift/README.md.
 set -euo pipefail
 cd "${BASH_SOURCE[0]%/*}/.."
-command -v swift >/dev/null 2>&1 || { echo "SKIPPED: Swift: swift is not installed, nothing was tested"; exit 0; }
+command -v swift >/dev/null 2>&1 || { echo "MISSING TOOL: swift" >&2; exit 1; }
 out="$PWD/target/swift"
 mkdir -p "$out"
 python3 -I tools/gen_swift.py --check

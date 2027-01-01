@@ -117,6 +117,57 @@ final class Native {
         }
     }
 
+    /** Calls a C batch and copies partial results back before reporting a row error. */
+    static void batch(String symbol, boolean hasSettings, Settings settings, String setKey,
+            String kinds, Object[] inputs, Object output) {
+        boolean classes = output instanceof AgnClass[];
+        int n = classes ? ((AgnClass[]) output).length : ((double[]) output).length;
+        for (int i = 0; i < inputs.length; i++) {
+            if (kinds.charAt(i) == 'a' && ((double[]) inputs[i]).length != n) {
+                throw new IllegalArgumentException("batch input and output lengths differ");
+            }
+        }
+        if (n == 0) {
+            return;
+        }
+        try (Arena arena = Arena.ofConfined()) {
+            Args args = head(arena, hasSettings, settings, setKey);
+            for (int i = 0; i < inputs.length; i++) {
+                switch (kinds.charAt(i)) {
+                    case 'a' -> args.doubles((double[]) inputs[i]);
+                    case 'd' -> args.add(D, inputs[i]);
+                    case 'i' -> args.add(I, inputs[i]);
+                    default -> throw new IllegalArgumentException("unknown batch input kind");
+                }
+            }
+            args.add(L, (long) n);
+            MemorySegment out = args.out(MemoryLayout.sequenceLayout(n, classes ? I : D));
+            for (int i = 0; i < n; i++) {
+                if (classes) {
+                    AgnClass value = ((AgnClass[]) output)[i];
+                    out.setAtIndex(I, i, value == null ? AgnClass.NONE.code() : value.code());
+                } else {
+                    out.setAtIndex(D, i, ((double[]) output)[i]);
+                }
+            }
+            MemorySegment failed = args.out(L);
+            failed.set(L, 0, -1L);
+            try {
+                args.call(symbol);
+            } catch (AgnException e) {
+                throw new AgnException(e.status(), e.kind(), e.argument(), e.reason(), e.line(), failed.get(L, 0));
+            } finally {
+                for (int i = 0; i < n; i++) {
+                    if (classes) {
+                        ((AgnClass[]) output)[i] = AgnClass.of(out.getAtIndex(I, i));
+                    } else {
+                        ((double[]) output)[i] = out.getAtIndex(D, i);
+                    }
+                }
+            }
+        }
+    }
+
     static String read(MemorySegment record, long pointerOffset, long lengthOffset) {
         MemorySegment pointer = record.get(TEXT, pointerOffset);
         long length = record.get(L, lengthOffset);

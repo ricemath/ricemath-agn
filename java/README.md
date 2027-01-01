@@ -243,20 +243,26 @@ The table is written by `tools/gen_java.py`. The column Forms lists the other fo
 
 ## Left out
 
-The batch functions of the C library fill arrays in one call. Java calls the plain form in a loop, with the same
-numbers. Each line below names a function and the reason.
+The batch methods of `Agn` call the C library once for whole arrays. Pass one input array per column and a caller-owned
+output array of the same length. Shared parameters and enum arguments apply to every row. Settings overloads take
+a final `Settings` argument; null uses the process defaults. Empty arrays succeed without reading other arguments.
+Unequal lengths throw `IllegalArgumentException` before the call. Invalid rows receive NaN or `AgnClass.NONE`;
+valid rows are still written. The call then throws `AgnException`, whose `failedIndex()` is the first failed row
+(zero-based), or -1 for an error without a row index.
 
 <!-- batch:start -->
-- `virial_log_mass_msun_batch`: reason: the batch form fills arrays in one call; in Java, call `virial_log_mass_msun` in a loop, the numbers are the same
-- `single_epoch_log_mass_msun_batch`: reason: the batch form fills arrays in one call; in Java, call `single_epoch_log_mass_msun` in a loop, the numbers are the same
-- `eddington_ratio_batch`: reason: the batch form fills arrays in one call; in Java, call `eddington_ratio` in a loop, the numbers are the same
-- `bolometric_luminosity_continuum_erg_s_batch`: reason: the batch form fills arrays in one call; in Java, call `bolometric_luminosity_continuum_erg_s` in a loop, the numbers are the same
-- `nii_class_batch`: reason: the batch form fills arrays in one call; in Java, call `nii_class` in a loop, the numbers are the same
-- `sii_class_batch`: reason: the batch form fills arrays in one call; in Java, call `sii_class` in a loop, the numbers are the same
-- `oi_class_batch`: reason: the batch form fills arrays in one call; in Java, call `oi_class` in a loop, the numbers are the same
-- `double_power_law_per_dex_batch`: reason: the batch form fills arrays in one call; in Java, call `double_power_law_per_dex` in a loop, the numbers are the same
-- `double_power_law_per_mag_batch`: reason: the batch form fills arrays in one call; in Java, call `double_power_law_per_mag` in a loop, the numbers are the same
-- `bolometric_lf_per_dex_mpc3_batch`: reason: the batch form fills arrays in one call; in Java, call `bolometric_lf_per_dex_mpc3` in a loop, the numbers are the same
+| Call | Output array | Forms |
+|---|---|---|
+| `virial_log_mass_msun_batch(set_key, line_width_km_s, luminosity_erg_s, out_values)` | double[] | - |
+| `single_epoch_log_mass_msun_batch(line, line_width_km_s, luminosity_erg_s, out_values)` | double[] | settings |
+| `eddington_ratio_batch(luminosity_bol_erg_s, mass_msun, out_values)` | double[] | settings |
+| `bolometric_luminosity_continuum_erg_s_batch(band, luminosity_erg_s, out_values)` | double[] | settings |
+| `nii_class_batch(log_nii_ha, log_oiii_hb, out_values)` | AgnClass[] | settings |
+| `sii_class_batch(log_sii_ha, log_oiii_hb, out_values)` | AgnClass[] | settings |
+| `oi_class_batch(log_oi_ha, log_oiii_hb, out_values)` | AgnClass[] | settings |
+| `double_power_law_per_dex_batch(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2, out_values)` | double[] | - |
+| `double_power_law_per_mag_batch(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta, out_values)` | double[] | - |
+| `bolometric_lf_per_dex_mpc3_batch(log_luminosity_bol_erg_s, redshift, out_values)` | double[] | settings |
 <!-- batch:end -->
 
 ## Release notes

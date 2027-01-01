@@ -241,7 +241,8 @@ fn a_changed_or_absent_call_is_named() {
 }
 #[test]
 fn the_version_of_libm_is_exact() {
-    let cargo = include_str!("../Cargo.toml");
+    let cargo =
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap();
     assert!(
         cargo.contains("\"=0.2.16\""),
         "libm needs =0.2.16 in Cargo.toml"

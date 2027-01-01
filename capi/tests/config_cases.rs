@@ -1,18 +1,7 @@
-//! Each case of spec/config_cases.tsv through the C calls gives the same result as in Rust.
-#![expect(
-    clippy::panic,
-    clippy::undocumented_unsafe_blocks,
-    clippy::multiple_unsafe_ops_per_block,
-    trivial_numeric_casts,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
+//! Each case of `spec/config_cases.tsv` through the C calls gives the same result as in Rust.
 #![expect(
     unsafe_code,
-    clippy::borrow_as_ptr,
-    clippy::cast_sign_loss,
-    clippy::doc_markdown,
-    clippy::semicolon_if_nothing_returned,
-    reason = "numeric code: the form of the formula"
+    reason = "These tests must call the unsafe C interface and inspect returned C pointers."
 )]
 
 use core::ffi::{c_char, c_void};
@@ -24,25 +13,34 @@ use ricemath_agn_capi::settings::*;
 use ricemath_agn_capi::status::*;
 use ricemath_agn_capi::types::{rm_agn_detail, rm_agn_measured, rm_agn_setting_info};
 
+// Each pointer is either deliberately null (the API must reject it), or points to
+// a live, aligned object or buffer of the stated length for the duration of the call.
+macro_rules! c_call {
+    ($function:ident; $($argument:expr),* $(,)?) => {{
+        // SAFETY: the test supplies live storage of the stated size or a null pointer checked by the API.
+        unsafe { $function($($argument),*) }
+    }};
+}
+
 fn unescape(s: &str) -> String {
     s.replace("\\n", "\n")
         .replace("\\r", "\r")
         .replace("\\t", "\t")
 }
 
-fn code_of(name: &str) -> i32 {
+fn code_of(name: &str) -> Option<i32> {
     match name {
-        "UnknownKey" => RM_AGN_CONFIG_UNKNOWN_KEY,
-        "UnknownSet" => RM_AGN_CONFIG_UNKNOWN_SET,
-        "BadNumber" => RM_AGN_CONFIG_BAD_NUMBER,
-        "OutOfRange" => RM_AGN_CONFIG_OUT_OF_RANGE,
-        "NegativeStdDev" => RM_AGN_CONFIG_NEGATIVE_STD_DEV,
-        "BadSyntax" => RM_AGN_CONFIG_BAD_SYNTAX,
-        "TooDeep" => RM_AGN_CONFIG_TOO_DEEP,
-        "DuplicateKey" => RM_AGN_CONFIG_DUPLICATE_KEY,
-        "DuplicateSection" => RM_AGN_CONFIG_DUPLICATE_SECTION,
-        "NotSupported" => RM_AGN_CONFIG_NOT_SUPPORTED,
-        other => panic!("unknown kind {other}"),
+        "UnknownKey" => Some(RM_AGN_CONFIG_UNKNOWN_KEY),
+        "UnknownSet" => Some(RM_AGN_CONFIG_UNKNOWN_SET),
+        "BadNumber" => Some(RM_AGN_CONFIG_BAD_NUMBER),
+        "OutOfRange" => Some(RM_AGN_CONFIG_OUT_OF_RANGE),
+        "NegativeStdDev" => Some(RM_AGN_CONFIG_NEGATIVE_STD_DEV),
+        "BadSyntax" => Some(RM_AGN_CONFIG_BAD_SYNTAX),
+        "TooDeep" => Some(RM_AGN_CONFIG_TOO_DEEP),
+        "DuplicateKey" => Some(RM_AGN_CONFIG_DUPLICATE_KEY),
+        "DuplicateSection" => Some(RM_AGN_CONFIG_DUPLICATE_SECTION),
+        "NotSupported" => Some(RM_AGN_CONFIG_NOT_SUPPORTED),
+        _ => None,
     }
 }
 
@@ -54,10 +52,13 @@ fn block() -> Box<Settings> {
     // The block is made by the C call, as a C caller does it, in memory of the right size.
     let mut size = 0usize;
     let mut align = 0usize;
-    unsafe {
-        assert_eq!(rm_agn_settings_size(&mut size, ptr::null_mut()), RM_AGN_OK);
+    {
         assert_eq!(
-            rm_agn_settings_align(&mut align, ptr::null_mut()),
+            c_call!(rm_agn_settings_size; &raw mut size, ptr::null_mut()),
+            RM_AGN_OK
+        );
+        assert_eq!(
+            c_call!(rm_agn_settings_align; &raw mut align, ptr::null_mut()),
             RM_AGN_OK
         );
     }
@@ -67,7 +68,12 @@ fn block() -> Box<Settings> {
     );
     let mut b = Box::new(Settings::DEFAULT);
     let at = ptr::from_mut(&mut *b).cast::<c_void>();
-    unsafe { assert_eq!(rm_agn_settings_default(at, ptr::null_mut()), RM_AGN_OK) };
+    {
+        assert_eq!(
+            c_call!(rm_agn_settings_default; at, ptr::null_mut()),
+            RM_AGN_OK
+        );
+    };
     b
 }
 
@@ -98,17 +104,11 @@ fn each_config_case_gives_the_same_result_through_c() {
         let at = ptr::from_mut(&mut *b).cast::<c_void>();
         let mut applied = usize::MAX;
         let mut detail = rm_agn_detail::new(-1);
-        let status = unsafe {
+        let status = {
             if form == "yaml" {
-                rm_agn_settings_apply_yaml(at, p(&input), input.len(), &mut applied, &mut detail)
+                c_call!(rm_agn_settings_apply_yaml; at, p(&input), input.len(), &raw mut applied, &raw mut detail)
             } else {
-                rm_agn_settings_apply_env_text(
-                    at,
-                    p(&input),
-                    input.len(),
-                    &mut applied,
-                    &mut detail,
-                )
+                c_call!(rm_agn_settings_apply_env_text; at, p(&input), input.len(), &raw mut applied, &raw mut detail,)
             }
         };
         let words: Vec<&str> = expect.split(' ').collect();
@@ -117,7 +117,7 @@ fn each_config_case_gives_the_same_result_through_c() {
             assert_eq!(applied, words[1].parse::<usize>().unwrap(), "case {id}");
             assert_eq!(rust_result, Ok(applied), "case {id}");
         } else {
-            assert_eq!(status, code_of(words[1]), "case {id}");
+            assert_eq!(Some(status), code_of(words[1]), "case {id}");
             assert_eq!(detail.kind, status, "case {id}");
             assert_eq!(detail.line, words[2].parse::<u32>().unwrap(), "case {id}");
             assert_eq!(applied, usize::MAX, "case {id}: output unchanged");
@@ -136,7 +136,9 @@ fn each_config_case_gives_the_same_result_through_c() {
                 value: -1.0,
                 std_dev: -1.0,
             };
-            let st = unsafe { rm_agn_settings_get(at, p(key), key.len(), &mut m, ptr::null_mut()) };
+            let st = {
+                c_call!(rm_agn_settings_get; at, p(key), key.len(), &raw mut m, ptr::null_mut())
+            };
             assert_eq!(st, RM_AGN_OK, "case {id} {key}");
             assert_eq!(
                 (m.value, m.std_dev),
@@ -161,42 +163,45 @@ fn each_null_pointer_gives_its_status() {
     let mut n = 0usize;
     let mut flag = 0i32;
     let mut fp = 0u64;
-    let mut info: rm_agn_setting_info = unsafe { core::mem::zeroed() };
+    let mut info: rm_agn_setting_info = {
+        // SAFETY: this C record contains only numbers and raw pointers, for which zero is valid.
+        unsafe { core::mem::zeroed() }
+    };
     let null = ptr::null_mut::<rm_agn_detail>();
     let mut d = rm_agn_detail::new(-1);
-    unsafe {
+    {
         let all = [
-            rm_agn_settings_size(ptr::null_mut(), null),
-            rm_agn_settings_align(ptr::null_mut(), null),
-            rm_agn_settings_default(ptr::null_mut(), &mut d),
-            rm_agn_settings_get(ptr::null(), p(key), key.len(), &mut m, null),
-            rm_agn_settings_get(at, ptr::null(), 0, &mut m, null),
-            rm_agn_settings_get(at, p(key), key.len(), ptr::null_mut(), null),
-            rm_agn_settings_set(ptr::null_mut(), p(key), key.len(), 1.0, 0.0, null),
-            rm_agn_settings_set(at, ptr::null(), 0, 1.0, 0.0, null),
-            rm_agn_settings_set_fraction(ptr::null_mut(), p(key), key.len(), 1, 2, null),
-            rm_agn_settings_set_fraction(at, ptr::null(), 0, 1, 2, null),
-            rm_agn_settings_set_named(ptr::null_mut(), p(key), key.len(), p("x"), 1, null),
-            rm_agn_settings_set_named(at, ptr::null(), 0, p("x"), 1, null),
-            rm_agn_settings_set_named(at, p(key), key.len(), ptr::null(), 0, null),
-            rm_agn_settings_apply_yaml(ptr::null_mut(), p("a"), 1, &mut n, null),
-            rm_agn_settings_apply_yaml(at, ptr::null(), 0, &mut n, null),
-            rm_agn_settings_apply_yaml(at, p("a"), 1, ptr::null_mut(), null),
-            rm_agn_settings_apply_env_text(ptr::null_mut(), p("a"), 1, &mut n, null),
-            rm_agn_settings_apply_env_text(at, ptr::null(), 0, &mut n, null),
-            rm_agn_settings_apply_env_text(at, p("a"), 1, ptr::null_mut(), null),
-            rm_agn_settings_apply_env_var(ptr::null_mut(), p("a"), 1, p("b"), 1, &mut flag, null),
-            rm_agn_settings_apply_env_var(at, ptr::null(), 0, p("b"), 1, &mut flag, null),
-            rm_agn_settings_apply_env_var(at, p("a"), 1, ptr::null(), 0, &mut flag, null),
-            rm_agn_settings_apply_env_var(at, p("a"), 1, p("b"), 1, ptr::null_mut(), null),
-            rm_agn_settings_yaml(ptr::null(), ptr::null_mut(), 0, &mut n, null),
-            rm_agn_settings_yaml(at, ptr::null_mut(), 0, &mut n, null),
-            rm_agn_settings_yaml(at, p("a").cast_mut(), 1, ptr::null_mut(), null),
-            rm_agn_settings_fingerprint(ptr::null(), &mut fp, null),
-            rm_agn_settings_fingerprint(at, ptr::null_mut(), null),
-            rm_agn_settings_validate(ptr::null(), null),
-            rm_agn_settings_info_count(ptr::null_mut(), null),
-            rm_agn_settings_info(0, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_size; ptr::null_mut(), null),
+            c_call!(rm_agn_settings_align; ptr::null_mut(), null),
+            c_call!(rm_agn_settings_default; ptr::null_mut(), &raw mut d),
+            c_call!(rm_agn_settings_get; ptr::null(), p(key), key.len(), &raw mut m, null),
+            c_call!(rm_agn_settings_get; at, ptr::null(), 0, &raw mut m, null),
+            c_call!(rm_agn_settings_get; at, p(key), key.len(), ptr::null_mut(), null),
+            c_call!(rm_agn_settings_set; ptr::null_mut(), p(key), key.len(), 1.0, 0.0, null),
+            c_call!(rm_agn_settings_set; at, ptr::null(), 0, 1.0, 0.0, null),
+            c_call!(rm_agn_settings_set_fraction; ptr::null_mut(), p(key), key.len(), 1, 2, null),
+            c_call!(rm_agn_settings_set_fraction; at, ptr::null(), 0, 1, 2, null),
+            c_call!(rm_agn_settings_set_named; ptr::null_mut(), p(key), key.len(), p("x"), 1, null),
+            c_call!(rm_agn_settings_set_named; at, ptr::null(), 0, p("x"), 1, null),
+            c_call!(rm_agn_settings_set_named; at, p(key), key.len(), ptr::null(), 0, null),
+            c_call!(rm_agn_settings_apply_yaml; ptr::null_mut(), p("a"), 1, &raw mut n, null),
+            c_call!(rm_agn_settings_apply_yaml; at, ptr::null(), 0, &raw mut n, null),
+            c_call!(rm_agn_settings_apply_yaml; at, p("a"), 1, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_apply_env_text; ptr::null_mut(), p("a"), 1, &raw mut n, null),
+            c_call!(rm_agn_settings_apply_env_text; at, ptr::null(), 0, &raw mut n, null),
+            c_call!(rm_agn_settings_apply_env_text; at, p("a"), 1, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_apply_env_var; ptr::null_mut(), p("a"), 1, p("b"), 1, &raw mut flag, null),
+            c_call!(rm_agn_settings_apply_env_var; at, ptr::null(), 0, p("b"), 1, &raw mut flag, null),
+            c_call!(rm_agn_settings_apply_env_var; at, p("a"), 1, ptr::null(), 0, &raw mut flag, null),
+            c_call!(rm_agn_settings_apply_env_var; at, p("a"), 1, p("b"), 1, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_yaml; ptr::null(), ptr::null_mut(), 0, &raw mut n, null),
+            c_call!(rm_agn_settings_yaml; at, ptr::null_mut(), 0, &raw mut n, null),
+            c_call!(rm_agn_settings_yaml; at, p("a").cast_mut(), 1, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_fingerprint; ptr::null(), &raw mut fp, null),
+            c_call!(rm_agn_settings_fingerprint; at, ptr::null_mut(), null),
+            c_call!(rm_agn_settings_validate; ptr::null(), null),
+            c_call!(rm_agn_settings_info_count; ptr::null_mut(), null),
+            c_call!(rm_agn_settings_info; 0, ptr::null_mut(), null),
         ];
         for (i, s) in all.iter().enumerate() {
             assert_eq!(*s, RM_AGN_NULL_POINTER, "call {i}");
@@ -205,7 +210,7 @@ fn each_null_pointer_gives_its_status() {
     assert_eq!(d.kind, RM_AGN_NULL_POINTER);
     assert_eq!((m.value, n, flag, fp), (0.0, 0, 0, 0), "outputs unchanged");
     assert_eq!(*b, Settings::DEFAULT);
-    let _ = &mut info;
+    let _ = &raw mut info;
 }
 
 #[test]
@@ -215,15 +220,15 @@ fn text_that_is_not_utf8_and_a_short_buffer_give_their_status() {
     let bad = [0xffu8, 0xfe];
     let mut n = 0usize;
     let mut d = rm_agn_detail::new(-1);
-    let mut buf = [0 as c_char; 4];
-    unsafe {
+    let mut buf: [c_char; 4] = [0; 4];
+    {
         assert_eq!(
-            rm_agn_settings_apply_yaml(at, bad.as_ptr().cast(), 2, &mut n, &mut d),
+            c_call!(rm_agn_settings_apply_yaml; at, bad.as_ptr().cast(), 2, &raw mut n, &raw mut d),
             RM_AGN_BAD_UTF8
         );
         assert_eq!(d.kind, RM_AGN_BAD_UTF8);
         assert_eq!(
-            rm_agn_settings_yaml(at, buf.as_mut_ptr(), buf.len(), &mut n, &mut d),
+            c_call!(rm_agn_settings_yaml; at, buf.as_mut_ptr(), buf.len(), &raw mut n, &raw mut d),
             RM_AGN_BUFFER_TOO_SMALL
         );
     }
@@ -235,27 +240,24 @@ fn yaml_and_fingerprint_match_rust() {
     let mut b = block();
     let at = ptr::from_mut(&mut *b).cast::<c_void>();
     let want = Settings::DEFAULT.yaml().to_string();
-    let mut buf = vec![0 as c_char; want.len() + 1];
+    let mut buf: Vec<c_char> = vec![0; want.len() + 1];
     let mut needed = 0usize;
     let mut fp = 0u64;
-    unsafe {
+    {
         assert_eq!(
-            rm_agn_settings_yaml(
-                at,
-                buf.as_mut_ptr(),
-                buf.len(),
-                &mut needed,
-                ptr::null_mut()
-            ),
+            c_call!(rm_agn_settings_yaml; at, buf.as_mut_ptr(), buf.len(), &raw mut needed, ptr::null_mut()),
             RM_AGN_OK
         );
         assert_eq!(
-            rm_agn_settings_fingerprint(at, &mut fp, ptr::null_mut()),
+            c_call!(rm_agn_settings_fingerprint; at, &raw mut fp, ptr::null_mut()),
             RM_AGN_OK
         );
     }
     assert_eq!(needed, want.len() + 1);
-    let got: Vec<u8> = buf[..want.len()].iter().map(|c| *c as u8).collect();
+    let got: Vec<u8> = buf[..want.len()]
+        .iter()
+        .map(|c| c.to_ne_bytes()[0])
+        .collect();
     assert_eq!(got, want.as_bytes());
     assert_eq!(buf[want.len()], 0);
     assert_eq!(fp, Settings::DEFAULT.fingerprint());
@@ -264,22 +266,27 @@ fn yaml_and_fingerprint_match_rust() {
 #[test]
 fn info_matches_rust() {
     let mut count = 0usize;
-    unsafe {
+    {
         assert_eq!(
-            rm_agn_settings_info_count(&mut count, ptr::null_mut()),
+            c_call!(rm_agn_settings_info_count; &raw mut count, ptr::null_mut()),
             RM_AGN_OK
-        )
+        );
     };
     assert_eq!(count, Settings::info().len());
     for (i, want) in Settings::info().iter().enumerate() {
-        let mut info: rm_agn_setting_info = unsafe { core::mem::zeroed() };
-        unsafe {
-            assert_eq!(
-                rm_agn_settings_info(i, &mut info, ptr::null_mut()),
-                RM_AGN_OK
-            )
+        let mut info: rm_agn_setting_info = {
+            // SAFETY: this C record contains only numbers and raw pointers, for which zero is valid.
+            unsafe { core::mem::zeroed() }
         };
+        {
+            assert_eq!(
+                c_call!(rm_agn_settings_info; i, &raw mut info, ptr::null_mut()),
+                RM_AGN_OK
+            );
+        };
+        // SAFETY: a successful info call returns static text with its byte length.
         let key = unsafe { core::slice::from_raw_parts(info.key.cast::<u8>(), info.key_len) };
+        // SAFETY: a successful info call returns static text with its byte length.
         let text = unsafe { core::slice::from_raw_parts(info.text.cast::<u8>(), info.text_len) };
         assert_eq!((key, text), (want.key.as_bytes(), want.text.as_bytes()));
         assert_eq!(info.exact, i32::from(want.exact));

@@ -37,7 +37,12 @@ fn law<const N: usize>(seed: u64, limits: [(f64, f64); N], check: impl Fn([f64; 
 fn calibration_validity_is_symmetric_in_signed_coefficients() {
     law(
         41,
-        [(-100.0, 100.0), (-100.0, 100.0), (-10.0, 10.0), (-10.0, 10.0)],
+        [
+            (-100.0, 100.0),
+            (-100.0, 100.0),
+            (-10.0, 10.0),
+            (-10.0, 10.0),
+        ],
         |[zero, factor, luminosity, width]| {
             let mut virial = Settings::DEFAULT.virial_hbeta;
             virial.zero_point = Measured::exact(zero);
@@ -51,6 +56,10 @@ fn calibration_validity_is_symmetric_in_signed_coefficients() {
             reflected.luminosity_exponent = Measured::exact(-luminosity);
             reflected.width_exponent = Measured::exact(-width);
             assert_eq!(virial.is_valid(), reflected.is_valid());
+            virial.zero_point = Measured::exact(100.0 + zero.abs() + 1.0);
+            reflected.zero_point = Measured::exact(-virial.zero_point.value());
+            assert!(!virial.is_valid());
+            assert_eq!(virial.is_valid(), reflected.is_valid());
 
             let mut radius = Settings::DEFAULT.radius_luminosity_hbeta;
             radius.zero_point = Measured::exact(zero);
@@ -59,6 +68,10 @@ fn calibration_validity_is_symmetric_in_signed_coefficients() {
             let mut reflected = radius;
             reflected.zero_point = Measured::exact(-zero);
             reflected.luminosity_exponent = Measured::exact(-luminosity);
+            assert_eq!(radius.is_valid(), reflected.is_valid());
+            radius.zero_point = virial.zero_point;
+            reflected.zero_point = Measured::exact(-radius.zero_point.value());
+            assert!(!radius.is_valid());
             assert_eq!(radius.is_valid(), reflected.is_valid());
         },
     );
@@ -83,6 +96,24 @@ fn calibration_bolometric_validity_is_invariant_under_coefficient_permutation() 
         permuted.log_reference_x = set.slope;
         permuted.log_reference_y = set.log_reference_x;
         assert_eq!(set.is_valid(), permuted.is_valid());
+        // Check every position of the permutation also rejects a nonfinite value.
+        for invalid in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            set.intercept = Measured::exact(invalid);
+            for _ in 0..4 {
+                assert!(!set.is_valid(), "nonfinite coefficient accepted: {set:?}");
+                (
+                    set.intercept,
+                    set.slope,
+                    set.log_reference_x,
+                    set.log_reference_y,
+                ) = (
+                    set.log_reference_y,
+                    set.intercept,
+                    set.slope,
+                    set.log_reference_x,
+                );
+            }
+        }
     });
 }
 
@@ -103,6 +134,14 @@ fn calibration_diagnostics_validity_is_invariant_under_coefficient_permutation()
         permuted.b = set.a;
         permuted.c = set.b;
         assert_eq!(set.is_valid(), permuted.is_valid());
+        // Check every position of the permutation also rejects a nonfinite value.
+        for invalid in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            set.a = Measured::exact(invalid);
+            for _ in 0..3 {
+                assert!(!set.is_valid(), "nonfinite coefficient accepted: {set:?}");
+                (set.a, set.b, set.c) = (set.c, set.a, set.b);
+            }
+        }
     });
 }
 

@@ -6,8 +6,8 @@ The signatures are in r/man/functions.Rd and the user descriptions are in r/READ
 
 The new tests in r/tests/testthat/test-gaps.R replay the existing generated fixtures in
 tests/data/plain_api.tsv, bolometric.tsv, virial.tsv, scaling.tsv, xray_radio.tsv and outflow.tsv.
-Numeric replay comparisons use a relative tolerance of 1e-12. Budget input uncertainty
-is also compared with the existing uncertain calls; the total is checked against its three parts.
+Numeric replay comparisons use a relative tolerance of 1e-12. Budget input and settings uncertainty
+combined are also compared with the existing uncertain calls; the total is checked against its three parts.
 Settings fractions replay spec/config_cases.tsv. Error tests cover length mismatches,
 a failed batch row, empty arrays, invalid component shapes, counts and fractions.
 

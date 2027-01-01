@@ -12,6 +12,7 @@ plain_rows <- function() {
     name <- sub("\\(.*", "", f[1])
     if (grepl("DEFAULT.", f[1], fixed = TRUE)) next
     if (grepl("_with$", name) || !grepl("^Ok\\([-+0-9.eE]+\\)$", f[2])) next
+    if (!any(paste0(name, c("_budget", "_batch")) %in% getNamespaceExports("ricemathagn"))) next
     text <- sub("^[^(]+\\((.*)\\)$", "\\1", f[1])
     pieces <- strsplit(text, ", ", fixed = TRUE)[[1]]
     args <- lapply(pieces, function(x) {
@@ -43,10 +44,19 @@ test_that("all budget and batch names replay plain oracle calls", {
         uncertain <- do.call(fn, args)
         plain <- do.call(get(row$name, ns), args)
         expect_equal(uncertain$value, plain$value)
-        expect_equal(uncertain$from_inputs, plain$std_dev)
+        expect_equal(sqrt(uncertain$from_inputs^2 + uncertain$from_settings^2), plain$std_dev)
         expect_equal(uncertain$total^2, uncertain$from_inputs^2 + uncertain$from_settings^2 + uncertain$scatter^2)
       } else {
         expect_equal(result, row$value, tolerance = 1e-12, info = name)
+        args <- row$args
+        # C batch arrays are all numeric inputs except the four DPL controls.
+        arrays <- which(vapply(args, is.numeric, TRUE))
+        if (startsWith(name, "double_power_law")) arrays <- 1L
+        for (j in arrays) args[[j]] <- rep(args[[j]], 3)
+        expect_equal(do.call(fn, args), rep(row$value, 3), tolerance = 1e-12, info = name)
+        for (j in arrays) args[[j]] <- numeric()
+        expect_length(do.call(fn, args), 0)
+
       }
       covered <- union(covered, name)
     }

@@ -3099,6 +3099,196 @@ fun irac_agn_selected(
     Agn.irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, settings)
 
 /**
+ * For each element: the log mass in solar masses of a virial set (key), as 'rm_agn_virial_log_mass_msun'.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param set_key the input (see its name for the unit)
+ * @param line_width_km_s the input (see its name for the unit)
+ * @param luminosity_erg_s the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ */
+fun virial_log_mass_msun_batch(
+    set_key: String,
+    line_width_km_s: DoubleArray,
+    luminosity_erg_s: DoubleArray,
+    out_values: DoubleArray,
+): void =
+    Agn.virial_log_mass_msun_batch(set_key, line_width_km_s, luminosity_erg_s, out_values)
+
+/**
+ * For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param line the input (see its name for the unit)
+ * @param line_width_km_s the input (see its name for the unit)
+ * @param luminosity_erg_s the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun single_epoch_log_mass_msun_batch(
+    line: Line,
+    line_width_km_s: DoubleArray,
+    luminosity_erg_s: DoubleArray,
+    out_values: DoubleArray,
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.single_epoch_log_mass_msun_batch(line, line_width_km_s, luminosity_erg_s, out_values, settings)
+
+/**
+ * For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param luminosity_bol_erg_s the input (see its name for the unit)
+ * @param mass_msun the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun eddington_ratio_batch(
+    luminosity_bol_erg_s: DoubleArray,
+    mass_msun: DoubleArray,
+    out_values: DoubleArray,
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.eddington_ratio_batch(luminosity_bol_erg_s, mass_msun, out_values, settings)
+
+/**
+ * For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param band the input (see its name for the unit)
+ * @param luminosity_erg_s the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun bolometric_luminosity_continuum_erg_s_batch(
+    band: Band,
+    luminosity_erg_s: DoubleArray,
+    out_values: DoubleArray,
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.bolometric_luminosity_continuum_erg_s_batch(band, luminosity_erg_s, out_values, settings)
+
+/**
+ * For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param log_nii_ha the input (see its name for the unit)
+ * @param log_oiii_hb the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun nii_class_batch(
+    log_nii_ha: DoubleArray,
+    log_oiii_hb: DoubleArray,
+    out_values: AgnClass[],
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.nii_class_batch(log_nii_ha, log_oiii_hb, out_values, settings)
+
+/**
+ * For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param log_sii_ha the input (see its name for the unit)
+ * @param log_oiii_hb the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun sii_class_batch(
+    log_sii_ha: DoubleArray,
+    log_oiii_hb: DoubleArray,
+    out_values: AgnClass[],
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.sii_class_batch(log_sii_ha, log_oiii_hb, out_values, settings)
+
+/**
+ * For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param log_oi_ha the input (see its name for the unit)
+ * @param log_oiii_hb the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun oi_class_batch(
+    log_oi_ha: DoubleArray,
+    log_oiii_hb: DoubleArray,
+    out_values: AgnClass[],
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.oi_class_batch(log_oi_ha, log_oiii_hb, out_values, settings)
+
+/**
+ * For each element: the double power law per dex; the four parameters are the same for the whole array.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param log_luminosity the input (see its name for the unit)
+ * @param log_luminosity_star the input (see its name for the unit)
+ * @param phi_star the input (see its name for the unit)
+ * @param gamma_1 the input (see its name for the unit)
+ * @param gamma_2 the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ */
+fun double_power_law_per_dex_batch(
+    log_luminosity: DoubleArray,
+    log_luminosity_star: Double,
+    phi_star: Double,
+    gamma_1: Double,
+    gamma_2: Double,
+    out_values: DoubleArray,
+): void =
+    Agn.double_power_law_per_dex_batch(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2, out_values)
+
+/**
+ * For each element: the double power law per magnitude; the four parameters are the same for the whole array.
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param absolute_magnitude the input (see its name for the unit)
+ * @param magnitude_star the input (see its name for the unit)
+ * @param phi_star_per_mag the input (see its name for the unit)
+ * @param alpha the input (see its name for the unit)
+ * @param beta the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ */
+fun double_power_law_per_mag_batch(
+    absolute_magnitude: DoubleArray,
+    magnitude_star: Double,
+    phi_star_per_mag: Double,
+    alpha: Double,
+    beta: Double,
+    out_values: DoubleArray,
+): void =
+    Agn.double_power_law_per_mag_batch(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta, out_values)
+
+/**
+ * For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift).
+ * Writes every row; a failed row is NaN or AgnClass.NONE.
+ * @throws AgnException on a native error; failedIndex() names the first failed row
+ * @throws IllegalArgumentException when array lengths differ
+ * @param log_luminosity_bol_erg_s the input (see its name for the unit)
+ * @param redshift the input (see its name for the unit)
+ * @param out_values caller-owned output, with the same length as each input array
+ * @param settings settings, or null for the settings of the process
+ */
+fun bolometric_lf_per_dex_mpc3_batch(
+    log_luminosity_bol_erg_s: DoubleArray,
+    redshift: DoubleArray,
+    out_values: DoubleArray,
+    settings: Settings = Settings.defaults(),
+): void =
+    Agn.bolometric_lf_per_dex_mpc3_batch(log_luminosity_bol_erg_s, redshift, out_values, settings)
+
+/**
  * The velocities of a sampled line profile.
  *
  * @param velocityKmS the velocity of each sample in km/s, increasing

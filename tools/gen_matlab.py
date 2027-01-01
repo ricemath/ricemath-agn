@@ -102,6 +102,9 @@ def missing_table(header):
     gateway = (ROOT / "matlab" / "src" / "ricemath_agn_mex.c").read_text(encoding="utf-8")
     rows = ["| C function | Reason |", "|---|---|"]
     for n in names:
+        if gp.number_form(n, names):
+            rows.append(f"| `{n}` | the forms of this language come with its own task |")
+            continue
         if n in written:
             continue
         if n.startswith("settings_"):

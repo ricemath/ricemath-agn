@@ -52,7 +52,7 @@ def c_module(defines, structs, funcs):
     for n, v in defines:
         L.append(f"  integer(c_int32_t), parameter :: {n.lower()} = {v}_c_int32_t")
     ftype = {"double": "real(c_double)", "int32_t": "integer(c_int32_t)", "uint32_t": "integer(c_int32_t)",
-             "size_t": "integer(c_size_t)", "char*": "type(c_ptr)"}
+             "size_t": "integer(c_size_t)", "char*": "type(c_ptr)", "int64_t": "integer(c_int64_t)"}
     for n, fields in structs:
         L += ["", f"  type, bind(C) :: {n}"]
         for t, name in fields:
@@ -62,7 +62,10 @@ def c_module(defines, structs, funcs):
     ptype = {"double": ("real(c_double)", "value"), "int32_t": ("integer(c_int32_t)", "value"),
              "int64_t": ("integer(c_int64_t)", "value"), "size_t": ("integer(c_size_t)", "value"), "uint64_t": ("integer(c_int64_t)", "value"),
              "rm_agn_measured": ("type(rm_agn_measured)", "value")}
+    names = {n for n, _, _ in funcs}
     for n, _, params in funcs:
+        if any(n.endswith(s) and n[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+            continue  # the forms of this language come with its own task
         names = [p[2] for p in params]
         L.append(wrap(f"    function rm_agn_{n}(", names, f") bind(C, name='rm_agn_{n}') result(status)", "    "))
         L.append("      import")
@@ -393,7 +396,8 @@ def readme(funcs, simple, special):
                    f"Result: {'a whole number (class code)' if info['out'] == 'i' else 'a real number'}"
                    f"{'; with `measured` arguments, an `uncertain` value' if e['unc'] else ''}"
                    f"{'; `' + b + '_budget` gives the parts of the uncertainty' if e['budget'] else ''}.\n")
-    sp = "\n".join(f"- `{n}`: arrays or structures as arguments: call `rm_agn_{n}` from the module "
+    deferred = {n for n, _, _ in funcs if any(n.endswith(s) and n[:-len(s)] in {x[0] for x in funcs} for s in ("_f32", "_ratio", "_i64"))}
+    sp = "\n".join(f"- `{n}`: the forms of this language come with its own task." if n in deferred else f"- `{n}`: arrays or structures as arguments: call `rm_agn_{n}` from the module "
                    f"`ricemath_agn_c` with `c_loc` pointers." for n in special)
     return (t.replace("@EXAMPLE@", ex.rstrip()).replace("@OUTPUT@", exp.rstrip())
             .replace("@FUNCTIONS@", "\n".join(out).rstrip()).replace("@C_ONLY@", sp))

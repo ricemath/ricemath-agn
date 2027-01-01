@@ -94,6 +94,11 @@ def example_args(kinds):
     return ", ".join(out)
 
 
+def number_form(name, names):
+    """Whether this is a deferred number form of an existing plain function."""
+    return any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64"))
+
+
 def collect(items):
     """Splits the header into (generated functions, hand-written names)."""
     names = {n for n, _, _ in items}

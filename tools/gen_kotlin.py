@@ -215,7 +215,9 @@ def left_out(names: list[str], methods: dict[str, dict]) -> list[tuple[str, str]
     out = []
     for name in names:
         suffix = suffix_of(name, names)
-        if name.startswith("settings_"):
+        if any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+            out.append((name, "the forms of this language come with its own task"))
+        elif name.startswith("settings_"):
             if f'"{name}"' not in settings:
                 out.append((name, "the Java class Settings does not call this function"))
         elif suffix == "_batch":

@@ -140,10 +140,10 @@ class Coverage(unittest.TestCase):
                     self.assertNotIn(rows[stem_of(name, func)][column], ("-", ""), f"{name} {form}")
 
     def test_the_form_names_are_not_public_names(self):
-        for name in agn.__all__:
-            self.assertNotIn(re.sub(r"_(f32|ratio|i64)$", "", name) in functions.PUBLIC and name.rsplit("_", 1)[-1],
-                             ("f32", "i64", "ratio") if name not in functions.PUBLIC else ())
-        self.assertFalse(any(n.endswith(("_f32", "_i64")) for n in functions.PUBLIC))
+        for name in set(agn.__all__) | set(functions.PUBLIC):
+            for ending in ("_f32", "_ratio", "_i64"):
+                if name.endswith(ending):
+                    self.assertNotIn(name.removesuffix(ending), functions.PUBLIC, name)
 
 
 class Forms(unittest.TestCase):

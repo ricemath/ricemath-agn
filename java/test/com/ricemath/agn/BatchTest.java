@@ -47,9 +47,10 @@ public final class BatchTest {
             };
         }
         if (type == String.class && text.equals("&Settings::DEFAULT.virial_hbeta")) {
-            return new Settings().yaml().lines().filter(s -> s.strip().startsWith("set:")
-                    && s.contains("vp06_hbeta_fwhm_l5100")).findFirst().orElseThrow()
-                    .strip().substring(4).strip().split("\\s")[0];
+            String yaml = new Settings().yaml();
+            String block = yaml.substring(yaml.indexOf("  virial_hbeta:"));
+            return block.lines().map(String::strip).filter(s -> s.startsWith("set:"))
+                    .findFirst().orElseThrow().substring(4).strip().split("\\s")[0];
         }
         throw new IllegalArgumentException(type + " " + text);
     }
@@ -89,6 +90,10 @@ public final class BatchTest {
             scalarTypes[scalarTypes.length - 1] = Settings.class;
         }
         invoke(method, values);
+        if (settings) {
+            values.set(values.size() - 1, null);
+            invoke(method, values);
+        }
         Method plain = Agn.class.getMethod(method.getName().replace("_batch", ""), scalarTypes);
         Object single = plain.invoke(null, scalar.toArray());
         for (int i = 0; i < 3; i++) {
@@ -102,6 +107,20 @@ public final class BatchTest {
                 Check.ok(Double.doubleToLongBits(value) == Double.doubleToLongBits((Double) single),
                         method.getName() + " scalar bits");
             }
+        }
+        if (classes) {
+            double[] x = (double[]) values.get(0);
+            AgnClass expectedClass = ((AgnClass[]) output)[0];
+            x[1] = Double.NaN;
+            try {
+                invoke(method, values);
+                Check.ok(false, method.getName() + " did not throw for NaN");
+            } catch (AgnException e) {
+                Check.ok(e.failedIndex() == 1, method.getName() + " first failed class row");
+            }
+            AgnClass[] got = (AgnClass[]) output;
+            Check.ok(got[0] == expectedClass && got[1] == AgnClass.NONE && got[2] == expectedClass,
+                    method.getName() + " preserves valid classifications");
         }
         // Given matching empty arrays, when called, then the batch succeeds without reading any row.
         for (int i = 0; i < outputIndex; i++) {
@@ -146,6 +165,20 @@ public final class BatchTest {
         Check.ok(Arrays.stream(classified).allMatch(c -> c == AgnClass.NONE), "bad class rows are NONE");
         Settings changed = new Settings();
         changed.set("electron_mean_molecular_weight", new Settings().get("electron_mean_molecular_weight").value() * 2);
+        double[] untouched = out.clone();
+        try {
+            Agn.virial_log_mass_msun_batch("unknown_batch_test_set", masses, masses, untouched);
+            Check.ok(false, "unknown virial set accepted");
+        } catch (AgnException e) {
+            Check.ok(e.failedIndex() == -1 && e.kind().equals("UnknownSet"), "global error has no row index");
+        }
+        Check.ok(Arrays.equals(untouched, out), "global error preserves output");
+        try {
+            Agn.virial_log_mass_msun_batch(null, masses, masses, untouched);
+            Check.ok(false, "null virial key accepted");
+        } catch (NullPointerException expectedNull) {
+            Check.ok(true, "null key rejected before native call");
+        }
         double[] custom = new double[1];
         Agn.eddington_ratio_batch(new double[] {luminosity}, new double[] {mass}, custom, changed);
         Check.ok(custom[0] == Agn.eddington_ratio(luminosity, mass, changed)

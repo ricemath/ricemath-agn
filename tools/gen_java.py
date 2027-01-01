@@ -151,7 +151,7 @@ def batch_method(name, comment, inputs, output, has_settings, with_settings):
     key = "set_key" if any(f == "set_key" for f, _ in inputs) else "null"
     settings = "settings" if with_settings else "null"
     if key != "null":
-        lines.append("        java.util.Objects.requireNonNull(set_key, \"set_key\");")
+        lines.append('        java.util.Objects.requireNonNull(set_key, "set_key");')
     lines += [f'        Native.batch("{name}", {str(has_settings).lower()}, {settings}, {key},',
               f'                "{kinds}", new Object[] {{{values}}}, out_values);', "    }", ""]
     return lines
@@ -242,7 +242,7 @@ def batch_lines():
 
 def readme_text():
     text = README.read_text(encoding="utf-8")
-    for tag, lines in (("functions", table()), ("batch", ["| Call | Output array | Forms |", "|---|---|---|"] + batch_lines())):
+    for tag, lines in (("functions", table()), ("batch", ["| Call | Output array | Forms |", "|---|---|---|", *batch_lines()])):
         start, end = f"<!-- {tag}:start -->", f"<!-- {tag}:end -->"
         a, b = text.index(start) + len(start), text.index(end)
         text = text[:a] + "\n" + "\n".join(lines) + "\n" + text[b:]

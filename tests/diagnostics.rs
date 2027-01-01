@@ -50,6 +50,50 @@ fn curve(key: &str) -> Demarcation {
     }
 }
 
+type Case = (f64, Vec<f64>, f64);
+
+fn density_case(key: &str, a: &[f64]) -> Case {
+    let mut s = Settings::DEFAULT;
+    let d = if key == "sanders16_sii" {
+        let b = s.density_sii;
+        s.density_sii = DoubletDensity {
+            a: pc(b.a),
+            b: pc(b.b),
+            c: pc(b.c),
+            ..b
+        };
+        DensityDoublet::Sii
+    } else {
+        let b = s.density_oii;
+        s.density_oii = DoubletDensity {
+            a: pc(b.a),
+            b: pc(b.b),
+            c: pc(b.c),
+            ..b
+        };
+        DensityDoublet::Oii
+    };
+    let p = dg::electron_density_cm3_propagate(&s, d, &[a[0]], &[0.0], None).unwrap();
+    let plain = dg::electron_density_cm3_with(&s, d, a[0]).unwrap();
+    (plain, p.gradient.to_vec(), p.output.std_dev)
+}
+
+fn temperature_case(a: &[f64]) -> Case {
+    let mut s = Settings::DEFAULT;
+    let b = s.temperature_oiii;
+    s.temperature_oiii = OiiiTemperature {
+        a: pc(b.a),
+        b: pc(b.b),
+        c: pc(b.c),
+        d: pc(b.d),
+        e: pc(b.e),
+        ..b
+    };
+    let p = dg::electron_temperature_oiii_k_propagate(&s, &[a[0]], &[0.0], None).unwrap();
+    let plain = dg::electron_temperature_oiii_k_with(&s, a[0]).unwrap();
+    (plain, p.gradient.to_vec(), p.output.std_dev)
+}
+
 #[test]
 fn reference_values_gradients_and_set_deviations() {
     let text = std::fs::read_to_string(concat!(
@@ -82,47 +126,8 @@ fn reference_values_gradients_and_set_deviations() {
                 let plain = dg::demarcation_excess_dex(&c, a[0], a[1]).unwrap();
                 (plain, p.gradient.to_vec(), p.output.std_dev)
             }
-            "electron_density_cm3" => {
-                let mut s = Settings::DEFAULT;
-                let d = if key == "sanders16_sii" {
-                    let b = s.density_sii;
-                    s.density_sii = DoubletDensity {
-                        a: pc(b.a),
-                        b: pc(b.b),
-                        c: pc(b.c),
-                        ..b
-                    };
-                    DensityDoublet::Sii
-                } else {
-                    let b = s.density_oii;
-                    s.density_oii = DoubletDensity {
-                        a: pc(b.a),
-                        b: pc(b.b),
-                        c: pc(b.c),
-                        ..b
-                    };
-                    DensityDoublet::Oii
-                };
-                let p = dg::electron_density_cm3_propagate(&s, d, &[a[0]], &[0.0], None).unwrap();
-                let plain = dg::electron_density_cm3_with(&s, d, a[0]).unwrap();
-                (plain, p.gradient.to_vec(), p.output.std_dev)
-            }
-            "electron_temperature_oiii_k" => {
-                let mut s = Settings::DEFAULT;
-                let b = s.temperature_oiii;
-                s.temperature_oiii = OiiiTemperature {
-                    a: pc(b.a),
-                    b: pc(b.b),
-                    c: pc(b.c),
-                    d: pc(b.d),
-                    e: pc(b.e),
-                    ..b
-                };
-                let p =
-                    dg::electron_temperature_oiii_k_propagate(&s, &[a[0]], &[0.0], None).unwrap();
-                let plain = dg::electron_temperature_oiii_k_with(&s, a[0]).unwrap();
-                (plain, p.gradient.to_vec(), p.output.std_dev)
-            }
+            "electron_density_cm3" => density_case(key, &a),
+            "electron_temperature_oiii_k" => temperature_case(&a),
             other => panic!("unknown function {other}"),
         };
         assert!(

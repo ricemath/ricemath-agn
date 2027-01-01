@@ -24,3 +24,8 @@ forms, unknown suffixes and missing existing Ada bindings.
 The C tests, Ada replay, API-name tests, package-absence checks and generator
 checks pass. Format, lint, ruff and workspace and SIMD Clippy checks pass.
 The full gate remains a factory check under this session's execution rules.
+
+Fortran lists all deferred names in groups by plain function, with one shared
+reason per group. Coverage rejects a removed group member or an absent reason.
+JavaScript uses the same paired-form rule for C header names and Rust specs;
+its regression checks keep orphan forms and unknown names visible.

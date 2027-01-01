@@ -77,7 +77,10 @@ function convert(param: Param, value: unknown): unknown {
 
 function shape(out: unknown): Result {
   if (typeof out === "number") return out;
+  if (Array.isArray(out)) return out.map((v) => [v as Cell]);
   const o = out as Record<string, unknown>;
+  if ("fromInputs" in o) return [[o.value as number, o.fromInputs as number,
+    o.fromSettings as number, o.scatter as number, o.total as number, note(o.warning as never)]];
   if ("stdDev" in o) return [[o.value as number, o.stdDev as number, note(o.warning as never)]];
   return [Object.values(o).map((v) => v as Cell)];
 }
@@ -86,12 +89,19 @@ function shape(out: unknown): Result {
 export function invoke(spec: Spec, uncertain: boolean, args: unknown[]): Result {
   try {
     const n = spec.params.length;
-    const values = spec.params.map((p, i) => convert(p, args[i]));
-    const measured = uncertain ? spec.params.filter((p) => p.measured) : [];
+    const values = spec.params.map((p, i) => {
+      if (spec.mode === "batch" && p.kind === "a") {
+        const cells = Array.isArray(args[i]) ? (args[i] as unknown[]).flat() : [args[i]];
+        return cells.map((v) => num(v, p.name));
+      }
+      return convert(p, args[i]);
+    });
+    const withErrors = uncertain || spec.mode === "budget";
+    const measured = withErrors ? spec.params.filter((p) => p.measured) : [];
     const sds = measured.map((p, i) => num(args[n + i], `${p.name}_sd`));
     const settings = settingsFrom(args[n + measured.length]);
     let k = 0;
-    const inputs = spec.params.map((p, i) => (uncertain && p.measured
+    const inputs = spec.params.map((p, i) => (withErrors && p.measured
       ? { value: values[i], stdDev: sds[k++] } : values[i]));
     const fn = library[spec.js];
     if (fn === undefined) throw new ExcelError("#VALUE!", `${spec.name}: no such function`);

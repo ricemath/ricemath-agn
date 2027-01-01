@@ -91,6 +91,20 @@ def build_specs():
             "propagate": name in propagate, "reason": reason,
             "module": "", "description": comments.get(name, comments.get(name + "_u", "")),
         })
+    for name, forms in sorted(calls.items()):
+        for mode in ("budget", "batch"):
+            if mode not in forms:
+                continue
+            own = forms[mode]
+            params = [{"name": n, "kind": "d" if k == "m" else k, "measured": k == "m"}
+                      for n, k in own["p"] if k != "s"]
+            specs.append({
+                "name": name + "_" + mode, "excel": (name + "_" + mode).upper(),
+                "js": _wasm.camel(name) + mode.capitalize(), "params": params,
+                "out": own["o"], "plain": True, "u": False, "mode": mode,
+                "propagate": False, "reason": "", "module": "",
+                "description": comments.get(name + "_" + mode, ""),
+            })
     return specs
 
 
@@ -127,14 +141,14 @@ def entry(s, fid, params, uncertain):
         if p["kind"] == "a":
             item["dimensionality"] = "matrix"
         parameters.append(item)
-    if uncertain:
+    if uncertain or s.get("mode") == "budget":
         for p in params:
             if p["measured"]:
                 parameters.append({"name": p["name"] + "_sd", "description": "standard deviation", "type": "number"})
     parameters.append({"name": "settings", "description": "config text (optional)", "type": "string",
                        "optional": True})
     return {"id": fid, "name": fid, "description": s["description"], "parameters": parameters,
-            "result": {"dimensionality": "matrix" if uncertain or s["out"] in ("u", "v", "p") else "scalar"},
+            "result": {"dimensionality": "matrix" if uncertain or s.get("mode") or s["out"] in ("u", "v", "p") else "scalar"},
             "options": {}}
 
 
@@ -163,6 +177,11 @@ def readme(specs):
     for s in specs:
         r, rng = words.get(s["name"], (s["description"], ""))
         inputs = ", ".join(p["name"] for p in s["params"])
+        if s.get("mode") == "budget":
+            inputs += ", " + ", ".join(p["name"] + "_sd" for p in s["params"] if p["measured"])
+            r, rng = "value, from_inputs, from_settings, scatter, total, note in one row", "as the plain function"
+        elif s.get("mode") == "batch":
+            r, rng = "one result per row from equal-length input ranges", "as the plain function"
         if s["plain"]:
             rows.append(f"| `RICEMATH.AGN.{s['excel']}({inputs})` | {r} | {rng} |")
         if s["u"]:

@@ -8,8 +8,6 @@ fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
 }
 
 fn check_number_forms(root: &Path) {
-    // The Rust package contains neither the bindings nor the repository tools.
-    // A checkout must still fail if any coverage input is missing.
     if !root.join("capi").exists() && !root.join("tools").exists() {
         return;
     }

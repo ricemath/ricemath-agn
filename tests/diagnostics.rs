@@ -473,3 +473,28 @@ fn monte_carlo_agrees_with_the_propagated_deviations() {
         u.std_dev
     );
 }
+
+#[test]
+fn discrete_classes_document_why_they_have_no_uncertainty_form() {
+    // Given discrete classifiers, when their number forms are listed, then the reason is their class result.
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join("docs/number-forms/diagnostics.tsv");
+    if !path.exists() {
+        return;
+    }
+    let text = std::fs::read_to_string(path).unwrap();
+    let mut count = 0;
+    for line in text.lines().skip(1) {
+        let cells: Vec<_> = line.split('\t').collect();
+        if cells[0].contains("_class") {
+            assert_eq!(cells[3], "-", "{}", cells[0]);
+            assert_eq!(
+                cells[8], "uncertain: the result is a discrete class",
+                "{}",
+                cells[0]
+            );
+            count += 1;
+        }
+    }
+    assert_eq!(count, 8);
+}

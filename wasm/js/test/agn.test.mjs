@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as agn from "../index.js";
+import { bindingNames } from "./header_names.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const text = (/** @type {string} */ p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -28,12 +29,7 @@ test("the JavaScript names are the public Rust functions", () => {
   const specNames = fs.readdirSync(path.join(root, "spec/functions"))
     .filter((f) => f.endsWith(".yaml")).map((f) => f.slice(0, -5));
   const header = text("capi/include/ricemath_agn.h");
-  const bases = new Set();
-  for (const m of header.matchAll(/int32_t rm_agn_(\w+)\(/g)) {
-    const n = /** @type {string} */ (m[1]);
-    if (n.startsWith("settings_") || n.startsWith("wasm_") || n.endsWith("_propagate")) continue;
-    bases.add(n.replace(/_(with|u|budget|batch)$/, ""));
-  }
+  const bases = bindingNames(header);
   for (const n of specNames) {
     const base = n.replace(/_batch$/, "");
     const want = camel(base) + (n.endsWith("_batch") ? "Batch" : "");

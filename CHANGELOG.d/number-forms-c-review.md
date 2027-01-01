@@ -1,2 +1,3 @@
 - Defer paired C number forms in the Python binding generator while retaining coverage for orphan and unknown names.
 - Place C number type examples before the technical notes on the user page.
+- JavaScript export coverage defers paired C number forms while continuing to require orphan and unknown names, with a Rust regression test.

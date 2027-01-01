@@ -124,7 +124,7 @@ fn javascript_coverage_defers_only_number_forms_with_plain_exports() {
         .args([
             "--input-type=module",
             "-e",
-            r#"
+            r"
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bindingNames } from './wasm/js/test/header_names.mjs';
@@ -140,7 +140,7 @@ for (const suffix of ['_f32', '_ratio', '_i64']) {
 assert(bindingNames('int32_t rm_agn_unknown(void);').has('unknown'));
 assert(bindingNames('int32_t rm_agn_eddington_ratio_unknown(void);')
     .has('eddington_ratio_unknown'));
-"#,
+",
         ])
         .current_dir(root)
         .output()

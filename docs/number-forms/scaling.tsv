@@ -1,0 +1,11 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+host_log_mass_msun	yes	rounded	yes	rounded	yes		&HostScaling::KH13_MSIGMA, 200.0	
+log_mass_msun_from_velocity_dispersion	yes	rounded	yes	rounded	yes		200.0	
+log_mass_msun_from_bulge_mass	yes	rounded	yes	rounded	yes		1.0e11	
+log_mass_msun_from_bulge_luminosity_k	yes	rounded	yes	rounded	yes		1.0e11	
+log_mass_msun_from_bulge_luminosity_v	yes	rounded	yes	rounded	yes		1.0e11	
+log_mass_msun_from_stellar_mass	yes	rounded	yes	rounded	yes		1.0e11	
+sphere_of_influence_radius_pc	yes	rounded	yes	rounded	yes		1.0e8, 200.0	
+sphere_of_influence_radius_pc_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 200.0	uncertain: use sphere_of_influence_radius_pc_u with the same settings
+sphere_of_influence_angle_arcsec	yes	rounded	yes	rounded	yes		1.0e8, 200.0, 16.5	
+sphere_of_influence_angle_arcsec_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 200.0, 16.5	uncertain: use sphere_of_influence_angle_arcsec_u with the same settings

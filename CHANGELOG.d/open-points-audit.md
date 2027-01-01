@@ -1,0 +1,1 @@
+- Check required crate search metadata in the existing repository basics gate; reject missing fields, invalid types, empty entries and more than five keywords.

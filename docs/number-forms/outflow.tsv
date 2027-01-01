@@ -1,0 +1,15 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+outflow_max_velocity_km_s	yes	rounded	yes	rounded	yes		-500.0, 100.0	
+outflow_max_velocity_km_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -500.0, 100.0	uncertain: use outflow_max_velocity_km_s_u with the same settings
+ionised_gas_mass_balmer_msun	yes	rounded	yes	rounded	yes		GasMassLine::Hbeta, 1.0e12, 500.0	
+ionised_gas_mass_balmer_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, GasMassLine::Hbeta, 1.0e12, 500.0	uncertain: use ionised_gas_mass_balmer_msun_u with the same settings
+ionised_gas_mass_oiii_msun	yes	rounded	yes	rounded	yes		1.0e12, 500.0, 0.0	
+ionised_gas_mass_oiii_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 500.0, 0.0	uncertain: use ionised_gas_mass_oiii_msun_u with the same settings
+mass_outflow_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8, 1000.0, 1.0	
+mass_outflow_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 1000.0, 1.0	uncertain: use mass_outflow_rate_msun_yr_u with the same settings
+outflow_kinetic_power_erg_s	yes	rounded	yes	rounded	yes		1.0 / 1000000.0, 1.0, 0.0	
+outflow_kinetic_power_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0 / 1000000.0, 1.0, 0.0	uncertain: use outflow_kinetic_power_erg_s_u with the same settings
+outflow_momentum_rate_dyn	yes	rounded	yes	rounded	yes		100.0, 1000.0	
+outflow_momentum_rate_dyn_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 100.0, 1000.0	uncertain: use outflow_momentum_rate_dyn_u with the same settings
+profile_velocities	yes	rounded	yes	rounded	yes		&[-2.0, -1.0, 0.0, 1.0, 2.0], &[0.0, 1.0, 2.0, 1.0, 0.0]	
+gaussian_sum_velocities	-	-	yes	-	-			f32 and ratio: inputs are GaussianComponent records; uncertain: use gaussian_sum_velocities_u

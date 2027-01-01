@@ -198,34 +198,24 @@ fn spec_that_claims_more_than_the_register_fails() {
 }
 
 #[test]
-fn generated_forms_inherit_the_plain_citation() {
+fn generated_forms_inherit_citations_but_hand_written_forms_need_entries() {
+    // Given generated forms, when scanned, then only hand-written functions need entries.
     if !Path::new("tools").is_dir() {
-        println!("repository check skipped: tools/ is absent");
+        eprintln!("bibliography repository check skipped: tools/ absent");
         return;
     }
-    // Given generated forms, when citations are checked, then their plain citation suffices.
-    let root = sample("generated");
+    let root = sample("generated-forms");
     fs::create_dir_all(root.join("src/generated")).unwrap();
     fs::write(
         root.join("src/generated/m.rs"),
-        "pub fn alpha_f32(x: f32) -> f32 { x }\npub fn alpha_ratio(x: i64) -> i64 { x }\n",
+        "pub fn alpha_f32() {}\npub fn alpha_ratio() {}\n",
     )
     .unwrap();
     let (ok, err) = run(&root, "--check");
     assert!(ok, "{err}");
-}
-
-#[test]
-fn handwritten_number_form_still_needs_a_citation() {
-    if !Path::new("tools").is_dir() {
-        println!("repository check skipped: tools/ is absent");
-        return;
-    }
-    // Given a hand-written form, when citations are checked, then it still needs an entry.
-    fails_with(
-        "handwritten-form",
-        "src/m.rs",
-        |text| text + "\npub fn alpha_f32(x: f32) -> f32 { x }\n",
-        "alpha_f32",
-    );
+    edit(&root, "src/m.rs", |t| t + "\npub fn alpha_ratio() {}\n");
+    let (ok, err) = run(&root, "--check");
+    assert!(!ok, "hand-written forms still need a citation");
+    assert!(err.contains("alpha_ratio"), "{err}");
+    let _ = fs::remove_dir_all(root);
 }

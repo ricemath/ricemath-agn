@@ -1111,3 +1111,8 @@ pub fn sphere_of_influence_angle_arcsec_propagate(
     )?;
     propagated(&p, "mass_msun")
 }
+
+#[rustfmt::skip]
+#[path = "generated/scaling.rs"]
+mod forms;
+pub use forms::*;

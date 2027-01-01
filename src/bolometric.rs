@@ -1235,3 +1235,8 @@ pub fn alpha_ox_expected_propagate(
     )?;
     propagated(&p, "alpha_ox_expected")
 }
+
+#[rustfmt::skip]
+#[path = "generated/bolometric.rs"]
+mod forms;
+pub use forms::*;

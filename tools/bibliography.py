@@ -61,8 +61,8 @@ class Tree:
         """Map each public function name to (file, line index, indent)."""
         found = {}
         for path in sorted((self.root / "src").rglob("*.rs")):
-            # Generated number forms inherit the citation of their plain function.
-            if path.is_relative_to(self.root / "src" / "generated"):
+            # Generated forms inherit the citation of their plain function.
+            if "generated" in path.relative_to(self.root / "src").parts:
                 continue
             lines = path.read_text().split("\n")
             owner = None

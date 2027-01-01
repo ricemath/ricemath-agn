@@ -3,8 +3,11 @@
 /** The base names of the header and their forms (plain, with, u, propagate, budget, batch). */
 export function headerForms(header: string): Map<string, Set<string>> {
   const forms = new Map<string, Set<string>>();
-  for (const m of header.matchAll(/int32_t rm_agn_(\w+)\(/g)) {
-    const full = m[1] ?? "";
+  const names = new Set([...header.matchAll(/int32_t rm_agn_(\w+)\(/g)].map((m) => m[1] ?? ""));
+  for (const full of names) {
+    // The number forms of this language come with their own task.
+    if (["_f32", "_ratio", "_i64"].some((suffix) =>
+      full.endsWith(suffix) && names.has(full.slice(0, -suffix.length)))) continue;
     if (full.startsWith("settings_") || full.startsWith("wasm_")) continue;
     const found = /^(.*)_(with|u|propagate|budget|batch)$/.exec(full);
     const base = found?.[1] ?? full;

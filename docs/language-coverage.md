@@ -78,6 +78,8 @@ The language packages use the same C library, but some calls have names that fit
 | java | *_with | the name is the base function overloaded with a final `Settings` argument; see `java/generated/com/ricemath/agn/Agn.java`. |
 | wasm | *_with | the name is the base function in camelCase with a final `Settings` argument; see `wasm/js/runtime.js`. |
 | wasm | *_u | the name is the base function in camelCase with measured arguments; see `wasm/js/runtime.js`. |
+| wasm | *_with_f32 | the name is the `F32` function in camelCase with a final `Settings` argument; see `wasm/js/runtime.js`. |
+| wasm | *_with_ratio | the name is the `Ratio` function in camelCase with a final `Settings` argument; see `wasm/js/runtime.js`. |
 | ada | settings_default | the name is `Ricemath_Agn.Settings.Default_Settings`. |
 | ada | settings_fingerprint | the name is `Ricemath_Agn.Settings.Fingerprint`; FNV-1a of the Ada YAML text, whose number formatting differs from Rust. |
 | ada | settings_get | the name is `Ricemath_Agn.Settings.Get`. |
@@ -130,12 +132,10 @@ The language packages use the same C library, but some calls have names that fit
 | go | settings_validate | the name is `Settings.Validate`. |
 | go | settings_fingerprint | the value is the FNV-1a hash of the Rust config text, which lists each field in the order of the Rust tables, with the citation of each coefficient and fractions as `p/q`; `Settings.YAML` writes another text, so a hash of it would differ from the value of the C library and would not identify the same settings. |
 
-| wasm | *_f32 | the forms of this language come with its own task |
 | python | *_f32 | the name is the base function with numpy.float32 arguments; see `python/pyrmathagn/_runtime.py`. |
 | python | *_ratio | the name is the base function with Fraction arguments; see `python/pyrmathagn/_runtime.py`. |
 | python | *_i64 | the name is the base function with int arguments; see `python/pyrmathagn/_runtime.py`. |
-| wasm | *_ratio | the forms of this language come with its own task |
-| wasm | *_i64 | the forms of this language come with its own task |
+| wasm | *_i64 | a whole number has no form of its own in JavaScript; pass it as a `bigint` to the `Ratio` form, see `wasm/js/README.md`. |
 | go | *_f32 | the forms of this language come with its own task |
 | go | *_ratio | the forms of this language come with its own task |
 | go | *_i64 | the forms of this language come with its own task |

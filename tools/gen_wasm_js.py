@@ -15,11 +15,12 @@ import sys
 from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FORMS = os.path.join(ROOT, "docs", "number-forms.tsv")
 HEADER = os.path.join(ROOT, "capi", "include", "ricemath_agn.h")
 OUT_JS = os.path.join(ROOT, "wasm", "js", "calls.js")
 OUT_DTS = os.path.join(ROOT, "wasm", "js", "index.d.ts")
 
-OUT_KINDS = {"double*": "d", "int32_t*": "i", "rm_agn_uncertain*": "u", "rm_agn_budget*": "b",
+OUT_KINDS = {"float*": "f", "rm_ratio*": "r", "double*": "d", "int32_t*": "i", "rm_agn_uncertain*": "u", "rm_agn_budget*": "b",
              "rm_agn_line_velocities*": "v", "rm_agn_mag_parameters*": "p"}
 ENUMS = ("GAS_LINE", "LINE", "WIDTH", "BAND", "CLASS", "DOUBLET", "WARNING")
 
@@ -30,7 +31,7 @@ def camel(name):
 
 
 SKIPPED = ("detail", "out_failed_index")
-SIMPLE = {"const void*": "s", "double": "d", "int32_t": "i", "int64_t": "q", "uint64_t": "q",
+SIMPLE = {"const void*": "s", "float": "f", "rm_ratio": "r", "double": "d", "int32_t": "i", "int64_t": "q", "uint64_t": "q",
           "rm_agn_measured": "m"}
 WITH_LENGTH = {"const char*": "t", "const double*": "a", "const rm_agn_gaussian_component*": "g"}
 
@@ -82,34 +83,59 @@ def split_form(name):
     return name, form
 
 
-def parse_header(text):
-    calls = {}
-    names = set(re.findall(r"int32_t rm_agn_(\w+)\(", text))
-    for m in re.finditer(r"int32_t rm_agn_(\w+)\((.*?)\);", text):
-        name, args = m.groups()
-        if any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
-            continue  # the forms of this language come with its own task
-        if name.startswith(("settings_", "wasm_")) or name.endswith("_propagate"):
-            continue
-        name, form = split_form(name)
-        params, out = parse_params(args, form == "batch")
-        if params is None:
-            continue
-        calls.setdefault(name, {})[form] = {"p": params, "o": out}
-    # A `_u` form can name its inputs in other words than the plain form (`x` for the same input):
-    # the plain names are the names of the JavaScript function.
+def number_forms():
+    """Returns the set of (function, form) that docs/number-forms.tsv allows: f32 and ratio."""
+    rows = [line.split("\t") for line in Path(FORMS).read_text(encoding="utf-8").splitlines()]
+    head = rows[0]
+    col = {name: head.index(name) for name in ("function", "f32", "ratio")}
+    return {(r[col["function"]], f) for r in rows[1:] for f in ("f32", "ratio") if r[col[f]] != "-"}
+
+
+def add_number_form(calls, name, args, number_form, wanted):
+    base, form = split_form(name[: -len(number_form) - 1])
+    if form not in ("plain", "with") or (base, number_form) not in wanted:
+        return
+    params, out = parse_params(args)
+    if params is not None:
+        calls.setdefault(base, {})[number_form + ("_with" if form == "with" else "")] = {
+            "p": params, "o": out}
+
+
+def rename_inputs(calls):
+    """A `_u` form can name its inputs in other words than the plain form: the plain names win."""
     for forms in calls.values():
         base = forms.get("plain") or forms.get("with")
         if not base:
             continue
         keep = [p for p in base["p"] if p[1] != "s"]
         for form in ("u", "budget"):
-            if form in forms:
-                own = [p for p in forms[form]["p"] if p[1] != "s"]
-                if len(own) == len(keep) and [p[0] for p in own] != [p[0] for p in keep]:
-                    renamed = iter(keep)
-                    forms[form]["p"] = [p if p[1] == "s" else [next(renamed)[0], p[1]]
-                                        for p in forms[form]["p"]]
+            own = [p for p in forms[form]["p"] if p[1] != "s"] if form in forms else keep
+            if len(own) == len(keep) and [p[0] for p in own] != [p[0] for p in keep]:
+                renamed = iter(keep)
+                forms[form]["p"] = [p if p[1] == "s" else [next(renamed)[0], p[1]]
+                                    for p in forms[form]["p"]]
+
+
+def parse_header(text):
+    calls = {}
+    wanted = number_forms()
+    names = set(re.findall(r"int32_t rm_agn_(\w+)\(", text))
+    for m in re.finditer(r"int32_t rm_agn_(\w+)\((.*?)\);", text):
+        name, args = m.groups()
+        number_form = next((s[1:] for s in ("_f32", "_ratio", "_i64")
+                            if name.endswith(s) and name[:-len(s)] in names), None)
+        if number_form == "i64":
+            continue  # an integer goes in through the ratio form, as a bigint
+        if number_form:
+            add_number_form(calls, name, args, number_form, wanted)
+            continue
+        if name.startswith(("settings_", "wasm_")) or name.endswith("_propagate"):
+            continue
+        name, form = split_form(name)
+        params, out = parse_params(args, form == "batch")
+        if params is not None:
+            calls.setdefault(name, {})[form] = {"p": params, "o": out}
+    rename_inputs(calls)
     return calls
 
 
@@ -131,6 +157,9 @@ def public_names(calls):
             out.append((name, camel(name), ""))
         if "budget" in forms:
             out.append((name, camel(name) + "Budget", "budget"))
+        for form, ending in (("f32", "F32"), ("ratio", "Ratio")):
+            if form in forms or form + "_with" in forms:
+                out.append((name, camel(name) + ending, form))
         if "batch" in forms:
             out.append((name, camel(name) + "Batch", "batch"))
     return out
@@ -150,12 +179,14 @@ def gen_js(calls, enum_groups):
 
 
 TYPES = {"A": "ArrayLike<number>", "d": "number", "i": "number", "q": "number | bigint", "t": "string", "a": "ArrayLike<number>",
-         "g": "GaussianComponent[]", "m": "number"}
-RESULT = {"D": "Float64Array", "I": "Int32Array", "d": "number", "i": "number", "u": "Uncertain", "b": "BudgetResult", "v": "LineVelocities",
+         "g": "GaussianComponent[]", "m": "number", "f": "number", "r": "bigint | Ratio"}
+RESULT = {"f": "number", "r": "Ratio", "D": "Float64Array", "I": "Int32Array", "d": "number", "i": "number", "u": "Uncertain", "b": "BudgetResult", "v": "LineVelocities",
           "p": "MagParameters"}
 
 HEAD = """// Generated by tools/gen_wasm_js.py from capi/include/ricemath_agn.h. Do not edit by hand.
 
+/** An exact ratio of two integers; `den` is not 0. */
+export interface Ratio { num: bigint; den: bigint }
 /** A number with a standard deviation. */
 export interface Measured { value: number; stdDev: number }
 /** The warning of a result. */
@@ -230,6 +261,8 @@ def dts_function(name, js, budget, forms):
         base, u, shown = forms["batch"], None, ("batch",)
     elif budget == "budget":
         base = None
+    elif budget in ("f32", "ratio"):
+        base, u, shown = forms.get(budget) or forms[budget + "_with"], None, (budget, budget + "_with")
     names = []
     for form in shown:
         for pname, kind in forms.get(form, {"p": []})["p"]:

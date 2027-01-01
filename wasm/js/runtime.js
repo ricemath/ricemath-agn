@@ -11,7 +11,7 @@ const KINDS = {
 };
 const WARNINGS = { 1: "nearLimit", 2: "outsideCalibration" };
 const DETAIL = 32;
-const SIZES = { D: 0, I: 0, d: 8, i: 4, u: 32, b: 56, v: 72, p: 24 };
+const SIZES = { D: 0, I: 0, d: 8, f: 8, r: 16, i: 4, u: 32, b: 56, v: 72, p: 24 };
 const enc = new TextEncoder();
 const dec = new TextDecoder("utf-8", { fatal: false });
 
@@ -101,9 +101,27 @@ function failure(detail, status) {
 
 const camel = (n) => n.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 const isMeasured = (v) => v !== null && typeof v === "object" && !Array.isArray(v) && "value" in v;
+const isRatio = (v) => v !== null && typeof v === "object" && "num" in v && "den" in v;
 const isPlain = (v) =>
   v !== null && typeof v === "object" && !Array.isArray(v) && !ArrayBuffer.isView(v) &&
-  !(v instanceof Settings) && !isMeasured(v);
+  !(v instanceof Settings) && !isMeasured(v) && !isRatio(v);
+
+const I64_MIN = -(2n ** 63n);
+const I64_MAX = 2n ** 63n - 1n;
+
+/** A 64-bit integer part of a ratio: a bigint in the range of a 64-bit integer. */
+function integer(v, name) {
+  if (typeof v !== "bigint") throw new AgnError("BadArgument", 0, name, "a bigint is needed");
+  if (v < I64_MIN || v > I64_MAX) throw new AgnError("OutOfRange", 0, name, "the integer is not in the range of a 64-bit integer");
+  return v;
+}
+
+/** A real argument of a ratio form: a bigint or `{ num, den }` with bigint parts. */
+function ratio(v, name) {
+  if (typeof v === "bigint") return { num: integer(v, name), den: 1n };
+  if (isRatio(v)) return { num: integer(v.num, name), den: integer(v.den, name) };
+  throw new AgnError("BadArgument", 0, name, "a bigint or { num, den } with bigint parts is needed");
+}
 
 function number(v, name) {
   if (typeof v !== "number") throw new AgnError("BadArgument", 0, name, "a number is needed");
@@ -121,6 +139,8 @@ function result(kind, p) {
   switch (kind) {
     case "d": return f(0);
     case "i": return v.getInt32(p, true);
+    case "f": return v.getFloat32(p, true);
+    case "r": return { num: v.getBigInt64(p, true), den: v.getBigInt64(p + 8, true) };
     case "u": return { value: f(0), stdDev: f(8), warning: warning(v, p + 16) };
     case "b":
       return {
@@ -154,7 +174,9 @@ export function call(name, mode, args) {
   const forms = CALLS[name];
   const budget = mode === "budget";
   const batch = mode === "batch";
-  const base = batch ? forms.batch : forms.plain ?? forms.with ?? forms.u;
+  const numberForm = mode === "f32" || mode === "ratio";
+  const base = batch ? forms.batch : numberForm ? forms[mode] ?? forms[`${mode}_with`]
+    : forms.plain ?? forms.with ?? forms.u;
   const names = base.p.filter((p) => p[1] !== "s").map((p) => p[0]);
   let settings = null;
   let values;
@@ -176,9 +198,10 @@ export function call(name, mode, args) {
   if (settings !== null && !(settings instanceof Settings)) {
     throw new AgnError("BadArgument", 0, "settings", "a Settings object is needed");
   }
-  const uncertain = budget || (!batch && values.some(isMeasured));
+  const uncertain = budget || (!batch && !numberForm && values.some(isMeasured));
   let form;
   if (batch) form = forms.batch;
+  else if (numberForm) form = settings ? forms[`${mode}_with`] ?? forms[mode] : forms[mode] ?? forms[`${mode}_with`];
   else if (budget) form = forms.budget;
   else if (uncertain) form = forms.u;
   else if (settings) form = forms.with ?? forms.plain ?? forms.u;
@@ -195,6 +218,14 @@ export function call(name, mode, args) {
         wasm.push(settings ? settings.pointer() : defaultBlock(arena));
       } else if (kind === "d") {
         wasm.push(number(v, pname));
+      } else if (kind === "f") {
+        wasm.push(Math.fround(number(v, pname)));
+      } else if (kind === "r") {
+        const r = ratio(v, pname);
+        const p = arena.alloc(16);
+        view().setBigInt64(p, r.num, true);
+        view().setBigInt64(p + 8, r.den, true);
+        wasm.push(p);
       } else if (kind === "i") {
         wasm.push(number(v, pname) | 0);
       } else if (kind === "q") {
@@ -240,7 +271,8 @@ export function call(name, mode, args) {
     const out = arena.alloc(batch ? n * (form.o === "D" ? 8 : 4) : SIZES[form.o]);
     const failed = arena.alloc(8);
     const detail = arena.alloc(DETAIL);
-    const suffix = form === forms.budget ? "_budget" : form === forms.u ? "_u" : form === forms.with ? "_with"
+    const suffix = numberForm ? (form === forms[mode] ? "" : "_with") + `_${mode}`
+      : form === forms.budget ? "_budget" : form === forms.u ? "_u" : form === forms.with ? "_with"
       : form === forms.batch ? "_batch" : "";
     const status = X[`rm_agn_${name}${suffix}`](...wasm, out, ...(batch ? [failed] : []), detail);
     if (status !== 0) {

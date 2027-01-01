@@ -28,13 +28,13 @@ bolometric	alpha_ox_expected_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT,
 diagnostics	demarcation_log_ratio	yes	rounded	yes	rounded	yes		&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0	
 diagnostics	demarcation_excess_dex	yes	rounded	yes	rounded	yes		&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0, 0.0	
 diagnostics	nii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	uncertain: the result is a discrete class
-diagnostics	nii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use nii_class_u with the same settings
+diagnostics	nii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: the result is a discrete class
 diagnostics	sii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	uncertain: the result is a discrete class
-diagnostics	sii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use sii_class_u with the same settings
+diagnostics	sii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: the result is a discrete class
 diagnostics	oi_class	yes	rounded	-	rounded	yes		-2.0, 0.0	uncertain: the result is a discrete class
-diagnostics	oi_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use oi_class_u with the same settings
+diagnostics	oi_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: the result is a discrete class
 diagnostics	combined_class	yes	rounded	-	rounded	yes		0.5, 0.0, 0.0, 1.5	uncertain: the result is a discrete class
-diagnostics	combined_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -1.0, -1.0, -2.0, 0.0	uncertain: use combined_class_u with the same settings
+diagnostics	combined_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -1.0, -1.0, -2.0, 0.0	uncertain: the result is a discrete class
 diagnostics	electron_density_cm3	yes	rounded	yes	rounded	yes		DensityDoublet::Sii, 1.0	
 diagnostics	electron_density_cm3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, DensityDoublet::Oii, 1.0	uncertain: use electron_density_cm3_u with the same settings
 diagnostics	electron_temperature_oiii_k	yes	rounded	yes	rounded	yes		100.0	

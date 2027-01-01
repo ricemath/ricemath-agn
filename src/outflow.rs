@@ -835,6 +835,10 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
     ];
     let field = |o: usize| -> Field<f64> {
         let mut var = 0.0;
+        let mut scales = [0.0; 5];
+        for a in 0..5 {
+            scales[a] = co[o][a] * libm::sqrt(cov[a][a].max(0.0));
+        }
         for a in 0..5 {
             if co[o][a] != 0.0 && !ok[a] {
                 return Err(Unavailable {
@@ -842,12 +846,42 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
                 });
             }
             for b in 0..5 {
-                var += co[o][a] * co[o][b] * cov[a][b];
+                if co[o][a] != 0.0 && co[o][b] != 0.0 && cov[a][b] != 0.0 {
+                    var += co[o][a] * co[o][b] * cov[a][b];
+                }
             }
         }
         Ok(Uncertain {
             value: vals[o],
-            std_dev: libm::sqrt(var.max(0.0)),
+            std_dev: if var.is_finite() {
+                libm::sqrt(var.max(0.0))
+            } else {
+                let scale = scales.iter().fold(0.0_f64, |m, x| m.max(x.abs()));
+                if !scale.is_finite() || scale == 0.0 {
+                    return Err(Unavailable {
+                        reason: "covariance overflow has no finite scale",
+                    });
+                }
+                let mut normalized_variance = 0.0;
+                for a in 0..5 {
+                    for b in 0..5 {
+                        if scales[a] != 0.0 && scales[b] != 0.0 && cov[a][b] != 0.0 {
+                            normalized_variance += (co[o][a] * libm::sqrt(cov[a][a].max(0.0))
+                                / scale)
+                                * (co[o][b] * libm::sqrt(cov[b][b].max(0.0)) / scale)
+                                * (cov[a][b]
+                                    / (libm::sqrt(cov[a][a].max(0.0))
+                                        * libm::sqrt(cov[b][b].max(0.0))));
+                        }
+                    }
+                }
+                if !normalized_variance.is_finite() {
+                    return Err(Unavailable {
+                        reason: "scaled covariance is not finite",
+                    });
+                }
+                scale * libm::sqrt(normalized_variance.max(0.0))
+            },
             warning: None,
         })
     };

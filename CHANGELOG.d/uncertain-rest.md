@@ -1,0 +1,1 @@
+- Correct the uncertainty-form reasons for emission-line classifiers with caller settings: these return discrete classes and have no standard deviation form.

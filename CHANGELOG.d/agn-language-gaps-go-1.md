@@ -1,0 +1,1 @@
+- Go: the budget forms (`Budget`, 13 functions), the batch forms (10 functions, `BatchError`), `Settings.SetFraction` and `Settings.Validate`, with replay tests; `settings_fingerprint` has a reason in docs/language-coverage.md.

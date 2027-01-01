@@ -24,7 +24,7 @@ func (s Settings) Validate() error {
 	for _, f := range settingTable {
 		if f.Set {
 			for _, c := range s.coefs[f.Key] {
-				if math.IsNaN(c.V) // an open range limit of a set is infinite {
+				if math.IsNaN(c.V) { // an open range limit of a set is infinite
 					return &ConfigError{Kind: OutOfRange}
 				}
 				if badSD(c.SD) {

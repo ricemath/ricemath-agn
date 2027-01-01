@@ -123,7 +123,8 @@ func TestSettingsFractionValidate(t *testing.T) {
 		t.Errorf("nan: %v", err)
 	}
 	bad = s.Clone()
-	bad.numbers["electron_mean_molecular_weight"] = Value{0.6, -1}
+	v := bad.numbers["electron_mean_molecular_weight"]
+	bad.numbers["electron_mean_molecular_weight"] = Value{v.V, -1}
 	if err := bad.Validate(); !errors.Is(err, &ConfigError{Kind: NegativeStdDev}) {
 		t.Errorf("negative sd: %v", err)
 	}

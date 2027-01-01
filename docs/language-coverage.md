@@ -37,3 +37,6 @@ The language packages use the same C library, but some calls have names that fit
 | go | settings_yaml | the name is `Settings.YAML`. |
 | go | settings_info | the name is `Describe`, which returns a slice of setting information. |
 | go | settings_info_count | the name is `Describe`; the returned slice carries its length. |
+| go | settings_set_fraction | the name is `Settings.SetFraction`. |
+| go | settings_validate | the name is `Settings.Validate`. |
+| go | settings_fingerprint | the value is the FNV-1a hash of the Rust config text, which lists each field in the order of the Rust tables, with the citation of each coefficient and fractions as `p/q`; `Settings.YAML` writes another text, so a hash of it would differ from the value of the C library and would not identify the same settings. |

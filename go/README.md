@@ -112,8 +112,10 @@ dimension. A name with `log` is the base-10 logarithm of the quantity.
 | `AlphaOxExpected(s Settings, logLuminosity2500ErgSHz float64)` Also `AlphaOxExpectedU`, `AlphaOxExpectedPropagate`. | the same form with the field `alpha_ox_luv` (the sign of `alpha_ox`) | argument finite |
 | `BinnedDensity(count uint64, nodes, accessibleVolumesMpc3 []float64)` | `Uncertain`: `count / I` and `sqrt(count) / I`, `I` by the trapezoid rule | only this form |
 | `BolometricLfPerDexMpc3(s Settings, logLuminosityBolErgS, redshift float64)` Also `BolometricLfPerDexMpc3U`, `BolometricLfPerDexMpc3Propagate`. | Mpc^-3 dex^-1; Hopkins et al. 2007; `bolometric_lf` | plain, `_with`, `_u`, `_propagate` |
+| `BolometricLfPerDexMpc3Batch(s Settings, logLuminosityBolErgS, redshift, out []float64)` | `bolometric_lf_per_dex_mpc3_with` | `f64`, Mpc^-3 dex^-1 |
 | `BolometricLuminosityConstantErgS(set ConstantCorrection, luminosityErgS float64)` Also `BolometricLuminosityConstantErgSU`, `BolometricLuminosityConstantErgSPropagate`. | `factor * L` (erg/s) | `L` finite and above 0 |
 | `BolometricLuminosityContinuumErgS(s Settings, band ContinuumBand, luminosityErgS float64)` Also `BolometricLuminosityContinuumErgSU`, `BolometricLuminosityContinuumErgSPropagate`. | `factor(band) * L` (erg/s); `band` is `ContinuumBand` | `L` finite and above 0 |
+| `BolometricLuminosityContinuumErgSBatch(s Settings, band ContinuumBand, luminosityErgS, out []float64)` | `bolometric_luminosity_continuum_erg_s_with` | `f64`, erg/s |
 | `BolometricLuminosityPowerLawErgS(set PowerLawCorrection, luminosityErgS float64)` Also `BolometricLuminosityPowerLawErgSU`, `BolometricLuminosityPowerLawErgSPropagate`. | `coefficient (L / reference)^exponent L` (erg/s) | `L` finite and above 0 |
 | `BolometricLuminosityXrayErgS(s Settings, luminosity210KevErgS float64)` Also `BolometricLuminosityXrayErgSU`, `BolometricLuminosityXrayErgSPropagate`. | `K(L) L` (erg/s) | `L` above `L_sun` |
 | `CombinedClass(s Settings, logNiiHa, logSiiHa, logOiHa, logOiiiHb float64)` | `EmissionLineClass` (also `Ambiguous`) | plain, `_with` |
@@ -121,11 +123,14 @@ dimension. A name with `log` is the base-10 logarithm of the quantity.
 | `DemarcationLogRatio(curve Demarcation, logX float64)` Also `DemarcationLogRatioU`, `DemarcationLogRatioPropagate`. | y of the curve (dex); error at or on the right of the pole | plain, `_u`, `_propagate` |
 | `DoublePowerLawMagParameters(phiStarPerDex, gamma1, gamma2 float64)` | `MagParameters`: `0.4 phi_star`, `-(g1+1)`, `-(g2+1)` | plain, `_u` |
 | `DoublePowerLawPerDex(logLuminosity, logLuminosityStar, phiStar, gamma1, gamma2 float64)` Also `DoublePowerLawPerDexU`, `DoublePowerLawPerDexPropagate`. | `phi_star / (r^g1 + r^g2)`, `r = 10^(logL - logL*)`; `phi_star / 2` at the break | plain, `_u`, `_propagate` |
+| `DoublePowerLawPerDexBatch(logLuminosity []float64, logLuminosityStar, phiStar, gamma1, gamma2 float64, out []float64)` | `double_power_law_per_dex` | `f64`, the unit of `phi_star` |
 | `DoublePowerLawPerMag(absoluteMagnitude, magnitudeStar, phiStarPerMag, alpha, beta float64)` Also `DoublePowerLawPerMagU`, `DoublePowerLawPerMagPropagate`. | the form per magnitude (`0.4 (alpha+1) d` in the exponents) | plain, `_u`, `_propagate` |
+| `DoublePowerLawPerMagBatch(absoluteMagnitude []float64, magnitudeStar, phiStarPerMag, alpha, beta float64, out []float64)` | `double_power_law_per_mag` | `f64`, the unit of `phi_star_per_mag` |
 | `EddingtonAccretionRateMsunYr(s Settings, massMsun float64)` Also `EddingtonAccretionRateMsunYrU`, `EddingtonAccretionRateMsunYrPropagate`. | Eddington luminosity `/ (k c^2)` | mass above 0 |
 | `EddingtonLuminosityErgS(s Settings, massMsun float64)` Also `EddingtonLuminosityErgSU`, `EddingtonLuminosityErgSPropagate`. | `4 pi G M m_p c mu_e / sigma_T` | mass above 0 |
 | `EddingtonLuminosityOpacityErgS(s Settings, massMsun, opacityCm2G float64)` Also `EddingtonLuminosityOpacityErgSU`, `EddingtonLuminosityOpacityErgSPropagate`. | `4 pi G M c / kappa` | both above 0 |
 | `EddingtonRatio(s Settings, luminosityBolErgS, massMsun float64)` Also `EddingtonRatioU`, `EddingtonRatioPropagate`. | L divided by the Eddington luminosity | both above 0 |
+| `EddingtonRatioBatch(s Settings, luminosityBolErgS, massMsun, out []float64)` | `eddington_ratio_with` | `f64` |
 | `ElectronDensityCm3(s Settings, doublet DensityDoublet, ratio float64)` Also `ElectronDensityCm3U`, `ElectronDensityCm3Propagate`. | cm^-3; linear ratio 6716/6731 or 3729/3726 | plain, `_with`, `_u`, `_propagate` |
 | `ElectronScatteringOpacityCm2G(s Settings, hydrogenMassFraction float64)` Also `ElectronScatteringOpacityCm2GU`, `ElectronScatteringOpacityCm2GPropagate`. | `sigma_T (1 + X) / (2 m_u)` | X from 0 to 1 |
 | `ElectronTemperatureOiiiK(s Settings, ratio float64)` Also `ElectronTemperatureOiiiKU`, `ElectronTemperatureOiiiKPropagate`. | K; linear ratio (4959+5007)/4363 | plain, `_with`, `_u`, `_propagate` |
@@ -147,6 +152,8 @@ dimension. A name with `log` is the base-10 logarithm of the quantity.
 | `LogRadioCoreLuminosityErgS(s Settings, logLuminosity210KevErgS, logMassMsun float64)` Also `LogRadioCoreLuminosityErgSU`, `LogRadioCoreLuminosityErgSPropagate`. | field `fundamental_plane_radio` (`merloni03_fundamental_plane`); log10 `nu L_nu` of the core at 5 GHz | log10 erg/s |
 | `MassAfterGrowthMsun(s Settings, massMsun, eddingtonRatio, timeYr float64)` Also `MassAfterGrowthMsunU`, `MassAfterGrowthMsunPropagate`. | `M exp(t / t_Salpeter)` | M and ratio above 0; t from 0 |
 | `MassOutflowRateMsunYr(s Settings, massMsun, velocityKmS, radiusKpc float64)` Also `MassOutflowRateMsunYrU`, `MassOutflowRateMsunYrPropagate`. | Msun/yr; `B M v / R` | plain, `_with`, `_u`, `_propagate` |
+| `NiiClassBatch(s Settings, logNiiHa, logOiiiHb []float64, out []EmissionLineClass)` | `nii_class_with` | `Option<EmissionLineClass>` |
+| `OiClassBatch(s Settings, logOiHa, logOiiiHb []float64, out []EmissionLineClass)` | `oi_class_with` | `Option<EmissionLineClass>` |
 | `OneOverVaDensity(accessibleVolumesMpc3 []float64, binWidth float64)` | `Uncertain`: `sum(1/Va)/w` and `sqrt(sum (1/Va)^2)/w` | only this form |
 | `OutflowKineticPowerErgS(s Settings, massRateMsunYr, velocityKmS, sigmaKmS float64)` Also `OutflowKineticPowerErgSU`, `OutflowKineticPowerErgSPropagate`. | erg/s; `(Mdot / 2)(v^2 + 3 sigma^2)`, sigma along one axis | plain, `_with`, `_u`, `_propagate` |
 | `OutflowMaxVelocityKmS(s Settings, velocityShiftKmS, sigmaKmS float64)` Also `OutflowMaxVelocityKmSU`, `OutflowMaxVelocityKmSPropagate`. | km/s; `\\|shift\\| + outflow_velocity_sigma_factor sigma` | plain, `_with`, `_u`, `_propagate` |
@@ -159,10 +166,13 @@ dimension. A name with `log` is the base-10 logarithm of the quantity.
 | `RestFrameLagDays(lagObservedDays, redshift float64)` Also `RestFrameLagDaysU`, `RestFrameLagDaysPropagate`. | observed lag / (1 + z), days | lag > 0, z >= 0 |
 | `ReverberationLogMassMsun(s Settings, kind LineWidthKind, lagDays, lineWidthKmS float64)` Also `ReverberationLogMassMsunU`, `ReverberationLogMassMsunPropagate`. | log10 of the virial product plus the virial factor setting for the width kind | both > 0 |
 | `SalpeterTimeYr(s Settings, eddingtonRatio float64)` Also `SalpeterTimeYrU`, `SalpeterTimeYrPropagate`. | e-folding time of the mass | ratio above 0 |
+| `SiiClassBatch(s Settings, logSiiHa, logOiiiHb []float64, out []EmissionLineClass)` | `sii_class_with` | `Option<EmissionLineClass>` |
 | `SingleEpochLogMassMsun(s Settings, line BroadLine, lineWidthKmS, luminosityErgS float64)` Also `SingleEpochLogMassMsunU`, `SingleEpochLogMassMsunPropagate`. | the same with the default set of the line | both > 0 |
+| `SingleEpochLogMassMsunBatch(s Settings, line BroadLine, lineWidthKmS, luminosityErgS, out []float64)` | `single_epoch_log_mass_msun_with` | `f64`, log10 of solar masses |
 | `SphereOfInfluenceAngleArcsec(s Settings, massMsun, velocityDispersionKmS, distanceMpc float64)` Also `SphereOfInfluenceAngleArcsecU`, `SphereOfInfluenceAngleArcsecPropagate`. | the radius over the distance, times 648000 / pi, arcsecond | all > 0 |
 | `SphereOfInfluenceRadiusPc(s Settings, massMsun, velocityDispersionKmS float64)` Also `SphereOfInfluenceRadiusPcU`, `SphereOfInfluenceRadiusPcPropagate`. | `G M / sigma^2` in parsec (the constants of the settings) | both > 0 |
 | `VirialLogMassMsun(set Relation, lineWidthKmS, luminosityErgS float64)` Also `VirialLogMassMsunU`, `VirialLogMassMsunPropagate`. | log10 mass from the set of the caller | both > 0 |
+| `VirialLogMassMsunBatch(set Relation, lineWidthKmS, luminosityErgS, out []float64)` | `virial_log_mass_msun` | `f64`, log10 of solar masses |
 | `VirialProductMsun(s Settings, lagDays, lineWidthKmS float64)` Also `VirialProductMsunU`, `VirialProductMsunPropagate`. | `c tau W^2 / (G Msun)`, solar masses | both > 0 |
 | `XrayBolometricCorrection(s Settings, luminosityBolErgS float64)` Also `XrayBolometricCorrectionU`, `XrayBolometricCorrectionPropagate`. | `K(L) = a (1 + (log10(L / L_sun) / b)^c)` (no unit) | `L_bol` above `L_sun` (1 W = 1e7 erg/s) |
 | `XrayLfPerDexMpc3(s Settings, logLuminosity210KevErgS, redshift float64)` Also `XrayLfPerDexMpc3U`, `XrayLfPerDexMpc3Propagate`. | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` | plain, `_with`, `_u`, `_propagate` |
@@ -173,19 +183,33 @@ Other functions:
 | Go function | Result |
 |---|---|
 | `AccretionRateThinDiscMsunYr(s Settings, luminosityOptErgS, massMsun, cosInclination float64)` Also `AccretionRateThinDiscMsunYrU`, `AccretionRateThinDiscMsunYrPropagate`. | `(float64, error)` |
+| `AccretionRateThinDiscMsunYrBudget(s Settings, luminosityOptErgS, massMsun, cosInclination Measured)` | `(Budget, error)` |
+| `BolometricLuminosityConstantErgSBudget(set ConstantCorrection, luminosityErgS Measured)` | `(Budget, error)` |
+| `BolometricLuminosityXrayErgSBudget(s Settings, luminosity210KevErgS Measured)` | `(Budget, error)` |
 | `ConstantCorrectionByKey(key string)` | `(ConstantCorrection, bool)` |
 | `Default()` | `Settings` |
 | `DefaultSettings()` | `Settings` |
 | `DemarcationByKey(key string)` | `(Demarcation, bool)` |
 | `Describe()` | `[]Info` |
 | `DimensionlessAccretionRateThinDisc(s Settings, luminosity5100ErgS, massMsun, cosInclination float64)` Also `DimensionlessAccretionRateThinDiscU`, `DimensionlessAccretionRateThinDiscPropagate`. | `(float64, error)` |
+| `DimensionlessAccretionRateThinDiscBudget(s Settings, luminosity5100ErgS, massMsun, cosInclination Measured)` | `(Budget, error)` |
 | `FromYAML(text string)` | `(Settings, error)` |
+| `HbetaLogRadiusLightDaysBudget(s Settings, luminosity5100ErgS Measured)` | `(Budget, error)` |
+| `HostLogMassMsunBudget(set Relation, hostProperty Measured)` | `(Budget, error)` |
+| `LogCavityPowerErgSBudget(set Relation, logRadioLuminosityErgS Measured)` | `(Budget, error)` |
+| `LogLuminosity2KevErgSHzBudget(s Settings, logLuminosity2500ErgSHz Measured)` | `(Budget, error)` |
+| `LogMassMsunFromFundamentalPlaneBudget(s Settings, logRadioCoreLuminosityErgS, logLuminosity210KevErgS Measured)` | `(Budget, error)` |
+| `LogRadioCoreLuminosityErgSBudget(s Settings, logLuminosity210KevErgS, logMassMsun Measured)` | `(Budget, error)` |
 | `NiiClass(s Settings, logNiiHa, logOiiiHb float64)` | `(EmissionLineClass, error)` |
 | `OiClass(s Settings, logOiHa, logOiiiHb float64)` | `(EmissionLineClass, error)` |
 | `PowerLawCorrectionByKey(key string)` | `(PowerLawCorrection, bool)` |
+| `RadiusLuminosityLogRadiusLightDaysBudget(set Relation, luminosityErgS Measured)` | `(Budget, error)` |
 | `RelationByKey(key string)` | `(Relation, bool)` |
 | `SetDefault(s Settings)` | `` |
 | `SiiClass(s Settings, logSiiHa, logOiiiHb float64)` | `(EmissionLineClass, error)` |
+| `SingleEpochLogMassMsunBudget(s Settings, line BroadLine, lineWidthKmS, luminosityErgS Measured)` | `(Budget, error)` |
+| `VirialLogMassMsunBudget(set Relation, lineWidthKmS, luminosityErgS Measured)` | `(Budget, error)` |
+| `XrayBolometricCorrectionBudget(s Settings, luminosityBolErgS Measured)` | `(Budget, error)` |
 
 <!-- functions:end -->
 

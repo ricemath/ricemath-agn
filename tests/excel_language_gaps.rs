@@ -33,5 +33,9 @@ assert not {n for x, n in gaps if x == 'excel' and
         .current_dir(root)
         .output()
         .expect("Python runs the repository coverage checker");
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
 }

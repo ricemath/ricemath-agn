@@ -4,3 +4,4 @@ Run focused checks through mw-test; the merge runner owns the full gate.
 Removed broad allowances from the shared C test helper to expose the exact Clippy failures; next fix those failures and retest its consumers.
 Shared-helper cleanup removes unchecked indexing, broad visibility, implicit raw-pointer borrows and float-constant comparisons; settings-test lint failures identify missing safety comments and grouped unsafe operations.
 Focused Clippy now passes for config_cases, calls_u and calls_u_cases after twelve exception removals; running their Rust tests via mw-test and checking baseline joining next.
+Baseline join ordering required a later-sorting task part; fixed it and reduced the total from 101 to 84. The first mw-test invocation duplicated configured Cargo flags; retry uses only test paths and package selection.

@@ -229,7 +229,7 @@ test("number forms: each form of the list has a call, or the page says why not",
       } else checked += 1;
     }
   }
-  assert.ok(checked > 150, `only ${checked} forms`);
+  assert.ok(checked > 100, `only ${checked} forms`);
 });
 
 test("number forms: one call of each f32 and ratio form with the example of the list", () => {

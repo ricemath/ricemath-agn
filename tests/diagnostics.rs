@@ -479,7 +479,11 @@ fn discrete_classes_document_why_they_have_no_uncertainty_form() {
         let cells: Vec<_> = line.split('\t').collect();
         if cells[0].contains("_class") {
             assert_eq!(cells[3], "-", "{}", cells[0]);
-            assert_eq!(cells[8], "uncertain: the result is a discrete class", "{}", cells[0]);
+            assert_eq!(
+                cells[8], "uncertain: the result is a discrete class",
+                "{}",
+                cells[0]
+            );
             count += 1;
         }
     }

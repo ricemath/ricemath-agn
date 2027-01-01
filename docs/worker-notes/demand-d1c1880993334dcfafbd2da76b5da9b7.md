@@ -3,3 +3,4 @@ I will obey the exact-derivative policy and preserve the plain results and setti
 I will make scoped repairs where needed and run focused Rust tests through mw-test.
 The whole gate is reserved for merge testing by the launcher.
 The numeric settings variants already have analytic forms. The diagnostics list incorrectly points three task classifiers and combined_class_with at nonexistent forms; I will replace these with the discrete-class reason and add a Rust regression test.
+The initial mw-test calls failed because affected-test collection passed pytest's --collect-only to Cargo. The wrapper supports --full to disable selection while retaining explicitly named Rust test targets; the focused regression is now running with that option.

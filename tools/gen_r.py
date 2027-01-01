@@ -112,6 +112,8 @@ def extra_params(params):
              "out_failed_index": "&failed", "n": "n"}
     for param in params:
         m = re.match(r"(const )?([\w ]+?)(\*?)\s*(\w+)$", param)
+        if m is None:
+            raise ValueError(f"Unsupported C parameter declaration: {param}")
         typ, star, arg = m.group(2).strip(), m.group(3), m.group(4)
         settings |= arg == "settings"
         set_key |= arg == "set_key"
@@ -164,8 +166,11 @@ def extra_functions(items, header):
                    "    if (status) { UNPROTECT(1); return rmr_error(status, &d, failed + 1); }",
                    "    UNPROTECT(1); return result;", "}", ""]
         else:
-            fields = re.findall(r"(?:double|int32_t) (\w+);", re.search(
-                r"typedef struct " + output + r" \{(.*?)\} " + output, header, re.DOTALL).group(1))
+            record = re.search(
+                r"typedef struct " + output + r" \{(.*?)\} " + output, header, re.DOTALL)
+            if record is None:
+                raise ValueError(f"Missing C result record declaration: {output}")
+            fields = re.findall(r"(?:double|int32_t) (\w+);", record.group(1))
             fields = [f for f in fields if f != "warning_kind"]
             cs += [f"    {output} o; memset(&o, 0, sizeof o);",
                    f"    int32_t status = rm_agn_{name}({', '.join(call)});",

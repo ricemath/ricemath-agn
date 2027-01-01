@@ -12,7 +12,11 @@ fn perl_budget_and_batch_reasons_close_only_documented_gaps() {
     }
     let readme = fs::read_to_string(root.join("perl/README.md")).unwrap();
     let table = fs::read_to_string(root.join("docs/language-coverage.md")).unwrap();
-    let gaps = fs::read_to_string(root.join("tools/language_gaps/perl.txt")).unwrap();
+    let gaps = match fs::read_to_string(root.join("tools/language_gaps/perl.txt")) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(error) => panic!("cannot read Perl gaps: {error}"),
+    };
     let mut count = 0;
     for line in readme.lines() {
         let Some((name, reason)) = line.strip_prefix("- `").and_then(|s| s.split_once("`: "))
@@ -23,8 +27,14 @@ fn perl_budget_and_batch_reasons_close_only_documented_gaps() {
             continue;
         }
         let row = format!("| perl | {name} | {reason} |");
-        assert!(table.lines().any(|line| line == row), "no shared reason for {name}");
-        assert!(!gaps.lines().any(|line| line == name), "stale gap for {name}");
+        assert!(
+            table.lines().any(|line| line == row),
+            "no shared reason for {name}"
+        );
+        assert!(
+            !gaps.lines().any(|line| line == name),
+            "stale gap for {name}"
+        );
         count += 1;
     }
     assert_eq!(count, 24, "all requested Perl budget and batch omissions");

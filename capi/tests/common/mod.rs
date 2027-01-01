@@ -107,7 +107,11 @@ pub(super) fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32
     let mut d = rm_agn_detail::new(-1);
     let st = f(&raw mut o, &raw mut d);
     if st != RM_AGN_OK {
-        assert_eq!(o.to_bits(), SENTINEL.to_bits(), "an error leaves the output unchanged");
+        assert_eq!(
+            o.to_bits(),
+            SENTINEL.to_bits(),
+            "an error leaves the output unchanged"
+        );
     }
     (st, o)
 }

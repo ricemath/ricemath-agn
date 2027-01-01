@@ -187,7 +187,7 @@ const toExact = (/** @type {string} */ x) => {
 /** The arguments of the example: codes are 0, keys are found by trying, real numbers are literals. */
 function example(/** @type {string} */ fn, /** @type {string} */ form, /** @type {string} */ sample) {
   const lits = sample.split(",").map((t) => t.trim()).filter((t) => TOKEN.test(t));
-  const params = /** @type {any} */ (agn.CALLS)[fn][form].p.filter((/** @type {string[]} */ q) => q[1] !== "s");
+  const params = A.CALLS[fn][form].p.filter((/** @type {string[]} */ q) => q[1] !== "s");
   const reals = params.filter((/** @type {string[]} */ q) => q[1] === "f" || q[1] === "r" || q[1] === "d").length;
   const mine = lits.slice(lits.length - reals);
   let at = 0;
@@ -245,7 +245,7 @@ test("number forms: one call of each f32 and ratio form with the example of the 
         const { args, plain } = firstWorking(lists, (t) => t, (t) => A[camel(fn)](...t.map((x, i) =>
           (lists[i] ?? []).length > 1 || !isReal(x) ? x : Math.fround(toNum(x)))));
         const got = A[camel(fn) + ending](...args.map((x) => (isReal(x) ? Math.fround(toNum(x)) : x)));
-        const kind = /** @type {any} */ (agn.CALLS)[fn].f32.o;
+        const kind = A.CALLS[fn].f32.o;
         assert.equal(got, kind === "f" ? Math.fround(plain) : plain, fn);
       } else {
         const { args, plain } = firstWorking(lists, (t) => t, (t) => A[camel(fn)](...t.map((x) =>
@@ -275,7 +275,7 @@ test("number forms: integers, a denominator of 0 and a value above the range of 
   assert.throws(() => f(2n ** 63n), (/** @type {any} */ e) => e.kind === "OutOfRange");
   assert.throws(() => f({ num: 1n, den: -(2n ** 63n) - 1n }), (/** @type {any} */ e) => e.kind === "OutOfRange");
   assert.throws(() => f({ num: 1n, den: 0n }), (/** @type {any} */ e) => e instanceof agn.AgnError);
-  assert.throws(() => f({ num: 1, den: 1 }), (/** @type {any} */ e) => e.kind === "BadArgument");
+  assert.throws(() => f(/** @type {any} */ ({ num: 1, den: 1 })), (/** @type {any} */ e) => e.kind === "BadArgument");
   // A value above the range of f32 is an error or infinity at the f32 edge; it never changes to a finite number.
   const big = agn.eddingtonAccretionRateMsunYrF32(1e30);
   assert.equal(big, Math.fround(agn.eddingtonAccretionRateMsunYr(Math.fround(1e30))));

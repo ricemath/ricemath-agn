@@ -4,8 +4,8 @@ with Ricemath_Agn.Uncertain;
 --  Virial black hole masses and radius-luminosity relations (src/virial.rs).
 --  Units: lags in days, line widths in km/s, luminosities in erg/s, masses in
 --  solar masses, radii in light-days. A name with Log_ is log10 of the
---  quantity. A bad input gives a status, never an exception. The array calls
---  (_batch) are not in Ada: use a loop.
+--  quantity. A bad input gives a status, never an exception. Array calls
+--  are in Ricemath_Agn.Batch.
 package Ricemath_Agn.Virial is
 
    package Unc renames Ricemath_Agn.Uncertain;

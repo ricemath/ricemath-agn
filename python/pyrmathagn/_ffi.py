@@ -16,6 +16,11 @@ class Measured(ctypes.Structure):
     _fields_ = [("value", ctypes.c_double), ("std_dev", ctypes.c_double)]
 
 
+class Ratio(ctypes.Structure):
+    """The C struct rm_ratio: an exact ratio of two 64-bit integers."""
+    _fields_ = [("num", ctypes.c_int64), ("den", ctypes.c_int64)]
+
+
 class Uncertain(ctypes.Structure):
     _fields_ = [("value", ctypes.c_double), ("std_dev", ctypes.c_double), ("warning_kind", ctypes.c_int32),
                 ("warning_input", ctypes.c_void_p), ("warning_input_len", ctypes.c_size_t)]

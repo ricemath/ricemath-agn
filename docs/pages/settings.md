@@ -245,7 +245,7 @@ In COBOL the settings are in the item `RM-SETTINGS`. `RM-AGN-SETTINGS-DEFAULT`, 
 
 ## MATLAB and GNU Octave
 
-The package `ricemath.agn` has `settings`, `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_yaml`, `describe_settings`, `settings_get` and `settings_set`. A function takes `'settings', s` as last arguments. See `matlab/README.md`.
+The package `ricemath.agn` has `settings`, `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_yaml`, `describe_settings`, `settings_get`, `settings_set`, `settings_set_fraction`, `settings_fingerprint` and `settings_validate`. The fingerprint is a `uint64`; fraction arguments accept `int64` without conversion to double at the boundary, with the core limit of 2^53 in magnitude and a positive denominator. A function takes `'settings', s` as last arguments. See `matlab/README.md`.
 
 ## Go
 
@@ -253,4 +253,4 @@ In Go the settings are the type `Settings`: `DefaultSettings()`, then `Get`, `Se
 
 ## Ada
 
-In Ada the settings are the type `Ricemath_Agn.Settings.Settings`. `Default_Settings`, `Apply_Yaml`, `Apply_Env_Text`, `Set`, `Yaml` and `Describe` give the calls of this page, and `From_Environment` reads the variables `RICEMATH_AGN_*`. The functions of the modules `eddington`, `xray`, `lf`, `outflow`, `bolometric`, `diagnostics`, `radio`, `scaling` and `virial` use the settings and add their standard deviations to the result of the `_U` and `_Propagate` forms. See `ada/README.md`.
+In Ada the settings are the type `Ricemath_Agn.Settings.Settings`. `Default_Settings`, `Apply_Yaml`, `Apply_Env_Text`, `Set`, `Set_Fraction`, `Yaml`, `Fingerprint` and `Describe` give the calls of this page. `Set_Fraction (S, Key, Num, Den)` takes signed 64 bit integers and sets zero standard deviation. `Fingerprint (S)` hashes the Ada YAML text with FNV-1a; number formatting differs from Rust, so this identifier is specific to Ada, and `From_Environment` reads the variables `RICEMATH_AGN_*`. The functions of the modules `eddington`, `xray`, `lf`, `outflow`, `bolometric`, `diagnostics`, `radio`, `scaling` and `virial` use the settings and add their standard deviations to the result of the `_U` and `_Propagate` forms. See `ada/README.md`.

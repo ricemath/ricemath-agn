@@ -75,8 +75,56 @@ tryCatch(eddington_luminosity_erg_s(-1), ricemath_agn_error = function(e) c(e$ki
 
 Each function of the Python package that takes numbers and returns a number or a class has the same name here
 (`std_dev` and `settings` are arguments); see `?ricemathagn-functions`. Enum arguments take a name (`"hbeta"`)
-or a code. Open: the `_budget`, `_propagate` and `_batch` forms and the functions with array or record
-arguments.
+or a code. The `_budget` functions return a data frame with `value`, `from_inputs`, `from_settings`,
+`scatter`, `total`, `warning` and `warning_input`. They take the same `std_dev` argument as the plain call;
+when omitted the input uncertainties are zero.
+
+The `_batch` functions call the C batch interface. Array inputs must have equal lengths; enum arguments
+and other controls are scalars. On a bad row, the error condition has its one-based `index`.
+
+`profile_velocities(velocity_km_s, flux)` returns a named numeric vector of nine velocity measures.
+`gaussian_sum_velocities(components)` takes a numeric matrix, one row per component, with columns
+`flux`, `velocity_km_s`, `sigma_km_s`, and returns the same measures.
+`double_power_law_mag_parameters(phi_star_per_dex, gamma_1, gamma_2)` returns the named magnitude parameters.
+`one_over_va_density(accessible_volumes_mpc3, bin_width)` and
+`binned_density(count, nodes, accessible_volumes_mpc3)` return named vectors with `value` and `std_dev`.
+The count must be an exact nonnegative R number no larger than `2^53 - 1`.
+
+`settings_set_fraction(s, key, num, den)` copies settings with an exact fraction. Pass signed 64-bit integers
+as character strings when R cannot represent them exactly. `settings_validate(s)` returns `TRUE` or raises
+`ricemath_agn_error`.
+
+The `_propagate` forms remain outside this interface.
+
+### Budget and batch entry points
+
+| Function | Result |
+|---|---|
+| `accretion_rate_thin_disc_msun_yr_budget` | Uncertainty budget |
+| `bolometric_lf_per_dex_mpc3_batch` | Vector |
+| `bolometric_luminosity_constant_erg_s_budget` | Uncertainty budget |
+| `bolometric_luminosity_continuum_erg_s_batch` | Vector |
+| `bolometric_luminosity_xray_erg_s_budget` | Uncertainty budget |
+| `dimensionless_accretion_rate_thin_disc_budget` | Uncertainty budget |
+| `double_power_law_per_dex_batch` | Vector |
+| `double_power_law_per_mag_batch` | Vector |
+| `eddington_ratio_batch` | Vector |
+| `hbeta_log_radius_light_days_budget` | Uncertainty budget |
+| `host_log_mass_msun_budget` | Uncertainty budget |
+| `log_cavity_power_erg_s_budget` | Uncertainty budget |
+| `log_luminosity_2_kev_erg_s_hz_budget` | Uncertainty budget |
+| `log_mass_msun_from_fundamental_plane_budget` | Uncertainty budget |
+| `log_radio_core_luminosity_erg_s_budget` | Uncertainty budget |
+| `nii_class_batch` | Vector |
+| `oi_class_batch` | Vector |
+| `radius_luminosity_log_radius_light_days_budget` | Uncertainty budget |
+| `sii_class_batch` | Vector |
+| `single_epoch_log_mass_msun_batch` | Vector |
+| `single_epoch_log_mass_msun_budget` | Uncertainty budget |
+| `virial_log_mass_msun_batch` | Vector |
+| `virial_log_mass_msun_budget` | Uncertainty budget |
+| `xray_bolometric_correction_budget` | Uncertainty budget |
+
 
 ## Release notes
 

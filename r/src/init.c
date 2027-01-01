@@ -62,6 +62,35 @@ extern SEXP rmr_double_power_law_per_mag(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP rmr_bolometric_lf_per_dex_mpc3(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP rmr_xray_lf_per_dex_mpc3(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP rmr_irac_agn_selected(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_accretion_rate_thin_disc_msun_yr_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_dimensionless_accretion_rate_thin_disc_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_single_epoch_log_mass_msun_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_hbeta_log_radius_light_days_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_xray_bolometric_correction_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_bolometric_luminosity_xray_erg_s_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_log_luminosity_2_kev_erg_s_hz_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_log_radio_core_luminosity_erg_s_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_log_mass_msun_from_fundamental_plane_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_virial_log_mass_msun_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_radius_luminosity_log_radius_light_days_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_bolometric_luminosity_constant_erg_s_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_log_cavity_power_erg_s_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_host_log_mass_msun_budget(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_profile_velocities(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_gaussian_sum_velocities(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_double_power_law_mag_parameters(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_one_over_va_density(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_binned_density(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_virial_log_mass_msun_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_single_epoch_log_mass_msun_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_eddington_ratio_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_bolometric_luminosity_continuum_erg_s_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_nii_class_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_sii_class_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_oi_class_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_double_power_law_per_dex_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_double_power_law_per_mag_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_bolometric_lf_per_dex_mpc3_batch(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP rmr_settings_default(void);
 extern SEXP rmr_settings_apply(SEXP, SEXP, SEXP, SEXP);
 extern SEXP rmr_settings_get(SEXP, SEXP);
@@ -70,6 +99,8 @@ extern SEXP rmr_settings_set_named(SEXP, SEXP, SEXP);
 extern SEXP rmr_settings_yaml(SEXP);
 extern SEXP rmr_settings_fingerprint(SEXP);
 extern SEXP rmr_settings_info_all(void);
+extern SEXP rmr_settings_set_fraction(SEXP, SEXP, SEXP, SEXP);
+extern SEXP rmr_settings_validate(SEXP);
 
 static const R_CallMethodDef methods[] = {
     {"rmr_eddington_luminosity_erg_s", (DL_FUNC)&rmr_eddington_luminosity_erg_s, 5},
@@ -132,6 +163,35 @@ static const R_CallMethodDef methods[] = {
     {"rmr_bolometric_lf_per_dex_mpc3", (DL_FUNC)&rmr_bolometric_lf_per_dex_mpc3, 5},
     {"rmr_xray_lf_per_dex_mpc3", (DL_FUNC)&rmr_xray_lf_per_dex_mpc3, 5},
     {"rmr_irac_agn_selected", (DL_FUNC)&rmr_irac_agn_selected, 5},
+    {"rmr_accretion_rate_thin_disc_msun_yr_budget", (DL_FUNC)&rmr_accretion_rate_thin_disc_msun_yr_budget, 5},
+    {"rmr_dimensionless_accretion_rate_thin_disc_budget", (DL_FUNC)&rmr_dimensionless_accretion_rate_thin_disc_budget, 5},
+    {"rmr_single_epoch_log_mass_msun_budget", (DL_FUNC)&rmr_single_epoch_log_mass_msun_budget, 5},
+    {"rmr_hbeta_log_radius_light_days_budget", (DL_FUNC)&rmr_hbeta_log_radius_light_days_budget, 5},
+    {"rmr_xray_bolometric_correction_budget", (DL_FUNC)&rmr_xray_bolometric_correction_budget, 5},
+    {"rmr_bolometric_luminosity_xray_erg_s_budget", (DL_FUNC)&rmr_bolometric_luminosity_xray_erg_s_budget, 5},
+    {"rmr_log_luminosity_2_kev_erg_s_hz_budget", (DL_FUNC)&rmr_log_luminosity_2_kev_erg_s_hz_budget, 5},
+    {"rmr_log_radio_core_luminosity_erg_s_budget", (DL_FUNC)&rmr_log_radio_core_luminosity_erg_s_budget, 5},
+    {"rmr_log_mass_msun_from_fundamental_plane_budget", (DL_FUNC)&rmr_log_mass_msun_from_fundamental_plane_budget, 5},
+    {"rmr_virial_log_mass_msun_budget", (DL_FUNC)&rmr_virial_log_mass_msun_budget, 5},
+    {"rmr_radius_luminosity_log_radius_light_days_budget", (DL_FUNC)&rmr_radius_luminosity_log_radius_light_days_budget, 5},
+    {"rmr_bolometric_luminosity_constant_erg_s_budget", (DL_FUNC)&rmr_bolometric_luminosity_constant_erg_s_budget, 5},
+    {"rmr_log_cavity_power_erg_s_budget", (DL_FUNC)&rmr_log_cavity_power_erg_s_budget, 5},
+    {"rmr_host_log_mass_msun_budget", (DL_FUNC)&rmr_host_log_mass_msun_budget, 5},
+    {"rmr_profile_velocities", (DL_FUNC)&rmr_profile_velocities, 5},
+    {"rmr_gaussian_sum_velocities", (DL_FUNC)&rmr_gaussian_sum_velocities, 5},
+    {"rmr_double_power_law_mag_parameters", (DL_FUNC)&rmr_double_power_law_mag_parameters, 5},
+    {"rmr_one_over_va_density", (DL_FUNC)&rmr_one_over_va_density, 5},
+    {"rmr_binned_density", (DL_FUNC)&rmr_binned_density, 5},
+    {"rmr_virial_log_mass_msun_batch", (DL_FUNC)&rmr_virial_log_mass_msun_batch, 5},
+    {"rmr_single_epoch_log_mass_msun_batch", (DL_FUNC)&rmr_single_epoch_log_mass_msun_batch, 5},
+    {"rmr_eddington_ratio_batch", (DL_FUNC)&rmr_eddington_ratio_batch, 5},
+    {"rmr_bolometric_luminosity_continuum_erg_s_batch", (DL_FUNC)&rmr_bolometric_luminosity_continuum_erg_s_batch, 5},
+    {"rmr_nii_class_batch", (DL_FUNC)&rmr_nii_class_batch, 5},
+    {"rmr_sii_class_batch", (DL_FUNC)&rmr_sii_class_batch, 5},
+    {"rmr_oi_class_batch", (DL_FUNC)&rmr_oi_class_batch, 5},
+    {"rmr_double_power_law_per_dex_batch", (DL_FUNC)&rmr_double_power_law_per_dex_batch, 5},
+    {"rmr_double_power_law_per_mag_batch", (DL_FUNC)&rmr_double_power_law_per_mag_batch, 5},
+    {"rmr_bolometric_lf_per_dex_mpc3_batch", (DL_FUNC)&rmr_bolometric_lf_per_dex_mpc3_batch, 5},
     {"rmr_settings_default", (DL_FUNC)&rmr_settings_default, 0},
     {"rmr_settings_apply", (DL_FUNC)&rmr_settings_apply, 4},
     {"rmr_settings_get", (DL_FUNC)&rmr_settings_get, 2},
@@ -140,6 +200,8 @@ static const R_CallMethodDef methods[] = {
     {"rmr_settings_yaml", (DL_FUNC)&rmr_settings_yaml, 1},
     {"rmr_settings_fingerprint", (DL_FUNC)&rmr_settings_fingerprint, 1},
     {"rmr_settings_info_all", (DL_FUNC)&rmr_settings_info_all, 0},
+    {"rmr_settings_set_fraction", (DL_FUNC)&rmr_settings_set_fraction, 4},
+    {"rmr_settings_validate", (DL_FUNC)&rmr_settings_validate, 1},
     {NULL, NULL, 0}
 };
 

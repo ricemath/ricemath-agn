@@ -61,6 +61,37 @@
 \alias{bolometric_lf_per_dex_mpc3}
 \alias{xray_lf_per_dex_mpc3}
 \alias{irac_agn_selected}
+\alias{accretion_rate_thin_disc_msun_yr_budget}
+\alias{dimensionless_accretion_rate_thin_disc_budget}
+\alias{single_epoch_log_mass_msun_budget}
+\alias{hbeta_log_radius_light_days_budget}
+\alias{xray_bolometric_correction_budget}
+\alias{bolometric_luminosity_xray_erg_s_budget}
+\alias{log_luminosity_2_kev_erg_s_hz_budget}
+\alias{log_radio_core_luminosity_erg_s_budget}
+\alias{log_mass_msun_from_fundamental_plane_budget}
+\alias{virial_log_mass_msun_budget}
+\alias{radius_luminosity_log_radius_light_days_budget}
+\alias{bolometric_luminosity_constant_erg_s_budget}
+\alias{log_cavity_power_erg_s_budget}
+\alias{host_log_mass_msun_budget}
+\alias{profile_velocities}
+\alias{gaussian_sum_velocities}
+\alias{double_power_law_mag_parameters}
+\alias{one_over_va_density}
+\alias{binned_density}
+\alias{virial_log_mass_msun_batch}
+\alias{single_epoch_log_mass_msun_batch}
+\alias{eddington_ratio_batch}
+\alias{bolometric_luminosity_continuum_erg_s_batch}
+\alias{nii_class_batch}
+\alias{sii_class_batch}
+\alias{oi_class_batch}
+\alias{double_power_law_per_dex_batch}
+\alias{double_power_law_per_mag_batch}
+\alias{bolometric_lf_per_dex_mpc3_batch}
+\alias{settings_set_fraction}
+\alias{settings_validate}
 \title{Formulas for active galactic nuclei}
 \description{Each function takes vectors, an optional \code{std_dev} (a list with one element for each numeric argument, or a vector for a single numeric argument; the result then has the columns value, std_dev and warning) and an optional \code{settings}.}
 \usage{
@@ -124,6 +155,37 @@ double_power_law_per_mag(absolute_magnitude, magnitude_star, phi_star_per_mag, a
 bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s, redshift, std_dev = NULL, settings = NULL)
 xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s, redshift, std_dev = NULL, settings = NULL)
 irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, std_dev = NULL, settings = NULL)
+accretion_rate_thin_disc_msun_yr_budget(luminosity_opt_erg_s, mass_msun, cos_inclination, std_dev = NULL, settings = NULL)
+dimensionless_accretion_rate_thin_disc_budget(luminosity_5100_erg_s, mass_msun, cos_inclination, std_dev = NULL, settings = NULL)
+single_epoch_log_mass_msun_budget(line, line_width_km_s, luminosity_erg_s, std_dev = NULL, settings = NULL)
+hbeta_log_radius_light_days_budget(luminosity_5100_erg_s, std_dev = NULL, settings = NULL)
+xray_bolometric_correction_budget(luminosity_bol_erg_s, std_dev = NULL, settings = NULL)
+bolometric_luminosity_xray_erg_s_budget(luminosity_2_10_kev_erg_s, std_dev = NULL, settings = NULL)
+log_luminosity_2_kev_erg_s_hz_budget(log_luminosity_2500_erg_s_hz, std_dev = NULL, settings = NULL)
+log_radio_core_luminosity_erg_s_budget(log_luminosity_2_10_kev_erg_s, log_mass_msun, std_dev = NULL, settings = NULL)
+log_mass_msun_from_fundamental_plane_budget(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s, std_dev = NULL, settings = NULL)
+virial_log_mass_msun_budget(set_key, line_width_km_s, luminosity_erg_s, std_dev = NULL)
+radius_luminosity_log_radius_light_days_budget(set_key, luminosity_erg_s, std_dev = NULL)
+bolometric_luminosity_constant_erg_s_budget(set_key, luminosity_erg_s, std_dev = NULL)
+log_cavity_power_erg_s_budget(set_key, log_radio_luminosity_erg_s, std_dev = NULL)
+host_log_mass_msun_budget(set_key, host_property, std_dev = NULL)
+profile_velocities(velocity_km_s, flux)
+gaussian_sum_velocities(components)
+double_power_law_mag_parameters(phi_star_per_dex, gamma_1, gamma_2)
+one_over_va_density(accessible_volumes_mpc3, bin_width)
+binned_density(count, nodes, accessible_volumes_mpc3)
+virial_log_mass_msun_batch(set_key, line_width_km_s, luminosity_erg_s)
+single_epoch_log_mass_msun_batch(line, line_width_km_s, luminosity_erg_s, settings = NULL)
+eddington_ratio_batch(luminosity_bol_erg_s, mass_msun, settings = NULL)
+bolometric_luminosity_continuum_erg_s_batch(band, luminosity_erg_s, settings = NULL)
+nii_class_batch(log_nii_ha, log_oiii_hb, settings = NULL)
+sii_class_batch(log_sii_ha, log_oiii_hb, settings = NULL)
+oi_class_batch(log_oi_ha, log_oiii_hb, settings = NULL)
+double_power_law_per_dex_batch(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2)
+double_power_law_per_mag_batch(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta)
+bolometric_lf_per_dex_mpc3_batch(log_luminosity_bol_erg_s, redshift, settings = NULL)
+settings_set_fraction(s, key, num, den)
+settings_validate(s = NULL)
 }
 \arguments{\item{...}{The arguments are named as in the usage. A name ends with its unit.}}
 \value{A numeric vector, a character vector (a class) or a data frame (with \code{std_dev}).}
@@ -188,6 +250,35 @@ irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_den
 \item{\code{bolometric_lf_per_dex_mpc3}}{The bolometric luminosity function per dex per Mpc^3 of a log luminosity in erg/s and a redshift.}
 \item{\code{xray_lf_per_dex_mpc3}}{The X-ray luminosity function per dex per Mpc^3 of a log 2-10 keV luminosity in erg/s and a redshift.}
 \item{\code{irac_agn_selected}}{1 when the four IRAC flux densities pass the AGN selection, else 0.}
+\item{\code{accretion_rate_thin_disc_msun_yr_budget}}{The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the cosine of the inclination.}
+\item{\code{dimensionless_accretion_rate_thin_disc_budget}}{The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s.}
+\item{\code{single_epoch_log_mass_msun_budget}}{The single epoch log mass in solar masses of a line ('RM_AGN_LINE_*'), a width in km/s and a luminosity in erg/s.}
+\item{\code{hbeta_log_radius_light_days_budget}}{The log radius in light days of the H-beta region from the luminosity at 5100 Angstrom in erg/s.}
+\item{\code{xray_bolometric_correction_budget}}{The X-ray bolometric correction of a bolometric luminosity in erg/s.}
+\item{\code{bolometric_luminosity_xray_erg_s_budget}}{The bolometric luminosity in erg/s from the 2-10 keV luminosity in erg/s.}
+\item{\code{log_luminosity_2_kev_erg_s_hz_budget}}{The log luminosity at 2 keV in erg/s/Hz from the log luminosity at 2500 Angstrom.}
+\item{\code{log_radio_core_luminosity_erg_s_budget}}{The log radio core luminosity in erg/s from the log 2-10 keV luminosity in erg/s and the log mass in solar masses.}
+\item{\code{log_mass_msun_from_fundamental_plane_budget}}{The log mass in solar masses from the fundamental plane.}
+\item{\code{virial_log_mass_msun_budget}}{The log mass in solar masses of a virial set (key, for example 'vp06_hbeta_fwhm_l5100'), a line width in km/s and a luminosity in erg/s.}
+\item{\code{radius_luminosity_log_radius_light_days_budget}}{The log radius in light days of a radius-luminosity set (key, for example 'bentz13_rl_all') and a luminosity in erg/s.}
+\item{\code{bolometric_luminosity_constant_erg_s_budget}}{The bolometric luminosity in erg/s with a constant correction set (key, for example 'heckman04_oiii').}
+\item{\code{log_cavity_power_erg_s_budget}}{The log cavity power in erg/s of a log linear set (key 'cavagnolo10_14' or 'cavagnolo10_200_400') and a log radio luminosity in erg/s.}
+\item{\code{host_log_mass_msun_budget}}{The log mass in solar masses of a host scaling set (key, for example 'kh13_msigma') and the host property in the unit of the set.}
+\item{\code{profile_velocities}}{The velocities of a profile: the velocity grid in km/s and the flux on it (two lengths; Rust checks that they agree).}
+\item{\code{gaussian_sum_velocities}}{The velocities of a sum of Gaussian components (at most 'RM_AGN_MAX_COMPONENTS'; more gives 'RM_AGN_OUT_OF_RANGE').}
+\item{\code{double_power_law_mag_parameters}}{The parameters of the magnitude form from those of the dex form.}
+\item{\code{one_over_va_density}}{The 1/Vmax density of the accessible volumes in Mpc^3 of the sources of a bin and the bin width.}
+\item{\code{binned_density}}{The density of a count in a bin from the nodes and the accessible volumes in Mpc^3.}
+\item{\code{virial_log_mass_msun_batch}}{For each element: the log mass in solar masses of a virial set (key), as 'rm_agn_virial_log_mass_msun'.}
+\item{\code{single_epoch_log_mass_msun_batch}}{For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'.}
+\item{\code{eddington_ratio_batch}}{For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.}
+\item{\code{bolometric_luminosity_continuum_erg_s_batch}}{For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').}
+\item{\code{nii_class_batch}}{For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram.}
+\item{\code{sii_class_batch}}{For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram.}
+\item{\code{oi_class_batch}}{For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram.}
+\item{\code{double_power_law_per_dex_batch}}{For each element: the double power law per dex; the four parameters are the same for the whole array.}
+\item{\code{double_power_law_per_mag_batch}}{For each element: the double power law per magnitude; the four parameters are the same for the whole array.}
+\item{\code{bolometric_lf_per_dex_mpc3_batch}}{For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift).}
 }
 }
 \examples{

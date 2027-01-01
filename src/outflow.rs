@@ -857,6 +857,11 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
                 libm::sqrt(var.max(0.0))
             } else {
                 let scale = scales.iter().fold(0.0_f64, |m, x| m.max(x.abs()));
+                if !scale.is_finite() || scale == 0.0 {
+                    return Err(Unavailable {
+                        reason: "covariance overflow has no finite scale",
+                    });
+                }
                 let mut normalized_variance = 0.0;
                 for a in 0..5 {
                     for b in 0..5 {
@@ -869,6 +874,11 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
                                         * libm::sqrt(cov[b][b].max(0.0))));
                         }
                     }
+                }
+                if !normalized_variance.is_finite() {
+                    return Err(Unavailable {
+                        reason: "scaled covariance is not finite",
+                    });
                 }
                 scale * libm::sqrt(normalized_variance.max(0.0))
             },

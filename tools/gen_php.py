@@ -306,7 +306,10 @@ def table_row(plan: Plan, said: dict[str, tuple[str, str]], forms: str) -> str:
 def build_table(plans: dict[str, Plan]) -> list[str]:
     """Return the lines of the function table."""
     said = words()
-    rows = ["The C number forms are listed with their reasons in [the omitted functions](not-in-this-package.tsv).", "", "| Call | Unit of the result | Result | Valid range | Forms |", "|---|---|---|---|---|"]
+    rows = [
+        ("The C number forms are listed with their reasons in "
+         "[the omitted functions](not-in-this-package.tsv)."), "",
+        "| Call | Unit of the result | Result | Valid range | Forms |", "|---|---|---|---|---|"]
     for name, plan in plans.items():
         if is_form_of_other(name, plans) or name.endswith(("_u", "_propagate", "_budget")):
             continue

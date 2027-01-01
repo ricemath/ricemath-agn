@@ -278,10 +278,16 @@ def is_form(name: str, methods: dict[str, dict]) -> bool:
 def table_lines(methods: dict[str, dict], pairs: list[tuple[str, str]]) -> list[str]:
     """Return the lines of the function table of the page."""
     said = words()
-    lines = ["The C number forms are listed with their reasons in [the omitted functions](not-in-this-package.tsv).", "", "| Call | Unit of the result | Result | Forms |", "|---|---|---|---|"]
+    lines = [
+        ("The C number forms are listed with their reasons in "
+         "[the omitted functions](not-in-this-package.tsv)."), "",
+        "| Call | Unit of the result | Result | Forms |", "|---|---|---|---|"]
     lines += [row(n, methods, said) for n in methods if not is_form(n, methods)]
     for name, reason in pairs:
-        if any(name.endswith(s) and name[:-len(s)] in header_names() for s in ("_f32", "_ratio", "_i64")):
+        if any(
+            name.endswith(s) and name[:-len(s)] in header_names()
+            for s in ("_f32", "_ratio", "_i64")
+        ):
             continue
         lines.append(f"| `{name}` | - | not in this package: {reason} | - |")
     done = {name for name, _ in pairs}

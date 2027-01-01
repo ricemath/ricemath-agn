@@ -2,8 +2,8 @@
 import ctypes
 import itertools
 import sys
-from fractions import Fraction
 from enum import IntEnum
+from fractions import Fraction
 from typing import Any, NamedTuple
 
 from . import _ffi
@@ -133,9 +133,10 @@ def _check_int(v):
     """The float of a whole number, or an error when a float cannot hold it."""
     try:
         f = float(v)
+        exact = int(f) == v
     except OverflowError:
-        f = float("inf")
-    if f != f or f in (float("inf"), float("-inf")) or int(f) != v:
+        exact = False
+    if not exact:
         raise AgnError("OutOfRange", 0, "", f"the integer {v} is not exact as a float")
     return f
 

@@ -162,11 +162,11 @@ The array calls use the plain function names; a scalar is broadcast and other ar
 <!-- missing:start -->
 | C function | Reason |
 |---|---|
-| `profile_velocities` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
-| `gaussian_sum_velocities` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
-| `double_power_law_mag_parameters` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
-| `one_over_va_density` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
-| `binned_density` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
+| `profile_velocities` | The MEX scalar dispatcher has no marshaller for the two profile slices and the line-velocity result record; call the C library for this aggregate operation. |
+| `gaussian_sum_velocities` | The MEX scalar dispatcher has no marshaller for an array of Gaussian-component records or the line-velocity result record; call the C library for this aggregate operation. |
+| `double_power_law_mag_parameters` | The MEX scalar dispatcher returns one value, not the three-field magnitude-parameter record; call the C library for this conversion. |
+| `one_over_va_density` | The MEX element-wise dispatcher cannot reduce a volume slice to one uncertain density result; call the C library for this aggregate operation. |
+| `binned_density` | The MEX element-wise dispatcher cannot reduce a count and the node and volume slices to one uncertain density result; call the C library for this aggregate operation. |
 | `bolometric_luminosity_constant_erg_s_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |
 | `xray_bolometric_correction_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |
 | `bolometric_luminosity_xray_erg_s_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |

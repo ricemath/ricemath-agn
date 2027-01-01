@@ -53,7 +53,8 @@ fn matlab_task_functions_have_bindings_or_reasons() {
     // and none remains in the generated MATLAB gaps.
     for name in names {
         assert!(
-            root.join(format!("matlab/+ricemath/+agn/{name}.m")).is_file()
+            root.join(format!("matlab/+ricemath/+agn/{name}.m"))
+                .is_file()
                 || reasons.contains(&format!("| matlab | {name} | ")),
             "MATLAB has no binding or reason for {name}"
         );

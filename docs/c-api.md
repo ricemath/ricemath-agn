@@ -271,7 +271,7 @@ Its test `go/coverage_test.go` reads the header `capi/include/ricemath_agn.h` an
 
 The coverage test `ada/tests/test_coverage.adb` reads this header and lists each function that the library lacks.
 
-## Number types
+### Number types
 
 Plain calls take `double`. The `_f32` form takes `float` for real inputs and writes a `float`, calculated in double precision and rounded once. Classification results keep their integer code; overflow is an error.
 

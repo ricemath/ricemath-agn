@@ -43,7 +43,7 @@ public final class CoverageTest {
                     suffix = s;
                 }
             }
-            if (suffix.equals("_with") || suffix.equals("_budget") && declared(sources, name)) {
+            if (suffix.equals("_with") || (suffix.equals("_budget") || suffix.equals("_batch")) && declared(sources, name)) {
                 continue; // an overload of the base method, or the budget method itself
             }
             if (suffix.equals("_with") || suffix.equals("_budget") || suffix.equals("_batch")) {

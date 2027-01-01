@@ -111,6 +111,50 @@ def method(n, comment, spec, form, with_settings, y):
     return L
 
 
+def batches():
+    """Batch parameter shapes are read from the C header, including shared scalar inputs."""
+    for name, comment, arguments in gp.parse(gp.HEADER.read_text(encoding="utf-8")):
+        if not name.endswith("_batch"):
+            continue
+        inputs = []
+        for argument in arguments:
+            field = argument.split()[-1].lstrip("*")
+            if field in ("settings", "set_key_len", "n", "out_failed_index", "detail"):
+                continue
+            if field == "out_values":
+                output = "AgnClass[]" if "int32_t" in argument else "double[]"
+                continue
+            kind = ("String" if field == "set_key" else "double[]" if "double*" in argument
+                    else JAVA_ENUM[gp.ENUM_OF[field]] if "int32_t" in argument else "double")
+            inputs.append((field, kind))
+        yield name, comment, inputs, output, any("settings" in a for a in arguments)
+
+
+def batch_method(name, comment, inputs, output, has_settings, with_settings):
+    parameters = [f"{kind} {field}" for field, kind in inputs] + [f"{output} out_values"]
+    if with_settings:
+        parameters.append("Settings settings")
+    lines = ["    /**", f"     * {esc(comment)}",
+             "     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.",
+             "     * @throws AgnException on a native error; failedIndex() names the first failed row",
+             "     * @throws IllegalArgumentException when array lengths differ"]
+    for field, _ in inputs:
+        lines.append(f"     * @param {field} the input (see its name for the unit)")
+    lines.append("     * @param out_values caller-owned output, with the same length as each input array")
+    if with_settings:
+        lines.append("     * @param settings settings, or null for the settings of the process")
+    lines += ["     */", f"    public static void {name}({', '.join(parameters)}) {{"]
+    kinds = "".join("a" if k == "double[]" else "d" if k == "double" else "i"
+                    for f, k in inputs if f != "set_key")
+    values = ", ".join(f if k in ("double[]", "double") else f + ".code()"
+                       for f, k in inputs if f != "set_key")
+    key = "set_key" if any(f == "set_key" for f, _ in inputs) else "null"
+    settings = "settings" if with_settings else "null"
+    lines += [f'        Native.batch("{name}", {str(has_settings).lower()}, {settings}, {key},',
+              f'                "{kinds}", new Object[] {{{values}}}, out_values);', "    }", ""]
+    return lines
+
+
 def build():
     items = gp.parse(gp.HEADER.read_text(encoding="utf-8"))
     funcs, _ = gp.collect(items)
@@ -131,6 +175,10 @@ def build():
                 L += method(n, comment, spec, form, False, y)
                 if has_with:
                     L += method(n, comment, spec, form, True, y)
+    for n, comment, inputs, output, has_settings in batches():
+        L += batch_method(n, comment, inputs, output, has_settings, False)
+        if has_settings:
+            L += batch_method(n, comment, inputs, output, has_settings, True)
     L[-1:] = ["}"]
     return "\n".join(L) + "\n"
 
@@ -185,15 +233,14 @@ def table():
 
 
 def batch_lines():
-    items = gp.parse(gp.HEADER.read_text(encoding="utf-8"))
-    names = [n for n, _, _ in items if n.endswith("_batch")]
-    return [f"- `{n}`: reason: the batch form fills arrays in one call; in Java, call `{n[:-6]}` in a loop, "
-            f"the numbers are the same" for n in names]
+    return [f"| `{name}({', '.join(f for f, _ in inputs)}, out_values)` | {output} | "
+            f"{'settings' if settings else '-'} |"
+            for name, _, inputs, output, settings in batches()]
 
 
 def readme_text():
     text = README.read_text(encoding="utf-8")
-    for tag, lines in (("functions", table()), ("batch", batch_lines())):
+    for tag, lines in (("functions", table()), ("batch", ["| Call | Output array | Forms |", "|---|---|---|"] + batch_lines())):
         start, end = f"<!-- {tag}:start -->", f"<!-- {tag}:end -->"
         a, b = text.index(start) + len(start), text.index(end)
         text = text[:a] + "\n" + "\n".join(lines) + "\n" + text[b:]

@@ -4396,4 +4396,258 @@ public final class Agn {
     public static boolean irac_agn_selected(double flux_density_ch1, double flux_density_ch2, double flux_density_ch3, double flux_density_ch4, Settings settings) {
         return ((Integer) Native.plain("irac_agn_selected", true, settings, null, "dddd", new Object[] {flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4}, true)) != 0;
     }
+
+    /**
+     * For each element: the log mass in solar masses of a virial set (key), as 'rm_agn_virial_log_mass_msun'.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param set_key the input (see its name for the unit)
+     * @param line_width_km_s the input (see its name for the unit)
+     * @param luminosity_erg_s the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void virial_log_mass_msun_batch(String set_key, double[] line_width_km_s, double[] luminosity_erg_s, double[] out_values) {
+        Native.batch("virial_log_mass_msun_batch", false, null, set_key,
+                "aa", new Object[] {line_width_km_s, luminosity_erg_s}, out_values);
+    }
+
+    /**
+     * For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param line the input (see its name for the unit)
+     * @param line_width_km_s the input (see its name for the unit)
+     * @param luminosity_erg_s the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void single_epoch_log_mass_msun_batch(Line line, double[] line_width_km_s, double[] luminosity_erg_s, double[] out_values) {
+        Native.batch("single_epoch_log_mass_msun_batch", true, null, null,
+                "iaa", new Object[] {line.code(), line_width_km_s, luminosity_erg_s}, out_values);
+    }
+
+    /**
+     * For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param line the input (see its name for the unit)
+     * @param line_width_km_s the input (see its name for the unit)
+     * @param luminosity_erg_s the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void single_epoch_log_mass_msun_batch(Line line, double[] line_width_km_s, double[] luminosity_erg_s, double[] out_values, Settings settings) {
+        Native.batch("single_epoch_log_mass_msun_batch", true, settings, null,
+                "iaa", new Object[] {line.code(), line_width_km_s, luminosity_erg_s}, out_values);
+    }
+
+    /**
+     * For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param luminosity_bol_erg_s the input (see its name for the unit)
+     * @param mass_msun the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void eddington_ratio_batch(double[] luminosity_bol_erg_s, double[] mass_msun, double[] out_values) {
+        Native.batch("eddington_ratio_batch", true, null, null,
+                "aa", new Object[] {luminosity_bol_erg_s, mass_msun}, out_values);
+    }
+
+    /**
+     * For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param luminosity_bol_erg_s the input (see its name for the unit)
+     * @param mass_msun the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void eddington_ratio_batch(double[] luminosity_bol_erg_s, double[] mass_msun, double[] out_values, Settings settings) {
+        Native.batch("eddington_ratio_batch", true, settings, null,
+                "aa", new Object[] {luminosity_bol_erg_s, mass_msun}, out_values);
+    }
+
+    /**
+     * For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param band the input (see its name for the unit)
+     * @param luminosity_erg_s the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void bolometric_luminosity_continuum_erg_s_batch(Band band, double[] luminosity_erg_s, double[] out_values) {
+        Native.batch("bolometric_luminosity_continuum_erg_s_batch", true, null, null,
+                "ia", new Object[] {band.code(), luminosity_erg_s}, out_values);
+    }
+
+    /**
+     * For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param band the input (see its name for the unit)
+     * @param luminosity_erg_s the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void bolometric_luminosity_continuum_erg_s_batch(Band band, double[] luminosity_erg_s, double[] out_values, Settings settings) {
+        Native.batch("bolometric_luminosity_continuum_erg_s_batch", true, settings, null,
+                "ia", new Object[] {band.code(), luminosity_erg_s}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_nii_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void nii_class_batch(double[] log_nii_ha, double[] log_oiii_hb, AgnClass[] out_values) {
+        Native.batch("nii_class_batch", true, null, null,
+                "aa", new Object[] {log_nii_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_nii_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void nii_class_batch(double[] log_nii_ha, double[] log_oiii_hb, AgnClass[] out_values, Settings settings) {
+        Native.batch("nii_class_batch", true, settings, null,
+                "aa", new Object[] {log_nii_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_sii_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void sii_class_batch(double[] log_sii_ha, double[] log_oiii_hb, AgnClass[] out_values) {
+        Native.batch("sii_class_batch", true, null, null,
+                "aa", new Object[] {log_sii_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_sii_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void sii_class_batch(double[] log_sii_ha, double[] log_oiii_hb, AgnClass[] out_values, Settings settings) {
+        Native.batch("sii_class_batch", true, settings, null,
+                "aa", new Object[] {log_sii_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_oi_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void oi_class_batch(double[] log_oi_ha, double[] log_oiii_hb, AgnClass[] out_values) {
+        Native.batch("oi_class_batch", true, null, null,
+                "aa", new Object[] {log_oi_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_oi_ha the input (see its name for the unit)
+     * @param log_oiii_hb the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void oi_class_batch(double[] log_oi_ha, double[] log_oiii_hb, AgnClass[] out_values, Settings settings) {
+        Native.batch("oi_class_batch", true, settings, null,
+                "aa", new Object[] {log_oi_ha, log_oiii_hb}, out_values);
+    }
+
+    /**
+     * For each element: the double power law per dex; the four parameters are the same for the whole array.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_luminosity the input (see its name for the unit)
+     * @param log_luminosity_star the input (see its name for the unit)
+     * @param phi_star the input (see its name for the unit)
+     * @param gamma_1 the input (see its name for the unit)
+     * @param gamma_2 the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void double_power_law_per_dex_batch(double[] log_luminosity, double log_luminosity_star, double phi_star, double gamma_1, double gamma_2, double[] out_values) {
+        Native.batch("double_power_law_per_dex_batch", false, null, null,
+                "adddd", new Object[] {log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2}, out_values);
+    }
+
+    /**
+     * For each element: the double power law per magnitude; the four parameters are the same for the whole array.
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param absolute_magnitude the input (see its name for the unit)
+     * @param magnitude_star the input (see its name for the unit)
+     * @param phi_star_per_mag the input (see its name for the unit)
+     * @param alpha the input (see its name for the unit)
+     * @param beta the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void double_power_law_per_mag_batch(double[] absolute_magnitude, double magnitude_star, double phi_star_per_mag, double alpha, double beta, double[] out_values) {
+        Native.batch("double_power_law_per_mag_batch", false, null, null,
+                "adddd", new Object[] {absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta}, out_values);
+    }
+
+    /**
+     * For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift).
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_luminosity_bol_erg_s the input (see its name for the unit)
+     * @param redshift the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     */
+    public static void bolometric_lf_per_dex_mpc3_batch(double[] log_luminosity_bol_erg_s, double[] redshift, double[] out_values) {
+        Native.batch("bolometric_lf_per_dex_mpc3_batch", true, null, null,
+                "aa", new Object[] {log_luminosity_bol_erg_s, redshift}, out_values);
+    }
+
+    /**
+     * For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift).
+     * <p>Writes every row; a failed row is NaN or AgnClass.NONE.
+     * @throws AgnException on a native error; failedIndex() names the first failed row
+     * @throws IllegalArgumentException when array lengths differ
+     * @param log_luminosity_bol_erg_s the input (see its name for the unit)
+     * @param redshift the input (see its name for the unit)
+     * @param out_values caller-owned output, with the same length as each input array
+     * @param settings settings, or null for the settings of the process
+     */
+    public static void bolometric_lf_per_dex_mpc3_batch(double[] log_luminosity_bol_erg_s, double[] redshift, double[] out_values, Settings settings) {
+        Native.batch("bolometric_lf_per_dex_mpc3_batch", true, settings, null,
+                "aa", new Object[] {log_luminosity_bol_erg_s, redshift}, out_values);
+    }
 }

@@ -54,7 +54,12 @@ CORE = re.compile(
 )
 # Steps that need the packages of all languages together.
 TOGETHER = re.compile(r"\b(every|each|all) (language )?bindings?\b")
-NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md", "docs/language-coverage.md")
+NEUTRAL = ("CHANGELOG.d/", "PROVENANCE.d/", "CHANGELOG.md")
+TEXT = {".md", ".rst", ".txt"}
+PART_LOOP = re.compile(
+    r"^for part in tools/gate\.d/\[0-9\]\[0-9\]-\*\.sh; do\n.*?^done\n",
+    re.MULTILINE | re.DOTALL,
+)
 STEP = re.compile(r'^step "([^"]*)"')
 SETUP = re.compile(r"\s*(#.*|(export\s+)?[A-Za-z_]\w*=.*|export( \w+)+)?$")
 END = re.compile(r"^(# A step of a task|for \w+ in tools/gate\.d/|printf '\\nGATE GREEN)")
@@ -64,23 +69,42 @@ def owner(name: str) -> str | None:
     """Return the language of a changed file, "" for a neutral file and None for each other file."""
     if name.startswith(NEUTRAL):
         return ""
+    if name.startswith("tests/"):
+        return "rust"
     for lang, (_, folders, stems) in LANGUAGES.items():
         if name.startswith(folders):
             return lang
         for stem in stems:
-            own = rf"(docs/{stem}\.md|docs/{stem}/.+|tools/{stem}/.+|tools/gen_{stem}\.\w+)"
+            escaped = re.escape(stem)
+            own = (
+                rf"(docs/{escaped}\.md|docs/{escaped}/.+|tools/{escaped}/.+|"
+                rf"tools/gen_{escaped}(?:_\w+)?\.\w+|"
+                rf"tools/gate\.d/\d\d-{escaped}(?:[-_.].*)?\.sh|"
+                rf"tools/language_gaps/{escaped}\.txt|"
+                rf"tools/lint/{escaped}(?:[-_.].*)?)"
+            )
             if re.fullmatch(own, name):
                 return lang
+    if name in {"AGENTS.md", "README.md"} or (
+        name.startswith("docs/") and Path(name).suffix in TEXT
+    ):
+        return ""
     return None
 
 
 def kept(changed: list[str]) -> set[str] | None:
     """Return the languages whose steps run, or None for the whole gate."""
     owners = [owner(name) for name in changed]
-    if None in owners or not any(owners):
+    if not owners or None in owners:
         return None
     langs = {str(x) for x in owners if x}
-    langs |= {lang for lang, uses in NEEDS.items() if langs & set(uses)}
+    # Include consumers of a changed language, then all their prerequisites.
+    # Repeat the consumer pass too: wasm changes reach XLL through Excel.
+    while True:
+        expanded = langs | {lang for lang, uses in NEEDS.items() if langs & set(uses)}
+        if expanded == langs:
+            break
+        langs = expanded
     for _ in NEEDS:
         langs |= {use for lang in langs for use in NEEDS.get(lang, ())}
     return langs
@@ -88,6 +112,8 @@ def kept(changed: list[str]) -> set[str] | None:
 
 def language(title: str) -> str | None:
     """Return the language of a step title; a title that names two languages belongs to none."""
+    if title.startswith("npm:"):
+        return "wasm"
     found = [
         k for k, (words, _, _) in LANGUAGES.items() if re.match(rf"(?:{words})(?![\w+#])", title)
     ]
@@ -153,14 +179,38 @@ def folders(body: str) -> set[str]:
     return named | set(re.findall(r"--target[ =]([\w.-]+)", body))
 
 
+def gate_sections(text: str) -> list[tuple[str, str]]:
+    """Expose task gate parts to the same selection as steps in the main script."""
+    parts = []
+    for title, body in sections(text):
+        loop = PART_LOOP.search(body) if not title else None
+        if loop is None:
+            parts.append((title, body))
+            continue
+        parts.append(("", body[:loop.start()]))
+        for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
+            content = path.read_text()
+            titles = [match[1] for line in content.splitlines() if (match := STEP.match(line))]
+            # A part runs in its own shell; keep that boundary and its local setup.
+            part_title = titles[0] if titles else ""
+            parts.append((part_title, "(\n" + content + "\n)\n"))
+        parts.append(("", body[loop.end():]))
+    return parts
+
+
 def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     """Return the gate without the steps that are not needed, and the titles of these steps."""
-    parts = sections(text)
+    parts = gate_sections(text)
     out = {
         i
         for i, (title, _) in enumerate(parts[:-1])
         if title
-        and (language(title) not in {None, *langs} or CORE.match(title) or TOGETHER.search(title))
+        and (
+            language(title) not in {None, *langs}
+            or ("rust" not in langs and CORE.match(title))
+            or (title.startswith("C library:") and "generated header" not in title)
+            or TOGETHER.search(title)
+        )
     }
     # The setup lines before a step belong to it.
     out |= {i for i, (title, _) in enumerate(parts) if i and not title and i + 1 in out}
@@ -207,7 +257,16 @@ def self_test() -> int:
         f"{files}: wrong languages"
         for files, want in (
             (["perl/a.pm", "src/lib.rs"], None),
-            (["CHANGELOG.md"], None),
+            (["CHANGELOG.md"], set()),
+            (["tests/gate_scope.rs"], {"rust"}),
+            (["README.md", "AGENTS.md", "docs/pages/functions.md"], set()),
+            (["tools/gate.d/55-csharp-package.sh"], {"csharp", "vb"}),
+            (["tools/language_gaps/php.txt", "tools/lint/php.toml"], {"php"}),
+            (["tools/gen_php.py", "docs/php.md"], {"php"}),
+            (["tools/gate.d/50-basics.sh"], None),
+            (["capi/tests/smoke.c"], None),
+            (["unknown/file"], None),
+            (["wasm/src/lib.rs"], {"wasm", "excel", "sheets", "xll"}),
             ([], None),
             (["perl/a.pm", "CHANGELOG.md"], {"perl"}),
             (["perl/a.pm", "r/b.R"], {"perl", "r"}),

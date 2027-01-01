@@ -49,7 +49,7 @@ fn kotlin_generator_maps_java_batch_types() {
         .args([
             "-I",
             "-c",
-            r#"import runpy
+            r"import runpy
 m = runpy.run_path('tools/gen_kotlin.py')
 assert m['kotlin_type']('void', set()) == 'Unit'
 assert m['kotlin_type']('AgnClass[]', set()) == 'Array<AgnClass>'
@@ -62,7 +62,7 @@ for name in methods:
         wrapper = '\n'.join(m['wrapper'](name, methods[name], nested))
         assert '): Unit =' in wrapper, name
         assert f'Agn.{name}(' in wrapper, name
-"#,
+",
         ])
         .current_dir(root)
         .output()

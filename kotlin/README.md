@@ -191,6 +191,16 @@ The C number forms are listed with their reasons in [the omitted functions](not-
 | `bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s, redshift)` | - | Mpc^-3 dex^-1; Hopkins et al. 2007; `bolometric_lf` (Double) | settings, u, propagate |
 | `xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s, redshift)` | - | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` (Double) | settings, u, propagate |
 | `irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4)` | - | `bool`: the wedge of Donley et al. 2012; `irac_wedge` (Boolean) | settings |
+| `virial_log_mass_msun_batch(set_key, line_width_km_s, luminosity_erg_s, out_values)` | - | `virial_log_mass_msun` (void) | - |
+| `single_epoch_log_mass_msun_batch(line, line_width_km_s, luminosity_erg_s, out_values)` | - | `single_epoch_log_mass_msun_with` (void) | settings |
+| `eddington_ratio_batch(luminosity_bol_erg_s, mass_msun, out_values)` | - | `eddington_ratio_with` (void) | settings |
+| `bolometric_luminosity_continuum_erg_s_batch(band, luminosity_erg_s, out_values)` | - | `bolometric_luminosity_continuum_erg_s_with` (void) | settings |
+| `nii_class_batch(log_nii_ha, log_oiii_hb, out_values)` | - | `nii_class_with` (void) | settings |
+| `sii_class_batch(log_sii_ha, log_oiii_hb, out_values)` | - | `sii_class_with` (void) | settings |
+| `oi_class_batch(log_oi_ha, log_oiii_hb, out_values)` | - | `oi_class_with` (void) | settings |
+| `double_power_law_per_dex_batch(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2, out_values)` | - | `double_power_law_per_dex` (void) | - |
+| `double_power_law_per_mag_batch(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta, out_values)` | - | `double_power_law_per_mag` (void) | - |
+| `bolometric_lf_per_dex_mpc3_batch(log_luminosity_bol_erg_s, redshift, out_values)` | - | `bolometric_lf_per_dex_mpc3_with` (void) | settings |
 | `profile_velocities(velocityKmS, flux)` | - | `LineVelocities` (v05, v10, v50, v90, v95, w80, w90, offset, asymmetry) from samples; flux linear between samples; no continuum (noise with negative samples needs a model profile) (LineVelocities) | - |
 | `gaussian_sum_velocities(components)` | - | the same from a sum of Gaussians (`flux`, `velocity_km_s`, `sigma_km_s`) (LineVelocities) | - |
 | `double_power_law_mag_parameters(phiStarPerDex, gamma1, gamma2)` | - | `MagParameters`: `0.4 phi_star`, `-(g1+1)`, `-(g2+1)` (MagParameters) | - |

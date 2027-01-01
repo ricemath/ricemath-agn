@@ -3,7 +3,7 @@
 # Usage: bash kotlin/gate.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-command -v kotlinc >/dev/null 2>&1 || { echo "SKIPPED: Kotlin: kotlinc is not installed, nothing was tested"; exit 0; }
+command -v kotlinc >/dev/null 2>&1 || { echo "MISSING TOOL: kotlinc" >&2; exit 1; }
 for tool in javac java; do
     command -v "$tool" >/dev/null 2>&1 || { echo "kotlin: missing tool: $tool (Java 22 or later)" >&2; exit 1; }
 done

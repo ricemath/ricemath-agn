@@ -104,6 +104,7 @@ public final class ReplayTest {
         int replayed = replay(args.length == 0 ? Check.root() : Path.of(args[0]));
         Check.ok(replayed > 100, "only " + replayed + " rows replayed");
         System.out.println("rows replayed: " + replayed);
+        BatchTest.run(args.length == 0 ? Check.root() : Path.of(args[0]));
         Check.finish("ReplayTest");
     }
 }

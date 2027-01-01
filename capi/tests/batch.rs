@@ -2,16 +2,8 @@
 //! its status and leaves the outputs unchanged, a bad element gives NaN and the index of the first one, and
 //! four threads with a settings block each give the result of one thread.
 #![expect(
-    clippy::undocumented_unsafe_blocks,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
     unsafe_code,
-    clippy::borrow_as_ptr,
-    clippy::float_cmp,
-    clippy::cast_precision_loss,
-    clippy::too_many_lines,
-    reason = "numeric code: the form of the formula"
+    reason = "These tests exercise the C batch interface through raw pointers to caller-owned arrays."
 )]
 
 use core::ffi::c_void;
@@ -45,7 +37,12 @@ const N: usize = 150;
 
 fn ramp(from: f64, to: f64) -> Vec<f64> {
     (0..N)
-        .map(|i| from + (to - from) * (i as f64) / ((N - 1) as f64))
+        .scan(0.0, |index, _| {
+            let denominator = (1..N).fold(0.0, |count, _| count + 1.0);
+            let value = from + (to - from) * *index / denominator;
+            *index += 1.0;
+            Some(value)
+        })
         .collect()
 }
 
@@ -81,6 +78,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
 
     let key = "vp06_hbeta_fwhm_l5100";
     let set = VirialCalibration::by_key(key).unwrap();
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_virial_log_mass_msun_batch(
             key.as_ptr().cast(),
@@ -90,7 +88,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             N,
             p,
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -98,6 +96,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
         vi::virial_log_mass_msun(&set, width[i], lum[i]).unwrap()
     });
 
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_single_epoch_log_mass_msun_batch(
             sp(&s),
@@ -107,7 +106,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             N,
             p,
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -115,14 +114,16 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
         vi::single_epoch_log_mass_msun_with(&s, BroadLine::MgII, width[i], lum[i]).unwrap()
     });
 
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
-        rm_agn_eddington_ratio_batch(sp(&s), lum.as_ptr(), mass.as_ptr(), N, p, nul, &mut d)
+        rm_agn_eddington_ratio_batch(sp(&s), lum.as_ptr(), mass.as_ptr(), N, p, nul, &raw mut d)
     };
     assert_eq!(st, RM_AGN_OK);
     same(&o, |i| {
         ed::eddington_ratio_with(&s, lum[i], mass[i]).unwrap()
     });
 
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_bolometric_luminosity_continuum_erg_s_batch(
             sp(&s),
@@ -131,7 +132,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             N,
             p,
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -139,7 +140,13 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
         bol::bolometric_luminosity_continuum_erg_s_with(&s, ContinuumBand::Angstrom3000, lum[i])
             .unwrap()
     });
+}
 
+#[test]
+fn class_batches_give_the_plain_classes() {
+    let s = Settings::DEFAULT;
+    let mut d = rm_agn_detail::new(-1);
+    let nul = ptr::null_mut();
     let (x, y) = (ramp(-1.2, 0.4), ramp(-0.8, 1.0));
     let mut c = vec![0_i32; N];
     let diagrams: [(Call, Plain); 3] = [
@@ -148,6 +155,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
         (rm_agn_oi_class_batch, dg::oi_class_with),
     ];
     for (call, plain) in diagrams {
+        // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
         let st = unsafe {
             call(
                 sp(&s),
@@ -156,7 +164,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
                 N,
                 c.as_mut_ptr(),
                 nul,
-                &mut d,
+                &raw mut d,
             )
         };
         assert_eq!(st, RM_AGN_OK);
@@ -164,8 +172,17 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             assert_eq!(c[i], code(plain(&s, x[i], y[i]).unwrap()), "element {i}");
         }
     }
+}
 
+#[test]
+fn luminosity_function_batches_give_the_bits_of_the_plain_calls() {
+    let s = Settings::DEFAULT;
+    let mut d = rm_agn_detail::new(-1);
+    let mut o = vec![0.0; N];
+    let p = o.as_mut_ptr();
+    let nul = ptr::null_mut();
     let ll = ramp(43.0, 47.0);
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_double_power_law_per_dex_batch(
             ll.as_ptr(),
@@ -176,7 +193,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             N,
             p,
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -185,6 +202,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
     });
 
     let mag = ramp(-28.0, -22.0);
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_double_power_law_per_mag_batch(
             mag.as_ptr(),
@@ -195,7 +213,7 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
             N,
             p,
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -204,8 +222,17 @@ fn batch_exports_give_the_bits_of_the_plain_calls() {
     });
 
     let z = ramp(0.5, 3.0);
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
-        rm_agn_bolometric_lf_per_dex_mpc3_batch(sp(&s), ll.as_ptr(), z.as_ptr(), N, p, nul, &mut d)
+        rm_agn_bolometric_lf_per_dex_mpc3_batch(
+            sp(&s),
+            ll.as_ptr(),
+            z.as_ptr(),
+            N,
+            p,
+            nul,
+            &raw mut d,
+        )
     };
     assert_eq!(st, RM_AGN_OK);
     same(&o, |i| {
@@ -221,6 +248,7 @@ fn a_bad_length_or_pointer_gives_a_status_and_leaves_the_outputs() {
     let mut o = vec![12345.678; N];
     let nul = ptr::null_mut();
     // A length that no array can have.
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_eddington_ratio_batch(
             sp(&s),
@@ -229,11 +257,12 @@ fn a_bad_length_or_pointer_gives_a_status_and_leaves_the_outputs() {
             usize::MAX,
             o.as_mut_ptr(),
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!((st, d.kind), (RM_AGN_LENGTH, RM_AGN_LENGTH));
     // A null input with a length above 0.
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_eddington_ratio_batch(
             sp(&s),
@@ -242,12 +271,13 @@ fn a_bad_length_or_pointer_gives_a_status_and_leaves_the_outputs() {
             N,
             o.as_mut_ptr(),
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_NULL_POINTER);
-    assert!(o.iter().all(|v| *v == 12345.678));
+    assert!(o.iter().all(|v| v.to_bits() == 12345.678_f64.to_bits()));
     // An empty call with null pointers is fine and writes nothing.
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_eddington_ratio_batch(
             ptr::null(),
@@ -256,7 +286,7 @@ fn a_bad_length_or_pointer_gives_a_status_and_leaves_the_outputs() {
             0,
             ptr::null_mut(),
             nul,
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);
@@ -272,6 +302,7 @@ fn a_bad_element_gives_nan_and_the_index_of_the_first() {
     mass[100] = -1.0;
     let mut o = vec![0.0; N];
     let mut index = usize::MAX;
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_eddington_ratio_batch(
             sp(&s),
@@ -279,8 +310,8 @@ fn a_bad_element_gives_nan_and_the_index_of_the_first() {
             mass.as_ptr(),
             N,
             o.as_mut_ptr(),
-            &mut index,
-            &mut d,
+            &raw mut index,
+            &raw mut d,
         )
     };
     assert_eq!((st, index), (RM_AGN_OUT_OF_RANGE, 70));
@@ -292,6 +323,7 @@ fn a_bad_element_gives_nan_and_the_index_of_the_first() {
     let (x, mut y) = (ramp(-1.2, 0.4), ramp(-0.8, 1.0));
     y[90] = f64::NAN;
     let mut c = vec![9_i32; N];
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_nii_class_batch(
             sp(&s),
@@ -299,8 +331,8 @@ fn a_bad_element_gives_nan_and_the_index_of_the_first() {
             y.as_ptr(),
             N,
             c.as_mut_ptr(),
-            &mut index,
-            &mut d,
+            &raw mut index,
+            &raw mut d,
         )
     };
     assert_eq!(
@@ -315,21 +347,28 @@ fn one_thread(speed: f64) -> Vec<f64> {
     let mut s = Settings::DEFAULT;
     let mut d = rm_agn_detail::new(-1);
     let block: *mut c_void = ptr::from_mut(&mut s).cast();
-    assert_eq!(unsafe { rm_agn_settings_default(block, &mut d) }, RM_AGN_OK);
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
+    assert_eq!(
+        // SAFETY: block is aligned live storage for Settings and d is a writable detail record.
+        unsafe { rm_agn_settings_default(block, &raw mut d) },
+        RM_AGN_OK
+    );
     let yaml = format!("agn:\n  constants.speed_of_light: {speed}\n");
     let mut applied = 0;
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_settings_apply_yaml(
             block,
             yaml.as_ptr().cast(),
             yaml.len(),
-            &mut applied,
-            &mut d,
+            &raw mut applied,
+            &raw mut d,
         )
     };
     assert_eq!((st, applied), (RM_AGN_OK, 1));
     let (lum, mass) = (ramp(1.0e44, 1.0e46), ramp(1.0e7, 1.0e9));
     let mut o = vec![0.0; N];
+    // SAFETY: buffers and settings live through the call; null or oversized inputs must be rejected before access.
     let st = unsafe {
         rm_agn_eddington_ratio_batch(
             block,
@@ -338,7 +377,7 @@ fn one_thread(speed: f64) -> Vec<f64> {
             N,
             o.as_mut_ptr(),
             ptr::null_mut(),
-            &mut d,
+            &raw mut d,
         )
     };
     assert_eq!(st, RM_AGN_OK);

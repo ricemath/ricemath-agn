@@ -17,3 +17,8 @@ invalid numeric and classification rows, and unknown calibration keys.
 
 No Rust formula or C interface changed. This task adds no new uncertainty
 or number forms. The full project gate is reserved for merge tests.
+
+Kotlin wrappers generated from the Java API now include the batch signatures.
+The generator maps Java `void` to Kotlin `Unit` and `AgnClass[]` to
+`Array<AgnClass>`. A Rust regression checks these mappings, and strict Java
+and Kotlin compilation checks the generated signatures.

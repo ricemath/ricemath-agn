@@ -497,7 +497,6 @@ def number_forms_main() -> None:
         "use ricemath_agn::*; use ricemath_agn::diagnostics::Demarcation;\nuse ricemath_agn_capi::{number_forms::rm_ratio, number_forms_generated as forms, calls, calls_more, settings, types::rm_agn_detail};\n",
     ]
     report = ["module\tfunction\tf32\tratio\ti64\treason\n"]
-    missing = []
     with (ROOT / "docs/number-forms.tsv").open() as file:
         for row in csv.DictReader(file, delimiter="\t"):
             name = row["function"]
@@ -518,8 +517,6 @@ def number_forms_main() -> None:
             report.append(
                 "\t".join([row["module"], name, *cells, reason or row["reason"]]) + "\n"
             )
-            if reason and any(row[c] != "-" for c in ("f32", "ratio", "integer")):
-                missing.append(f"- `{name}`: {reason}.")
     files = {
         "capi/src/number_forms_generated.rs": "".join(source),
         "capi/tests/number_forms_generated.rs": "".join(tests),

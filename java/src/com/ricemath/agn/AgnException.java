@@ -16,6 +16,7 @@ public final class AgnException extends RuntimeException {
     /** The value: the line of a config error. */
     private final int line;
 
+    /** The first failed batch row, or -1 when no row is associated with the error. */
     private final long failedIndex;
 
     /**

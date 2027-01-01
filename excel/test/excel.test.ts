@@ -101,17 +101,21 @@ test("reference data: each result agrees with the generator value at 1e-12", () 
 test("budget and batch forms replay every generated plain API fixture", () => {
   // Given oracle-generated cases, when each new form runs, then values and cell shapes agree.
   const seen = new Set<string>();
-  const defaults = call("SETTINGS_DESCRIBE") as Array<[string, unknown, number]>;
+  const defaults = new Map(text("spec/settings.tsv").split("\n").map((l) => l.split("\t"))
+    .filter((r) => r[1] === "set").map((r) => [r[0], r[2]]));
   const exports = agn as unknown as Record<string, Record<string, number>>;
   const argument = (raw: string): unknown => {
     const value = raw.trim();
     if (value.startsWith("&Settings::DEFAULT.")) {
       const key = value.slice("&Settings::DEFAULT.".length);
-      return defaults.find((r) => r[0] === key)?.[1];
+      return defaults.get(key);
     }
     if (value.includes("::")) {
       const [type = "", field = ""] = value.split("::");
-      return exports[type]?.[field];
+      const names: Record<string, string> = { BroadLine: "Line", ContinuumBand: "Band" };
+      const values = exports[names[type] ?? type] ?? {};
+      const found = Object.keys(values).find((k) => k.toLowerCase() === field.replace("Angstrom", "").toLowerCase());
+      return found === undefined ? undefined : values[found];
     }
     return Number(value.replaceAll("_", ""));
   };
@@ -121,8 +125,8 @@ test("budget and batch forms replay every generated plain API fixture", () => {
     const [, base = "", raw = "", expected = ""] = m;
     const args = raw.split(",").map(argument);
     if (args.some((a) => a === undefined || (typeof a === "number" && !Number.isFinite(a)))) continue;
-    const want = expected in (exports.EmissionLineClass ?? {})
-      ? exports.EmissionLineClass?.[expected] : Number(expected);
+    const classKey = Object.keys(exports.Class ?? {}).find((k) => k.toLowerCase() === expected.toLowerCase());
+    const want = classKey ? exports.Class?.[classKey] : Number(expected);
     if (want === undefined || !Number.isFinite(want)) continue;
     for (const spec of SPECS.filter((s) => s.mode && s.name === `${base}_${s.mode}`)) {
       assert.equal(args.length, spec.params.length, spec.name);

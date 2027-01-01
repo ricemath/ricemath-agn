@@ -8,12 +8,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = ["status.rs", "types.rs", "settings.rs", "calls.rs", "calls_more.rs", "calls_u.rs", "batch.rs"]
+SOURCES = ["status.rs", "types.rs", "settings.rs", "calls.rs", "calls_more.rs", "calls_u.rs", "batch.rs", "number_forms.rs", "number_forms_generated.rs"]
 HEADER = ROOT / "capi" / "include" / "ricemath_agn.h"
 
 SCALARS = {
     "i32": "int32_t", "u32": "uint32_t", "i64": "int64_t", "u64": "uint64_t",
-    "usize": "size_t", "f64": "double", "c_char": "char", "c_void": "void",
+    "usize": "size_t", "f32": "float", "f64": "double", "c_char": "char", "c_void": "void",
 }
 
 
@@ -148,7 +148,7 @@ def parse(text):
         m = re.fullmatch(r"pub const (RM_AGN_\w+): i32 = (-?\d+);", line)
         if m:
             consts.append((doc_lines(docs), m[1], m[2]))
-        elif line.startswith("pub struct rm_agn_") and line.endswith("{"):
+        elif (line.startswith("pub struct rm_agn_") or line.startswith("pub struct rm_ratio")) and line.endswith("{"):
             st, i = parse_struct(lines, i, docs, line)
             structs.append(st)
         elif EXPORT.fullmatch(line):

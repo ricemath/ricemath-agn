@@ -34,3 +34,10 @@ The regression in tests/diagnostics.rs checks all eight classifier entries.
 No numeric form remains to implement for the named functions. No numeric slopes,
 new public functions, language exports, settings, fixtures or plain results were
 added or changed. The full project gate is reserved for merge testing.
+
+Validation: the focused `mw-test --full` run passed all 14 selected Rust test
+targets in 21 seconds, including the classifier regression, the numeric oracle
+and Monte Carlo tests, number-form tests, documentation examples and user-page
+tests. The bibliography, complete number-form check, lint standard, exact-number
+check, function specifications, formatting, ruff and diagnostics clippy also
+passed. The regression failed on the old `nii_class_with` reason before the fix.

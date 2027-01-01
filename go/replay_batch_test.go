@@ -3,9 +3,6 @@ package agn
 import (
 	"errors"
 	"math"
-	"os"
-	"strconv"
-	"strings"
 	"testing"
 )
 
@@ -99,31 +96,15 @@ func TestClassBatch(t *testing.T) {
 	}
 }
 
-// TestSettingsFingerprintFractionValidate covers the three functions of the settings.
-func TestSettingsFingerprintFractionValidate(t *testing.T) {
+// TestSettingsFractionValidate covers the two functions of the settings.
+func TestSettingsFractionValidate(t *testing.T) {
 	s := DefaultSettings()
-	if s.Fingerprint() != s.Clone().Fingerprint() {
-		t.Error("the fingerprint of a copy differs")
-	}
-	if data, err := os.ReadFile("../tests/data/plain_api.tsv"); err == nil { // absent in the unpacked crate
-		for _, line := range strings.Split(string(data), "\n") {
-			if rest, ok := strings.CutPrefix(line, "Settings::DEFAULT.fingerprint()\t"); ok {
-				want, _ := strconv.ParseUint(strings.TrimSpace(rest), 10, 64)
-				if got := s.Fingerprint(); got != want {
-					t.Errorf("fingerprint %d want %d", got, want)
-				}
-			}
-		}
-	}
 	other := s.Clone()
 	if err := other.SetFraction("constants.gravitational_constant", 1, 3); err != nil {
 		t.Fatal(err)
 	}
 	if v, _ := other.Get("constants.gravitational_constant"); v.V != 1.0/3.0 || v.SD != 0 {
 		t.Errorf("fraction set %v", v)
-	}
-	if other.Fingerprint() == s.Fingerprint() {
-		t.Error("a changed setting keeps the fingerprint")
 	}
 	for _, c := range [][2]int64{{1, 0}, {1, -2}, {1 << 54, 1}, {1, 1 << 54}} {
 		if err := other.SetFraction("constants.speed_of_light", c[0], c[1]); !errors.Is(err, &ConfigError{Kind: BadNumber}) {

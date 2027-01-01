@@ -89,7 +89,10 @@ def native_lines(funcs, structs):
         L.append("}")
         L.append("")
     L += ["internal static unsafe partial class Native", "{", '    private const string Lib = "ricemath_agn_capi";', ""]
+    names = {n for n, _, _ in funcs}
     for name, _c, params in funcs:
+        if any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+            continue  # the forms of this language come with its own task
         args = ", ".join(f"{ctype(t)} {camel(n) if n != 'detail' else 'detail'}" for t, n in params)
         L.append(f'    [LibraryImport(Lib, EntryPoint = "{name}")]')
         L.append("    [UnmanagedCallConv(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]")

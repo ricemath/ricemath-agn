@@ -40,6 +40,9 @@ def exclusion_reasons(funcs, specials, byname):
         if n.endswith("_batch"):
             reasons[n] = ("The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher "
                           "has no array-result or failed-index conversion. Fill the base worksheet formula down the rows.")
+    for name in specials:
+        if gp.number_form(name, byname):
+            reasons[name] = "the forms of this language come with its own task"
     return reasons
 
 

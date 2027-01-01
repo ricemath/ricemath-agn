@@ -129,3 +129,43 @@ The language packages use the same C library, but some calls have names that fit
 | go | settings_set_fraction | the name is `Settings.SetFraction`. |
 | go | settings_validate | the name is `Settings.Validate`. |
 | go | settings_fingerprint | the value is the FNV-1a hash of the Rust config text, which lists each field in the order of the Rust tables, with the citation of each coefficient and fractions as `p/q`; `Settings.YAML` writes another text, so a hash of it would differ from the value of the C library and would not identify the same settings. |
+
+| wasm | *_f32 | the forms of this language come with its own task |
+| wasm | *_ratio | the forms of this language come with its own task |
+| wasm | *_i64 | the forms of this language come with its own task |
+| python | *_f32 | the forms of this language come with its own task |
+| python | *_ratio | the forms of this language come with its own task |
+| python | *_i64 | the forms of this language come with its own task |
+| go | *_f32 | the forms of this language come with its own task |
+| go | *_ratio | the forms of this language come with its own task |
+| go | *_i64 | the forms of this language come with its own task |
+| ada | *_f32 | the forms of this language come with its own task |
+| ada | *_ratio | the forms of this language come with its own task |
+| ada | *_i64 | the forms of this language come with its own task |
+| r | *_f32 | the forms of this language come with its own task |
+| r | *_ratio | the forms of this language come with its own task |
+| r | *_i64 | the forms of this language come with its own task |
+| java | *_f32 | the forms of this language come with its own task |
+| java | *_ratio | the forms of this language come with its own task |
+| java | *_i64 | the forms of this language come with its own task |
+| csharp | *_f32 | the forms of this language come with its own task |
+| csharp | *_ratio | the forms of this language come with its own task |
+| csharp | *_i64 | the forms of this language come with its own task |
+| fortran | *_f32 | the forms of this language come with its own task |
+| fortran | *_ratio | the forms of this language come with its own task |
+| fortran | *_i64 | the forms of this language come with its own task |
+| cobol | *_f32 | the forms of this language come with its own task |
+| cobol | *_ratio | the forms of this language come with its own task |
+| cobol | *_i64 | the forms of this language come with its own task |
+| perl | *_f32 | the forms of this language come with its own task |
+| perl | *_ratio | the forms of this language come with its own task |
+| perl | *_i64 | the forms of this language come with its own task |
+| matlab | *_f32 | the forms of this language come with its own task |
+| matlab | *_ratio | the forms of this language come with its own task |
+| matlab | *_i64 | the forms of this language come with its own task |
+| excel | *_f32 | the forms of this language come with its own task |
+| excel | *_ratio | the forms of this language come with its own task |
+| excel | *_i64 | the forms of this language come with its own task |
+| excel-xll | *_f32 | the forms of this language come with its own task |
+| excel-xll | *_ratio | the forms of this language come with its own task |
+| excel-xll | *_i64 | the forms of this language come with its own task |

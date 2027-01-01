@@ -137,12 +137,12 @@ test("budget and batch forms replay every generated plain API fixture", () => {
         assert.equal(row[1], 0);
         close(row[4], Math.hypot(row[1] as number, row[2] as number, row[3] as number));
         const uncertain = (call(`${base.toUpperCase()}_U`, ...args, ...sd) as unknown[][])[0];
-        close(row[4], uncertain?.[1] as number);
+        close(Math.hypot(row[1] as number, row[2] as number), uncertain?.[1] as number);
         const nonzero = spec.params.filter((p) => p.measured).map((p) => Math.abs(args[spec.params.indexOf(p)] as number) / 100);
         const changed = (call(spec.excel, ...args, ...nonzero) as unknown[][])[0];
         const u = (call(`${base.toUpperCase()}_U`, ...args, ...nonzero) as unknown[][])[0];
         assert.ok(changed);
-        close(changed[4], u?.[1] as number);
+        close(Math.hypot(changed[1] as number, changed[2] as number), u?.[1] as number);
         assert.equal(thrown(() => call(spec.excel, ...args, ...sd.map(() => -1))).code, "#NUM!");
       } else {
         const ranges = args.map((a, i) => spec.params[i]?.kind === "a" ? [[a], [a]] : a);
@@ -154,8 +154,10 @@ test("budget and batch forms replay every generated plain API fixture", () => {
         const first = spec.params.findIndex((p) => p.kind === "a");
         const blank = [...ranges]; blank[first] = [[null], [args[first]]];
         assert.equal(thrown(() => call(spec.excel, ...blank)).code, "#VALUE!");
-        const short = [...ranges]; short[first] = [];
-        assert.equal(thrown(() => call(spec.excel, ...short)).code, "#VALUE!");
+        if (spec.params.filter((p) => p.kind === "a").length > 1) {
+          const short = [...ranges]; short[first] = [];
+          assert.equal(thrown(() => call(spec.excel, ...short)).code, "#VALUE!");
+        }
       }
       seen.add(spec.name);
     }

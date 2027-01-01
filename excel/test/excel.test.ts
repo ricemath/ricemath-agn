@@ -237,6 +237,47 @@ test("settings: defaults, set the default, settings argument, YAML and describe"
   assert.equal(thrown(() => call("SETTINGS_FROM_YAML", "agn:\n  constants.gravity: 1\n")).code, "#VALUE!");
 });
 
+test("settings wrappers preserve cached inputs, exact fingerprints and config case values", () => {
+  // Given shared config text, when a cell changes a setting, then other cells retain their settings.
+  const initial = call("SETTINGS_DEFAULT") as string;
+  const native = agn.Settings.fromYaml(initial);
+  try { assert.equal(call("SETTINGS_FINGERPRINT", initial), native.fingerprint().toString()); }
+  finally { native.free(); }
+  const cases = text("spec/config_cases.tsv").split("\n");
+  let replayed = 0;
+  for (const line of cases) {
+    if (!line || line.startsWith("#")) continue;
+    const [, form, raw = "", expect = "", checks = ""] = line.split("\t");
+    if (!expect.startsWith("ok")) continue;
+    const config = raw.replace(/\\n/g, "\n").replace(/\\r/g, "\r").replace(/\\t/g, "\t");
+    const configured = call(form === "yaml" ? "SETTINGS_FROM_YAML" : "SETTINGS_FROM_ENV", config);
+    for (const pair of checks.split(";").filter(Boolean)) {
+      const [key = "", rest = ""] = pair.split("=");
+      const [value = "", sd = "0"] = rest.split(" ");
+      if (!Number.isFinite(Number(value))) continue;
+      const got = call("SETTINGS_GET", key, configured);
+      assert.deepEqual(got, [[Number(value), Number(sd)]]);
+      const changed = call("SETTINGS_SET", key, Number(value), Number(sd), initial);
+      assert.deepEqual(call("SETTINGS_GET", key, changed), got);
+      assert.equal(call("SETTINGS_DEFAULT"), initial);
+      replayed += 1;
+    }
+  }
+  assert.ok(replayed > 0);
+  const [key, , set] = text("spec/settings.tsv").split("\n").map((l) => l.split("\t")).find((r) => r[1] === "set") ?? [];
+  assert.ok(key && set);
+  const named = call("SETTINGS_SET_NAMED", key, set, initial);
+  assert.equal(call("SETTINGS_FINGERPRINT", named), call("SETTINGS_FINGERPRINT", initial));
+  assert.equal(thrown(() => call("SETTINGS_GET", "unknown", initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET", "unknown", 0, 0, initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET_NAMED", key, "unknown", initial)).code, "#VALUE!");
+  assert.equal(thrown(() => call("SETTINGS_SET", key, "text", 0, initial)).code, "#VALUE!");
+  for (const spec of SPECS.filter((s) => s.mode)) {
+    const copy = new Set(ids); copy.delete(spec.excel);
+    assert.ok(missing(header, copy, readme).includes(spec.excel));
+  }
+});
+
 test("register gives each function to the host, and an error becomes a host error", () => {
   const seen = new Map<string, (...a: unknown[]) => unknown>();
   class HostError {

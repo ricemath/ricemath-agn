@@ -28,6 +28,10 @@ func headerFunctions(path string) (map[string][2]bool, error) {
 	for n := range names {
 		switch {
 		case strings.HasSuffix(n, "_with"), strings.HasSuffix(n, "_budget"), strings.HasSuffix(n, "_batch"):
+		// The number forms of this language come with their own task.
+		case strings.HasSuffix(n, "_f32") && names[strings.TrimSuffix(n, "_f32")],
+			strings.HasSuffix(n, "_ratio") && names[strings.TrimSuffix(n, "_ratio")],
+			strings.HasSuffix(n, "_i64") && names[strings.TrimSuffix(n, "_i64")]:
 		case strings.HasSuffix(n, "_propagate"):
 			base := strings.TrimSuffix(n, "_propagate")
 			f := plain[base]
@@ -202,5 +206,52 @@ func TestCoverageRefusesNotWrittenYet(t *testing.T) {
 	}
 	if _, ok := ex["alpha_ox_u"]; !ok {
 		t.Fatal("a real reason was dropped")
+	}
+}
+
+// Given paired C number forms, coverage defers them but still requires the plain Go function.
+func TestCoverageDefersOnlyPairedNumberForms(t *testing.T) {
+	for _, base := range []string{"alpha_ox", "alpha_ox_with"} {
+		for _, suffix := range []string{"_f32", "_ratio", "_i64"} {
+			t.Run(base+suffix, func(t *testing.T) {
+				form := base + suffix
+				declaration := func(name string) string { return "int32_t rm_agn_" + name + "(void);\n" }
+				header := filepath.Join(t.TempDir(), "forms.h")
+				writeHeader := func(text string) {
+					t.Helper()
+					if err := os.WriteFile(header, []byte(text), 0o600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				writeHeader(declaration("alpha_ox") + declaration(base) + declaration(form))
+				missing, err := missingFunctions(header, ".")
+				if err != nil || len(missing) != 0 {
+					t.Fatalf("paired form: missing %v, error %v", missing, err)
+				}
+				writeHeader(declaration(form))
+				missing, err = missingFunctions(header, ".")
+				if err != nil || len(missing) != 1 || missing[0] != form {
+					t.Fatalf("orphan form: missing %v, error %v", missing, err)
+				}
+				writeHeader(declaration("alpha_ox") + declaration(base) + declaration(form))
+				missing, err = missingFunctions(header, copyGo(t, "AlphaOx"))
+				if err != nil || len(missing) != 1 || missing[0] != "alpha_ox" {
+					t.Fatalf("removed plain function: missing %v, error %v", missing, err)
+				}
+			})
+		}
+	}
+}
+
+// Given an unknown C ending, coverage still reports the missing function.
+func TestCoverageRetainsUnknownEnding(t *testing.T) {
+	header := filepath.Join(t.TempDir(), "unknown.h")
+	text := "int32_t rm_agn_alpha_ox(void);\nint32_t rm_agn_alpha_ox_unknown(void);\n"
+	if err := os.WriteFile(header, []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	missing, err := missingFunctions(header, ".")
+	if err != nil || len(missing) != 1 || missing[0] != "alpha_ox_unknown" {
+		t.Fatalf("unknown ending: missing %v, error %v", missing, err)
 	}
 }

@@ -1,0 +1,1 @@
+- Defer paired C number forms in Go header coverage until the Go number forms task; keep orphan exports, unknown endings, and missing plain functions as coverage failures.

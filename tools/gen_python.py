@@ -94,6 +94,11 @@ def example_args(kinds):
     return ", ".join(out)
 
 
+def number_form(name, names):
+    """Whether this is a deferred number form of an existing plain function."""
+    return any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64"))
+
+
 def collect(items):
     """Splits the header into (generated functions, hand-written names)."""
     names = {n for n, _, _ in items}
@@ -203,7 +208,12 @@ def function_lines(spec):
 
 
 def build():
-    funcs, specials = collect(parse(HEADER.read_text(encoding="utf-8")))
+    items = parse(HEADER.read_text(encoding="utf-8"))
+    funcs, specials = collect(items)
+    # The forms of this language come with its own task. Keep collect() complete
+    # so other binding generators can record their own omitted C forms.
+    names = {n for n, _, _ in items}
+    specials = [n for n in specials if not number_form(n, names)]
     L = head_lines()
     names_out = ["calibrations"]
     for spec in funcs:

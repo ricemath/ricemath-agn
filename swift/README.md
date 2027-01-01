@@ -103,6 +103,8 @@ standard deviation), `Propagate` (correlation matrix), `Budget` and `Batch` (arr
 column is one call). The table is written by `tools/gen_swift.py`.
 
 <!-- functions:start -->
+The C number forms are listed with their reasons in [the omitted functions](not-in-this-package.tsv).
+
 | Swift function | Inputs (units in the names) | Result | Forms |
 |---|---|---|---|
 | `Settings.init` | - | a method of `Settings` | - |

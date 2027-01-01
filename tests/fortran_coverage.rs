@@ -62,11 +62,14 @@ fn missing(root: &Path, dir: &Path) -> Vec<String> {
                         || m.starts_with("!>")
                 })
         });
-        let prefix = format!("- `{n}`: ");
-        let in_readme = readme.lines().any(|l| {
-            l.strip_prefix(&prefix).is_some_and(|reason| {
-                reason.len() > 10 && !reason.to_lowercase().contains("not written yet")
-            })
+        let in_readme = readme.lines().any(|line| {
+            line.strip_prefix("- ")
+                .and_then(|line| line.split_once(": "))
+                .is_some_and(|(names, reason)| {
+                    names.split(", ").any(|name| name == format!("`{n}`"))
+                        && reason.len() > 10
+                        && !reason.to_lowercase().contains("not written yet")
+                })
         });
         if !in_code && !in_readme {
             out.push(n);
@@ -118,4 +121,40 @@ fn a_copy_without_one_function_fails_and_names_it() {
             "eddington_ratio_with".to_string()
         ]
     );
+}
+
+// Given grouped omissions, coverage still rejects a missing name or an absent reason.
+#[test]
+fn grouped_omissions_require_each_name_and_a_reason() {
+    let r = root();
+    let tmp = std::env::temp_dir().join(format!("fortran_group_cov_{}", std::process::id()));
+    fs::create_dir_all(&tmp).unwrap();
+    copy_dir(&r.join("fortran/src"), &tmp.join("src"));
+    let page = fs::read_to_string(r.join("fortran/README.md")).unwrap();
+    let name = "eddington_ratio_f32";
+    let line = page
+        .lines()
+        .find(|line| line.starts_with("- `eddington_ratio_f32`"))
+        .unwrap();
+    fs::write(
+        tmp.join("README.md"),
+        page.replace(line, &line.replace(&format!("`{name}`, "), "")),
+    )
+    .unwrap();
+    assert_eq!(missing(&r, &tmp), vec![name.to_string()]);
+    let (names, _) = line.split_once(": ").unwrap();
+    fs::write(
+        tmp.join("README.md"),
+        page.replace(line, &format!("{names}: not written yet")),
+    )
+    .unwrap();
+    assert_eq!(
+        missing(&r, &tmp),
+        vec![
+            "eddington_ratio_f32",
+            "eddington_ratio_ratio",
+            "eddington_ratio_i64"
+        ]
+    );
+    fs::remove_dir_all(tmp).unwrap();
 }

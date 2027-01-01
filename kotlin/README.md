@@ -127,6 +127,8 @@ same call: the C library works in `double`, and a Kotlin `Float` is widened by y
 a loop. The table is written by `tools/gen_kotlin.py`.
 
 <!-- functions:start -->
+The C number forms are listed with their reasons in [the omitted functions](not-in-this-package.tsv).
+
 | Call | Unit of the result | Result | Forms |
 |---|---|---|---|
 | `eddington_luminosity_erg_s(mass_msun)` | erg/s | `4 pi G M m_p c mu_e / sigma_T` (Double) | settings, u, propagate |

@@ -306,7 +306,10 @@ def table_row(plan: Plan, said: dict[str, tuple[str, str]], forms: str) -> str:
 def build_table(plans: dict[str, Plan]) -> list[str]:
     """Return the lines of the function table."""
     said = words()
-    rows = ["| Call | Unit of the result | Result | Valid range | Forms |", "|---|---|---|---|---|"]
+    rows = [
+        ("The C number forms are listed with their reasons in "
+         "[the omitted functions](not-in-this-package.tsv)."), "",
+        "| Call | Unit of the result | Result | Valid range | Forms |", "|---|---|---|---|---|"]
     for name, plan in plans.items():
         if is_form_of_other(name, plans) or name.endswith(("_u", "_propagate", "_budget")):
             continue
@@ -317,7 +320,8 @@ def build_table(plans: dict[str, Plan]) -> list[str]:
         if name.endswith("_batch"):
             rows.append(table_row(plan, said, "batch"))
     rows += [f"| `{n}({c})` | - | {cell(r)} | - | settings |" for n, c, r in SETTINGS_ROWS]
-    rows += [f"| `{n}` | - | not in this package: {cell(r)} | - | - |" for n, r in left_out()]
+    rows += [f"| `{n}` | - | not in this package: {cell(r)} | - | - |" for n, r in left_out()
+             if not GP.number_form(n, {f[0] for f in GP.parse(HEADER.read_text(encoding="utf-8"))})]
     return rows
 
 

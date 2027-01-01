@@ -84,8 +84,11 @@ def split_form(name):
 
 def parse_header(text):
     calls = {}
+    names = set(re.findall(r"int32_t rm_agn_(\w+)\(", text))
     for m in re.finditer(r"int32_t rm_agn_(\w+)\((.*?)\);", text):
         name, args = m.groups()
+        if any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+            continue  # the forms of this language come with its own task
         if name.startswith(("settings_", "wasm_")) or name.endswith("_propagate"):
             continue
         name, form = split_form(name)

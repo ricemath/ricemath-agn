@@ -40,6 +40,9 @@ def exclusion_reasons(funcs, specials, byname):
         if n.endswith("_batch"):
             reasons[n] = ("The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher "
                           "has no array-result or failed-index conversion. Fill the base worksheet formula down the rows.")
+    for name in specials:
+        if gp.number_form(name, byname):
+            reasons[name] = "the forms of this language come with its own task"
     return reasons
 
 
@@ -235,11 +238,13 @@ def readme(funcs, specials, plain, ulist, byname):
         result = rows.get(n, ("", comment))[1] if n in rows else comment
         L.append(f"| `RMAGN_{n.upper()}` | {inputs} | {result.replace('|', '/')} | "
                  f"{'`RMAGN_' + n.upper() + '_U`' if n in uset else '-'} |")
-    L += ["", "Left out (" + SPECIAL_REASON + "):", ""]
+    L += ["", "Left out (" + SPECIAL_REASON + "; the forms of this language come with its own task):", ""]
     for n in sorted(exclusion_reasons(funcs, specials, byname)):
         L.append(f"- `{n}`")
     L += ["", "| C function | Interface reason |", "|---|---|"]
     for n, reason in sorted(exclusion_reasons(funcs, specials, byname).items()):
+        if gp.number_form(n, byname):
+            continue
         L.append(f"| `{n}` | {reason} |")
     L += ["", "## Release notes", "", "- First version: all scalar functions, the `_U` forms, the settings functions.", ""]
     return "\n".join(L)

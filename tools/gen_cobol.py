@@ -147,7 +147,10 @@ def ws_for(ctype, name):
 
 def build_functions(items):
     funcs = []
+    names = {n for n, _, _ in items}
     for cname, comment, params in items:
+        if any(cname.endswith(s) and cname[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+            continue  # the forms of this language come with its own task
         entries = []
         needs_shim = any(t == "rm_agn_measured" for t, _ in params)
         for t, n in params:
@@ -422,7 +425,10 @@ def outputs():
         GEN / "rmagn_replay.cpy": replay_text(funcs),
         GEN / "rmagn_invalid.cpy": invalid_text(funcs),
         GEN / "rm_agn_cobol_shim.c": shim_text(funcs),
-        ROOT / "cobol" / "README.md": form(readme_text(funcs)),
+        ROOT / "cobol" / "README.md": form(readme_text(funcs) + "\n" + "\n".join(
+            f"not-in-cobol: {n}: the forms of this language come with its own task"
+            for n, _, _ in parse(HEADER.read_text(encoding="utf-8"))
+            if any(n.endswith(s) and n[:-len(s)] in {x[0] for x in parse(HEADER.read_text(encoding="utf-8"))} for s in ("_f32", "_ratio", "_i64")))),
     }
 
 

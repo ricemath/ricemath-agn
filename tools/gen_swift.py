@@ -514,9 +514,17 @@ def table_rows(funcs: list[Func], plans: dict[str, Plan], not_here: dict[str, st
     """Return the lines of the function table of the page."""
     names = {f.name for f in funcs}
     byname = {f.name: f for f in funcs}
-    rows = ["| Swift function | Inputs (units in the names) | Result | Forms |",
+    rows = [
+        ("The C number forms are listed with their reasons in "
+         "[the omitted functions](not-in-this-package.tsv)."), "",
+        "| Swift function | Inputs (units in the names) | Result | Forms |",
             "|---|---|---|---|"]
     for func in funcs:
+        if any(
+            func.name.endswith(s) and func.name[:-len(s)] in names
+            for s in ("_f32", "_ratio", "_i64")
+        ):
+            continue
         stem, suffix = split_name(func.name)
         if suffix and stem in names:
             continue

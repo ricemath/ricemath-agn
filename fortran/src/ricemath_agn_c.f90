@@ -124,6 +124,11 @@ module ricemath_agn_c
     real(c_double) :: beta
   end type rm_agn_mag_parameters
 
+  type, bind(C) :: rm_ratio
+    integer(c_int64_t) :: num
+    integer(c_int64_t) :: den
+  end type rm_ratio
+
   interface
     function rm_agn_settings_size( &
       out_size, &

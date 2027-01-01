@@ -159,6 +159,17 @@ procedure Test_Coverage is
       return Result;
    end Ada_Names;
 
+   --  The forms of this language come with its own task. Only defer a C
+   --  number form when its plain function is also declared in the header.
+   function Deferred_Number_Form (Name : String; Names : Sets.Set) return Boolean is
+      function Has_Plain (Suffix : String) return Boolean is
+        (Name'Length > Suffix'Length
+         and then Name (Name'Last - Suffix'Length + 1 .. Name'Last) = Suffix
+         and then Names.Contains (Name (Name'First .. Name'Last - Suffix'Length)));
+   begin
+      return Has_Plain ("_f32") or else Has_Plain ("_ratio") or else Has_Plain ("_i64");
+   end Deferred_Number_Form;
+
    --  The problems of the coverage. Raises Empty_Header.
    function Problems
      (Names : Sets.Set; Modules : Maps.Map; Have : Sets.Set; Open : Sets.Set)
@@ -171,7 +182,9 @@ procedure Test_Coverage is
          raise Empty_Header;
       end if;
       for Name of Names loop
-         if not Modules.Contains (Name) then
+         if Deferred_Number_Form (Name, Names) then
+            null;
+         elsif not Modules.Contains (Name) then
             if not (Name'Length >= 9 and then Name (Name'First .. Name'First + 8) = "settings_") then
                Result.Include ("no module in src/ for " & Name);
             end if;
@@ -231,6 +244,37 @@ procedure Test_Coverage is
    end Check_Removed;
 
 begin
+   --  Given C number forms, defer only names whose plain C export exists.
+   --  An unknown suffix or orphan form must retain the coverage failure.
+   declare
+      Examples : Sets.Set;
+      Gap      : Sets.Set;
+   begin
+      Examples.Include ("eddington_ratio");
+      Examples.Include ("eddington_ratio_f32");
+      Examples.Include ("eddington_ratio_ratio");
+      Examples.Include ("eddington_ratio_i64");
+      if not Problems (Examples, Modules, Have, Open_Set).Is_Empty then
+         Fail ("C number forms with a plain export are not deferred");
+      end if;
+      Examples.Include ("orphan_f32");
+      Examples.Include ("orphan_ratio");
+      Examples.Include ("orphan_i64");
+      Examples.Include ("eddington_ratio_unknown");
+      Gap := Problems (Examples, Modules, Have, Open_Set);
+      if Natural (Gap.Length) /= 4 then
+         Fail ("unknown names or orphan forms escaped coverage");
+      end if;
+      for Name of Examples loop
+         if Name = "orphan_f32" or else Name = "orphan_ratio"
+           or else Name = "orphan_i64" or else Name = "eddington_ratio_unknown"
+         then
+            if not Gap.Contains ("no module in src/ for " & Name) then
+               Fail ("unrecognised C name was deferred: " & Name);
+            end if;
+         end if;
+      end loop;
+   end;
    --  1. The real header: nothing is missing, and the open list is right.
    declare
       Gap : constant Sets.Set := Problems (Names, Modules, Have, Open_Set);

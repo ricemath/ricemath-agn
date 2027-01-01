@@ -11,3 +11,6 @@ pub mod calls_u;
 pub mod settings;
 pub mod status;
 pub mod types;
+
+pub mod number_forms;
+pub mod number_forms_generated;

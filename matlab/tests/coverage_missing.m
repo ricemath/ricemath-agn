@@ -21,7 +21,7 @@ function missing = coverage_missing(matlab_dir, header_path)
       end
     end
     mfile = fullfile(matlab_dir, '+ricemath', '+agn', [base '.m']);
-    named = regexp(readme, ['\| `' n '` \| ([^\n]+)'], 'tokens', 'once');
+    named = regexp(readme, ['\| [^|\n]*`' n '`[^|\n]* \| ([^\n]+)'], 'tokens', 'once');
     if ~isempty(named) && isempty(strfind(lower(named{1}), 'not written yet')) && numel(strtrim(named{1})) > 10
       continue;
     end

@@ -212,6 +212,8 @@ Forms lists the other forms: `settings`, `u` (numbers with a standard deviation)
 is written by `tools/gen_php.py`.
 
 <!-- functions:start -->
+The C number forms are listed with their reasons in [the omitted functions](not-in-this-package.tsv).
+
 | Call | Unit of the result | Result | Valid range | Forms |
 |---|---|---|---|---|
 | `eddington_luminosity_erg_s(mass_msun)` | erg/s | `4 pi G M m_p c mu_e / sigma_T` (float) | mass above 0 | settings, u, propagate |

@@ -4,10 +4,12 @@ use std::fs;
 use std::path::Path;
 
 const PREFIX: &str = "rm_agn_";
-const FORMS: [&str; 8] = [
+const FORMS: [&str; 10] = [
     "_u",
     "_propagate",
     "_f32",
+    "_ratio",
+    "_i64",
     "_batch",
     "_exact",
     "_with",

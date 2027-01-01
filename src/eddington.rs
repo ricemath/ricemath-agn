@@ -155,21 +155,11 @@ fn propagate<const N: usize>(
     check_limits(limits, values)?;
     let c = core(s, values);
     finite(c.value, out)?;
-    let mut var = 0.0;
-    for i in 0..N {
-        for j in 0..N {
-            let r = match correlation {
-                Some(r) => r[i][j],
-                None if i == j => 1.0,
-                None => 0.0,
-            };
-            var += c.grad[i] * c.grad[j] * std_devs[i] * std_devs[j] * r;
-        }
-    }
+    let var = covariance_variance(&c.grad, std_devs, correlation);
     for &(sd, d) in &c.sets {
         var += (d * sd) * (d * sd);
     }
-    let std_dev = finite(libm::sqrt(var.max(0.0)), out)?;
+    let std_dev = finite(variance_std_dev(&c.grad, std_devs, correlation, var), out)?;
     let mut warning = None;
     for (l, (&x, &u)) in limits.iter().zip(values.iter().zip(std_devs)) {
         let below = if l.lo_open {
@@ -193,6 +183,64 @@ fn propagate<const N: usize>(
         },
         gradient: c.grad,
     })
+}
+
+pub(crate) fn covariance_variance<const N: usize>(
+    slopes: &[f64; N],
+    std_devs: &[f64; N],
+    correlation: Option<&[[f64; N]; N]>,
+) -> f64 {
+    let mut variance = 0.0;
+    for i in 0..N {
+        for j in 0..N {
+            let r = match correlation {
+                Some(matrix) => matrix[i][j],
+                None if i == j => 1.0,
+                None => 0.0,
+            };
+            if std_devs[i] != 0.0 && std_devs[j] != 0.0 && r != 0.0 {
+                variance += slopes[i] * slopes[j] * std_devs[i] * std_devs[j] * r;
+            }
+        }
+    }
+    variance
+}
+
+pub(crate) fn variance_std_dev<const N: usize>(
+    slopes: &[f64; N],
+    std_devs: &[f64; N],
+    correlation: Option<&[[f64; N]; N]>,
+    variance: f64,
+) -> f64 {
+    if variance.is_finite() {
+        return libm::sqrt(variance.max(0.0));
+    }
+    let mut scale = 0.0_f64;
+    for i in 0..N {
+        let contribution = slopes[i] * std_devs[i];
+        if contribution.is_finite() {
+            scale = scale.max(contribution.abs());
+        }
+    }
+    if scale == 0.0 || !scale.is_finite() {
+        return f64::INFINITY;
+    }
+    let mut scaled = 0.0;
+    for i in 0..N {
+        for j in 0..N {
+            let r = match correlation {
+                Some(matrix) => matrix[i][j],
+                None if i == j => 1.0,
+                None => 0.0,
+            };
+            if std_devs[i] != 0.0 && std_devs[j] != 0.0 && r != 0.0 {
+                scaled += (slopes[i] * std_devs[i] / scale)
+                    * (slopes[j] * std_devs[j] / scale)
+                    * r;
+            }
+        }
+    }
+    scale * libm::sqrt(scaled.max(0.0))
 }
 
 fn from_measured<const N: usize>(

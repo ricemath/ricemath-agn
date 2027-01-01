@@ -1,0 +1,125 @@
+module	function	f64	f32	uncertain	ratio	integer	formula	example	reason
+batch	batch_kernel	-	-	-	-	-			no real number
+batch	force_scalar_kernel	-	-	-	-	-			no real number
+batch	virial_log_mass_msun_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	single_epoch_log_mass_msun_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	eddington_ratio_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	bolometric_luminosity_continuum_erg_s_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	nii_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+batch	sii_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+batch	oi_class_batch	yes	-	-	-	-			batch output is a classification and has no measured-value or exact-number batch form
+batch	double_power_law_per_dex_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	double_power_law_per_mag_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+batch	bolometric_lf_per_dex_mpc3_batch	yes	-	-	-	-			batch output is f64 and has no measured-value or exact-number batch form
+bolometric	bolometric_luminosity_constant_erg_s	yes	rounded	yes	rounded	yes		&ConstantCorrection::HECKMAN04_OIII, 1.0e12	
+bolometric	bolometric_luminosity_power_law_erg_s	yes	rounded	yes	rounded	yes		&PowerLawCorrection::NETZER19_5100, 1.0e12	
+bolometric	xray_bolometric_correction	yes	-	yes	-	-			f32 and ratio: generator cannot encode a successful example above solar luminosity within its i64 limit
+bolometric	xray_bolometric_correction_with	yes	rounded	-	rounded	yes		&Settings { constants: crate::settings::Constants { solar_luminosity: crate::Measured::exact(1.0), ..Settings::DEFAULT.constants }, ..Settings::DEFAULT }, 1.0e12	uncertain: use xray_bolometric_correction_u with the same settings
+bolometric	bolometric_luminosity_xray_erg_s	yes	-	yes	-	-			f32 and ratio: generator cannot encode a successful example above solar luminosity within its i64 limit
+bolometric	bolometric_luminosity_xray_erg_s_with	yes	rounded	-	rounded	yes		&Settings { constants: crate::settings::Constants { solar_luminosity: crate::Measured::exact(1.0), ..Settings::DEFAULT.constants }, ..Settings::DEFAULT }, 1.0e12	uncertain: use bolometric_luminosity_xray_erg_s_u with the same settings
+bolometric	alpha_ox	yes	rounded	yes	rounded	yes		1.0e12, 1.0e12	
+bolometric	alpha_ox_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e12	uncertain: use alpha_ox_u with the same settings
+bolometric	bolometric_luminosity_continuum_erg_s	yes	rounded	yes	rounded	yes		ContinuumBand::Angstrom5100, 1.0e12	
+bolometric	bolometric_luminosity_continuum_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, ContinuumBand::Angstrom1350, 1.0e12	uncertain: use bolometric_luminosity_continuum_erg_s_u with the same settings
+bolometric	log_luminosity_2_kev_erg_s_hz	yes	rounded	yes	rounded	yes		30.5	
+bolometric	log_luminosity_2_kev_erg_s_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 30.5	uncertain: use log_luminosity_2_kev_erg_s_hz_u with the same settings
+bolometric	alpha_ox_expected	yes	rounded	yes	rounded	yes		30.5	
+bolometric	alpha_ox_expected_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 31.0	uncertain: use alpha_ox_expected_u with the same settings
+diagnostics	demarcation_log_ratio	yes	rounded	yes	rounded	yes		&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0	
+diagnostics	demarcation_excess_dex	yes	rounded	yes	rounded	yes		&Demarcation::Hyperbola(crate::settings::DemarcationHyperbola::K01_MAXSB_NII), -1.0, 0.0	
+diagnostics	nii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	uncertain: the result is a discrete class
+diagnostics	nii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use nii_class_u with the same settings
+diagnostics	sii_class	yes	rounded	-	rounded	yes		-1.0, 0.0	uncertain: the result is a discrete class
+diagnostics	sii_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use sii_class_u with the same settings
+diagnostics	oi_class	yes	rounded	-	rounded	yes		-2.0, 0.0	uncertain: the result is a discrete class
+diagnostics	oi_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5, 0.5	uncertain: use oi_class_u with the same settings
+diagnostics	combined_class	yes	rounded	-	rounded	yes		0.5, 0.0, 0.0, 1.5	uncertain: the result is a discrete class
+diagnostics	combined_class_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -1.0, -1.0, -2.0, 0.0	uncertain: use combined_class_u with the same settings
+diagnostics	electron_density_cm3	yes	rounded	yes	rounded	yes		DensityDoublet::Sii, 1.0	
+diagnostics	electron_density_cm3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, DensityDoublet::Oii, 1.0	uncertain: use electron_density_cm3_u with the same settings
+diagnostics	electron_temperature_oiii_k	yes	rounded	yes	rounded	yes		100.0	
+diagnostics	electron_temperature_oiii_k_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 100.0	uncertain: use electron_temperature_oiii_k_u with the same settings
+eddington	eddington_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0	
+eddington	eddington_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0	uncertain: use eddington_luminosity_erg_s_u with the same settings
+eddington	eddington_luminosity_opacity_erg_s	yes	rounded	yes	rounded	yes		1.0, 0.4	
+eddington	eddington_luminosity_opacity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 0.4	uncertain: use eddington_luminosity_opacity_erg_s_u with the same settings
+eddington	electron_scattering_opacity_cm2_g	yes	rounded	yes	rounded	yes		1.0	
+eddington	electron_scattering_opacity_cm2_g_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.0	uncertain: use electron_scattering_opacity_cm2_g_u with the same settings
+eddington	eddington_ratio	yes	rounded	yes	rounded	yes		1.0e12, 1.0e7	
+eddington	eddington_ratio_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e7	uncertain: use eddington_ratio_u with the same settings
+eddington	accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e12	
+eddington	accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12	uncertain: use accretion_rate_msun_yr_u with the same settings
+eddington	eddington_accretion_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8	
+eddington	eddington_accretion_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8	uncertain: use eddington_accretion_rate_msun_yr_u with the same settings
+eddington	salpeter_time_yr	yes	rounded	yes	rounded	yes		1.0	
+eddington	salpeter_time_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.5	uncertain: use salpeter_time_yr_u with the same settings
+eddington	mass_after_growth_msun	yes	rounded	yes	rounded	yes		1.0e6, 1.0, 5.0e7	
+eddington	mass_after_growth_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e6, 1.0, 0.0	uncertain: use mass_after_growth_msun_u with the same settings
+eddington	accretion_rate_thin_disc_msun_yr	yes	rounded	yes	rounded	yes		1.0e12, 1.0e8, 1.0	
+eddington	accretion_rate_thin_disc_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e8, 1.0	uncertain: use accretion_rate_thin_disc_msun_yr_u with the same settings
+eddington	dimensionless_accretion_rate_thin_disc	yes	rounded	yes	rounded	yes		1.0e12, 1.0e7, 1.0	
+eddington	dimensionless_accretion_rate_thin_disc_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 1.0e7, 1.0	uncertain: use dimensionless_accretion_rate_thin_disc_u with the same settings
+exact	fraction	yes	rounded	-	-	-		1, 3	no real parameter
+lf	double_power_law_per_dex	yes	rounded	yes	rounded	yes		44.0, 44.0, 1.0e-6, 0.5, 2.5	
+lf	double_power_law_per_mag	yes	rounded	yes	rounded	yes		-26.0, -26.0, 2.0e-6, -1.5, -3.5	
+lf	double_power_law_mag_parameters	yes	rounded	yes	rounded	yes		1.0, 0.5, 2.5	
+lf	bolometric_lf_per_dex_mpc3	yes	rounded	yes	rounded	yes		46.0, 2.0	
+lf	bolometric_lf_per_dex_mpc3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 45.0, 1.0	uncertain: use bolometric_lf_per_dex_mpc3_u with the same settings
+lf	xray_lf_per_dex_mpc3	yes	rounded	yes	rounded	yes		43.0, 0.0	
+lf	xray_lf_per_dex_mpc3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 44.0, 1.0	uncertain: use xray_lf_per_dex_mpc3_u with the same settings
+lf	one_over_va_density	yes	rounded	-	rounded	yes		&[100.0; 4], 0.5	uncertain: the result already includes the Poisson standard deviation; volumes are exact
+lf	binned_density	yes	rounded	-	rounded	yes		25, &[43.0, 43.5], &[100.0, 100.0]	uncertain: the result already includes the Poisson standard deviation; volumes are exact
+lf	irac_agn_selected	yes	rounded	-	rounded	yes		1.0, 1.5, 2.5, 4.5	uncertain: the result is not a real number
+lf	irac_agn_selected_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 1.5, 2.5, 4.5	uncertain: use irac_agn_selected_u with the same settings
+outflow	outflow_max_velocity_km_s	yes	rounded	yes	rounded	yes		-500.0, 100.0	
+outflow	outflow_max_velocity_km_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, -500.0, 100.0	uncertain: use outflow_max_velocity_km_s_u with the same settings
+outflow	ionised_gas_mass_balmer_msun	yes	rounded	yes	rounded	yes		GasMassLine::Hbeta, 1.0e12, 500.0	
+outflow	ionised_gas_mass_balmer_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, GasMassLine::Hbeta, 1.0e12, 500.0	uncertain: use ionised_gas_mass_balmer_msun_u with the same settings
+outflow	ionised_gas_mass_oiii_msun	yes	rounded	yes	rounded	yes		1.0e12, 500.0, 0.0	
+outflow	ionised_gas_mass_oiii_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e12, 500.0, 0.0	uncertain: use ionised_gas_mass_oiii_msun_u with the same settings
+outflow	mass_outflow_rate_msun_yr	yes	rounded	yes	rounded	yes		1.0e8, 1000.0, 1.0	
+outflow	mass_outflow_rate_msun_yr_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 1000.0, 1.0	uncertain: use mass_outflow_rate_msun_yr_u with the same settings
+outflow	outflow_kinetic_power_erg_s	yes	rounded	yes	rounded	yes		1.0 / 1000000.0, 1.0, 0.0	
+outflow	outflow_kinetic_power_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0 / 1000000.0, 1.0, 0.0	uncertain: use outflow_kinetic_power_erg_s_u with the same settings
+outflow	outflow_momentum_rate_dyn	yes	rounded	yes	rounded	yes		100.0, 1000.0	
+outflow	outflow_momentum_rate_dyn_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 100.0, 1000.0	uncertain: use outflow_momentum_rate_dyn_u with the same settings
+outflow	profile_velocities	yes	rounded	yes	rounded	yes		&[-2.0, -1.0, 0.0, 1.0, 2.0], &[0.0, 1.0, 2.0, 1.0, 0.0]	
+outflow	gaussian_sum_velocities	-	-	yes	-	-			f32 and ratio: inputs are GaussianComponent records; uncertain: use gaussian_sum_velocities_u
+radio	radio_luminosity_w_hz	yes	rounded	yes	rounded	yes		1.0, 100.0, 0.0, -0.7	
+radio	radio_luminosity_w_hz_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 100.0, 0.5, -1.0	uncertain: use radio_luminosity_w_hz_u with the same settings
+radio	radio_loudness	yes	rounded	yes	rounded	yes		0.01, 1.4, 1.0, 0.0, 0.001	
+radio	radio_loudness_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.01, 5.0, 0.0, -0.5, 0.001	uncertain: use radio_loudness_u with the same settings
+radio	log_radio_core_luminosity_erg_s	yes	rounded	yes	rounded	yes		43.0, 8.0	
+radio	log_radio_core_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 0.0, 0.0	uncertain: use log_radio_core_luminosity_erg_s_u with the same settings
+radio	log_mass_msun_from_fundamental_plane	yes	rounded	yes	rounded	yes		38.0, 40.0	
+radio	log_mass_msun_from_fundamental_plane_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 39.0, 40.0	uncertain: use log_mass_msun_from_fundamental_plane_u with the same settings
+radio	log_cavity_power_erg_s	yes	rounded	yes	rounded	yes		&Settings::DEFAULT.cavity_power_radio, 40.0	
+scaling	host_log_mass_msun	yes	rounded	yes	rounded	yes		&HostScaling::KH13_MSIGMA, 200.0	
+scaling	log_mass_msun_from_velocity_dispersion	yes	rounded	yes	rounded	yes		200.0	
+scaling	log_mass_msun_from_bulge_mass	yes	rounded	yes	rounded	yes		1.0e11	
+scaling	log_mass_msun_from_bulge_luminosity_k	yes	rounded	yes	rounded	yes		1.0e11	
+scaling	log_mass_msun_from_bulge_luminosity_v	yes	rounded	yes	rounded	yes		1.0e11	
+scaling	log_mass_msun_from_stellar_mass	yes	rounded	yes	rounded	yes		1.0e11	
+scaling	sphere_of_influence_radius_pc	yes	rounded	yes	rounded	yes		1.0e8, 200.0	
+scaling	sphere_of_influence_radius_pc_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 200.0	uncertain: use sphere_of_influence_radius_pc_u with the same settings
+scaling	sphere_of_influence_angle_arcsec	yes	rounded	yes	rounded	yes		1.0e8, 200.0, 16.5	
+scaling	sphere_of_influence_angle_arcsec_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e8, 200.0, 16.5	uncertain: use sphere_of_influence_angle_arcsec_u with the same settings
+settings	named_set_value	yes	-	-	-	-			f32: generator emits an unused empty crate import for this text lookup; ratio and integer: no real parameter; uncertain: lookup already returns a measured coefficient
+uncertain	linear_from_log10	yes	-	-	-	-			f32 and ratio: inputs are measured values; uncertain: this is already an uncertainty conversion
+uncertain	log10_from_linear	yes	-	-	-	-			f32 and ratio: inputs are measured values; uncertain: this is already an uncertainty conversion
+virial	rest_frame_lag_days	yes	rounded	yes	exact	yes	lag_observed_days / (1 + redshift)	30.0, 0.5	
+virial	virial_product_msun	yes	rounded	yes	rounded	yes		1.0, 1000.0	
+virial	virial_product_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 2.0, 1000.0	uncertain: available through virial_product_msun_u with caller settings
+virial	reverberation_log_mass_msun	yes	rounded	yes	rounded	yes		LineWidthKind::LineDispersion, 20.0, 3000.0	
+virial	reverberation_log_mass_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, LineWidthKind::Fwhm, 1.0, 1000.0	uncertain: available through reverberation_log_mass_msun_u with caller settings
+virial	virial_log_mass_msun	yes	rounded	yes	rounded	yes		&VirialCalibration::VP06_HBETA_FWHM_L5100, 4000.0, 1.0e16	
+virial	single_epoch_log_mass_msun	yes	rounded	yes	rounded	yes		BroadLine::HBeta, 4000.0, 1.0e16	
+virial	single_epoch_log_mass_msun_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, BroadLine::MgII, 4000.0, 1.0e16	uncertain: available through single_epoch_log_mass_msun_u with caller settings
+virial	radius_luminosity_log_radius_light_days	yes	rounded	yes	rounded	yes		&RadiusLuminosity::BENTZ13_RL_ALL, 1.0e16	
+virial	hbeta_log_radius_light_days	yes	rounded	yes	rounded	yes		1.0e16	
+virial	hbeta_log_radius_light_days_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e16	uncertain: available through hbeta_log_radius_light_days_u with caller settings
+xray	power_law_band_ratio	yes	rounded	yes	rounded	yes		2.0, 2.0, 10.0, 0.5, 2.0	
+xray	xray_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0e-12, 0.001, 0.0, 1.8	
+xray	xray_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e-12, 0.001, 0.5, 2.0	uncertain: available through xray_luminosity_erg_s_u with caller settings
+xray	log_luminosity_2_10_kev_from_mir_erg_s	yes	rounded	yes	rounded	yes		43.0	
+xray	log_luminosity_2_10_kev_from_mir_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 44.0	uncertain: available through log_luminosity_2_10_kev_from_mir_erg_s_u with caller settings

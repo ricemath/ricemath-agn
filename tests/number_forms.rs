@@ -1,5 +1,5 @@
 //! Exact input numbers through the public types, and the tool that writes the `_f32` and `_ratio` forms.
-#[path = "tool_present/mod.rs"]
+#[path = "../tests/tool_present/mod.rs"]
 mod tool_present;
 
 use ricemath_agn::{ExactNumber, Fraction};

@@ -228,6 +228,9 @@ package body Ricemath_Agn.Uncertain is
          for T of C.Sets loop
             Var := Var + (T.D * T.SD) * (T.D * T.SD);
          end loop;
+         if not Is_Finite (Var) then
+            return As_Uncertain (Failure (Not_Finite, Out_Name));
+         end if;
          Res.Value := C.Value;
          Res.Count := N;
          Res.Gradient := C.Grad;

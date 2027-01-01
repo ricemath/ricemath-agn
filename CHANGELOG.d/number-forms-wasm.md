@@ -1,0 +1,1 @@
+- JavaScript package: the forms `nameF32` (single precision) and `nameRatio` (`bigint` or `{ num, den }` arguments, exact results as `{ num, den }`) for the functions that `docs/number-forms.tsv` lists. `tools/gen_wasm_js.py` writes them; the section `Number types` of `wasm/js/README.md` gives examples and the functions with no such form.

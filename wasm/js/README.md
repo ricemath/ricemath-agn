@@ -84,6 +84,55 @@ OutOfRange luminosity_bol_erg_s
   `Doublet` and `Warning` name them.
 - The calls `_propagate` (correlations and gradients) are not in this version.
 
+## Number types
+
+Each function takes and gives a plain JavaScript `number`. Two more forms exist for the functions that
+have them. Add the ending to the name.
+
+- `nameF32` takes numbers and rounds each one to single precision (`Math.fround`) before the call. Its result is
+  a single-precision number.
+- `nameRatio` takes each real argument as a `bigint` or as `{ num, den }` with `bigint` parts. You can mix both.
+  A whole number goes in as a `bigint`. A `bigint` that is not in the range of a 64-bit integer is an error.
+  A plain `number` is an error: it cannot hold a large integer exactly. The library also refuses an integer that
+  a double cannot hold exactly (for example 2^53 + 1), and a denominator of 0. An exact result is `{ num, den }`;
+  each other result is a `number`.
+
+```js
+eddingtonRatio(1e38, 1e8);
+eddingtonRatioF32(1e38, 1e8);
+eddingtonRatioRatio(4000000000000000000n, 100000000n);
+eddingtonRatioRatio({ num: 8000000000000000000n, den: 2n }, 100000000n);
+restFrameLagDaysRatio({ num: 30n, den: 1n }, { num: 1n, den: 2n });
+```
+
+```text
+7.955036943367221e-9
+7.955036629425649e-9
+3.182014777346889e-28
+3.182014777346889e-28
+{ num: 20n, den: 1n }
+```
+
+A value above the range of `f32` is an error (`eddingtonRatioF32(1e45, 1e8)` throws `OutOfRange`).
+A whole number has no form of its own: pass it as a `bigint` to `nameRatio`. The `_with` forms use the
+`settings` argument, as for the plain function.
+
+The list `docs/number-forms.tsv` says which functions have no such form. The reasons, in short:
+
+- A function with a list, a structure or a measured value as input has no `F32` or `Ratio` form, because
+  the C library has none (an argument that is a list or a record needs memory that the library does not
+  allocate). Example: `gaussianSumVelocities`.
+- `fractionF32`: the function has no real parameter, so no form exists in the C library.
+- `fractionF32` is not in the C library (see above). The other names below are also not in the C library,
+  because an argument is a list or the result is a record: `doublePowerLawMagParametersF32`,
+  `doublePowerLawMagParametersRatio`, `oneOverVaDensityF32`, `oneOverVaDensityRatio`, `binnedDensityF32`,
+  `binnedDensityRatio`, `profileVelocitiesF32` and `profileVelocitiesRatio`.
+- A function with no real number, or whose output is a batch, has no form. Example: the `Batch` functions.
+- The functions `xrayBolometricCorrection` and `bolometricLuminosityXrayErgS` have no `F32` or `Ratio` form:
+  the list has no example that the integer range can hold.
+- `namedSetValue`, `linearFromLog10` and `log10FromLinear` have no `F32` or `Ratio` form: a measured value
+  is their input or output.
+
 ## Settings
 
 `new Settings()` has the defaults. `get(key)`, `set(key, value, stdDev)`, `setNamed(key, setKey)`,

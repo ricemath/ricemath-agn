@@ -185,3 +185,33 @@ fn assigned_settings_calls_have_exports_registration_and_user_help() {
         assert!(page.contains(&symbol), "{symbol}: no user help");
     }
 }
+
+#[test]
+fn assigned_array_and_record_calls_have_explicit_coverage_reasons() {
+    // Given C array/record calls, when checking parity, then each has its own technical reason.
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("excel-xll").is_dir() {
+        eprintln!("excel-xll/ is absent from the crate package; skipping repository check");
+        return;
+    }
+    let coverage = read("docs/language-coverage.md");
+    let page = read("excel-xll/README.md");
+    let header = read("capi/include/ricemath_agn.h");
+    let mut checked = 0;
+    for line in header.lines() {
+        let Some(rest) = line.strip_prefix("int32_t rm_agn_") else { continue };
+        let name = rest.split('(').next().unwrap();
+        if !(name.ends_with("_budget") || name.ends_with("_batch")
+            || line.contains("rm_agn_line_velocities* out_value")
+            || line.contains("rm_agn_mag_parameters* out_value")
+            || name == "one_over_va_density" || name == "binned_density") {
+            continue;
+        }
+        assert!(coverage.contains(&format!("| excel-xll | {name} |")), "{name}: no coverage reason");
+        assert!(named_with_reason(&page, name), "{name}: no user-page reason");
+        checked += 1;
+    }
+    assert_eq!(checked, 29, "the assigned C array and record layouts");
+    let gap = root.join("tools/language_gaps/excel-xll.txt");
+    assert!(!gap.exists(), "all 34 assigned XLL gaps must be resolved");
+}

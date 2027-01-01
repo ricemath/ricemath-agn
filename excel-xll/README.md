@@ -51,6 +51,11 @@ a text in the config format of the library (YAML, or `RICEMATH_AGN_*=value` line
 | `RMAGN_SETTINGS_FROM_FILE(path)` | Reads a YAML or `.env` file into the default settings; gives the number of values set. |
 | `RMAGN_SETTINGS_FROM_ENV()` | Reads the variables `RICEMATH_AGN_*` of the process into the default settings. |
 | `RMAGN_SETTINGS_SET_DEFAULT(text)` | Applies a config text to the default settings. |
+| `RMAGN_SETTINGS_SET(key, value, [std_dev])` | Sets one numeric default; omitted standard deviation means zero. Returns zero on success. |
+| `RMAGN_SETTINGS_SET_FRACTION(key, num, den)` | Sets one exact fractional default. Give numerator and denominator as signed 64-bit integer text, avoiding Excel rounding. Returns zero on success. |
+| `RMAGN_SETTINGS_SET_NAMED(key, set_key)` | Selects a named calibration or constants set in the defaults. Returns zero on success. |
+| `RMAGN_SETTINGS_VALIDATE([settings])` | Checks the defaults or defaults with optional config text applied; returns zero or an Excel error. |
+| `RMAGN_SETTINGS_FINGERPRINT([settings])` | Gives the 64-bit fingerprint as 16 hexadecimal characters, preserving every bit. |
 | `RMAGN_SETTINGS_YAML([settings])` | Gives the settings as YAML text. |
 | `RMAGN_SETTINGS_DESCRIBE([key])` | Describes one setting, or all, with unit and citation. |
 
@@ -124,13 +129,69 @@ dimension. A function with a calibration set takes the key of the set as its fir
 | `RMAGN_XRAY_LF_PER_DEX_MPC3` | log_luminosity_2_10_kev_erg_s, redshift, settings | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` | `RMAGN_XRAY_LF_PER_DEX_MPC3_U` |
 | `RMAGN_IRAC_AGN_SELECTED` | flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4, settings | `bool`: the wedge of Donley et al. 2012; `irac_wedge` | - |
 
-Left out (it takes arrays or structures of the C library, which one Excel cell cannot hold; use the C library or another language):
+Left out (the worksheet dispatcher converts scalar formula arguments and the value/std_dev/warning row; the C array and record layouts below have no worksheet conversion):
 
+- `accretion_rate_thin_disc_msun_yr_budget`
 - `binned_density`
+- `bolometric_lf_per_dex_mpc3_batch`
+- `bolometric_luminosity_constant_erg_s_budget`
+- `bolometric_luminosity_continuum_erg_s_batch`
+- `bolometric_luminosity_xray_erg_s_budget`
+- `dimensionless_accretion_rate_thin_disc_budget`
 - `double_power_law_mag_parameters`
+- `double_power_law_per_dex_batch`
+- `double_power_law_per_mag_batch`
+- `eddington_ratio_batch`
 - `gaussian_sum_velocities`
+- `hbeta_log_radius_light_days_budget`
+- `host_log_mass_msun_budget`
+- `log_cavity_power_erg_s_budget`
+- `log_luminosity_2_kev_erg_s_hz_budget`
+- `log_mass_msun_from_fundamental_plane_budget`
+- `log_radio_core_luminosity_erg_s_budget`
+- `nii_class_batch`
+- `oi_class_batch`
 - `one_over_va_density`
 - `profile_velocities`
+- `radius_luminosity_log_radius_light_days_budget`
+- `sii_class_batch`
+- `single_epoch_log_mass_msun_batch`
+- `single_epoch_log_mass_msun_budget`
+- `virial_log_mass_msun_batch`
+- `virial_log_mass_msun_budget`
+- `xray_bolometric_correction_budget`
+
+| C function | Interface reason |
+|---|---|
+| `accretion_rate_thin_disc_msun_yr_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `binned_density` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
+| `bolometric_lf_per_dex_mpc3_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `bolometric_luminosity_constant_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `bolometric_luminosity_continuum_erg_s_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `bolometric_luminosity_xray_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `dimensionless_accretion_rate_thin_disc_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `double_power_law_mag_parameters` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
+| `double_power_law_per_dex_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `double_power_law_per_mag_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `eddington_ratio_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `gaussian_sum_velocities` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
+| `hbeta_log_radius_light_days_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `host_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `log_cavity_power_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `log_luminosity_2_kev_erg_s_hz_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `log_mass_msun_from_fundamental_plane_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `log_radio_core_luminosity_erg_s_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `nii_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `oi_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `one_over_va_density` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
+| `profile_velocities` | C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library. |
+| `radius_luminosity_log_radius_light_days_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `sii_class_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `single_epoch_log_mass_msun_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `single_epoch_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `virial_log_mass_msun_batch` | The C call uses input/output arrays and a failed-row index; the worksheet scalar dispatcher has no array-result or failed-index conversion. Fill the base worksheet formula down the rows. |
+| `virial_log_mass_msun_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
+| `xray_bolometric_correction_budget` | The C rm_agn_budget record separates input, settings, scatter and total uncertainty; the worksheet _U row has only value, standard deviation and warning, so cannot retain this record. |
 
 ## Release notes
 

@@ -200,12 +200,12 @@ def readme(specs):
     props = [f"- `{s['name']}_propagate`: the JavaScript package of wasm/js/ has no call for the form with "
              f"correlated inputs. For independent errors use `RICEMATH.AGN.{s['excel']}_U`." for s in specs if s["propagate"]]
     notwritten = "\n".join(open_items + props) or "- None."
-    settings_rows = "\n".join([
-        "| `RICEMATH.AGN.SETTINGS_FINGERPRINT([config_text])` | the 64-bit fingerprint as decimal text |",
-        "| `RICEMATH.AGN.SETTINGS_GET(key, [config_text])` | value and standard deviation in one row |",
-        "| `RICEMATH.AGN.SETTINGS_SET(key, value, [std_dev], [config_text])` | YAML text with the numeric setting changed |",
-        "| `RICEMATH.AGN.SETTINGS_SET_NAMED(key, set_key, [config_text])` | YAML text with the named calibration selected |",
-    ])
+    settings_rows = (
+        "| `RICEMATH.AGN.SETTINGS_FINGERPRINT([config_text])` | the 64-bit fingerprint as decimal text |\n"
+        "| `RICEMATH.AGN.SETTINGS_GET(key, [config_text])` | value and standard deviation in one row |\n"
+        "| `RICEMATH.AGN.SETTINGS_SET(key, value, [std_dev], [config_text])` | YAML text with the numeric setting changed |\n"
+        "| `RICEMATH.AGN.SETTINGS_SET_NAMED(key, set_key, [config_text])` | YAML text with the named calibration selected |"
+    )
     extra = """Budget functions take the plain inputs, then their standard deviations, then optional settings text.
 They return six cells: value, from_inputs, from_settings, scatter, total and note.
 Batch functions take equal-length ranges and return a column, including an empty column for empty ranges.

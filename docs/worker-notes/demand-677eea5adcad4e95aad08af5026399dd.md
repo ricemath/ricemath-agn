@@ -2,3 +2,4 @@ Inspect remaining lint exceptions and remove those whose code can satisfy the li
 Keep public APIs and numeric results unchanged; update baseline parts with each fix.
 Run focused checks through mw-test; the merge runner owns the full gate.
 Removed broad allowances from the shared C test helper to expose the exact Clippy failures; next fix those failures and retest its consumers.
+Shared-helper cleanup removes unchecked indexing, broad visibility, implicit raw-pointer borrows and float-constant comparisons; settings-test lint failures identify missing safety comments and grouped unsafe operations.

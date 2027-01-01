@@ -1,1 +1,2 @@
 - Java: add all ten C batch calls with caller-owned output arrays, settings overloads, partial results and the first failed row in `AgnException.failedIndex()`; replay existing reference data.
+- Generate Kotlin batch wrappers with Kotlin return and classification-array types when Java batch bindings are present.

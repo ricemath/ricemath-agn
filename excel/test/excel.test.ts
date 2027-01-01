@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ExcelError, SPECS, functions, invoke, register, start } from "../src/index.ts";
+import * as agn from "../../wasm/js/index.js";
 import { headerForms, missing } from "./coverage.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -95,6 +96,71 @@ test("reference data: each result agrees with the generator value at 1e-12", () 
     }
   }
   assert.ok(rows > 100, `only ${rows} rows replayed`);
+});
+
+test("budget and batch forms replay every generated plain API fixture", () => {
+  // Given oracle-generated cases, when each new form runs, then values and cell shapes agree.
+  const seen = new Set<string>();
+  const defaults = call("SETTINGS_DESCRIBE") as Array<[string, unknown, number]>;
+  const exports = agn as unknown as Record<string, Record<string, number>>;
+  const argument = (raw: string): unknown => {
+    const value = raw.trim();
+    if (value.startsWith("&Settings::DEFAULT.")) {
+      const key = value.slice("&Settings::DEFAULT.".length);
+      return defaults.find((r) => r[0] === key)?.[1];
+    }
+    if (value.includes("::")) {
+      const [type = "", field = ""] = value.split("::");
+      return exports[type]?.[field];
+    }
+    return Number(value.replaceAll("_", ""));
+  };
+  for (const line of text("tests/data/plain_api.tsv").trim().split("\n")) {
+    const m = /^(\w+)\((.*)\)\tOk\((.*)\)$/.exec(line);
+    if (!m) continue;
+    const [, base = "", raw = "", expected = ""] = m;
+    const args = raw.split(",").map(argument);
+    if (args.some((a) => a === undefined || (typeof a === "number" && !Number.isFinite(a)))) continue;
+    const want = expected in (exports.EmissionLineClass ?? {})
+      ? exports.EmissionLineClass?.[expected] : Number(expected);
+    if (want === undefined || !Number.isFinite(want)) continue;
+    for (const spec of SPECS.filter((s) => s.mode && s.name === `${base}_${s.mode}`)) {
+      assert.equal(args.length, spec.params.length, spec.name);
+      const close = (got: unknown, value: number): void => {
+        assert.ok(typeof got === "number" && Math.abs(got - value) <= 1e-12 * Math.max(Math.abs(value), 1), spec.name);
+      };
+      if (spec.mode === "budget") {
+        const sd = spec.params.filter((p) => p.measured).map(() => 0);
+        const row = (call(spec.excel, ...args, ...sd) as unknown[][])[0];
+        assert.ok(row && row.length === 6);
+        close(row[0], want);
+        assert.equal(row[1], 0);
+        close(row[4], Math.hypot(row[1] as number, row[2] as number, row[3] as number));
+        const uncertain = (call(`${base.toUpperCase()}_U`, ...args, ...sd) as unknown[][])[0];
+        close(row[4], uncertain?.[1] as number);
+        const nonzero = spec.params.filter((p) => p.measured).map((p) => Math.abs(args[spec.params.indexOf(p)] as number) / 100);
+        const changed = (call(spec.excel, ...args, ...nonzero) as unknown[][])[0];
+        const u = (call(`${base.toUpperCase()}_U`, ...args, ...nonzero) as unknown[][])[0];
+        assert.ok(changed);
+        close(changed[4], u?.[1] as number);
+        assert.equal(thrown(() => call(spec.excel, ...args, ...sd.map(() => -1))).code, "#NUM!");
+      } else {
+        const ranges = args.map((a, i) => spec.params[i]?.kind === "a" ? [[a], [a]] : a);
+        const rows = call(spec.excel, ...ranges) as number[][];
+        assert.equal(rows.length, 2);
+        for (const row of rows) { assert.equal(row.length, 1); close(row[0], want); }
+        const empty = args.map((a, i) => spec.params[i]?.kind === "a" ? [] : a);
+        assert.deepEqual(call(spec.excel, ...empty), []);
+        const first = spec.params.findIndex((p) => p.kind === "a");
+        const blank = [...ranges]; blank[first] = [[null], [args[first]]];
+        assert.equal(thrown(() => call(spec.excel, ...blank)).code, "#VALUE!");
+        const short = [...ranges]; short[first] = [];
+        assert.equal(thrown(() => call(spec.excel, ...short)).code, "#VALUE!");
+      }
+      seen.add(spec.name);
+    }
+  }
+  assert.deepEqual([...seen].sort(), SPECS.filter((s) => s.mode).map((s) => s.name).sort());
 });
 
 test("an invalid input gives the error kind and the argument name, and the process goes on", () => {

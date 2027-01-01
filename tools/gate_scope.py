@@ -211,14 +211,14 @@ def gate_sections(text: str) -> list[tuple[str, str]]:
         if loop is None:
             parts.append((title, body))
             continue
-        parts.append(("", body[:loop.start()]))
+        parts.append(("", body[: loop.start()]))
         for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
             content = path.read_text()
             titles = re.findall(r'\bstep "([^"\n]*)"', content)
             # A part runs in its own shell; keep that boundary and its local setup.
             part_title = titles[0] if titles else ""
             parts.append((part_title, "(\n" + content + "\n)\n"))
-        parts.append(("", body[loop.end():]))
+        parts.append(("", body[loop.end() :]))
     return parts
 
 
@@ -240,7 +240,9 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
     out |= {
         i
         for i, (title, body) in enumerate(parts)
-        if i and not title and i + 1 in out
+        if i
+        and not title
+        and i + 1 in out
         and all(SETUP.fullmatch(line) for line in body.splitlines())
     }
     # A step that sets a name or fills a build folder for a later step stays in the gate.
@@ -293,6 +295,12 @@ def self_test() -> int:
             (["tools/language_gaps/php.txt", "tools/lint/php.toml"], {"php"}),
             (["tools/gen_php.py", "docs/php.md"], {"php"}),
             (["tools/gate.d/50-basics.sh"], None),
+            (["tools/gate.d/55-excel-xll.sh"], {"xll", "excel", "wasm"}),
+            (["tools/lint/check-php.toml"], {"php"}),
+            (["tools/lint/ruff.toml"], None),
+            (["docs/c-api.md"], None),
+            (["docs/unrecognized.bin"], None),
+            (["php/a.php", "tests/gate_scope.rs"], {"php", "rust"}),
             (["capi/tests/smoke.c"], None),
             (["unknown/file"], None),
             (["wasm/src/lib.rs"], {"wasm", "excel", "sheets", "xll"}),
@@ -305,6 +313,14 @@ def self_test() -> int:
     for lang in [*LANGUAGES, "rust", ""]:
         langs = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
         errors.extend(check_shortened(text, lang, langs or set()))
+    synthetic = (
+        'step "MATLAB: tests"\nmex_dir="target/mex"\n'
+        'RMX_DIR="$mex_dir" octave --eval "run_tests"\n'
+        'step "PHP: tests"\nprintf "php\\n"\n'
+    )
+    short, _ = shorten(synthetic, {"php"})
+    if "octave" in short or 'step "PHP: tests"' not in short:
+        errors.append("an environment-prefixed command escaped its language step")
     print("\n".join(errors) or "gate_scope self-test: ok")
     return 1 if errors else 0
 
@@ -317,10 +333,22 @@ def check_shortened(text: str, lang: str, langs: set[str]) -> list[str]:
         (valid(short), "the shell cannot read the shorter gate"),
         (not any(language(title) in langs for title in left_out), "its own step is left out"),
         ("GATE GREEN (SCOPED)" in short, "the scoped success marker is missing"),
-        (all(language(title) in {None, *langs} for title in retained), "an unrelated binding step remains"),
-        (any(title.startswith("Made files: user pages") for title in retained), "a repository check is missing"),
-        (lang != "rust" or not any(CORE.match(title) for title in left_out), "a Rust step is missing"),
-        (lang == "rust" or not any(CORE.match(title) for title in retained), "an unneeded Rust step remains"),
+        (
+            all(language(title) in {None, *langs} for title in retained),
+            "an unrelated binding step remains",
+        ),
+        (
+            any(title.startswith("Made files: user pages") for title in retained),
+            "a repository check is missing",
+        ),
+        (
+            lang != "rust" or not any(CORE.match(title) for title in left_out),
+            "a Rust step is missing",
+        ),
+        (
+            lang == "rust" or not any(CORE.match(title) for title in retained),
+            "an unneeded Rust step remains",
+        ),
         ("for part in tools/gate.d/" not in short, "the unfiltered gate-part loop remains"),
         (lang == "perl" or 'step "Perl: CPAN archive' not in short, "the Perl gate part remains"),
         (lang != "php" or 'step "PHP package tests"' in short, "its package test is missing"),

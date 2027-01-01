@@ -61,3 +61,59 @@ assert kept(['unknown/file']) is None
         String::from_utf8_lossy(&out.stderr)
     );
 }
+
+/// Given a review base, selection writes a scoped script; missing or unknown input uses the whole gate.
+#[test]
+fn review_scope_cli_is_conservative() {
+    if !Path::new(ROOT).join("tools/gate_scope.py").is_file() {
+        return;
+    }
+    let Ok(out) = Command::new("python3")
+        .args([
+            "-I",
+            "-c",
+            r#"
+import contextlib
+import io
+import os
+import runpy
+import sys
+import tempfile
+from pathlib import Path
+scope = runpy.run_path('tools/gate_scope.py')
+main = scope['main']
+namespace = main.__globals__
+with tempfile.TemporaryDirectory() as directory:
+    output = Path(directory) / 'review.sh'
+    sys.argv = ['gate_scope.py', str(output)]
+    os.environ.pop('SKYBUILD_REVIEW_BASE', None)
+    assert main() == scope['WHOLE']
+    assert not output.exists()
+    for files in (['unknown/file'], ['src/lib.rs'], ['capi/include/header.h']):
+        namespace['changed_files'] = lambda base: files
+        assert main() == scope['WHOLE']
+        assert not output.exists()
+    namespace['changed_files'] = lambda base: ['php/test.php']
+    with contextlib.redirect_stdout(io.StringIO()) as captured:
+        assert main() == 0
+    script = output.read_text()
+    assert 'step "PHP package tests"' in script
+    assert 'step "Python: generated files"' not in script
+    assert 'step "C#: NuGet' not in script
+    assert 'step "Perl: CPAN' not in script
+    assert 'step "Made files: user pages' in script
+    assert 'skipped 0' in captured.getvalue()
+    assert scope['valid'](script)
+"#,
+        ])
+        .current_dir(ROOT)
+        .output()
+    else {
+        panic!("python3 runs the review CLI regression");
+    };
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}

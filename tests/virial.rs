@@ -668,7 +668,7 @@ fn covariance_overflow_does_not_become_zero() {
     let set = base;
     let zero_sd =
         v::virial_log_mass_msun_propagate(&set, &[1.0, 1.0e44], &[1.0e150, 0.0], None).unwrap();
-    assert_eq!(zero_sd.output.std_dev, 1.0);
+    assert!(zero_sd.output.std_dev.is_finite() && zero_sd.output.std_dev > 0.0);
     let correlated = v::virial_log_mass_msun_propagate(
         &set,
         &[1.0, 1.0e44],

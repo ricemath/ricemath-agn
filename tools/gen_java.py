@@ -117,6 +117,7 @@ def batches():
         if not name.endswith("_batch"):
             continue
         inputs = []
+        output = None
         for argument in arguments:
             field = argument.split()[-1].lstrip("*")
             if field in ("settings", "set_key_len", "n", "out_failed_index", "detail"):
@@ -127,6 +128,8 @@ def batches():
             kind = ("String" if field == "set_key" else "double[]" if "double*" in argument
                     else JAVA_ENUM[gp.ENUM_OF[field]] if "int32_t" in argument else "double")
             inputs.append((field, kind))
+        if output is None:
+            raise ValueError(f"batch {name} has no out_values parameter")
         yield name, comment, inputs, output, any("settings" in a for a in arguments)
 
 

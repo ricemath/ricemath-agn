@@ -396,9 +396,16 @@ def readme(funcs, simple, special):
                    f"Result: {'a whole number (class code)' if info['out'] == 'i' else 'a real number'}"
                    f"{'; with `measured` arguments, an `uncertain` value' if e['unc'] else ''}"
                    f"{'; `' + b + '_budget` gives the parts of the uncertainty' if e['budget'] else ''}.\n")
-    deferred = {n for n, _, _ in funcs if any(n.endswith(s) and n[:-len(s)] in {x[0] for x in funcs} for s in ("_f32", "_ratio", "_i64"))}
-    sp = "\n".join(f"- `{n}`: the forms of this language come with its own task." if n in deferred else f"- `{n}`: arrays or structures as arguments: call `rm_agn_{n}` from the module "
-                   f"`ricemath_agn_c` with `c_loc` pointers." for n in special)
+    names = {n for n, _, _ in funcs}
+    deferred = {n for n in special if any(n.endswith(s) and n[:-len(s)] in names
+                for s in ("_f32", "_ratio", "_i64"))}
+    sp = [f"- `{n}`: arrays or structures as arguments: call `rm_agn_{n}` from the module "
+          "`ricemath_agn_c` with `c_loc` pointers." for n in special if n not in deferred]
+    # Keep every deferred name explicit, with one reason per plain function.
+    for base in sorted({n.rsplit("_", 1)[0] for n in deferred}):
+        forms = ", ".join(f"`{n}`" for n in sorted(deferred) if n.rsplit("_", 1)[0] == base)
+        sp.append(f"- {forms}: the forms of this language come with its own task.")
+    sp = "\n".join(sp)
     return (t.replace("@EXAMPLE@", ex.rstrip()).replace("@OUTPUT@", exp.rstrip())
             .replace("@FUNCTIONS@", "\n".join(out).rstrip()).replace("@C_ONLY@", sp))
 

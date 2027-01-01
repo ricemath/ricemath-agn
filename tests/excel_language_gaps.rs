@@ -14,7 +14,7 @@ fn excel_budget_batch_and_settings_gaps_are_closed() {
         .args([
             "-I",
             "-c",
-            r#"
+            r"
 import runpy
 from pathlib import Path
 m = runpy.run_path('tools/check_language_functions.py')
@@ -28,7 +28,7 @@ assert not errors, '\n'.join(errors)
 gaps = m['read_gaps'](root / m['GAPS'])
 assert not {n for x, n in gaps if x == 'excel' and
     (n.endswith(('_budget', '_batch')) or n.startswith('settings_'))}
-"#,
+",
         ])
         .current_dir(root)
         .output()

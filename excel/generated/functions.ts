@@ -1641,5 +1641,645 @@ export const SPECS: readonly Spec[] = [
   "reason": "",
   "module": "",
   "description": "The 2-10 keV luminosity in erg/s from a flux in erg/s/cm^2, a distance in Mpc, a redshift and a photon index."
+ },
+ {
+  "name": "accretion_rate_thin_disc_msun_yr_budget",
+  "excel": "ACCRETION_RATE_THIN_DISC_MSUN_YR_BUDGET",
+  "js": "accretionRateThinDiscMsunYrBudget",
+  "params": [
+   {
+    "name": "luminosity_opt_erg_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "mass_msun",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "cos_inclination",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'accretion_rate_thin_disc_msun_yr' (eddington), with the three parts of the uncertainty."
+ },
+ {
+  "name": "bolometric_lf_per_dex_mpc3_batch",
+  "excel": "BOLOMETRIC_LF_PER_DEX_MPC3_BATCH",
+  "js": "bolometricLfPerDexMpc3Batch",
+  "params": [
+   {
+    "name": "log_luminosity_bol_erg_s",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "redshift",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift)."
+ },
+ {
+  "name": "bolometric_luminosity_constant_erg_s_budget",
+  "excel": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_BUDGET",
+  "js": "bolometricLuminosityConstantErgSBudget",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'bolometric_luminosity_constant_erg_s' (bolometric), with the three parts of the uncertainty. The first argument is a calibration set, by key."
+ },
+ {
+  "name": "bolometric_luminosity_continuum_erg_s_batch",
+  "excel": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_BATCH",
+  "js": "bolometricLuminosityContinuumErgSBatch",
+  "params": [
+   {
+    "name": "band",
+    "kind": "i",
+    "measured": false
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*')."
+ },
+ {
+  "name": "bolometric_luminosity_xray_erg_s_budget",
+  "excel": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_BUDGET",
+  "js": "bolometricLuminosityXrayErgSBudget",
+  "params": [
+   {
+    "name": "luminosity_2_10_kev_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'bolometric_luminosity_xray_erg_s' (bolometric), with the three parts of the uncertainty."
+ },
+ {
+  "name": "dimensionless_accretion_rate_thin_disc_budget",
+  "excel": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_BUDGET",
+  "js": "dimensionlessAccretionRateThinDiscBudget",
+  "params": [
+   {
+    "name": "luminosity_5100_erg_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "mass_msun",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "cos_inclination",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'dimensionless_accretion_rate_thin_disc' (eddington), with the three parts of the uncertainty."
+ },
+ {
+  "name": "double_power_law_per_dex_batch",
+  "excel": "DOUBLE_POWER_LAW_PER_DEX_BATCH",
+  "js": "doublePowerLawPerDexBatch",
+  "params": [
+   {
+    "name": "log_luminosity",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "log_luminosity_star",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "phi_star",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "gamma_1",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "gamma_2",
+    "kind": "d",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the double power law per dex; the four parameters are the same for the whole array."
+ },
+ {
+  "name": "double_power_law_per_mag_batch",
+  "excel": "DOUBLE_POWER_LAW_PER_MAG_BATCH",
+  "js": "doublePowerLawPerMagBatch",
+  "params": [
+   {
+    "name": "absolute_magnitude",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "magnitude_star",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "phi_star_per_mag",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "alpha",
+    "kind": "d",
+    "measured": false
+   },
+   {
+    "name": "beta",
+    "kind": "d",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the double power law per magnitude; the four parameters are the same for the whole array."
+ },
+ {
+  "name": "eddington_ratio_batch",
+  "excel": "EDDINGTON_RATIO_BATCH",
+  "js": "eddingtonRatioBatch",
+  "params": [
+   {
+    "name": "luminosity_bol_erg_s",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "mass_msun",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses."
+ },
+ {
+  "name": "hbeta_log_radius_light_days_budget",
+  "excel": "HBETA_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+  "js": "hbetaLogRadiusLightDaysBudget",
+  "params": [
+   {
+    "name": "luminosity_5100_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'hbeta_log_radius_light_days' (virial), with the three parts of the uncertainty."
+ },
+ {
+  "name": "host_log_mass_msun_budget",
+  "excel": "HOST_LOG_MASS_MSUN_BUDGET",
+  "js": "hostLogMassMsunBudget",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "host_property",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'host_log_mass_msun' (scaling), with the three parts of the uncertainty. The first argument is a calibration set, by key."
+ },
+ {
+  "name": "log_cavity_power_erg_s_budget",
+  "excel": "LOG_CAVITY_POWER_ERG_S_BUDGET",
+  "js": "logCavityPowerErgSBudget",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "log_radio_luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'log_cavity_power_erg_s' (radio), with the three parts of the uncertainty. The first argument is a calibration set, by key."
+ },
+ {
+  "name": "log_luminosity_2_kev_erg_s_hz_budget",
+  "excel": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ_BUDGET",
+  "js": "logLuminosity2KevErgSHzBudget",
+  "params": [
+   {
+    "name": "log_luminosity_2500_erg_s_hz",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'log_luminosity_2_kev_erg_s_hz' (bolometric), with the three parts of the uncertainty."
+ },
+ {
+  "name": "log_mass_msun_from_fundamental_plane_budget",
+  "excel": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_BUDGET",
+  "js": "logMassMsunFromFundamentalPlaneBudget",
+  "params": [
+   {
+    "name": "log_radio_core_luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "log_luminosity_2_10_kev_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'log_mass_msun_from_fundamental_plane' (radio), with the three parts of the uncertainty."
+ },
+ {
+  "name": "log_radio_core_luminosity_erg_s_budget",
+  "excel": "LOG_RADIO_CORE_LUMINOSITY_ERG_S_BUDGET",
+  "js": "logRadioCoreLuminosityErgSBudget",
+  "params": [
+   {
+    "name": "log_luminosity_2_10_kev_erg_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "log_mass_msun",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'log_radio_core_luminosity_erg_s' (radio), with the three parts of the uncertainty."
+ },
+ {
+  "name": "nii_class_batch",
+  "excel": "NII_CLASS_BATCH",
+  "js": "niiClassBatch",
+  "params": [
+   {
+    "name": "log_nii_ha",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "log_oiii_hb",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "I",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram."
+ },
+ {
+  "name": "oi_class_batch",
+  "excel": "OI_CLASS_BATCH",
+  "js": "oiClassBatch",
+  "params": [
+   {
+    "name": "log_oi_ha",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "log_oiii_hb",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "I",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram."
+ },
+ {
+  "name": "radius_luminosity_log_radius_light_days_budget",
+  "excel": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+  "js": "radiusLuminosityLogRadiusLightDaysBudget",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'radius_luminosity_log_radius_light_days' (virial), with the three parts of the uncertainty. The first argument is a calibration set, by key."
+ },
+ {
+  "name": "sii_class_batch",
+  "excel": "SII_CLASS_BATCH",
+  "js": "siiClassBatch",
+  "params": [
+   {
+    "name": "log_sii_ha",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "log_oiii_hb",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "I",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram."
+ },
+ {
+  "name": "single_epoch_log_mass_msun_budget",
+  "excel": "SINGLE_EPOCH_LOG_MASS_MSUN_BUDGET",
+  "js": "singleEpochLogMassMsunBudget",
+  "params": [
+   {
+    "name": "line",
+    "kind": "i",
+    "measured": false
+   },
+   {
+    "name": "line_width_km_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'single_epoch_log_mass_msun' (virial), with the three parts of the uncertainty. Enums: 'line' is 'RM_AGN_LINE_*'."
+ },
+ {
+  "name": "single_epoch_log_mass_msun_batch",
+  "excel": "SINGLE_EPOCH_LOG_MASS_MSUN_BATCH",
+  "js": "singleEpochLogMassMsunBatch",
+  "params": [
+   {
+    "name": "line",
+    "kind": "i",
+    "measured": false
+   },
+   {
+    "name": "line_width_km_s",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'."
+ },
+ {
+  "name": "virial_log_mass_msun_budget",
+  "excel": "VIRIAL_LOG_MASS_MSUN_BUDGET",
+  "js": "virialLogMassMsunBudget",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "line_width_km_s",
+    "kind": "d",
+    "measured": true
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'virial_log_mass_msun' (virial), with the three parts of the uncertainty. The first argument is a calibration set, by key."
+ },
+ {
+  "name": "virial_log_mass_msun_batch",
+  "excel": "VIRIAL_LOG_MASS_MSUN_BATCH",
+  "js": "virialLogMassMsunBatch",
+  "params": [
+   {
+    "name": "set_key",
+    "kind": "t",
+    "measured": false
+   },
+   {
+    "name": "line_width_km_s",
+    "kind": "a",
+    "measured": false
+   },
+   {
+    "name": "luminosity_erg_s",
+    "kind": "a",
+    "measured": false
+   }
+  ],
+  "out": "D",
+  "plain": true,
+  "u": false,
+  "mode": "batch",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "For each element: the log mass in solar masses of a virial set (key), as 'rm_agn_virial_log_mass_msun'."
+ },
+ {
+  "name": "xray_bolometric_correction_budget",
+  "excel": "XRAY_BOLOMETRIC_CORRECTION_BUDGET",
+  "js": "xrayBolometricCorrectionBudget",
+  "params": [
+   {
+    "name": "luminosity_bol_erg_s",
+    "kind": "d",
+    "measured": true
+   }
+  ],
+  "out": "b",
+  "plain": true,
+  "u": false,
+  "mode": "budget",
+  "propagate": false,
+  "reason": "",
+  "module": "",
+  "description": "The 'budget' form of 'xray_bolometric_correction' (bolometric), with the three parts of the uncertainty."
  }
 ];

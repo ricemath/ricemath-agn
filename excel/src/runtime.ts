@@ -140,6 +140,33 @@ export function buildFunctions(): Map<string, Fn> {
       return fail(error);
     }
   };
+  const text = (v: unknown, name: string): string => {
+    if (typeof v !== "string") throw new ExcelError("#VALUE!", `${name}: text is needed`);
+    return v;
+  };
+  // Setters copy the settings: cached objects and the default are never mutated by a cell.
+  const copy = (t: unknown): agn.Settings => agn.Settings.fromYaml(yaml(settingsFrom(t)));
+  map.set("SETTINGS_FINGERPRINT", (t) => guard(() => {
+    const s = copy(t);
+    try { return s.fingerprint().toString(); } finally { s.free(); }
+  }));
+  map.set("SETTINGS_GET", (key, t) => guard(() => {
+    const s = copy(t);
+    try {
+      const m = s.get(text(key, "key"));
+      return [[m.value, m.stdDev]];
+    } finally { s.free(); }
+  }));
+  map.set("SETTINGS_SET", (key, value, sd = 0, t) => guard(() => {
+    const s = copy(t);
+    try { return s.set(text(key, "key"), num(value, "value"), num(sd, "std_dev")).yaml(); }
+    finally { s.free(); }
+  }));
+  map.set("SETTINGS_SET_NAMED", (key, setKey, t) => guard(() => {
+    const s = copy(t);
+    try { return s.setNamed(text(key, "key"), text(setKey, "set_key")).yaml(); }
+    finally { s.free(); }
+  }));
   map.set("SETTINGS_DEFAULT", () => guard(() => yaml(null)));
   map.set("SETTINGS_FROM_YAML", (t) => guard(() => yaml(agn.Settings.fromYaml(String(t)))));
   map.set("SETTINGS_FROM_ENV", (t) => guard(() => yaml(agn.Settings.fromEnvText(String(t)))));

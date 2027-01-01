@@ -152,8 +152,8 @@ fn grouped_omissions_require_each_name_and_a_reason() {
         missing(&r, &tmp),
         vec![
             "eddington_ratio_f32",
-            "eddington_ratio_i64",
-            "eddington_ratio_ratio"
+            "eddington_ratio_ratio",
+            "eddington_ratio_i64"
         ]
     );
     fs::remove_dir_all(tmp).unwrap();

@@ -525,13 +525,13 @@ def batch_files() -> dict[str, str]:
         ("Sii_Class", "Diagnostics", ["Log_Sii_Ha", "Log_Oiii_Hb"], [], True),
         ("Oi_Class", "Diagnostics", ["Log_Oi_Ha", "Log_Oiii_Hb"], [], True),
         ("Double_Power_Law_Per_Dex", "Lf", ["Log_Luminosity"],
-         [(n, "Real") for n in ["Log_Luminosity_Star", "Phi_Star", "Gamma_1", "Gamma_2"]], False),
+         [(n, "Real") for n in ("Log_Luminosity_Star", "Phi_Star", "Gamma_1", "Gamma_2")], False),
         ("Double_Power_Law_Per_Mag", "Lf", ["Absolute_Magnitude"],
-         [(n, "Real") for n in ["Magnitude_Star", "Phi_Star_Per_Mag", "Alpha", "Beta"]], False),
+         [(n, "Real") for n in ("Magnitude_Star", "Phi_Star_Per_Mag", "Alpha", "Beta")], False),
         ("Bolometric_Lf_Per_Dex_Mpc3", "Lf", ["Log_Luminosity_Bol_Erg_S", "Redshift"], [], True),
     ]
     imports = "\n".join(f"with Ricemath_Agn.{m};" for m in
-                        ["Bolometric", "Diagnostics", "Settings", "Uncertain", "Virial"])
+                        ("Bolometric", "Diagnostics", "Settings", "Uncertain", "Virial"))
     ads = [HEAD + imports, """--  Caller-owned arrays: equal lengths; independent lower bounds.
 --  Length failure leaves Values unchanged. Otherwise every row is evaluated,
 --  including rows after the first error. Failed_Index is a zero-based offset

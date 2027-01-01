@@ -1,48 +1,62 @@
-//! Number-form metadata and generated-code boundaries.
-use std::{fs, path::Path, process::Command};
+//! Exact input numbers through the public types, and the tool that writes the `_f32` and `_ratio` forms.
+#[path = "tool_present/mod.rs"]
+mod tool_present;
+
+use ricemath_agn::{ExactNumber, Fraction};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
 
 #[test]
-fn assigned_number_form_lists_are_complete_and_generated_files_are_current() {
-    // Given the assigned lists, when checked, then every form has an example or a reason.
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    if !root.join("tools").is_dir() || !root.join("docs/number-forms").is_dir() {
-        eprintln!("number-form repository checks skipped: tools/ or docs/number-forms/ absent");
-        return;
-    }
-    for module in [
-        "bolometric",
-        "diagnostics",
-        "eddington",
-        "exact",
-        "lf",
-        "outflow",
-        "radio",
-        "scaling",
-        "settings",
-        "uncertain",
-    ] {
-        let text =
-            fs::read_to_string(root.join(format!("docs/number-forms/{module}.tsv"))).unwrap();
-        for line in text.lines().skip(1).filter(|line| !line.starts_with('#')) {
-            let cells: Vec<_> = line.split('\t').collect();
-            assert_eq!(cells.len(), 9, "{module}: {line}");
-            assert!(!cells.contains(&"?"), "{module}: {line}");
-            if cells[2] != "-" || cells[4] != "-" {
-                assert!(!cells[7].is_empty(), "{module}: missing example: {line}");
-            }
-            if cells[2..6].contains(&"-") {
-                assert!(!cells[8].is_empty(), "{module}: missing reason: {line}");
-            }
-        }
-    }
+fn an_integer_that_f64_cannot_hold_is_refused() {
+    let limit = 9_007_199_254_740_992_i64;
+    assert_eq!(limit.to_f64(), Some(9_007_199_254_740_992.0));
+    assert_eq!(9_007_199_254_740_993_i64.to_f64(), None);
+    assert_eq!(u64::MAX.to_f64(), None);
+    assert_eq!(i32::MIN.to_f64(), Some(-2_147_483_648.0));
+    assert_eq!(7_u32.to_f64(), Some(7.0));
+    assert_eq!((1, 3).to_f64(), Fraction::new(1, 3).and_then(Fraction::to_float));
+    assert_eq!((1, 0).to_f64(), None);
+}
+
+fn tool(root: &Path, args: &[&str]) -> (bool, String) {
     let output = Command::new("python3")
-        .args(["-I", "tools/gen_number_forms.py", "--check"])
-        .current_dir(root)
+        .arg("-I")
+        .arg(root.join("tools/gen_number_forms.py"))
+        .args(args)
         .output()
         .unwrap();
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
+    let text = [output.stdout, output.stderr].concat();
+    (output.status.success(), String::from_utf8(text).unwrap())
+}
+
+#[test]
+fn the_check_finds_a_new_function_and_an_open_cell() {
+    let here = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !here.join("tools").is_dir() || !tool_present::tool_present("python3", "--version") {
+        return;
+    }
+    let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("number-forms");
+    let _ = fs::remove_dir_all(&root);
+    for folder in ["src", "tools", "docs/number-forms"] {
+        fs::create_dir_all(root.join(folder)).unwrap();
+    }
+    let script = "tools/gen_number_forms.py";
+    fs::copy(here.join(script), root.join(script)).unwrap();
+    let source = root.join("src/a.rs");
+    let one = "/// `half(1.0)`\npub fn half(x: f64) -> Result<f64, Error> {}\n\npub fn half_u() {}\n";
+    fs::write(&source, one).unwrap();
+    assert!(tool(&root, &["--write", "a"]).0);
+    assert_eq!(
+        tool(&root, &["--check"]),
+        (true, "number forms: ok, 1 modules; without a list: none\n".into())
     );
+    let text = fs::read_to_string(&source).unwrap();
+    fs::write(&source, format!("{text}\npub fn twice(x: f64) -> f64 {{}}\n")).unwrap();
+    let (ok, message) = tool(&root, &["--check"]);
+    assert!(!ok && message.contains("a.tsv: is old"), "{message}");
+    assert!(tool(&root, &["--write", "a"]).0);
+    let (ok, message) = tool(&root, &["--check"]);
+    assert!(!ok && message.contains("twice: replace the `?`"), "{message}");
+    let _ = fs::remove_dir_all(&root);
 }

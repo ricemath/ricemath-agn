@@ -91,6 +91,31 @@ def number_forms():
     return {(r[col["function"]], f) for r in rows[1:] for f in ("f32", "ratio") if r[col[f]] != "-"}
 
 
+def add_number_form(calls, name, args, number_form, wanted):
+    base, form = split_form(name[: -len(number_form) - 1])
+    if form not in ("plain", "with") or (base, number_form) not in wanted:
+        return
+    params, out = parse_params(args)
+    if params is not None:
+        calls.setdefault(base, {})[number_form + ("_with" if form == "with" else "")] = {
+            "p": params, "o": out}
+
+
+def rename_inputs(calls):
+    """A `_u` form can name its inputs in other words than the plain form: the plain names win."""
+    for forms in calls.values():
+        base = forms.get("plain") or forms.get("with")
+        if not base:
+            continue
+        keep = [p for p in base["p"] if p[1] != "s"]
+        for form in ("u", "budget"):
+            own = [p for p in forms[form]["p"] if p[1] != "s"] if form in forms else keep
+            if len(own) == len(keep) and [p[0] for p in own] != [p[0] for p in keep]:
+                renamed = iter(keep)
+                forms[form]["p"] = [p if p[1] == "s" else [next(renamed)[0], p[1]]
+                                    for p in forms[form]["p"]]
+
+
 def parse_header(text):
     calls = {}
     wanted = number_forms()
@@ -102,35 +127,15 @@ def parse_header(text):
         if number_form == "i64":
             continue  # an integer goes in through the ratio form, as a bigint
         if number_form:
-            base, form = split_form(name[: -len(number_form) - 1])
-            if form not in ("plain", "with") or (base, number_form) not in wanted:
-                continue
-            params, out = parse_params(args)
-            if params is not None:
-                calls.setdefault(base, {})[number_form + ("_with" if form == "with" else "")] = {
-                    "p": params, "o": out}
+            add_number_form(calls, name, args, number_form, wanted)
             continue
         if name.startswith(("settings_", "wasm_")) or name.endswith("_propagate"):
             continue
         name, form = split_form(name)
         params, out = parse_params(args, form == "batch")
-        if params is None:
-            continue
-        calls.setdefault(name, {})[form] = {"p": params, "o": out}
-    # A `_u` form can name its inputs in other words than the plain form (`x` for the same input):
-    # the plain names are the names of the JavaScript function.
-    for forms in calls.values():
-        base = forms.get("plain") or forms.get("with")
-        if not base:
-            continue
-        keep = [p for p in base["p"] if p[1] != "s"]
-        for form in ("u", "budget"):
-            if form in forms:
-                own = [p for p in forms[form]["p"] if p[1] != "s"]
-                if len(own) == len(keep) and [p[0] for p in own] != [p[0] for p in keep]:
-                    renamed = iter(keep)
-                    forms[form]["p"] = [p if p[1] == "s" else [next(renamed)[0], p[1]]
-                                        for p in forms[form]["p"]]
+        if params is not None:
+            calls.setdefault(name, {})[form] = {"p": params, "o": out}
+    rename_inputs(calls)
     return calls
 
 

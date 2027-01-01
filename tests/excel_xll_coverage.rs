@@ -167,3 +167,21 @@ fn not_written_yet_is_not_a_reason() {
 fn the_user_page_has_its_mark() {
     assert!(read("excel-xll/README.md").starts_with("<!-- user-page -->"));
 }
+
+#[test]
+fn assigned_settings_calls_have_exports_registration_and_user_help() {
+    // Given the settings gaps, when built, then each worksheet call is exported and documented.
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("excel-xll").is_dir() {
+        eprintln!("excel-xll/ is absent from the crate package; skipping repository check");
+        return;
+    }
+    let code = read("excel-xll/src/xll.c");
+    let page = read("excel-xll/README.md");
+    for name in ["SET", "SET_FRACTION", "SET_NAMED", "VALIDATE", "FINGERPRINT"] {
+        let symbol = format!("RMAGN_SETTINGS_{name}");
+        assert!(code.contains(&format!("XLOPER12* {symbol}(")), "{symbol}: no export");
+        assert!(code.contains(&format!("{{\"{symbol}\", \"Q")), "{symbol}: no registration");
+        assert!(page.contains(&symbol), "{symbol}: no user help");
+    }
+}

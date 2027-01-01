@@ -159,3 +159,42 @@ assert(bindingNames('int32_t rm_agn_eddington_ratio_unknown(void);')
         String::from_utf8_lossy(&output.stderr)
     );
 }
+
+// Given C-only forms, Excel defers paired names while orphan and unknown names remain errors.
+#[test]
+fn excel_coverage_defers_only_number_forms_with_plain_exports() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("excel/test/coverage.ts").is_file() {
+        return;
+    }
+    let output = std::process::Command::new("node")
+        .args([
+            "--input-type=module",
+            "-e",
+            r"
+import assert from 'node:assert/strict';
+import { missing } from './excel/test/coverage.ts';
+const declaration = name => `int32_t rm_agn_${name}(void);`;
+for (const base of ['plain', 'plain_with']) {
+    for (const suffix of ['_f32', '_ratio', '_i64']) {
+        const form = base + suffix;
+        const header = declaration(base) + declaration(form);
+        assert.deepEqual(missing(header, new Set(['PLAIN']), ''), []);
+        assert.deepEqual(missing(header, new Set(), ''), ['PLAIN']);
+        assert.deepEqual(missing(declaration(form), new Set(['PLAIN']), ''),
+            [form.toUpperCase()]);
+    }
+}
+assert.deepEqual(missing(declaration('plain_unknown'), new Set(['PLAIN']), ''),
+    ['PLAIN_UNKNOWN']);
+",
+        ])
+        .current_dir(root)
+        .output()
+        .expect("run Excel header coverage regression");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}

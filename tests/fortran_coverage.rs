@@ -62,11 +62,14 @@ fn missing(root: &Path, dir: &Path) -> Vec<String> {
                         || m.starts_with("!>")
                 })
         });
-        let prefix = format!("- `{n}`: ");
-        let in_readme = readme.lines().any(|l| {
-            l.strip_prefix(&prefix).is_some_and(|reason| {
-                reason.len() > 10 && !reason.to_lowercase().contains("not written yet")
-            })
+        let in_readme = readme.lines().any(|line| {
+            line.strip_prefix("- ")
+                .and_then(|line| line.split_once(": "))
+                .is_some_and(|(names, reason)| {
+                    names.split(", ").any(|name| name == format!("`{n}`"))
+                        && reason.len() > 10
+                        && !reason.to_lowercase().contains("not written yet")
+                })
         });
         if !in_code && !in_readme {
             out.push(n);

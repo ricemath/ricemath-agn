@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as agn from "../index.js";
-import { bindingNames } from "./header_names.mjs";
+import { bindingNames, numberForm } from "./header_names.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const text = (/** @type {string} */ p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -30,7 +30,9 @@ test("the JavaScript names are the public Rust functions", () => {
     .filter((f) => f.endsWith(".yaml")).map((f) => f.slice(0, -5));
   const header = text("capi/include/ricemath_agn.h");
   const bases = bindingNames(header);
+  const specs = new Set(specNames);
   for (const n of specNames) {
+    if (numberForm(n, specs)) continue;
     const base = n.replace(/_batch$/, "");
     const want = camel(base) + (n.endsWith("_batch") ? "Batch" : "");
     assert.equal(typeof A[want], "function", `no JavaScript function for ${n}`);

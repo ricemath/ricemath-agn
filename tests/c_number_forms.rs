@@ -127,8 +127,16 @@ fn javascript_coverage_defers_only_number_forms_with_plain_exports() {
             r"
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { bindingNames } from './wasm/js/test/header_names.mjs';
+import { bindingNames, numberForm } from './wasm/js/test/header_names.mjs';
 const header = fs.readFileSync('capi/include/ricemath_agn.h', 'utf8');
+const specs = new Set(fs.readdirSync('spec/functions').filter(n => n.endsWith('.yaml'))
+    .map(n => n.slice(0, -5)));
+assert(numberForm('bolometric_luminosity_constant_erg_s_f32', specs));
+for (const suffix of ['_f32', '_ratio', '_i64']) {
+    assert(numberForm('plain' + suffix, new Set(['plain'])));
+    assert(!numberForm('orphan' + suffix, specs));
+}
+assert(!numberForm('plain_unknown', new Set(['plain'])));
 const names = bindingNames(header);
 assert(names.has('eddington_ratio'));
 for (const suffix of ['_f32', '_ratio', '_i64']) {

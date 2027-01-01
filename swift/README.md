@@ -185,6 +185,309 @@ column is one call). The table is written by `tools/gen_swift.py`.
 | not in this package | phiStarPerDex, gamma1, gamma2 | The parameters of the magnitude form from those of the dex form | gives a struct of three parameters; use the C function directly in this release |
 | not in this package | accessibleVolumesMpc3, binWidth | The 1/Vmax density of the accessible volumes in Mpc^3 of the sources of a bin and the bin width | takes an array of volumes and a bin width; use the C function directly in this release |
 | not in this package | nodes, accessibleVolumesMpc3 | The density of a count in a bin from the nodes and the accessible volumes in Mpc^3 | takes a count and two arrays of different lengths; use the C function directly in this release |
+| not in this package | - | Number form of 'bolometric_luminosity_constant_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'bolometric_luminosity_constant_erg_s' | the forms of this language come with its own task |
+| not in this package | luminosityErgS, outValue | Number form of 'bolometric_luminosity_constant_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'bolometric_luminosity_power_law_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'bolometric_luminosity_power_law_erg_s' | the forms of this language come with its own task |
+| not in this package | luminosityErgS, outValue | Number form of 'bolometric_luminosity_power_law_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'xray_bolometric_correction_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'xray_bolometric_correction_with' | the forms of this language come with its own task |
+| not in this package | luminosityBolErgS, outValue | Number form of 'xray_bolometric_correction_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'bolometric_luminosity_xray_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'bolometric_luminosity_xray_erg_s_with' | the forms of this language come with its own task |
+| not in this package | luminosity210KevErgS, outValue | Number form of 'bolometric_luminosity_xray_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'alpha_ox' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'alpha_ox' | the forms of this language come with its own task |
+| not in this package | luminosity2500ErgSHz, luminosity2KevErgSHz, outValue | Number form of 'alpha_ox' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'alpha_ox_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'alpha_ox_with' | the forms of this language come with its own task |
+| not in this package | luminosity2500ErgSHz, luminosity2KevErgSHz, outValue | Number form of 'alpha_ox_with' | the forms of this language come with its own task |
+| not in this package | band | Number form of 'bolometric_luminosity_continuum_erg_s' | the forms of this language come with its own task |
+| not in this package | band, outValue | Number form of 'bolometric_luminosity_continuum_erg_s' | the forms of this language come with its own task |
+| not in this package | band, luminosityErgS, outValue | Number form of 'bolometric_luminosity_continuum_erg_s' | the forms of this language come with its own task |
+| not in this package | band | Number form of 'bolometric_luminosity_continuum_erg_s_with' | the forms of this language come with its own task |
+| not in this package | band, outValue | Number form of 'bolometric_luminosity_continuum_erg_s_with' | the forms of this language come with its own task |
+| not in this package | band, luminosityErgS, outValue | Number form of 'bolometric_luminosity_continuum_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_luminosity_2_kev_erg_s_hz' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_luminosity_2_kev_erg_s_hz' | the forms of this language come with its own task |
+| not in this package | logLuminosity2500ErgSHz, outValue | Number form of 'log_luminosity_2_kev_erg_s_hz' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_luminosity_2_kev_erg_s_hz_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_luminosity_2_kev_erg_s_hz_with' | the forms of this language come with its own task |
+| not in this package | logLuminosity2500ErgSHz, outValue | Number form of 'log_luminosity_2_kev_erg_s_hz_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'alpha_ox_expected' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'alpha_ox_expected' | the forms of this language come with its own task |
+| not in this package | logLuminosity2500ErgSHz, outValue | Number form of 'alpha_ox_expected' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'alpha_ox_expected_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'alpha_ox_expected_with' | the forms of this language come with its own task |
+| not in this package | logLuminosity2500ErgSHz, outValue | Number form of 'alpha_ox_expected_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'demarcation_log_ratio' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'demarcation_log_ratio' | the forms of this language come with its own task |
+| not in this package | logX, outValue | Number form of 'demarcation_log_ratio' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'demarcation_excess_dex' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'demarcation_excess_dex' | the forms of this language come with its own task |
+| not in this package | logX, logY, outValue | Number form of 'demarcation_excess_dex' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'nii_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'nii_class' | the forms of this language come with its own task |
+| not in this package | logNiiHa, logOiiiHb | Number form of 'nii_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'nii_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'nii_class_with' | the forms of this language come with its own task |
+| not in this package | logNiiHa, logOiiiHb | Number form of 'nii_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sii_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sii_class' | the forms of this language come with its own task |
+| not in this package | logSiiHa, logOiiiHb | Number form of 'sii_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sii_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sii_class_with' | the forms of this language come with its own task |
+| not in this package | logSiiHa, logOiiiHb | Number form of 'sii_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'oi_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'oi_class' | the forms of this language come with its own task |
+| not in this package | logOiHa, logOiiiHb | Number form of 'oi_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'oi_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'oi_class_with' | the forms of this language come with its own task |
+| not in this package | logOiHa, logOiiiHb | Number form of 'oi_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'combined_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'combined_class' | the forms of this language come with its own task |
+| not in this package | logNiiHa, logSiiHa, logOiHa, logOiiiHb | Number form of 'combined_class' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'combined_class_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'combined_class_with' | the forms of this language come with its own task |
+| not in this package | logNiiHa, logSiiHa, logOiHa, logOiiiHb | Number form of 'combined_class_with' | the forms of this language come with its own task |
+| not in this package | doublet | Number form of 'electron_density_cm3' | the forms of this language come with its own task |
+| not in this package | doublet, outValue | Number form of 'electron_density_cm3' | the forms of this language come with its own task |
+| not in this package | doublet, ratio, outValue | Number form of 'electron_density_cm3' | the forms of this language come with its own task |
+| not in this package | doublet | Number form of 'electron_density_cm3_with' | the forms of this language come with its own task |
+| not in this package | doublet, outValue | Number form of 'electron_density_cm3_with' | the forms of this language come with its own task |
+| not in this package | doublet, ratio, outValue | Number form of 'electron_density_cm3_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'electron_temperature_oiii_k' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'electron_temperature_oiii_k' | the forms of this language come with its own task |
+| not in this package | ratio, outValue | Number form of 'electron_temperature_oiii_k' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'electron_temperature_oiii_k_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'electron_temperature_oiii_k_with' | the forms of this language come with its own task |
+| not in this package | ratio, outValue | Number form of 'electron_temperature_oiii_k_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | massMsun, outValue | Number form of 'eddington_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | massMsun, outValue | Number form of 'eddington_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_luminosity_opacity_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_luminosity_opacity_erg_s' | the forms of this language come with its own task |
+| not in this package | massMsun, opacityCm2G, outValue | Number form of 'eddington_luminosity_opacity_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_luminosity_opacity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_luminosity_opacity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | massMsun, opacityCm2G, outValue | Number form of 'eddington_luminosity_opacity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'electron_scattering_opacity_cm2_g' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'electron_scattering_opacity_cm2_g' | the forms of this language come with its own task |
+| not in this package | hydrogenMassFraction, outValue | Number form of 'electron_scattering_opacity_cm2_g' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'electron_scattering_opacity_cm2_g_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'electron_scattering_opacity_cm2_g_with' | the forms of this language come with its own task |
+| not in this package | hydrogenMassFraction, outValue | Number form of 'electron_scattering_opacity_cm2_g_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_ratio' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_ratio' | the forms of this language come with its own task |
+| not in this package | luminosityBolErgS, massMsun, outValue | Number form of 'eddington_ratio' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_ratio_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_ratio_with' | the forms of this language come with its own task |
+| not in this package | luminosityBolErgS, massMsun, outValue | Number form of 'eddington_ratio_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | luminosityBolErgS, outValue | Number form of 'accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | luminosityBolErgS, outValue | Number form of 'accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | massMsun, outValue | Number form of 'eddington_accretion_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'eddington_accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'eddington_accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | massMsun, outValue | Number form of 'eddington_accretion_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'salpeter_time_yr' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'salpeter_time_yr' | the forms of this language come with its own task |
+| not in this package | eddingtonRatio, outValue | Number form of 'salpeter_time_yr' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'salpeter_time_yr_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'salpeter_time_yr_with' | the forms of this language come with its own task |
+| not in this package | eddingtonRatio, outValue | Number form of 'salpeter_time_yr_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'mass_after_growth_msun' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'mass_after_growth_msun' | the forms of this language come with its own task |
+| not in this package | massMsun, eddingtonRatio, timeYr, outValue | Number form of 'mass_after_growth_msun' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'mass_after_growth_msun_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'mass_after_growth_msun_with' | the forms of this language come with its own task |
+| not in this package | massMsun, eddingtonRatio, timeYr, outValue | Number form of 'mass_after_growth_msun_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'accretion_rate_thin_disc_msun_yr' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'accretion_rate_thin_disc_msun_yr' | the forms of this language come with its own task |
+| not in this package | luminosityOptErgS, massMsun, cosInclination, outValue | Number form of 'accretion_rate_thin_disc_msun_yr' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'accretion_rate_thin_disc_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'accretion_rate_thin_disc_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | luminosityOptErgS, massMsun, cosInclination, outValue | Number form of 'accretion_rate_thin_disc_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'dimensionless_accretion_rate_thin_disc' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'dimensionless_accretion_rate_thin_disc' | the forms of this language come with its own task |
+| not in this package | luminosity5100ErgS, massMsun, cosInclination, outValue | Number form of 'dimensionless_accretion_rate_thin_disc' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'dimensionless_accretion_rate_thin_disc_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'dimensionless_accretion_rate_thin_disc_with' | the forms of this language come with its own task |
+| not in this package | luminosity5100ErgS, massMsun, cosInclination, outValue | Number form of 'dimensionless_accretion_rate_thin_disc_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'double_power_law_per_dex' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'double_power_law_per_dex' | the forms of this language come with its own task |
+| not in this package | logLuminosity, logLuminosityStar, phiStar, gamma1, gamma2, outValue | Number form of 'double_power_law_per_dex' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'double_power_law_per_mag' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'double_power_law_per_mag' | the forms of this language come with its own task |
+| not in this package | absoluteMagnitude, magnitudeStar, phiStarPerMag, alpha, beta, outValue | Number form of 'double_power_law_per_mag' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'bolometric_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'bolometric_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | logLuminosityBolErgS, redshift, outValue | Number form of 'bolometric_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'bolometric_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'bolometric_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | logLuminosityBolErgS, redshift, outValue | Number form of 'bolometric_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'xray_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'xray_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | logLuminosity210KevErgS, redshift, outValue | Number form of 'xray_lf_per_dex_mpc3' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'xray_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'xray_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | logLuminosity210KevErgS, redshift, outValue | Number form of 'xray_lf_per_dex_mpc3_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'irac_agn_selected' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'irac_agn_selected' | the forms of this language come with its own task |
+| not in this package | fluxDensityCh1, fluxDensityCh2, fluxDensityCh3, fluxDensityCh4 | Number form of 'irac_agn_selected' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'irac_agn_selected_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'irac_agn_selected_with' | the forms of this language come with its own task |
+| not in this package | fluxDensityCh1, fluxDensityCh2, fluxDensityCh3, fluxDensityCh4 | Number form of 'irac_agn_selected_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_max_velocity_km_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_max_velocity_km_s' | the forms of this language come with its own task |
+| not in this package | velocityShiftKmS, sigmaKmS, outValue | Number form of 'outflow_max_velocity_km_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_max_velocity_km_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_max_velocity_km_s_with' | the forms of this language come with its own task |
+| not in this package | velocityShiftKmS, sigmaKmS, outValue | Number form of 'outflow_max_velocity_km_s_with' | the forms of this language come with its own task |
+| not in this package | line | Number form of 'ionised_gas_mass_balmer_msun' | the forms of this language come with its own task |
+| not in this package | line, outValue | Number form of 'ionised_gas_mass_balmer_msun' | the forms of this language come with its own task |
+| not in this package | line, luminosityErgS, densityCm3, outValue | Number form of 'ionised_gas_mass_balmer_msun' | the forms of this language come with its own task |
+| not in this package | line | Number form of 'ionised_gas_mass_balmer_msun_with' | the forms of this language come with its own task |
+| not in this package | line, outValue | Number form of 'ionised_gas_mass_balmer_msun_with' | the forms of this language come with its own task |
+| not in this package | line, luminosityErgS, densityCm3, outValue | Number form of 'ionised_gas_mass_balmer_msun_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'ionised_gas_mass_oiii_msun' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'ionised_gas_mass_oiii_msun' | the forms of this language come with its own task |
+| not in this package | luminosityErgS, densityCm3, logOxygenToSolar, outValue | Number form of 'ionised_gas_mass_oiii_msun' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'ionised_gas_mass_oiii_msun_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'ionised_gas_mass_oiii_msun_with' | the forms of this language come with its own task |
+| not in this package | luminosityErgS, densityCm3, logOxygenToSolar, outValue | Number form of 'ionised_gas_mass_oiii_msun_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'mass_outflow_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'mass_outflow_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityKmS, radiusKpc, outValue | Number form of 'mass_outflow_rate_msun_yr' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'mass_outflow_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'mass_outflow_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityKmS, radiusKpc, outValue | Number form of 'mass_outflow_rate_msun_yr_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_kinetic_power_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_kinetic_power_erg_s' | the forms of this language come with its own task |
+| not in this package | massRateMsunYr, velocityKmS, sigmaKmS, outValue | Number form of 'outflow_kinetic_power_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_kinetic_power_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_kinetic_power_erg_s_with' | the forms of this language come with its own task |
+| not in this package | massRateMsunYr, velocityKmS, sigmaKmS, outValue | Number form of 'outflow_kinetic_power_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_momentum_rate_dyn' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_momentum_rate_dyn' | the forms of this language come with its own task |
+| not in this package | massRateMsunYr, velocityKmS, outValue | Number form of 'outflow_momentum_rate_dyn' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'outflow_momentum_rate_dyn_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'outflow_momentum_rate_dyn_with' | the forms of this language come with its own task |
+| not in this package | massRateMsunYr, velocityKmS, outValue | Number form of 'outflow_momentum_rate_dyn_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'radio_luminosity_w_hz' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'radio_luminosity_w_hz' | the forms of this language come with its own task |
+| not in this package | fluxDensityJy, luminosityDistanceMpc, redshift, spectralIndex, outValue | Number form of 'radio_luminosity_w_hz' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'radio_luminosity_w_hz_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'radio_luminosity_w_hz_with' | the forms of this language come with its own task |
+| not in this package | fluxDensityJy, luminosityDistanceMpc, redshift, spectralIndex, outValue | Number form of 'radio_luminosity_w_hz_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'radio_loudness' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'radio_loudness' | the forms of this language come with its own task |
+| not in this package | fluxDensityRadioJy, frequencyGhz, redshift, spectralIndex, fluxDensity2500Jy, outValue | Number form of 'radio_loudness' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'radio_loudness_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'radio_loudness_with' | the forms of this language come with its own task |
+| not in this package | fluxDensityRadioJy, frequencyGhz, redshift, spectralIndex, fluxDensity2500Jy, outValue | Number form of 'radio_loudness_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_radio_core_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_radio_core_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | logLuminosity210KevErgS, logMassMsun, outValue | Number form of 'log_radio_core_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_radio_core_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_radio_core_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | logLuminosity210KevErgS, logMassMsun, outValue | Number form of 'log_radio_core_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_fundamental_plane' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_fundamental_plane' | the forms of this language come with its own task |
+| not in this package | logRadioCoreLuminosityErgS, logLuminosity210KevErgS, outValue | Number form of 'log_mass_msun_from_fundamental_plane' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_fundamental_plane_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_fundamental_plane_with' | the forms of this language come with its own task |
+| not in this package | logRadioCoreLuminosityErgS, logLuminosity210KevErgS, outValue | Number form of 'log_mass_msun_from_fundamental_plane_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_cavity_power_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_cavity_power_erg_s' | the forms of this language come with its own task |
+| not in this package | logRadioLuminosityErgS, outValue | Number form of 'log_cavity_power_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'host_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'host_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | hostProperty, outValue | Number form of 'host_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_velocity_dispersion' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_velocity_dispersion' | the forms of this language come with its own task |
+| not in this package | velocityDispersionKmS, outValue | Number form of 'log_mass_msun_from_velocity_dispersion' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_bulge_mass' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_bulge_mass' | the forms of this language come with its own task |
+| not in this package | bulgeMassMsun, outValue | Number form of 'log_mass_msun_from_bulge_mass' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_bulge_luminosity_k' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_bulge_luminosity_k' | the forms of this language come with its own task |
+| not in this package | bulgeLuminosityKLsun, outValue | Number form of 'log_mass_msun_from_bulge_luminosity_k' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_bulge_luminosity_v' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_bulge_luminosity_v' | the forms of this language come with its own task |
+| not in this package | bulgeLuminosityVLsun, outValue | Number form of 'log_mass_msun_from_bulge_luminosity_v' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_mass_msun_from_stellar_mass' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_mass_msun_from_stellar_mass' | the forms of this language come with its own task |
+| not in this package | stellarMassMsun, outValue | Number form of 'log_mass_msun_from_stellar_mass' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sphere_of_influence_radius_pc' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'sphere_of_influence_radius_pc' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityDispersionKmS, outValue | Number form of 'sphere_of_influence_radius_pc' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sphere_of_influence_radius_pc_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'sphere_of_influence_radius_pc_with' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityDispersionKmS, outValue | Number form of 'sphere_of_influence_radius_pc_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sphere_of_influence_angle_arcsec' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'sphere_of_influence_angle_arcsec' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityDispersionKmS, distanceMpc, outValue | Number form of 'sphere_of_influence_angle_arcsec' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'sphere_of_influence_angle_arcsec_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'sphere_of_influence_angle_arcsec_with' | the forms of this language come with its own task |
+| not in this package | massMsun, velocityDispersionKmS, distanceMpc, outValue | Number form of 'sphere_of_influence_angle_arcsec_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'rest_frame_lag_days' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'rest_frame_lag_days' | the forms of this language come with its own task |
+| not in this package | lagObservedDays, redshift | Number form of 'rest_frame_lag_days' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'virial_product_msun' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'virial_product_msun' | the forms of this language come with its own task |
+| not in this package | lagDays, lineWidthKmS, outValue | Number form of 'virial_product_msun' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'virial_product_msun_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'virial_product_msun_with' | the forms of this language come with its own task |
+| not in this package | lagDays, lineWidthKmS, outValue | Number form of 'virial_product_msun_with' | the forms of this language come with its own task |
+| not in this package | widthKind | Number form of 'reverberation_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | widthKind, outValue | Number form of 'reverberation_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | widthKind, lagDays, lineWidthKmS, outValue | Number form of 'reverberation_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | widthKind | Number form of 'reverberation_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | widthKind, outValue | Number form of 'reverberation_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | widthKind, lagDays, lineWidthKmS, outValue | Number form of 'reverberation_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'virial_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'virial_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | lineWidthKmS, luminosityErgS, outValue | Number form of 'virial_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | line | Number form of 'single_epoch_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | line, outValue | Number form of 'single_epoch_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | line, lineWidthKmS, luminosityErgS, outValue | Number form of 'single_epoch_log_mass_msun' | the forms of this language come with its own task |
+| not in this package | line | Number form of 'single_epoch_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | line, outValue | Number form of 'single_epoch_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | line, lineWidthKmS, luminosityErgS, outValue | Number form of 'single_epoch_log_mass_msun_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'radius_luminosity_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'radius_luminosity_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | luminosityErgS, outValue | Number form of 'radius_luminosity_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'hbeta_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'hbeta_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | luminosity5100ErgS, outValue | Number form of 'hbeta_log_radius_light_days' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'hbeta_log_radius_light_days_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'hbeta_log_radius_light_days_with' | the forms of this language come with its own task |
+| not in this package | luminosity5100ErgS, outValue | Number form of 'hbeta_log_radius_light_days_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'power_law_band_ratio' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'power_law_band_ratio' | the forms of this language come with its own task |
+| not in this package | photonIndex, fromLowKev, fromHighKev, toLowKev, toHighKev, outValue | Number form of 'power_law_band_ratio' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'xray_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'xray_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | fluxErgSCm2, luminosityDistanceMpc, redshift, photonIndex, outValue | Number form of 'xray_luminosity_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'xray_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'xray_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | fluxErgSCm2, luminosityDistanceMpc, redshift, photonIndex, outValue | Number form of 'xray_luminosity_erg_s_with' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s' | the forms of this language come with its own task |
+| not in this package | logLuminosity12umErgS, outValue | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s' | the forms of this language come with its own task |
+| not in this package | - | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s_with' | the forms of this language come with its own task |
+| not in this package | outValue | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s_with' | the forms of this language come with its own task |
+| not in this package | logLuminosity12umErgS, outValue | Number form of 'log_luminosity_2_10_kev_from_mir_erg_s_with' | the forms of this language come with its own task |
 <!-- functions:end -->
 
 ## Left out

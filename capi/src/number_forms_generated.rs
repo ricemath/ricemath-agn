@@ -9,13 +9,14 @@ use crate::number_forms::{checked_real, rm_ratio};
 use crate::settings::{guard, out};
 use crate::status::{Failure, RM_AGN_NOT_FINITE, RM_AGN_OUT_OF_RANGE, failure_of_error};
 use crate::types::rm_agn_detail;
+use core::ffi::{c_char, c_void};
 /// Number form of `rm_agn_bolometric_luminosity_constant_erg_s`.
 ///
 /// # Safety
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: f32,
     out_value: *mut f32,
@@ -58,7 +59,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -98,7 +99,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: i64,
     out_value: *mut f64,
@@ -138,7 +139,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: f32,
     out_value: *mut f32,
@@ -181,7 +182,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -221,7 +222,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: i64,
     out_value: *mut f64,
@@ -261,7 +262,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -302,7 +303,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -341,7 +342,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -379,7 +380,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2_10_kev_erg_s: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -420,7 +421,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2_10_kev_erg_s: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -459,7 +460,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2_10_kev_erg_s: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -619,7 +620,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2500_erg_s_hz: f32,
     luminosity_2_kev_erg_s_hz: f32,
     out_value: *mut f32,
@@ -663,7 +664,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2500_erg_s_hz: rm_ratio,
     luminosity_2_kev_erg_s_hz: rm_ratio,
     out_value: *mut f64,
@@ -706,7 +707,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_2500_erg_s_hz: i64,
     luminosity_2_kev_erg_s_hz: i64,
     out_value: *mut f64,
@@ -864,7 +865,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     band: i32,
     luminosity_erg_s: f32,
     out_value: *mut f32,
@@ -907,7 +908,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     band: i32,
     luminosity_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -947,7 +948,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_ratio
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     band: i32,
     luminosity_erg_s: i64,
     out_value: *mut f64,
@@ -1101,7 +1102,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -1142,7 +1143,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -1183,7 +1184,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -1335,7 +1336,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -1376,7 +1377,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -1417,7 +1418,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2500_erg_s_hz: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -1455,7 +1456,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_f32(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: f32,
     out_value: *mut f32,
@@ -1498,7 +1499,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_ratio(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: rm_ratio,
     out_value: *mut f64,
@@ -1538,7 +1539,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_i64(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: i64,
     out_value: *mut f64,
@@ -1578,7 +1579,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_f32(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: f32,
     log_y: f32,
@@ -1624,7 +1625,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_ratio(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: rm_ratio,
     log_y: rm_ratio,
@@ -1667,7 +1668,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_i64(
-    curve_key: *const core::ffi::c_char,
+    curve_key: *const c_char,
     curve_key_len: usize,
     log_x: i64,
     log_y: i64,
@@ -1815,7 +1816,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_nii_class_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: f32,
     log_oiii_hb: f32,
     out_value: *mut i32,
@@ -1856,7 +1857,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_nii_class_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: rm_ratio,
     log_oiii_hb: rm_ratio,
     out_value: *mut i32,
@@ -1897,7 +1898,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_nii_class_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: i64,
     log_oiii_hb: i64,
     out_value: *mut i32,
@@ -2043,7 +2044,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sii_class_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_sii_ha: f32,
     log_oiii_hb: f32,
     out_value: *mut i32,
@@ -2084,7 +2085,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sii_class_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_sii_ha: rm_ratio,
     log_oiii_hb: rm_ratio,
     out_value: *mut i32,
@@ -2125,7 +2126,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sii_class_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_sii_ha: i64,
     log_oiii_hb: i64,
     out_value: *mut i32,
@@ -2271,7 +2272,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_oi_class_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_oi_ha: f32,
     log_oiii_hb: f32,
     out_value: *mut i32,
@@ -2312,7 +2313,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_oi_class_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_oi_ha: rm_ratio,
     log_oiii_hb: rm_ratio,
     out_value: *mut i32,
@@ -2353,7 +2354,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_oi_class_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_oi_ha: i64,
     log_oiii_hb: i64,
     out_value: *mut i32,
@@ -2529,7 +2530,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_combined_class_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: f32,
     log_sii_ha: f32,
     log_oi_ha: f32,
@@ -2576,7 +2577,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_combined_class_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: rm_ratio,
     log_sii_ha: rm_ratio,
     log_oi_ha: rm_ratio,
@@ -2623,7 +2624,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_combined_class_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_nii_ha: i64,
     log_sii_ha: i64,
     log_oi_ha: i64,
@@ -2775,7 +2776,7 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     doublet: i32,
     ratio: f32,
     out_value: *mut f32,
@@ -2814,7 +2815,7 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     doublet: i32,
     ratio: rm_ratio,
     out_value: *mut f64,
@@ -2850,7 +2851,7 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     doublet: i32,
     ratio: i64,
     out_value: *mut f64,
@@ -2988,7 +2989,7 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     ratio: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -3026,7 +3027,7 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     ratio: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3061,7 +3062,7 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     ratio: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3198,7 +3199,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -3236,7 +3237,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3271,7 +3272,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3426,7 +3427,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     opacity_cm2_g: f32,
     out_value: *mut f32,
@@ -3470,7 +3471,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     opacity_cm2_g: rm_ratio,
     out_value: *mut f64,
@@ -3511,7 +3512,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     opacity_cm2_g: i64,
     out_value: *mut f64,
@@ -3664,7 +3665,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     hydrogen_mass_fraction: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -3705,7 +3706,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     hydrogen_mass_fraction: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3744,7 +3745,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     hydrogen_mass_fraction: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -3903,7 +3904,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_ratio_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: f32,
     mass_msun: f32,
     out_value: *mut f32,
@@ -3947,7 +3948,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_ratio_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: rm_ratio,
     mass_msun: rm_ratio,
     out_value: *mut f64,
@@ -3989,7 +3990,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_ratio_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: i64,
     mass_msun: i64,
     out_value: *mut f64,
@@ -4142,7 +4143,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -4183,7 +4184,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4222,7 +4223,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_bol_erg_s: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4365,7 +4366,7 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -4403,7 +4404,7 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4438,7 +4439,7 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4572,7 +4573,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     eddington_ratio: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -4613,7 +4614,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     eddington_ratio: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4651,7 +4652,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     eddington_ratio: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -4818,7 +4819,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     eddington_ratio: f32,
     time_yr: f32,
@@ -4865,7 +4866,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     eddington_ratio: rm_ratio,
     time_yr: rm_ratio,
@@ -4909,7 +4910,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     eddington_ratio: i64,
     time_yr: i64,
@@ -5083,7 +5084,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_opt_erg_s: f32,
     mass_msun: f32,
     cos_inclination: f32,
@@ -5130,7 +5131,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_opt_erg_s: rm_ratio,
     mass_msun: rm_ratio,
     cos_inclination: rm_ratio,
@@ -5175,7 +5176,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_opt_erg_s: i64,
     mass_msun: i64,
     cos_inclination: i64,
@@ -5349,7 +5350,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: f32,
     mass_msun: f32,
     cos_inclination: f32,
@@ -5396,7 +5397,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: rm_ratio,
     mass_msun: rm_ratio,
     cos_inclination: rm_ratio,
@@ -5441,7 +5442,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_rati
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: i64,
     mass_msun: i64,
     cos_inclination: i64,
@@ -5901,7 +5902,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_bol_erg_s: f32,
     redshift: f32,
     out_value: *mut f32,
@@ -5945,7 +5946,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_bol_erg_s: rm_ratio,
     redshift: rm_ratio,
     out_value: *mut f64,
@@ -5987,7 +5988,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_bol_erg_s: i64,
     redshift: i64,
     out_value: *mut f64,
@@ -6151,7 +6152,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: f32,
     redshift: f32,
     out_value: *mut f32,
@@ -6195,7 +6196,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: rm_ratio,
     redshift: rm_ratio,
     out_value: *mut f64,
@@ -6239,7 +6240,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: i64,
     redshift: i64,
     out_value: *mut f64,
@@ -6415,7 +6416,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_ch1: f32,
     flux_density_ch2: f32,
     flux_density_ch3: f32,
@@ -6462,7 +6463,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_ch1: rm_ratio,
     flux_density_ch2: rm_ratio,
     flux_density_ch3: rm_ratio,
@@ -6509,7 +6510,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_ch1: i64,
     flux_density_ch2: i64,
     flux_density_ch3: i64,
@@ -6677,7 +6678,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     velocity_shift_km_s: f32,
     sigma_km_s: f32,
     out_value: *mut f32,
@@ -6721,7 +6722,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     velocity_shift_km_s: rm_ratio,
     sigma_km_s: rm_ratio,
     out_value: *mut f64,
@@ -6763,7 +6764,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     velocity_shift_km_s: i64,
     sigma_km_s: i64,
     out_value: *mut f64,
@@ -6930,7 +6931,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     luminosity_erg_s: f32,
     density_cm3: f32,
@@ -6976,7 +6977,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     luminosity_erg_s: rm_ratio,
     density_cm3: rm_ratio,
@@ -7019,7 +7020,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     luminosity_erg_s: i64,
     density_cm3: i64,
@@ -7192,7 +7193,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_erg_s: f32,
     density_cm3: f32,
     log_oxygen_to_solar: f32,
@@ -7239,7 +7240,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_erg_s: rm_ratio,
     density_cm3: rm_ratio,
     log_oxygen_to_solar: rm_ratio,
@@ -7284,7 +7285,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_erg_s: i64,
     density_cm3: i64,
     log_oxygen_to_solar: i64,
@@ -7457,7 +7458,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     velocity_km_s: f32,
     radius_kpc: f32,
@@ -7504,7 +7505,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     velocity_km_s: rm_ratio,
     radius_kpc: rm_ratio,
@@ -7548,7 +7549,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     velocity_km_s: i64,
     radius_kpc: i64,
@@ -7721,7 +7722,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: f32,
     velocity_km_s: f32,
     sigma_km_s: f32,
@@ -7768,7 +7769,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: rm_ratio,
     velocity_km_s: rm_ratio,
     sigma_km_s: rm_ratio,
@@ -7812,7 +7813,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: i64,
     velocity_km_s: i64,
     sigma_km_s: i64,
@@ -7976,7 +7977,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: f32,
     velocity_km_s: f32,
     out_value: *mut f32,
@@ -8020,7 +8021,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: rm_ratio,
     velocity_km_s: rm_ratio,
     out_value: *mut f64,
@@ -8061,7 +8062,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_rate_msun_yr: i64,
     velocity_km_s: i64,
     out_value: *mut f64,
@@ -8241,7 +8242,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_jy: f32,
     luminosity_distance_mpc: f32,
     redshift: f32,
@@ -8291,7 +8292,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_jy: rm_ratio,
     luminosity_distance_mpc: rm_ratio,
     redshift: rm_ratio,
@@ -8339,7 +8340,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_jy: i64,
     luminosity_distance_mpc: i64,
     redshift: i64,
@@ -8535,7 +8536,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_loudness_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_radio_jy: f32,
     frequency_ghz: f32,
     redshift: f32,
@@ -8588,7 +8589,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_loudness_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_radio_jy: rm_ratio,
     frequency_ghz: rm_ratio,
     redshift: rm_ratio,
@@ -8640,7 +8641,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radio_loudness_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_density_radio_jy: i64,
     frequency_ghz: i64,
     redshift: i64,
@@ -8813,7 +8814,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: f32,
     log_mass_msun: f32,
     out_value: *mut f32,
@@ -8857,7 +8858,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: rm_ratio,
     log_mass_msun: rm_ratio,
     out_value: *mut f64,
@@ -8901,7 +8902,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_2_10_kev_erg_s: i64,
     log_mass_msun: i64,
     out_value: *mut f64,
@@ -9068,7 +9069,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_radio_core_luminosity_erg_s: f32,
     log_luminosity_2_10_kev_erg_s: f32,
     out_value: *mut f32,
@@ -9112,7 +9113,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_radio_core_luminosity_erg_s: rm_ratio,
     log_luminosity_2_10_kev_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -9159,7 +9160,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_radio_core_luminosity_erg_s: i64,
     log_luminosity_2_10_kev_erg_s: i64,
     out_value: *mut f64,
@@ -9200,7 +9201,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     log_radio_luminosity_erg_s: f32,
     out_value: *mut f32,
@@ -9243,7 +9244,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     log_radio_luminosity_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -9286,7 +9287,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     log_radio_luminosity_erg_s: i64,
     out_value: *mut f64,
@@ -9326,7 +9327,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_host_log_mass_msun_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     host_property: f32,
     out_value: *mut f32,
@@ -9369,7 +9370,7 @@ pub unsafe extern "C" fn rm_agn_host_log_mass_msun_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_host_log_mass_msun_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     host_property: rm_ratio,
     out_value: *mut f64,
@@ -9409,7 +9410,7 @@ pub unsafe extern "C" fn rm_agn_host_log_mass_msun_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_host_log_mass_msun_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     host_property: i64,
     out_value: *mut f64,
@@ -10128,7 +10129,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     velocity_dispersion_km_s: f32,
     out_value: *mut f32,
@@ -10172,7 +10173,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     velocity_dispersion_km_s: rm_ratio,
     out_value: *mut f64,
@@ -10214,7 +10215,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     velocity_dispersion_km_s: i64,
     out_value: *mut f64,
@@ -10385,7 +10386,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: f32,
     velocity_dispersion_km_s: f32,
     distance_mpc: f32,
@@ -10432,7 +10433,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: rm_ratio,
     velocity_dispersion_km_s: rm_ratio,
     distance_mpc: rm_ratio,
@@ -10477,7 +10478,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     mass_msun: i64,
     velocity_dispersion_km_s: i64,
     distance_mpc: i64,
@@ -10739,7 +10740,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_product_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     lag_days: f32,
     line_width_km_s: f32,
     out_value: *mut f32,
@@ -10783,7 +10784,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_product_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     lag_days: rm_ratio,
     line_width_km_s: rm_ratio,
     out_value: *mut f64,
@@ -10824,7 +10825,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_product_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     lag_days: i64,
     line_width_km_s: i64,
     out_value: *mut f64,
@@ -10991,7 +10992,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     width_kind: i32,
     lag_days: f32,
     line_width_km_s: f32,
@@ -11037,7 +11038,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     width_kind: i32,
     lag_days: rm_ratio,
     line_width_km_s: rm_ratio,
@@ -11080,7 +11081,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     width_kind: i32,
     lag_days: i64,
     line_width_km_s: i64,
@@ -11123,7 +11124,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     line_width_km_s: f32,
     luminosity_erg_s: f32,
@@ -11169,7 +11170,7 @@ pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     line_width_km_s: rm_ratio,
     luminosity_erg_s: rm_ratio,
@@ -11212,7 +11213,7 @@ pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     line_width_km_s: i64,
     luminosity_erg_s: i64,
@@ -11381,7 +11382,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     line_width_km_s: f32,
     luminosity_erg_s: f32,
@@ -11427,7 +11428,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     line_width_km_s: rm_ratio,
     luminosity_erg_s: rm_ratio,
@@ -11470,7 +11471,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     line: i32,
     line_width_km_s: i64,
     luminosity_erg_s: i64,
@@ -11513,7 +11514,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_f32(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: f32,
     out_value: *mut f32,
@@ -11556,7 +11557,7 @@ pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_ratio(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: rm_ratio,
     out_value: *mut f64,
@@ -11596,7 +11597,7 @@ pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_i64(
-    set_key: *const core::ffi::c_char,
+    set_key: *const c_char,
     set_key_len: usize,
     luminosity_erg_s: i64,
     out_value: *mut f64,
@@ -11748,7 +11749,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -11789,7 +11790,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -11828,7 +11829,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     luminosity_5100_erg_s: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -12152,7 +12153,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_erg_s_cm2: f32,
     luminosity_distance_mpc: f32,
     redshift: f32,
@@ -12202,7 +12203,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_erg_s_cm2: rm_ratio,
     luminosity_distance_mpc: rm_ratio,
     redshift: rm_ratio,
@@ -12250,7 +12251,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_ratio(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     flux_erg_s_cm2: i64,
     luminosity_distance_mpc: i64,
     redshift: i64,
@@ -12409,7 +12410,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_i64(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_f32(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_12um_erg_s: f32,
     out_value: *mut f32,
     detail: *mut rm_agn_detail,
@@ -12450,7 +12451,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_f32(
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_ratio(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_12um_erg_s: rm_ratio,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,
@@ -12489,7 +12490,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_rati
 /// Pointers have the same validity and alignment requirements as the plain call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_i64(
-    settings: *const core::ffi::c_void,
+    settings: *const c_void,
     log_luminosity_12um_erg_s: i64,
     out_value: *mut f64,
     detail: *mut rm_agn_detail,

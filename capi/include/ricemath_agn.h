@@ -1073,40 +1073,40 @@ int32_t rm_agn_double_power_law_per_mag_batch(const double* absolute_magnitude, 
 int32_t rm_agn_bolometric_lf_per_dex_mpc3_batch(const void* settings, const double* log_luminosity_bol_erg_s, const double* redshift, size_t n, double* out_values, size_t* out_failed_index, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_constant_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_constant_erg_s_f32(const core::ffi::c_char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_constant_erg_s_f32(const char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_constant_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_constant_erg_s_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_constant_erg_s_ratio(const char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_constant_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_constant_erg_s_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_constant_erg_s_i64(const char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_power_law_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_power_law_erg_s_f32(const core::ffi::c_char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_power_law_erg_s_f32(const char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_power_law_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_power_law_erg_s_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_power_law_erg_s_ratio(const char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_power_law_erg_s'. */
-int32_t rm_agn_bolometric_luminosity_power_law_erg_s_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_power_law_erg_s_i64(const char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_bolometric_correction_with'. */
-int32_t rm_agn_xray_bolometric_correction_with_f32(const core::ffi::c_void* settings, float luminosity_bol_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_bolometric_correction_with_f32(const void* settings, float luminosity_bol_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_bolometric_correction_with'. */
-int32_t rm_agn_xray_bolometric_correction_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_bolometric_correction_with_ratio(const void* settings, rm_ratio luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_bolometric_correction_with'. */
-int32_t rm_agn_xray_bolometric_correction_with_i64(const core::ffi::c_void* settings, int64_t luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_bolometric_correction_with_i64(const void* settings, int64_t luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_xray_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_f32(const core::ffi::c_void* settings, float luminosity_2_10_kev_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_f32(const void* settings, float luminosity_2_10_kev_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_xray_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(const void* settings, rm_ratio luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_xray_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_i64(const core::ffi::c_void* settings, int64_t luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_xray_erg_s_with_i64(const void* settings, int64_t luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox'. */
 int32_t rm_agn_alpha_ox_f32(float luminosity_2500_erg_s_hz, float luminosity_2_kev_erg_s_hz, float* out_value, rm_agn_detail* detail);
@@ -1118,13 +1118,13 @@ int32_t rm_agn_alpha_ox_ratio(rm_ratio luminosity_2500_erg_s_hz, rm_ratio lumino
 int32_t rm_agn_alpha_ox_i64(int64_t luminosity_2500_erg_s_hz, int64_t luminosity_2_kev_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_with'. */
-int32_t rm_agn_alpha_ox_with_f32(const core::ffi::c_void* settings, float luminosity_2500_erg_s_hz, float luminosity_2_kev_erg_s_hz, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_with_f32(const void* settings, float luminosity_2500_erg_s_hz, float luminosity_2_kev_erg_s_hz, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_with'. */
-int32_t rm_agn_alpha_ox_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_2500_erg_s_hz, rm_ratio luminosity_2_kev_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_with_ratio(const void* settings, rm_ratio luminosity_2500_erg_s_hz, rm_ratio luminosity_2_kev_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_with'. */
-int32_t rm_agn_alpha_ox_with_i64(const core::ffi::c_void* settings, int64_t luminosity_2500_erg_s_hz, int64_t luminosity_2_kev_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_with_i64(const void* settings, int64_t luminosity_2500_erg_s_hz, int64_t luminosity_2_kev_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_continuum_erg_s'. */
 int32_t rm_agn_bolometric_luminosity_continuum_erg_s_f32(int32_t band, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1136,13 +1136,13 @@ int32_t rm_agn_bolometric_luminosity_continuum_erg_s_ratio(int32_t band, rm_rati
 int32_t rm_agn_bolometric_luminosity_continuum_erg_s_i64(int32_t band, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_continuum_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(const core::ffi::c_void* settings, int32_t band, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(const void* settings, int32_t band, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_continuum_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_ratio(const core::ffi::c_void* settings, int32_t band, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_ratio(const void* settings, int32_t band, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_luminosity_continuum_erg_s_with'. */
-int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_i64(const core::ffi::c_void* settings, int32_t band, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_luminosity_continuum_erg_s_with_i64(const void* settings, int32_t band, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_kev_erg_s_hz'. */
 int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_f32(float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
@@ -1154,13 +1154,13 @@ int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_ratio(rm_ratio log_luminosity_2500_
 int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_i64(int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_kev_erg_s_hz_with'. */
-int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_f32(const core::ffi::c_void* settings, float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_f32(const void* settings, float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_kev_erg_s_hz_with'. */
-int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_ratio(const void* settings, rm_ratio log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_kev_erg_s_hz_with'. */
-int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_kev_erg_s_hz_with_i64(const void* settings, int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_expected'. */
 int32_t rm_agn_alpha_ox_expected_f32(float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
@@ -1172,31 +1172,31 @@ int32_t rm_agn_alpha_ox_expected_ratio(rm_ratio log_luminosity_2500_erg_s_hz, do
 int32_t rm_agn_alpha_ox_expected_i64(int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_expected_with'. */
-int32_t rm_agn_alpha_ox_expected_with_f32(const core::ffi::c_void* settings, float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_expected_with_f32(const void* settings, float log_luminosity_2500_erg_s_hz, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_expected_with'. */
-int32_t rm_agn_alpha_ox_expected_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_expected_with_ratio(const void* settings, rm_ratio log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_alpha_ox_expected_with'. */
-int32_t rm_agn_alpha_ox_expected_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_alpha_ox_expected_with_i64(const void* settings, int64_t log_luminosity_2500_erg_s_hz, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_log_ratio'. */
-int32_t rm_agn_demarcation_log_ratio_f32(const core::ffi::c_char* curve_key, size_t curve_key_len, float log_x, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_log_ratio_f32(const char* curve_key, size_t curve_key_len, float log_x, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_log_ratio'. */
-int32_t rm_agn_demarcation_log_ratio_ratio(const core::ffi::c_char* curve_key, size_t curve_key_len, rm_ratio log_x, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_log_ratio_ratio(const char* curve_key, size_t curve_key_len, rm_ratio log_x, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_log_ratio'. */
-int32_t rm_agn_demarcation_log_ratio_i64(const core::ffi::c_char* curve_key, size_t curve_key_len, int64_t log_x, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_log_ratio_i64(const char* curve_key, size_t curve_key_len, int64_t log_x, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_excess_dex'. */
-int32_t rm_agn_demarcation_excess_dex_f32(const core::ffi::c_char* curve_key, size_t curve_key_len, float log_x, float log_y, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_excess_dex_f32(const char* curve_key, size_t curve_key_len, float log_x, float log_y, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_excess_dex'. */
-int32_t rm_agn_demarcation_excess_dex_ratio(const core::ffi::c_char* curve_key, size_t curve_key_len, rm_ratio log_x, rm_ratio log_y, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_excess_dex_ratio(const char* curve_key, size_t curve_key_len, rm_ratio log_x, rm_ratio log_y, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_demarcation_excess_dex'. */
-int32_t rm_agn_demarcation_excess_dex_i64(const core::ffi::c_char* curve_key, size_t curve_key_len, int64_t log_x, int64_t log_y, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_demarcation_excess_dex_i64(const char* curve_key, size_t curve_key_len, int64_t log_x, int64_t log_y, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_nii_class'. */
 int32_t rm_agn_nii_class_f32(float log_nii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
@@ -1208,13 +1208,13 @@ int32_t rm_agn_nii_class_ratio(rm_ratio log_nii_ha, rm_ratio log_oiii_hb, int32_
 int32_t rm_agn_nii_class_i64(int64_t log_nii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_nii_class_with'. */
-int32_t rm_agn_nii_class_with_f32(const core::ffi::c_void* settings, float log_nii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_nii_class_with_f32(const void* settings, float log_nii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_nii_class_with'. */
-int32_t rm_agn_nii_class_with_ratio(const core::ffi::c_void* settings, rm_ratio log_nii_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_nii_class_with_ratio(const void* settings, rm_ratio log_nii_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_nii_class_with'. */
-int32_t rm_agn_nii_class_with_i64(const core::ffi::c_void* settings, int64_t log_nii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_nii_class_with_i64(const void* settings, int64_t log_nii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sii_class'. */
 int32_t rm_agn_sii_class_f32(float log_sii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
@@ -1226,13 +1226,13 @@ int32_t rm_agn_sii_class_ratio(rm_ratio log_sii_ha, rm_ratio log_oiii_hb, int32_
 int32_t rm_agn_sii_class_i64(int64_t log_sii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sii_class_with'. */
-int32_t rm_agn_sii_class_with_f32(const core::ffi::c_void* settings, float log_sii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sii_class_with_f32(const void* settings, float log_sii_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sii_class_with'. */
-int32_t rm_agn_sii_class_with_ratio(const core::ffi::c_void* settings, rm_ratio log_sii_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sii_class_with_ratio(const void* settings, rm_ratio log_sii_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sii_class_with'. */
-int32_t rm_agn_sii_class_with_i64(const core::ffi::c_void* settings, int64_t log_sii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sii_class_with_i64(const void* settings, int64_t log_sii_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_oi_class'. */
 int32_t rm_agn_oi_class_f32(float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
@@ -1244,13 +1244,13 @@ int32_t rm_agn_oi_class_ratio(rm_ratio log_oi_ha, rm_ratio log_oiii_hb, int32_t*
 int32_t rm_agn_oi_class_i64(int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_oi_class_with'. */
-int32_t rm_agn_oi_class_with_f32(const core::ffi::c_void* settings, float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_oi_class_with_f32(const void* settings, float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_oi_class_with'. */
-int32_t rm_agn_oi_class_with_ratio(const core::ffi::c_void* settings, rm_ratio log_oi_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_oi_class_with_ratio(const void* settings, rm_ratio log_oi_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_oi_class_with'. */
-int32_t rm_agn_oi_class_with_i64(const core::ffi::c_void* settings, int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_oi_class_with_i64(const void* settings, int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_combined_class'. */
 int32_t rm_agn_combined_class_f32(float log_nii_ha, float log_sii_ha, float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
@@ -1262,13 +1262,13 @@ int32_t rm_agn_combined_class_ratio(rm_ratio log_nii_ha, rm_ratio log_sii_ha, rm
 int32_t rm_agn_combined_class_i64(int64_t log_nii_ha, int64_t log_sii_ha, int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_combined_class_with'. */
-int32_t rm_agn_combined_class_with_f32(const core::ffi::c_void* settings, float log_nii_ha, float log_sii_ha, float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_combined_class_with_f32(const void* settings, float log_nii_ha, float log_sii_ha, float log_oi_ha, float log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_combined_class_with'. */
-int32_t rm_agn_combined_class_with_ratio(const core::ffi::c_void* settings, rm_ratio log_nii_ha, rm_ratio log_sii_ha, rm_ratio log_oi_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_combined_class_with_ratio(const void* settings, rm_ratio log_nii_ha, rm_ratio log_sii_ha, rm_ratio log_oi_ha, rm_ratio log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_combined_class_with'. */
-int32_t rm_agn_combined_class_with_i64(const core::ffi::c_void* settings, int64_t log_nii_ha, int64_t log_sii_ha, int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_combined_class_with_i64(const void* settings, int64_t log_nii_ha, int64_t log_sii_ha, int64_t log_oi_ha, int64_t log_oiii_hb, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_density_cm3'. */
 int32_t rm_agn_electron_density_cm3_f32(int32_t doublet, float ratio, float* out_value, rm_agn_detail* detail);
@@ -1280,13 +1280,13 @@ int32_t rm_agn_electron_density_cm3_ratio(int32_t doublet, rm_ratio ratio, doubl
 int32_t rm_agn_electron_density_cm3_i64(int32_t doublet, int64_t ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_density_cm3_with'. */
-int32_t rm_agn_electron_density_cm3_with_f32(const core::ffi::c_void* settings, int32_t doublet, float ratio, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_density_cm3_with_f32(const void* settings, int32_t doublet, float ratio, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_density_cm3_with'. */
-int32_t rm_agn_electron_density_cm3_with_ratio(const core::ffi::c_void* settings, int32_t doublet, rm_ratio ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_density_cm3_with_ratio(const void* settings, int32_t doublet, rm_ratio ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_density_cm3_with'. */
-int32_t rm_agn_electron_density_cm3_with_i64(const core::ffi::c_void* settings, int32_t doublet, int64_t ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_density_cm3_with_i64(const void* settings, int32_t doublet, int64_t ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_temperature_oiii_k'. */
 int32_t rm_agn_electron_temperature_oiii_k_f32(float ratio, float* out_value, rm_agn_detail* detail);
@@ -1298,13 +1298,13 @@ int32_t rm_agn_electron_temperature_oiii_k_ratio(rm_ratio ratio, double* out_val
 int32_t rm_agn_electron_temperature_oiii_k_i64(int64_t ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_temperature_oiii_k_with'. */
-int32_t rm_agn_electron_temperature_oiii_k_with_f32(const core::ffi::c_void* settings, float ratio, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_temperature_oiii_k_with_f32(const void* settings, float ratio, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_temperature_oiii_k_with'. */
-int32_t rm_agn_electron_temperature_oiii_k_with_ratio(const core::ffi::c_void* settings, rm_ratio ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_temperature_oiii_k_with_ratio(const void* settings, rm_ratio ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_temperature_oiii_k_with'. */
-int32_t rm_agn_electron_temperature_oiii_k_with_i64(const core::ffi::c_void* settings, int64_t ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_temperature_oiii_k_with_i64(const void* settings, int64_t ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_erg_s'. */
 int32_t rm_agn_eddington_luminosity_erg_s_f32(float mass_msun, float* out_value, rm_agn_detail* detail);
@@ -1316,13 +1316,13 @@ int32_t rm_agn_eddington_luminosity_erg_s_ratio(rm_ratio mass_msun, double* out_
 int32_t rm_agn_eddington_luminosity_erg_s_i64(int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_erg_s_with_f32(const core::ffi::c_void* settings, float mass_msun, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_erg_s_with_f32(const void* settings, float mass_msun, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_erg_s_with_ratio(const void* settings, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_erg_s_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_erg_s_with_i64(const void* settings, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_opacity_erg_s'. */
 int32_t rm_agn_eddington_luminosity_opacity_erg_s_f32(float mass_msun, float opacity_cm2_g, float* out_value, rm_agn_detail* detail);
@@ -1334,13 +1334,13 @@ int32_t rm_agn_eddington_luminosity_opacity_erg_s_ratio(rm_ratio mass_msun, rm_r
 int32_t rm_agn_eddington_luminosity_opacity_erg_s_i64(int64_t mass_msun, int64_t opacity_cm2_g, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_opacity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_f32(const core::ffi::c_void* settings, float mass_msun, float opacity_cm2_g, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_f32(const void* settings, float mass_msun, float opacity_cm2_g, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_opacity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, rm_ratio opacity_cm2_g, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_ratio(const void* settings, rm_ratio mass_msun, rm_ratio opacity_cm2_g, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_luminosity_opacity_erg_s_with'. */
-int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, int64_t opacity_cm2_g, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_luminosity_opacity_erg_s_with_i64(const void* settings, int64_t mass_msun, int64_t opacity_cm2_g, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_scattering_opacity_cm2_g'. */
 int32_t rm_agn_electron_scattering_opacity_cm2_g_f32(float hydrogen_mass_fraction, float* out_value, rm_agn_detail* detail);
@@ -1352,13 +1352,13 @@ int32_t rm_agn_electron_scattering_opacity_cm2_g_ratio(rm_ratio hydrogen_mass_fr
 int32_t rm_agn_electron_scattering_opacity_cm2_g_i64(int64_t hydrogen_mass_fraction, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_scattering_opacity_cm2_g_with'. */
-int32_t rm_agn_electron_scattering_opacity_cm2_g_with_f32(const core::ffi::c_void* settings, float hydrogen_mass_fraction, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_scattering_opacity_cm2_g_with_f32(const void* settings, float hydrogen_mass_fraction, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_scattering_opacity_cm2_g_with'. */
-int32_t rm_agn_electron_scattering_opacity_cm2_g_with_ratio(const core::ffi::c_void* settings, rm_ratio hydrogen_mass_fraction, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_scattering_opacity_cm2_g_with_ratio(const void* settings, rm_ratio hydrogen_mass_fraction, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_electron_scattering_opacity_cm2_g_with'. */
-int32_t rm_agn_electron_scattering_opacity_cm2_g_with_i64(const core::ffi::c_void* settings, int64_t hydrogen_mass_fraction, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_electron_scattering_opacity_cm2_g_with_i64(const void* settings, int64_t hydrogen_mass_fraction, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_ratio'. */
 int32_t rm_agn_eddington_ratio_f32(float luminosity_bol_erg_s, float mass_msun, float* out_value, rm_agn_detail* detail);
@@ -1370,13 +1370,13 @@ int32_t rm_agn_eddington_ratio_ratio(rm_ratio luminosity_bol_erg_s, rm_ratio mas
 int32_t rm_agn_eddington_ratio_i64(int64_t luminosity_bol_erg_s, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_ratio_with'. */
-int32_t rm_agn_eddington_ratio_with_f32(const core::ffi::c_void* settings, float luminosity_bol_erg_s, float mass_msun, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_ratio_with_f32(const void* settings, float luminosity_bol_erg_s, float mass_msun, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_ratio_with'. */
-int32_t rm_agn_eddington_ratio_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_bol_erg_s, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_ratio_with_ratio(const void* settings, rm_ratio luminosity_bol_erg_s, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_ratio_with'. */
-int32_t rm_agn_eddington_ratio_with_i64(const core::ffi::c_void* settings, int64_t luminosity_bol_erg_s, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_ratio_with_i64(const void* settings, int64_t luminosity_bol_erg_s, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_msun_yr'. */
 int32_t rm_agn_accretion_rate_msun_yr_f32(float luminosity_bol_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1388,13 +1388,13 @@ int32_t rm_agn_accretion_rate_msun_yr_ratio(rm_ratio luminosity_bol_erg_s, doubl
 int32_t rm_agn_accretion_rate_msun_yr_i64(int64_t luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_msun_yr_with_f32(const core::ffi::c_void* settings, float luminosity_bol_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_msun_yr_with_f32(const void* settings, float luminosity_bol_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_msun_yr_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_msun_yr_with_ratio(const void* settings, rm_ratio luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_msun_yr_with_i64(const core::ffi::c_void* settings, int64_t luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_msun_yr_with_i64(const void* settings, int64_t luminosity_bol_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_accretion_rate_msun_yr'. */
 int32_t rm_agn_eddington_accretion_rate_msun_yr_f32(float mass_msun, float* out_value, rm_agn_detail* detail);
@@ -1406,13 +1406,13 @@ int32_t rm_agn_eddington_accretion_rate_msun_yr_ratio(rm_ratio mass_msun, double
 int32_t rm_agn_eddington_accretion_rate_msun_yr_i64(int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_eddington_accretion_rate_msun_yr_with_f32(const core::ffi::c_void* settings, float mass_msun, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_accretion_rate_msun_yr_with_f32(const void* settings, float mass_msun, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_eddington_accretion_rate_msun_yr_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_accretion_rate_msun_yr_with_ratio(const void* settings, rm_ratio mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_eddington_accretion_rate_msun_yr_with'. */
-int32_t rm_agn_eddington_accretion_rate_msun_yr_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_eddington_accretion_rate_msun_yr_with_i64(const void* settings, int64_t mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_salpeter_time_yr'. */
 int32_t rm_agn_salpeter_time_yr_f32(float eddington_ratio, float* out_value, rm_agn_detail* detail);
@@ -1424,13 +1424,13 @@ int32_t rm_agn_salpeter_time_yr_ratio(rm_ratio eddington_ratio, double* out_valu
 int32_t rm_agn_salpeter_time_yr_i64(int64_t eddington_ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_salpeter_time_yr_with'. */
-int32_t rm_agn_salpeter_time_yr_with_f32(const core::ffi::c_void* settings, float eddington_ratio, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_salpeter_time_yr_with_f32(const void* settings, float eddington_ratio, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_salpeter_time_yr_with'. */
-int32_t rm_agn_salpeter_time_yr_with_ratio(const core::ffi::c_void* settings, rm_ratio eddington_ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_salpeter_time_yr_with_ratio(const void* settings, rm_ratio eddington_ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_salpeter_time_yr_with'. */
-int32_t rm_agn_salpeter_time_yr_with_i64(const core::ffi::c_void* settings, int64_t eddington_ratio, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_salpeter_time_yr_with_i64(const void* settings, int64_t eddington_ratio, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_after_growth_msun'. */
 int32_t rm_agn_mass_after_growth_msun_f32(float mass_msun, float eddington_ratio, float time_yr, float* out_value, rm_agn_detail* detail);
@@ -1442,13 +1442,13 @@ int32_t rm_agn_mass_after_growth_msun_ratio(rm_ratio mass_msun, rm_ratio eddingt
 int32_t rm_agn_mass_after_growth_msun_i64(int64_t mass_msun, int64_t eddington_ratio, int64_t time_yr, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_after_growth_msun_with'. */
-int32_t rm_agn_mass_after_growth_msun_with_f32(const core::ffi::c_void* settings, float mass_msun, float eddington_ratio, float time_yr, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_after_growth_msun_with_f32(const void* settings, float mass_msun, float eddington_ratio, float time_yr, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_after_growth_msun_with'. */
-int32_t rm_agn_mass_after_growth_msun_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, rm_ratio eddington_ratio, rm_ratio time_yr, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_after_growth_msun_with_ratio(const void* settings, rm_ratio mass_msun, rm_ratio eddington_ratio, rm_ratio time_yr, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_after_growth_msun_with'. */
-int32_t rm_agn_mass_after_growth_msun_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, int64_t eddington_ratio, int64_t time_yr, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_after_growth_msun_with_i64(const void* settings, int64_t mass_msun, int64_t eddington_ratio, int64_t time_yr, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_thin_disc_msun_yr'. */
 int32_t rm_agn_accretion_rate_thin_disc_msun_yr_f32(float luminosity_opt_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
@@ -1460,13 +1460,13 @@ int32_t rm_agn_accretion_rate_thin_disc_msun_yr_ratio(rm_ratio luminosity_opt_er
 int32_t rm_agn_accretion_rate_thin_disc_msun_yr_i64(int64_t luminosity_opt_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_thin_disc_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(const core::ffi::c_void* settings, float luminosity_opt_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(const void* settings, float luminosity_opt_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_thin_disc_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_opt_erg_s, rm_ratio mass_msun, rm_ratio cos_inclination, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(const void* settings, rm_ratio luminosity_opt_erg_s, rm_ratio mass_msun, rm_ratio cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_accretion_rate_thin_disc_msun_yr_with'. */
-int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_i64(const core::ffi::c_void* settings, int64_t luminosity_opt_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_accretion_rate_thin_disc_msun_yr_with_i64(const void* settings, int64_t luminosity_opt_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_dimensionless_accretion_rate_thin_disc'. */
 int32_t rm_agn_dimensionless_accretion_rate_thin_disc_f32(float luminosity_5100_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
@@ -1478,13 +1478,13 @@ int32_t rm_agn_dimensionless_accretion_rate_thin_disc_ratio(rm_ratio luminosity_
 int32_t rm_agn_dimensionless_accretion_rate_thin_disc_i64(int64_t luminosity_5100_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_dimensionless_accretion_rate_thin_disc_with'. */
-int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(const core::ffi::c_void* settings, float luminosity_5100_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(const void* settings, float luminosity_5100_erg_s, float mass_msun, float cos_inclination, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_dimensionless_accretion_rate_thin_disc_with'. */
-int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_5100_erg_s, rm_ratio mass_msun, rm_ratio cos_inclination, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_ratio(const void* settings, rm_ratio luminosity_5100_erg_s, rm_ratio mass_msun, rm_ratio cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_dimensionless_accretion_rate_thin_disc_with'. */
-int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_i64(const core::ffi::c_void* settings, int64_t luminosity_5100_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_dimensionless_accretion_rate_thin_disc_with_i64(const void* settings, int64_t luminosity_5100_erg_s, int64_t mass_msun, int64_t cos_inclination, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_double_power_law_per_dex'. */
 int32_t rm_agn_double_power_law_per_dex_f32(float log_luminosity, float log_luminosity_star, float phi_star, float gamma_1, float gamma_2, float* out_value, rm_agn_detail* detail);
@@ -1514,13 +1514,13 @@ int32_t rm_agn_bolometric_lf_per_dex_mpc3_ratio(rm_ratio log_luminosity_bol_erg_
 int32_t rm_agn_bolometric_lf_per_dex_mpc3_i64(int64_t log_luminosity_bol_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_f32(const core::ffi::c_void* settings, float log_luminosity_bol_erg_s, float redshift, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_f32(const void* settings, float log_luminosity_bol_erg_s, float redshift, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_bol_erg_s, rm_ratio redshift, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_ratio(const void* settings, rm_ratio log_luminosity_bol_erg_s, rm_ratio redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_bolometric_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_bol_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_bolometric_lf_per_dex_mpc3_with_i64(const void* settings, int64_t log_luminosity_bol_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_lf_per_dex_mpc3'. */
 int32_t rm_agn_xray_lf_per_dex_mpc3_f32(float log_luminosity_2_10_kev_erg_s, float redshift, float* out_value, rm_agn_detail* detail);
@@ -1532,13 +1532,13 @@ int32_t rm_agn_xray_lf_per_dex_mpc3_ratio(rm_ratio log_luminosity_2_10_kev_erg_s
 int32_t rm_agn_xray_lf_per_dex_mpc3_i64(int64_t log_luminosity_2_10_kev_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_xray_lf_per_dex_mpc3_with_f32(const core::ffi::c_void* settings, float log_luminosity_2_10_kev_erg_s, float redshift, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_lf_per_dex_mpc3_with_f32(const void* settings, float log_luminosity_2_10_kev_erg_s, float redshift, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_xray_lf_per_dex_mpc3_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_2_10_kev_erg_s, rm_ratio redshift, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_lf_per_dex_mpc3_with_ratio(const void* settings, rm_ratio log_luminosity_2_10_kev_erg_s, rm_ratio redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_lf_per_dex_mpc3_with'. */
-int32_t rm_agn_xray_lf_per_dex_mpc3_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_2_10_kev_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_lf_per_dex_mpc3_with_i64(const void* settings, int64_t log_luminosity_2_10_kev_erg_s, int64_t redshift, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_irac_agn_selected'. */
 int32_t rm_agn_irac_agn_selected_f32(float flux_density_ch1, float flux_density_ch2, float flux_density_ch3, float flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
@@ -1550,13 +1550,13 @@ int32_t rm_agn_irac_agn_selected_ratio(rm_ratio flux_density_ch1, rm_ratio flux_
 int32_t rm_agn_irac_agn_selected_i64(int64_t flux_density_ch1, int64_t flux_density_ch2, int64_t flux_density_ch3, int64_t flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_irac_agn_selected_with'. */
-int32_t rm_agn_irac_agn_selected_with_f32(const core::ffi::c_void* settings, float flux_density_ch1, float flux_density_ch2, float flux_density_ch3, float flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_irac_agn_selected_with_f32(const void* settings, float flux_density_ch1, float flux_density_ch2, float flux_density_ch3, float flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_irac_agn_selected_with'. */
-int32_t rm_agn_irac_agn_selected_with_ratio(const core::ffi::c_void* settings, rm_ratio flux_density_ch1, rm_ratio flux_density_ch2, rm_ratio flux_density_ch3, rm_ratio flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_irac_agn_selected_with_ratio(const void* settings, rm_ratio flux_density_ch1, rm_ratio flux_density_ch2, rm_ratio flux_density_ch3, rm_ratio flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_irac_agn_selected_with'. */
-int32_t rm_agn_irac_agn_selected_with_i64(const core::ffi::c_void* settings, int64_t flux_density_ch1, int64_t flux_density_ch2, int64_t flux_density_ch3, int64_t flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
+int32_t rm_agn_irac_agn_selected_with_i64(const void* settings, int64_t flux_density_ch1, int64_t flux_density_ch2, int64_t flux_density_ch3, int64_t flux_density_ch4, int32_t* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_max_velocity_km_s'. */
 int32_t rm_agn_outflow_max_velocity_km_s_f32(float velocity_shift_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
@@ -1568,13 +1568,13 @@ int32_t rm_agn_outflow_max_velocity_km_s_ratio(rm_ratio velocity_shift_km_s, rm_
 int32_t rm_agn_outflow_max_velocity_km_s_i64(int64_t velocity_shift_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_max_velocity_km_s_with'. */
-int32_t rm_agn_outflow_max_velocity_km_s_with_f32(const core::ffi::c_void* settings, float velocity_shift_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_max_velocity_km_s_with_f32(const void* settings, float velocity_shift_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_max_velocity_km_s_with'. */
-int32_t rm_agn_outflow_max_velocity_km_s_with_ratio(const core::ffi::c_void* settings, rm_ratio velocity_shift_km_s, rm_ratio sigma_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_max_velocity_km_s_with_ratio(const void* settings, rm_ratio velocity_shift_km_s, rm_ratio sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_max_velocity_km_s_with'. */
-int32_t rm_agn_outflow_max_velocity_km_s_with_i64(const core::ffi::c_void* settings, int64_t velocity_shift_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_max_velocity_km_s_with_i64(const void* settings, int64_t velocity_shift_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_balmer_msun'. */
 int32_t rm_agn_ionised_gas_mass_balmer_msun_f32(int32_t line, float luminosity_erg_s, float density_cm3, float* out_value, rm_agn_detail* detail);
@@ -1586,13 +1586,13 @@ int32_t rm_agn_ionised_gas_mass_balmer_msun_ratio(int32_t line, rm_ratio luminos
 int32_t rm_agn_ionised_gas_mass_balmer_msun_i64(int32_t line, int64_t luminosity_erg_s, int64_t density_cm3, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_balmer_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_balmer_msun_with_f32(const core::ffi::c_void* settings, int32_t line, float luminosity_erg_s, float density_cm3, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_balmer_msun_with_f32(const void* settings, int32_t line, float luminosity_erg_s, float density_cm3, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_balmer_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_balmer_msun_with_ratio(const core::ffi::c_void* settings, int32_t line, rm_ratio luminosity_erg_s, rm_ratio density_cm3, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_balmer_msun_with_ratio(const void* settings, int32_t line, rm_ratio luminosity_erg_s, rm_ratio density_cm3, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_balmer_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_balmer_msun_with_i64(const core::ffi::c_void* settings, int32_t line, int64_t luminosity_erg_s, int64_t density_cm3, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_balmer_msun_with_i64(const void* settings, int32_t line, int64_t luminosity_erg_s, int64_t density_cm3, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_oiii_msun'. */
 int32_t rm_agn_ionised_gas_mass_oiii_msun_f32(float luminosity_erg_s, float density_cm3, float log_oxygen_to_solar, float* out_value, rm_agn_detail* detail);
@@ -1604,13 +1604,13 @@ int32_t rm_agn_ionised_gas_mass_oiii_msun_ratio(rm_ratio luminosity_erg_s, rm_ra
 int32_t rm_agn_ionised_gas_mass_oiii_msun_i64(int64_t luminosity_erg_s, int64_t density_cm3, int64_t log_oxygen_to_solar, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_oiii_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_oiii_msun_with_f32(const core::ffi::c_void* settings, float luminosity_erg_s, float density_cm3, float log_oxygen_to_solar, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_oiii_msun_with_f32(const void* settings, float luminosity_erg_s, float density_cm3, float log_oxygen_to_solar, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_oiii_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_oiii_msun_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_erg_s, rm_ratio density_cm3, rm_ratio log_oxygen_to_solar, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_oiii_msun_with_ratio(const void* settings, rm_ratio luminosity_erg_s, rm_ratio density_cm3, rm_ratio log_oxygen_to_solar, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_ionised_gas_mass_oiii_msun_with'. */
-int32_t rm_agn_ionised_gas_mass_oiii_msun_with_i64(const core::ffi::c_void* settings, int64_t luminosity_erg_s, int64_t density_cm3, int64_t log_oxygen_to_solar, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_ionised_gas_mass_oiii_msun_with_i64(const void* settings, int64_t luminosity_erg_s, int64_t density_cm3, int64_t log_oxygen_to_solar, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_outflow_rate_msun_yr'. */
 int32_t rm_agn_mass_outflow_rate_msun_yr_f32(float mass_msun, float velocity_km_s, float radius_kpc, float* out_value, rm_agn_detail* detail);
@@ -1622,13 +1622,13 @@ int32_t rm_agn_mass_outflow_rate_msun_yr_ratio(rm_ratio mass_msun, rm_ratio velo
 int32_t rm_agn_mass_outflow_rate_msun_yr_i64(int64_t mass_msun, int64_t velocity_km_s, int64_t radius_kpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_outflow_rate_msun_yr_with'. */
-int32_t rm_agn_mass_outflow_rate_msun_yr_with_f32(const core::ffi::c_void* settings, float mass_msun, float velocity_km_s, float radius_kpc, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_outflow_rate_msun_yr_with_f32(const void* settings, float mass_msun, float velocity_km_s, float radius_kpc, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_outflow_rate_msun_yr_with'. */
-int32_t rm_agn_mass_outflow_rate_msun_yr_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, rm_ratio velocity_km_s, rm_ratio radius_kpc, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_outflow_rate_msun_yr_with_ratio(const void* settings, rm_ratio mass_msun, rm_ratio velocity_km_s, rm_ratio radius_kpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_mass_outflow_rate_msun_yr_with'. */
-int32_t rm_agn_mass_outflow_rate_msun_yr_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, int64_t velocity_km_s, int64_t radius_kpc, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_mass_outflow_rate_msun_yr_with_i64(const void* settings, int64_t mass_msun, int64_t velocity_km_s, int64_t radius_kpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_kinetic_power_erg_s'. */
 int32_t rm_agn_outflow_kinetic_power_erg_s_f32(float mass_rate_msun_yr, float velocity_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
@@ -1640,13 +1640,13 @@ int32_t rm_agn_outflow_kinetic_power_erg_s_ratio(rm_ratio mass_rate_msun_yr, rm_
 int32_t rm_agn_outflow_kinetic_power_erg_s_i64(int64_t mass_rate_msun_yr, int64_t velocity_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_kinetic_power_erg_s_with'. */
-int32_t rm_agn_outflow_kinetic_power_erg_s_with_f32(const core::ffi::c_void* settings, float mass_rate_msun_yr, float velocity_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_kinetic_power_erg_s_with_f32(const void* settings, float mass_rate_msun_yr, float velocity_km_s, float sigma_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_kinetic_power_erg_s_with'. */
-int32_t rm_agn_outflow_kinetic_power_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_rate_msun_yr, rm_ratio velocity_km_s, rm_ratio sigma_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_kinetic_power_erg_s_with_ratio(const void* settings, rm_ratio mass_rate_msun_yr, rm_ratio velocity_km_s, rm_ratio sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_kinetic_power_erg_s_with'. */
-int32_t rm_agn_outflow_kinetic_power_erg_s_with_i64(const core::ffi::c_void* settings, int64_t mass_rate_msun_yr, int64_t velocity_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_kinetic_power_erg_s_with_i64(const void* settings, int64_t mass_rate_msun_yr, int64_t velocity_km_s, int64_t sigma_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_momentum_rate_dyn'. */
 int32_t rm_agn_outflow_momentum_rate_dyn_f32(float mass_rate_msun_yr, float velocity_km_s, float* out_value, rm_agn_detail* detail);
@@ -1658,13 +1658,13 @@ int32_t rm_agn_outflow_momentum_rate_dyn_ratio(rm_ratio mass_rate_msun_yr, rm_ra
 int32_t rm_agn_outflow_momentum_rate_dyn_i64(int64_t mass_rate_msun_yr, int64_t velocity_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_momentum_rate_dyn_with'. */
-int32_t rm_agn_outflow_momentum_rate_dyn_with_f32(const core::ffi::c_void* settings, float mass_rate_msun_yr, float velocity_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_momentum_rate_dyn_with_f32(const void* settings, float mass_rate_msun_yr, float velocity_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_momentum_rate_dyn_with'. */
-int32_t rm_agn_outflow_momentum_rate_dyn_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_rate_msun_yr, rm_ratio velocity_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_momentum_rate_dyn_with_ratio(const void* settings, rm_ratio mass_rate_msun_yr, rm_ratio velocity_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_outflow_momentum_rate_dyn_with'. */
-int32_t rm_agn_outflow_momentum_rate_dyn_with_i64(const core::ffi::c_void* settings, int64_t mass_rate_msun_yr, int64_t velocity_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_outflow_momentum_rate_dyn_with_i64(const void* settings, int64_t mass_rate_msun_yr, int64_t velocity_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_luminosity_w_hz'. */
 int32_t rm_agn_radio_luminosity_w_hz_f32(float flux_density_jy, float luminosity_distance_mpc, float redshift, float spectral_index, float* out_value, rm_agn_detail* detail);
@@ -1676,13 +1676,13 @@ int32_t rm_agn_radio_luminosity_w_hz_ratio(rm_ratio flux_density_jy, rm_ratio lu
 int32_t rm_agn_radio_luminosity_w_hz_i64(int64_t flux_density_jy, int64_t luminosity_distance_mpc, int64_t redshift, int64_t spectral_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_luminosity_w_hz_with'. */
-int32_t rm_agn_radio_luminosity_w_hz_with_f32(const core::ffi::c_void* settings, float flux_density_jy, float luminosity_distance_mpc, float redshift, float spectral_index, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_luminosity_w_hz_with_f32(const void* settings, float flux_density_jy, float luminosity_distance_mpc, float redshift, float spectral_index, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_luminosity_w_hz_with'. */
-int32_t rm_agn_radio_luminosity_w_hz_with_ratio(const core::ffi::c_void* settings, rm_ratio flux_density_jy, rm_ratio luminosity_distance_mpc, rm_ratio redshift, rm_ratio spectral_index, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_luminosity_w_hz_with_ratio(const void* settings, rm_ratio flux_density_jy, rm_ratio luminosity_distance_mpc, rm_ratio redshift, rm_ratio spectral_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_luminosity_w_hz_with'. */
-int32_t rm_agn_radio_luminosity_w_hz_with_i64(const core::ffi::c_void* settings, int64_t flux_density_jy, int64_t luminosity_distance_mpc, int64_t redshift, int64_t spectral_index, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_luminosity_w_hz_with_i64(const void* settings, int64_t flux_density_jy, int64_t luminosity_distance_mpc, int64_t redshift, int64_t spectral_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_loudness'. */
 int32_t rm_agn_radio_loudness_f32(float flux_density_radio_jy, float frequency_ghz, float redshift, float spectral_index, float flux_density_2500_jy, float* out_value, rm_agn_detail* detail);
@@ -1694,13 +1694,13 @@ int32_t rm_agn_radio_loudness_ratio(rm_ratio flux_density_radio_jy, rm_ratio fre
 int32_t rm_agn_radio_loudness_i64(int64_t flux_density_radio_jy, int64_t frequency_ghz, int64_t redshift, int64_t spectral_index, int64_t flux_density_2500_jy, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_loudness_with'. */
-int32_t rm_agn_radio_loudness_with_f32(const core::ffi::c_void* settings, float flux_density_radio_jy, float frequency_ghz, float redshift, float spectral_index, float flux_density_2500_jy, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_loudness_with_f32(const void* settings, float flux_density_radio_jy, float frequency_ghz, float redshift, float spectral_index, float flux_density_2500_jy, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_loudness_with'. */
-int32_t rm_agn_radio_loudness_with_ratio(const core::ffi::c_void* settings, rm_ratio flux_density_radio_jy, rm_ratio frequency_ghz, rm_ratio redshift, rm_ratio spectral_index, rm_ratio flux_density_2500_jy, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_loudness_with_ratio(const void* settings, rm_ratio flux_density_radio_jy, rm_ratio frequency_ghz, rm_ratio redshift, rm_ratio spectral_index, rm_ratio flux_density_2500_jy, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radio_loudness_with'. */
-int32_t rm_agn_radio_loudness_with_i64(const core::ffi::c_void* settings, int64_t flux_density_radio_jy, int64_t frequency_ghz, int64_t redshift, int64_t spectral_index, int64_t flux_density_2500_jy, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radio_loudness_with_i64(const void* settings, int64_t flux_density_radio_jy, int64_t frequency_ghz, int64_t redshift, int64_t spectral_index, int64_t flux_density_2500_jy, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_radio_core_luminosity_erg_s'. */
 int32_t rm_agn_log_radio_core_luminosity_erg_s_f32(float log_luminosity_2_10_kev_erg_s, float log_mass_msun, float* out_value, rm_agn_detail* detail);
@@ -1712,13 +1712,13 @@ int32_t rm_agn_log_radio_core_luminosity_erg_s_ratio(rm_ratio log_luminosity_2_1
 int32_t rm_agn_log_radio_core_luminosity_erg_s_i64(int64_t log_luminosity_2_10_kev_erg_s, int64_t log_mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_radio_core_luminosity_erg_s_with'. */
-int32_t rm_agn_log_radio_core_luminosity_erg_s_with_f32(const core::ffi::c_void* settings, float log_luminosity_2_10_kev_erg_s, float log_mass_msun, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_radio_core_luminosity_erg_s_with_f32(const void* settings, float log_luminosity_2_10_kev_erg_s, float log_mass_msun, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_radio_core_luminosity_erg_s_with'. */
-int32_t rm_agn_log_radio_core_luminosity_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_2_10_kev_erg_s, rm_ratio log_mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_radio_core_luminosity_erg_s_with_ratio(const void* settings, rm_ratio log_luminosity_2_10_kev_erg_s, rm_ratio log_mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_radio_core_luminosity_erg_s_with'. */
-int32_t rm_agn_log_radio_core_luminosity_erg_s_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_2_10_kev_erg_s, int64_t log_mass_msun, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_radio_core_luminosity_erg_s_with_i64(const void* settings, int64_t log_luminosity_2_10_kev_erg_s, int64_t log_mass_msun, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_mass_msun_from_fundamental_plane'. */
 int32_t rm_agn_log_mass_msun_from_fundamental_plane_f32(float log_radio_core_luminosity_erg_s, float log_luminosity_2_10_kev_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1730,31 +1730,31 @@ int32_t rm_agn_log_mass_msun_from_fundamental_plane_ratio(rm_ratio log_radio_cor
 int32_t rm_agn_log_mass_msun_from_fundamental_plane_i64(int64_t log_radio_core_luminosity_erg_s, int64_t log_luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_mass_msun_from_fundamental_plane_with'. */
-int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_f32(const core::ffi::c_void* settings, float log_radio_core_luminosity_erg_s, float log_luminosity_2_10_kev_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_f32(const void* settings, float log_radio_core_luminosity_erg_s, float log_luminosity_2_10_kev_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_mass_msun_from_fundamental_plane_with'. */
-int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_ratio(const core::ffi::c_void* settings, rm_ratio log_radio_core_luminosity_erg_s, rm_ratio log_luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_ratio(const void* settings, rm_ratio log_radio_core_luminosity_erg_s, rm_ratio log_luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_mass_msun_from_fundamental_plane_with'. */
-int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_i64(const core::ffi::c_void* settings, int64_t log_radio_core_luminosity_erg_s, int64_t log_luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_mass_msun_from_fundamental_plane_with_i64(const void* settings, int64_t log_radio_core_luminosity_erg_s, int64_t log_luminosity_2_10_kev_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_cavity_power_erg_s'. */
-int32_t rm_agn_log_cavity_power_erg_s_f32(const core::ffi::c_char* set_key, size_t set_key_len, float log_radio_luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_cavity_power_erg_s_f32(const char* set_key, size_t set_key_len, float log_radio_luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_cavity_power_erg_s'. */
-int32_t rm_agn_log_cavity_power_erg_s_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio log_radio_luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_cavity_power_erg_s_ratio(const char* set_key, size_t set_key_len, rm_ratio log_radio_luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_cavity_power_erg_s'. */
-int32_t rm_agn_log_cavity_power_erg_s_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t log_radio_luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_cavity_power_erg_s_i64(const char* set_key, size_t set_key_len, int64_t log_radio_luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_host_log_mass_msun'. */
-int32_t rm_agn_host_log_mass_msun_f32(const core::ffi::c_char* set_key, size_t set_key_len, float host_property, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_host_log_mass_msun_f32(const char* set_key, size_t set_key_len, float host_property, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_host_log_mass_msun'. */
-int32_t rm_agn_host_log_mass_msun_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio host_property, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_host_log_mass_msun_ratio(const char* set_key, size_t set_key_len, rm_ratio host_property, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_host_log_mass_msun'. */
-int32_t rm_agn_host_log_mass_msun_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t host_property, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_host_log_mass_msun_i64(const char* set_key, size_t set_key_len, int64_t host_property, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_mass_msun_from_velocity_dispersion'. */
 int32_t rm_agn_log_mass_msun_from_velocity_dispersion_f32(float velocity_dispersion_km_s, float* out_value, rm_agn_detail* detail);
@@ -1811,13 +1811,13 @@ int32_t rm_agn_sphere_of_influence_radius_pc_ratio(rm_ratio mass_msun, rm_ratio 
 int32_t rm_agn_sphere_of_influence_radius_pc_i64(int64_t mass_msun, int64_t velocity_dispersion_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_radius_pc_with'. */
-int32_t rm_agn_sphere_of_influence_radius_pc_with_f32(const core::ffi::c_void* settings, float mass_msun, float velocity_dispersion_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_radius_pc_with_f32(const void* settings, float mass_msun, float velocity_dispersion_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_radius_pc_with'. */
-int32_t rm_agn_sphere_of_influence_radius_pc_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, rm_ratio velocity_dispersion_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_radius_pc_with_ratio(const void* settings, rm_ratio mass_msun, rm_ratio velocity_dispersion_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_radius_pc_with'. */
-int32_t rm_agn_sphere_of_influence_radius_pc_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, int64_t velocity_dispersion_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_radius_pc_with_i64(const void* settings, int64_t mass_msun, int64_t velocity_dispersion_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_angle_arcsec'. */
 int32_t rm_agn_sphere_of_influence_angle_arcsec_f32(float mass_msun, float velocity_dispersion_km_s, float distance_mpc, float* out_value, rm_agn_detail* detail);
@@ -1829,13 +1829,13 @@ int32_t rm_agn_sphere_of_influence_angle_arcsec_ratio(rm_ratio mass_msun, rm_rat
 int32_t rm_agn_sphere_of_influence_angle_arcsec_i64(int64_t mass_msun, int64_t velocity_dispersion_km_s, int64_t distance_mpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_angle_arcsec_with'. */
-int32_t rm_agn_sphere_of_influence_angle_arcsec_with_f32(const core::ffi::c_void* settings, float mass_msun, float velocity_dispersion_km_s, float distance_mpc, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_angle_arcsec_with_f32(const void* settings, float mass_msun, float velocity_dispersion_km_s, float distance_mpc, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_angle_arcsec_with'. */
-int32_t rm_agn_sphere_of_influence_angle_arcsec_with_ratio(const core::ffi::c_void* settings, rm_ratio mass_msun, rm_ratio velocity_dispersion_km_s, rm_ratio distance_mpc, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_angle_arcsec_with_ratio(const void* settings, rm_ratio mass_msun, rm_ratio velocity_dispersion_km_s, rm_ratio distance_mpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_sphere_of_influence_angle_arcsec_with'. */
-int32_t rm_agn_sphere_of_influence_angle_arcsec_with_i64(const core::ffi::c_void* settings, int64_t mass_msun, int64_t velocity_dispersion_km_s, int64_t distance_mpc, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_sphere_of_influence_angle_arcsec_with_i64(const void* settings, int64_t mass_msun, int64_t velocity_dispersion_km_s, int64_t distance_mpc, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_rest_frame_lag_days'. */
 int32_t rm_agn_rest_frame_lag_days_f32(float lag_observed_days, float redshift, float* out_value, rm_agn_detail* detail);
@@ -1856,13 +1856,13 @@ int32_t rm_agn_virial_product_msun_ratio(rm_ratio lag_days, rm_ratio line_width_
 int32_t rm_agn_virial_product_msun_i64(int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_product_msun_with'. */
-int32_t rm_agn_virial_product_msun_with_f32(const core::ffi::c_void* settings, float lag_days, float line_width_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_product_msun_with_f32(const void* settings, float lag_days, float line_width_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_product_msun_with'. */
-int32_t rm_agn_virial_product_msun_with_ratio(const core::ffi::c_void* settings, rm_ratio lag_days, rm_ratio line_width_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_product_msun_with_ratio(const void* settings, rm_ratio lag_days, rm_ratio line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_product_msun_with'. */
-int32_t rm_agn_virial_product_msun_with_i64(const core::ffi::c_void* settings, int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_product_msun_with_i64(const void* settings, int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_reverberation_log_mass_msun'. */
 int32_t rm_agn_reverberation_log_mass_msun_f32(int32_t width_kind, float lag_days, float line_width_km_s, float* out_value, rm_agn_detail* detail);
@@ -1874,22 +1874,22 @@ int32_t rm_agn_reverberation_log_mass_msun_ratio(int32_t width_kind, rm_ratio la
 int32_t rm_agn_reverberation_log_mass_msun_i64(int32_t width_kind, int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_reverberation_log_mass_msun_with'. */
-int32_t rm_agn_reverberation_log_mass_msun_with_f32(const core::ffi::c_void* settings, int32_t width_kind, float lag_days, float line_width_km_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_reverberation_log_mass_msun_with_f32(const void* settings, int32_t width_kind, float lag_days, float line_width_km_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_reverberation_log_mass_msun_with'. */
-int32_t rm_agn_reverberation_log_mass_msun_with_ratio(const core::ffi::c_void* settings, int32_t width_kind, rm_ratio lag_days, rm_ratio line_width_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_reverberation_log_mass_msun_with_ratio(const void* settings, int32_t width_kind, rm_ratio lag_days, rm_ratio line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_reverberation_log_mass_msun_with'. */
-int32_t rm_agn_reverberation_log_mass_msun_with_i64(const core::ffi::c_void* settings, int32_t width_kind, int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_reverberation_log_mass_msun_with_i64(const void* settings, int32_t width_kind, int64_t lag_days, int64_t line_width_km_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_log_mass_msun'. */
-int32_t rm_agn_virial_log_mass_msun_f32(const core::ffi::c_char* set_key, size_t set_key_len, float line_width_km_s, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_log_mass_msun_f32(const char* set_key, size_t set_key_len, float line_width_km_s, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_log_mass_msun'. */
-int32_t rm_agn_virial_log_mass_msun_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio line_width_km_s, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_log_mass_msun_ratio(const char* set_key, size_t set_key_len, rm_ratio line_width_km_s, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_virial_log_mass_msun'. */
-int32_t rm_agn_virial_log_mass_msun_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t line_width_km_s, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_virial_log_mass_msun_i64(const char* set_key, size_t set_key_len, int64_t line_width_km_s, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_single_epoch_log_mass_msun'. */
 int32_t rm_agn_single_epoch_log_mass_msun_f32(int32_t line, float line_width_km_s, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1901,22 +1901,22 @@ int32_t rm_agn_single_epoch_log_mass_msun_ratio(int32_t line, rm_ratio line_widt
 int32_t rm_agn_single_epoch_log_mass_msun_i64(int32_t line, int64_t line_width_km_s, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_single_epoch_log_mass_msun_with'. */
-int32_t rm_agn_single_epoch_log_mass_msun_with_f32(const core::ffi::c_void* settings, int32_t line, float line_width_km_s, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_single_epoch_log_mass_msun_with_f32(const void* settings, int32_t line, float line_width_km_s, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_single_epoch_log_mass_msun_with'. */
-int32_t rm_agn_single_epoch_log_mass_msun_with_ratio(const core::ffi::c_void* settings, int32_t line, rm_ratio line_width_km_s, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_single_epoch_log_mass_msun_with_ratio(const void* settings, int32_t line, rm_ratio line_width_km_s, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_single_epoch_log_mass_msun_with'. */
-int32_t rm_agn_single_epoch_log_mass_msun_with_i64(const core::ffi::c_void* settings, int32_t line, int64_t line_width_km_s, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_single_epoch_log_mass_msun_with_i64(const void* settings, int32_t line, int64_t line_width_km_s, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radius_luminosity_log_radius_light_days'. */
-int32_t rm_agn_radius_luminosity_log_radius_light_days_f32(const core::ffi::c_char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radius_luminosity_log_radius_light_days_f32(const char* set_key, size_t set_key_len, float luminosity_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radius_luminosity_log_radius_light_days'. */
-int32_t rm_agn_radius_luminosity_log_radius_light_days_ratio(const core::ffi::c_char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radius_luminosity_log_radius_light_days_ratio(const char* set_key, size_t set_key_len, rm_ratio luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_radius_luminosity_log_radius_light_days'. */
-int32_t rm_agn_radius_luminosity_log_radius_light_days_i64(const core::ffi::c_char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_radius_luminosity_log_radius_light_days_i64(const char* set_key, size_t set_key_len, int64_t luminosity_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_hbeta_log_radius_light_days'. */
 int32_t rm_agn_hbeta_log_radius_light_days_f32(float luminosity_5100_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1928,13 +1928,13 @@ int32_t rm_agn_hbeta_log_radius_light_days_ratio(rm_ratio luminosity_5100_erg_s,
 int32_t rm_agn_hbeta_log_radius_light_days_i64(int64_t luminosity_5100_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_hbeta_log_radius_light_days_with'. */
-int32_t rm_agn_hbeta_log_radius_light_days_with_f32(const core::ffi::c_void* settings, float luminosity_5100_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_hbeta_log_radius_light_days_with_f32(const void* settings, float luminosity_5100_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_hbeta_log_radius_light_days_with'. */
-int32_t rm_agn_hbeta_log_radius_light_days_with_ratio(const core::ffi::c_void* settings, rm_ratio luminosity_5100_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_hbeta_log_radius_light_days_with_ratio(const void* settings, rm_ratio luminosity_5100_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_hbeta_log_radius_light_days_with'. */
-int32_t rm_agn_hbeta_log_radius_light_days_with_i64(const core::ffi::c_void* settings, int64_t luminosity_5100_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_hbeta_log_radius_light_days_with_i64(const void* settings, int64_t luminosity_5100_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_power_law_band_ratio'. */
 int32_t rm_agn_power_law_band_ratio_f32(float photon_index, float from_low_kev, float from_high_kev, float to_low_kev, float to_high_kev, float* out_value, rm_agn_detail* detail);
@@ -1955,13 +1955,13 @@ int32_t rm_agn_xray_luminosity_erg_s_ratio(rm_ratio flux_erg_s_cm2, rm_ratio lum
 int32_t rm_agn_xray_luminosity_erg_s_i64(int64_t flux_erg_s_cm2, int64_t luminosity_distance_mpc, int64_t redshift, int64_t photon_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_luminosity_erg_s_with'. */
-int32_t rm_agn_xray_luminosity_erg_s_with_f32(const core::ffi::c_void* settings, float flux_erg_s_cm2, float luminosity_distance_mpc, float redshift, float photon_index, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_luminosity_erg_s_with_f32(const void* settings, float flux_erg_s_cm2, float luminosity_distance_mpc, float redshift, float photon_index, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_luminosity_erg_s_with'. */
-int32_t rm_agn_xray_luminosity_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio flux_erg_s_cm2, rm_ratio luminosity_distance_mpc, rm_ratio redshift, rm_ratio photon_index, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_luminosity_erg_s_with_ratio(const void* settings, rm_ratio flux_erg_s_cm2, rm_ratio luminosity_distance_mpc, rm_ratio redshift, rm_ratio photon_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_xray_luminosity_erg_s_with'. */
-int32_t rm_agn_xray_luminosity_erg_s_with_i64(const core::ffi::c_void* settings, int64_t flux_erg_s_cm2, int64_t luminosity_distance_mpc, int64_t redshift, int64_t photon_index, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_xray_luminosity_erg_s_with_i64(const void* settings, int64_t flux_erg_s_cm2, int64_t luminosity_distance_mpc, int64_t redshift, int64_t photon_index, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_10_kev_from_mir_erg_s'. */
 int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_f32(float log_luminosity_12um_erg_s, float* out_value, rm_agn_detail* detail);
@@ -1973,13 +1973,13 @@ int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_ratio(rm_ratio log_luminos
 int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_i64(int64_t log_luminosity_12um_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with'. */
-int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_f32(const core::ffi::c_void* settings, float log_luminosity_12um_erg_s, float* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_f32(const void* settings, float log_luminosity_12um_erg_s, float* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with'. */
-int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_ratio(const core::ffi::c_void* settings, rm_ratio log_luminosity_12um_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_ratio(const void* settings, rm_ratio log_luminosity_12um_erg_s, double* out_value, rm_agn_detail* detail);
 
 /* Number form of 'rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with'. */
-int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_i64(const core::ffi::c_void* settings, int64_t log_luminosity_12um_erg_s, double* out_value, rm_agn_detail* detail);
+int32_t rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_i64(const void* settings, int64_t log_luminosity_12um_erg_s, double* out_value, rm_agn_detail* detail);
 
 #ifdef __cplusplus
 }

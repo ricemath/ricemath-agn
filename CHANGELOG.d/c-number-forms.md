@@ -1,2 +1,3 @@
 - Generate C float, checked integer and ratio forms from the shared number-form index, with exact lag results and binding coverage.
 - Keep C number-form coverage strict in checkouts while allowing Rust package tests without the repository binding files.
+- Defer Ada coverage of C number forms only when the plain C export exists; continue to reject orphan forms and unknown names.

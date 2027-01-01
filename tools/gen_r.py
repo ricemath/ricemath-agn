@@ -91,6 +91,47 @@ def budget_function(spec):
     return lines
 
 
+def extra_input(typ, star, arg, index):
+    kind = gp.ENUM_OF.get(arg, "d")
+    if star:
+        kind = "components" if typ == "rm_agn_gaussian_component" else "array"
+        value = "components" if kind == "components" else f"REAL(VECTOR_ELT(args, {index}))"
+    elif typ == "uint64_t":
+        kind, value = "count", f"(uint64_t)asReal(VECTOR_ELT(args, {index}))"
+    else:
+        value = (f"asInteger(VECTOR_ELT(args, {index}))" if typ == "int32_t"
+                 else f"asReal(VECTOR_ELT(args, {index}))")
+    return kind, value
+
+
+def extra_params(params):
+    args, call, kinds = [], [], []
+    settings, set_key, output = False, False, ""
+    fixed = {"settings": "rmr_block(st)", "set_key": "rmr_text(key)",
+             "set_key_len": "strlen(rmr_text(key))", "detail": "&d", "out_value": "&o",
+             "out_failed_index": "&failed", "n": "n"}
+    for param in params:
+        m = re.match(r"(const )?([\w ]+?)(\*?)\s*(\w+)$", param)
+        typ, star, arg = m.group(2).strip(), m.group(3), m.group(4)
+        settings |= arg == "settings"
+        set_key |= arg == "set_key"
+        if arg in ("out_value", "out_values"):
+            output = typ
+        if arg in fixed:
+            call.append(fixed[arg])
+        elif arg == "out_values":
+            call.append("REAL(result)" if typ == "double" else "INTEGER(result)")
+        elif arg.endswith("_len"):
+            call.append("count" if arg == "components_len" else
+                        f"(size_t)XLENGTH(VECTOR_ELT(args, {len(args)-1}))")
+        else:
+            kind, value = extra_input(typ, star, arg, len(args))
+            args.append(arg)
+            kinds.append(kind)
+            call.append(value)
+    return args, call, kinds, settings, set_key, output
+
+
 def extra_functions(items, header):
     """Generate array and record glue directly from the C declarations."""
     rs, cs, specs = [], [], []
@@ -100,50 +141,7 @@ def extra_functions(items, header):
                 "one_over_va_density", "binned_density")):
             continue
         batch = name.endswith("_batch")
-        args, call, kinds = [], [], []
-        settings = False
-        set_key = False
-        output = ""
-        for param in params:
-            m = re.match(r"(const )?([\w ]+?)(\*?)\s*(\w+)$", param)
-            typ, star, arg = m.group(2).strip(), m.group(3), m.group(4)
-            if arg == "settings":
-                settings = True
-                call.append("rmr_block(st)")
-            elif arg == "set_key":
-                set_key = True
-                call.append("rmr_text(key)")
-            elif arg == "set_key_len":
-                call.append("strlen(rmr_text(key))")
-            elif arg == "detail":
-                call.append("&d")
-            elif arg == "out_value":
-                output = typ
-                call.append("&o")
-            elif arg == "out_values":
-                output = typ
-                call.append("REAL(result)" if typ == "double" else "INTEGER(result)")
-            elif arg == "out_failed_index":
-                call.append("&failed")
-            elif arg == "n":
-                call.append("n")
-            elif arg.endswith("_len"):
-                call.append("count" if arg == "components_len" else
-                            f"(size_t)XLENGTH(VECTOR_ELT(args, {len(args)-1}))")
-            else:
-                index = len(args)
-                args.append(arg)
-                kind = gp.ENUM_OF.get(arg, "d")
-                if star:
-                    kind = "components" if typ == "rm_agn_gaussian_component" else "array"
-                    call.append("components" if kind == "components" else f"REAL(VECTOR_ELT(args, {index}))")
-                elif typ == "uint64_t":
-                    kind = "count"
-                    call.append(f"(uint64_t)asReal(VECTOR_ELT(args, {index}))")
-                else:
-                    call.append(f"asInteger(VECTOR_ELT(args, {index}))" if typ == "int32_t"
-                                else f"asReal(VECTOR_ELT(args, {index}))")
-                kinds.append(kind)
+        args, call, kinds, settings, set_key, output = extra_params(params)
         signature = (["set_key"] if set_key else []) + args + (["settings = NULL"] if settings else [])
         rs += [f"{name} <- function({', '.join(signature)}) {{",
                (f"  .rmr_extra(rmr_{name}, list({', '.join(args)}), c({', '.join(repr(k) for k in kinds)}), "
@@ -175,7 +173,7 @@ def extra_functions(items, header):
                    f"    SEXP result = PROTECT(allocVector(REALSXP, {len(fields)}));",
                    f"    SEXP names = PROTECT(allocVector(STRSXP, {len(fields)}));"]
             for i, field in enumerate(fields):
-                cs += [f"    REAL(result)[{i}] = o.{field}; SET_STRING_ELT(names, {i}, mkChar(\"{field}\"));"]
+                cs += [f'    REAL(result)[{i}] = o.{field}; SET_STRING_ELT(names, {i}, mkChar("{field}"));']
             cs += ["    setAttrib(result, R_NamesSymbol, names); UNPROTECT(2); return result;", "}", ""]
         specs.append((name, comment, signature))
     return rs, cs, specs

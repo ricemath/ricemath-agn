@@ -1,4 +1,4 @@
-set -euo pipefail
+set -eu
 tools_target="$PWD/target/language-gate-tools/bin"
 mkdir -p "$tools_target"
 for name in bash dirname readlink; do
@@ -18,6 +18,11 @@ for entry in 'kotlin kotlinc' 'php php' 'swift swift' 'vb dotnet'; do
 done
 if grep -nE 'S[K]IPPED' kotlin/gate.sh php/gate.sh swift/gate.sh vb/gate.sh; then
     echo 'language gate tool check found skipped behavior' >&2
+    failed=1
+fi
+pipe_word='pipe''fail'
+if grep -nE "^[[:space:]]*set[[:space:]].*${pipe_word}" tools/gate.d/[0-9][0-9]-*.sh; then
+    echo 'language gate tool check found unsupported shell option' >&2
     failed=1
 fi
 if [ "$failed" -ne 0 ]; then exit 1; fi

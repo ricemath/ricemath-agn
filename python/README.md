@@ -77,7 +77,7 @@ print(agn.eddington_ratio(10**12, 10**8))
 7.955036943367222e-35
 ```
 
-```python
+```py
 import numpy as np
 
 import pyrmathagn as agn

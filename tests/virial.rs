@@ -661,3 +661,23 @@ fn the_virial_factors_of_the_woo_sets_equal_the_settings() {
         s.log_virial_factor_line_dispersion
     );
 }
+
+#[test]
+fn covariance_overflow_does_not_become_zero() {
+    let base = custom_virial();
+    let set = base;
+    let zero_sd =
+        v::virial_log_mass_msun_propagate(&set, &[1.0, 1.0e44], &[1.0e200, 0.0], None).unwrap();
+    assert!(zero_sd.output.std_dev.is_finite() && zero_sd.output.std_dev > 0.0);
+    let correlated = v::virial_log_mass_msun_propagate(
+        &set,
+        &[1.0, 1.0e44],
+        &[1.0e200, 1.0e200],
+        Some(&[[1.0, -0.5], [-0.5, 1.0]]),
+    )
+    .unwrap();
+    assert!(correlated.output.std_dev.is_finite() && correlated.output.std_dev > 0.0);
+    let ordinary =
+        v::virial_log_mass_msun_propagate(&base, &[3000.0, 1.0e44], &[1.0, 1.0], None).unwrap();
+    assert!(ordinary.output.std_dev.is_finite() && ordinary.output.std_dev > 0.0);
+}

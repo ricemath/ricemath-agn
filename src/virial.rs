@@ -115,6 +115,8 @@ pub(crate) struct Parts<const N: usize> {
     pub(crate) grad: [f64; N],
     pub(crate) var_inputs: f64,
     pub(crate) var_settings: f64,
+    pub(crate) std_inputs: [f64; N],
+    pub(crate) correlation: Option<[[f64; N]; N]>,
     pub(crate) warning: Option<Warning>,
 }
 
@@ -184,17 +186,7 @@ pub(crate) fn parts<const N: usize>(
     check_limits(limits, values)?;
     let c = core(values);
     finite(c.value, out)?;
-    let mut var_inputs = 0.0;
-    for i in 0..N {
-        for j in 0..N {
-            let r = match correlation {
-                Some(r) => r[i][j],
-                None if i == j => 1.0,
-                None => 0.0,
-            };
-            var_inputs += c.grad[i] * c.grad[j] * std_devs[i] * std_devs[j] * r;
-        }
-    }
+    let var_inputs = crate::eddington::covariance_variance(&c.grad, std_devs, correlation);
     let mut var_settings = 0.0;
     for &(sd, d) in &c.sets {
         var_settings += (d * sd) * (d * sd);
@@ -232,8 +224,10 @@ pub(crate) fn parts<const N: usize>(
     Ok(Parts {
         value: c.value,
         grad: c.grad,
-        var_inputs: var_inputs.max(0.0),
+        var_inputs,
         var_settings,
+        std_inputs: *std_devs,
+        correlation: correlation.copied(),
         warning,
     })
 }
@@ -242,7 +236,19 @@ pub(crate) fn propagated<const N: usize>(
     p: &Parts<N>,
     out: &'static str,
 ) -> Result<Propagated<f64, N>, UncertainError> {
-    let std_dev = finite(libm::sqrt(p.var_inputs + p.var_settings), out)?;
+    let std_dev = if p.var_inputs.is_finite() {
+        finite(libm::sqrt((p.var_inputs + p.var_settings).max(0.0)), out)?
+    } else {
+        finite(
+            crate::eddington::variance_std_dev(
+                &p.grad,
+                &p.std_inputs,
+                p.correlation.as_ref(),
+                p.var_inputs,
+            ),
+            out,
+        )?
+    };
     Ok(Propagated {
         output: Uncertain {
             value: p.value,

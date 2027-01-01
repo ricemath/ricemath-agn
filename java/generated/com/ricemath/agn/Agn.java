@@ -4408,6 +4408,7 @@ public final class Agn {
      * @param out_values caller-owned output, with the same length as each input array
      */
     public static void virial_log_mass_msun_batch(String set_key, double[] line_width_km_s, double[] luminosity_erg_s, double[] out_values) {
+        java.util.Objects.requireNonNull(set_key, "set_key");
         Native.batch("virial_log_mass_msun_batch", false, null, set_key,
                 "aa", new Object[] {line_width_km_s, luminosity_erg_s}, out_values);
     }

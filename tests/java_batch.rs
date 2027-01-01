@@ -10,16 +10,29 @@ fn java_batch_bindings_are_generated_and_replayed() {
         return;
     }
     let source = fs::read_to_string(root.join("java/generated/com/ricemath/agn/Agn.java")).unwrap();
-    let replay = fs::read_to_string(root.join("java/test/com/ricemath/agn/BatchTest.java")).unwrap();
+    let replay =
+        fs::read_to_string(root.join("java/test/com/ricemath/agn/BatchTest.java")).unwrap();
     let readme = fs::read_to_string(root.join("java/README.md")).unwrap();
     for name in [
-        "bolometric_lf_per_dex_mpc3_batch", "bolometric_luminosity_continuum_erg_s_batch",
-        "double_power_law_per_dex_batch", "double_power_law_per_mag_batch", "eddington_ratio_batch",
-        "nii_class_batch", "oi_class_batch", "sii_class_batch", "single_epoch_log_mass_msun_batch",
+        "bolometric_lf_per_dex_mpc3_batch",
+        "bolometric_luminosity_continuum_erg_s_batch",
+        "double_power_law_per_dex_batch",
+        "double_power_law_per_mag_batch",
+        "eddington_ratio_batch",
+        "nii_class_batch",
+        "oi_class_batch",
+        "sii_class_batch",
+        "single_epoch_log_mass_msun_batch",
         "virial_log_mass_msun_batch",
     ] {
-        assert!(source.contains(&format!("public static void {name}(")), "missing {name}");
+        assert!(
+            source.contains(&format!("public static void {name}(")),
+            "missing {name}"
+        );
         assert!(replay.contains(name), "missing replay {name}");
-        assert!(readme.contains(&format!("`{name}(")), "missing documentation {name}");
+        assert!(
+            readme.contains(&format!("`{name}(")),
+            "missing documentation {name}"
+        );
     }
 }

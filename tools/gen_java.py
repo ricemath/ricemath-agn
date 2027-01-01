@@ -150,6 +150,8 @@ def batch_method(name, comment, inputs, output, has_settings, with_settings):
                        for f, k in inputs if f != "set_key")
     key = "set_key" if any(f == "set_key" for f, _ in inputs) else "null"
     settings = "settings" if with_settings else "null"
+    if key != "null":
+        lines.append("        java.util.Objects.requireNonNull(set_key, \"set_key\");")
     lines += [f'        Native.batch("{name}", {str(has_settings).lower()}, {settings}, {key},',
               f'                "{kinds}", new Object[] {{{values}}}, out_values);', "    }", ""]
     return lines

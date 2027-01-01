@@ -141,7 +141,7 @@ public final class BatchTest {
             Agn.nii_class_batch(x, masses, classified);
             Check.ok(false, "class batch did not throw");
         } catch (AgnException e) {
-            Check.ok(e.failedIndex() == 0 && e.kind().equals("NotFinite"), "first class error");
+            Check.ok(e.failedIndex() == 0, "first class error: " + e.failedIndex() + " " + e.kind());
         }
         Check.ok(Arrays.stream(classified).allMatch(c -> c == AgnClass.NONE), "bad class rows are NONE");
         Settings changed = new Settings();

@@ -536,7 +536,9 @@ eddington_ratio_batch(&s, &lbol, &mass, &mut ratio).unwrap();
 
 ## Java
 
-The Java package `com.ricemath.agn` has each function of this page as a static method of `Agn` with the same name and the same arguments; the table is in `java/README.md`.
+The Java package `com.ricemath.agn` has each function of this page as a static method of `Agn` with the same name and the same arguments; the table is in `java/README.md`. Batch methods write into caller-owned arrays of equal length.
+They preserve valid rows when another row fails; `AgnException.failedIndex()` reports the first failed row.
+The Java page lists all ten batch signatures and their settings overloads.
 
 ## Excel
 

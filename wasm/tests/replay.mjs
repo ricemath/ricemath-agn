@@ -45,7 +45,11 @@ const hex = (f) => view().getBigUint64(f, true).toString(16).padStart(16, "0");
 
 // 1. Each call of the C header is a named export; no import is needed.
 const header = read("capi/include/ricemath_agn.h");
-const names = [...header.matchAll(/int32_t (rm_agn_\w+)\(/g)].map((m) => m[1]);
+const headerNames = [...header.matchAll(/int32_t (rm_agn_\w+)\(/g)].map((m) => m[1]);
+// The forms of this language come with its own task; only defer forms whose plain call exists.
+const names = headerNames.filter((name) => !["_f32", "_ratio", "_i64"].some(
+  (suffix) => name.endsWith(suffix) && headerNames.includes(name.slice(0, -suffix.length)),
+));
 const missing = names.filter((n) => typeof x[n] !== "function");
 same("exports missing from the module", missing.join(","), "");
 same("count of calls in the header", names.length > 200, true);

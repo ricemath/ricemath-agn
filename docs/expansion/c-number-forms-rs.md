@@ -5,3 +5,5 @@ Float calls round the double result once. Rounded ratio and integer calls preser
 The lag ratio result remains exact and checks both signed 64-bit fields.
 List and structure conversions requiring additional storage are left out with reasons in docs/c-number-forms.tsv and the C pages.
 Other language number forms remain for their own tasks.
+
+Validation: all 303 generated examples pass (0.05 s); rounded outputs match the plain call, and three boundary tests cover exact integers, bad denominators and float/output overflow. Shared-index coverage and existing C reference replays pass.

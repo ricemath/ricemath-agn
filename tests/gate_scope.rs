@@ -26,11 +26,11 @@ fn gate_scope_self_test_passes() {
 
 /// Given changed repository paths, review selection keeps only their owners and prerequisites.
 #[test]
-fn review_scope_owners_and_rust_steps() {
+fn review_scope_owners_and_rust_steps() -> std::io::Result<()> {
     if !Path::new(ROOT).join("tools/gate_scope.py").is_file() {
-        return;
+        return Ok(());
     }
-    let Ok(out) = Command::new("python3")
+    let out = Command::new("python3")
         .args([
             "-I",
             "-c",
@@ -51,24 +51,22 @@ assert kept(['unknown/file']) is None
 "#,
         ])
         .current_dir(ROOT)
-        .output()
-    else {
-        panic!("python3 runs the review scope regression");
-    };
+        .output()?;
     assert!(
         out.status.success(),
         "{}",
         String::from_utf8_lossy(&out.stderr)
     );
+    Ok(())
 }
 
 /// Given a review base, selection writes a scoped script; missing or unknown input uses the whole gate.
 #[test]
-fn review_scope_cli_is_conservative() {
+fn review_scope_cli_is_conservative() -> std::io::Result<()> {
     if !Path::new(ROOT).join("tools/gate_scope.py").is_file() {
-        return;
+        return Ok(());
     }
-    let Ok(out) = Command::new("python3")
+    let out = Command::new("python3")
         .args([
             "-I",
             "-c",
@@ -107,13 +105,11 @@ with tempfile.TemporaryDirectory() as directory:
 "#,
         ])
         .current_dir(ROOT)
-        .output()
-    else {
-        panic!("python3 runs the review CLI regression");
-    };
+        .output()?;
     assert!(
         out.status.success(),
         "{}",
         String::from_utf8_lossy(&out.stderr)
     );
+    Ok(())
 }

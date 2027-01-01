@@ -13,9 +13,8 @@ fn check_number_forms(root: &Path) {
     if !root.join("capi").exists() && !root.join("tools").exists() {
         return;
     }
-    let read = |p: &str| {
-        fs::read_to_string(root.join(p)).unwrap_or_else(|error| panic!("{p}: {error}"))
-    };
+    let read =
+        |p: &str| fs::read_to_string(root.join(p)).unwrap_or_else(|error| panic!("{p}: {error}"));
     let index = read("docs/number-forms.tsv");
     let manifest = read("docs/c-number-forms.tsv");
     let header = read("capi/include/ricemath_agn.h");

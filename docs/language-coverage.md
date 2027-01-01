@@ -12,6 +12,35 @@ The language packages use the same C library, but some calls have names that fit
 | matlab | *_with | the name is the base function with the `'settings', s` option; see `matlab/+ricemath/+agn/engine_.m`. |
 | matlab | *_u | the name is the base function with measured arguments or additional outputs; see `matlab/+ricemath/+agn/engine_.m`. |
 | matlab | *_propagate | the name is the base function with the `'correlation', matrix` option; see `matlab/+ricemath/+agn/engine_.m`. |
+| matlab | accretion_rate_thin_disc_msun_yr_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | binned_density | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. See the technical exclusions in `matlab/README.md`. |
+| matlab | bolometric_lf_per_dex_mpc3_batch | the name is `ricemath.agn.bolometric_lf_per_dex_mpc3` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | bolometric_luminosity_constant_erg_s_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | bolometric_luminosity_continuum_erg_s_batch | the name is `ricemath.agn.bolometric_luminosity_continuum_erg_s` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | bolometric_luminosity_xray_erg_s_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | dimensionless_accretion_rate_thin_disc_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | double_power_law_mag_parameters | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. See the technical exclusions in `matlab/README.md`. |
+| matlab | double_power_law_per_dex_batch | the name is `ricemath.agn.double_power_law_per_dex` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | double_power_law_per_mag_batch | the name is `ricemath.agn.double_power_law_per_mag` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | eddington_ratio_batch | the name is `ricemath.agn.eddington_ratio` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | gaussian_sum_velocities | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. See the technical exclusions in `matlab/README.md`. |
+| matlab | hbeta_log_radius_light_days_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | host_log_mass_msun_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | log_cavity_power_erg_s_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | log_luminosity_2_kev_erg_s_hz_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | log_mass_msun_from_fundamental_plane_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | log_radio_core_luminosity_erg_s_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | nii_class_batch | the name is `ricemath.agn.nii_class` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | oi_class_batch | the name is `ricemath.agn.oi_class` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | one_over_va_density | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. See the technical exclusions in `matlab/README.md`. |
+| matlab | profile_velocities | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. See the technical exclusions in `matlab/README.md`. |
+| matlab | radius_luminosity_log_radius_light_days_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | sii_class_batch | the name is `ricemath.agn.sii_class` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | single_epoch_log_mass_msun_batch | the name is `ricemath.agn.single_epoch_log_mass_msun` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | single_epoch_log_mass_msun_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | virial_log_mass_msun_batch | the name is `ricemath.agn.virial_log_mass_msun` with array arguments; scalar arguments are broadcast and other arguments must have the same size. Errors raise a MATLAB exception at the first bad element. |
+| matlab | virial_log_mass_msun_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
+| matlab | xray_bolometric_correction_budget | The result is a record with three parts; use the uncertain form (two outputs) for the total. See the technical exclusions in `matlab/README.md`. |
 | perl | *_with | the name is the base function with the `settings` option; see `perl/lib/Math/RiceMath/Agn.pm`. |
 | perl | *_u | the name is the base function with measured arguments or the `std_dev` option, dispatched through propagation; see `perl/lib/Math/RiceMath/Agn.pm`. |
 | perl | *_propagate | the name is the base function with the `correlation` option; see `perl/lib/Math/RiceMath/Agn.pm`. |

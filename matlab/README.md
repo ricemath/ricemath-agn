@@ -159,9 +159,6 @@ These functions of the C library have no file here. Each has its reason.
 <!-- missing:start -->
 | C function | Reason |
 |---|---|
-| `settings_set_fraction` | A low-level routine for the settings block; settings_set, settings_get and settings_yaml cover its use. |
-| `settings_fingerprint` | A low-level routine for the settings block; settings_set, settings_get and settings_yaml cover its use. |
-| `settings_validate` | A low-level routine for the settings block; settings_set, settings_get and settings_yaml cover its use. |
 | `profile_velocities` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
 | `gaussian_sum_velocities` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |
 | `double_power_law_mag_parameters` | The arguments are tables or records, which a C caller gives with pointers; call the C library for it. |

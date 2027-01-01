@@ -147,8 +147,30 @@ static mxArray *op_settings(const char *op, int nrhs, const mxArray *prhs[])
         st = rm_agn_settings_default(b, &d);
         return st ? error_struct(st, &d, 0) : ok_struct(keep(b), NULL);
     }
-    if (nrhs < 3) mexErrMsgIdAndTxt("ricemath:agn:Internal", "wrong call of the gateway");
+    if (nrhs < 2) mexErrMsgIdAndTxt("ricemath:agn:Internal", "wrong call of the gateway");
     void *blk = block_of(prhs[1]);
+    if (!strcmp(op, "fingerprint")) {
+        uint64_t fingerprint = 0;
+        st = rm_agn_settings_fingerprint(blk, &fingerprint, &d);
+        if (st) return error_struct(st, &d, 0);
+        mxArray *p = mxCreateNumericMatrix(1, 1, mxUINT64_CLASS, mxREAL);
+        *(uint64_t *)mxGetData(p) = fingerprint;
+        return ok_struct(p, NULL);
+    }
+    if (!strcmp(op, "validate")) {
+        st = rm_agn_settings_validate(blk, &d);
+        return st ? error_struct(st, &d, 0) : ok_struct(mxCreateLogicalScalar(1), NULL);
+    }
+    if (nrhs < 3) mexErrMsgIdAndTxt("ricemath:agn:Internal", "wrong call of the gateway");
+    if (!strcmp(op, "set_fraction")) {
+        if (nrhs != 5 || !mxIsInt64(prhs[3]) || !mxIsInt64(prhs[4]) ||
+            mxGetNumberOfElements(prhs[3]) != 1 || mxGetNumberOfElements(prhs[4]) != 1)
+            mexErrMsgIdAndTxt("ricemath:agn:BadArgument", "fraction requires two int64 scalars");
+        char *k = str_of(prhs[2]);
+        st = rm_agn_settings_set_fraction(blk, k ? k : "", k ? strlen(k) : 0,
+            *(const int64_t *)mxGetData(prhs[3]), *(const int64_t *)mxGetData(prhs[4]), &d);
+        return st ? error_struct(st, &d, 0) : ok_struct(keep(blk), NULL);
+    }
     if (!strcmp(op, "apply")) { /* mode 0 yaml, 1 env text, 2 one variable */
         int m = (int)mxGetScalar(prhs[2]);
         char *ta = str_of(prhs[3]), *tb = nrhs > 4 ? str_of(prhs[4]) : NULL;

@@ -133,10 +133,9 @@ def _check_int(v):
     """The float of a whole number, or an error when a float cannot hold it."""
     try:
         f = float(v)
-        exact = int(f) == v
     except OverflowError:
-        exact = False
-    if not exact:
+        f = None
+    if f is None or int(f) != v:
         raise AgnError("OutOfRange", 0, "", f"the integer {v} is not exact as a float")
     return f
 
@@ -188,17 +187,8 @@ class Func:
                 out.append(_c.c_int32)
         return out
 
-    def _form_call(self, form, values, set_key, settings):
-        """One call of a number form: form is f32, ratio or i64."""
-        detail = _ffi.Detail()
-        plain_out = self.out.split(":")[0]
-        exact = form != "f32" and "exact" in self.forms
-        if exact:
-            out = _ffi.Ratio()
-        elif plain_out == "d":
-            out = {"f32": _c.c_float, "ratio": _c.c_double, "i64": _c.c_double}[form]()
-        else:
-            out = _c.c_int32()
+    def _form_fn(self, form, out):
+        """The C function of a form, with its types set once."""
         arg_t = {"f32": _c.c_float, "ratio": _ffi.Ratio, "i64": _c.c_int64}[form]
         name = "rm_agn_" + self.name + ("_with" if "settings" in self.forms else "") + "_" + form
         fn = self._fns.get(name)
@@ -211,29 +201,50 @@ class Func:
             fn.argtypes = head + [arg_t if k == "d" else _c.c_int32 for k in self.kinds] + [
                 _c.POINTER(type(out)), _c.POINTER(_ffi.Detail)]
             self._fns[name] = fn
-        args = self._head("", set_key, settings)
-        for kind, v in zip(self.kinds, values):
-            if kind != "d":
-                args.append(int(v))
-            elif form == "f32":
-                args.append(float(v))
-            elif form == "i64":
-                if not -_I64 <= v < _I64:
-                    raise AgnError("OutOfRange", 0, "", f"{v} does not fit in 64 bits")
-                args.append(int(v))
-            else:
-                args.append(_as_ratio(v))
-        status = fn(*args, _c.byref(out), _c.byref(detail))
-        if status != 0:
-            _raise(status, detail)
+        return fn
+
+    @staticmethod
+    def _form_arg(form, v):
+        """One real argument converted for its form."""
+        if form == "f32":
+            return float(v)
+        if form == "i64":
+            if not -_I64 <= v < _I64:
+                raise AgnError("OutOfRange", 0, "", f"{v} does not fit in 64 bits")
+            return int(v)
+        return _as_ratio(v)
+
+    def _form_out(self, form, exact):
+        """A fresh C output cell for the form."""
         if exact:
+            return _ffi.Ratio()
+        if self.out.split(":")[0] == "d":
+            return {"f32": _c.c_float, "ratio": _c.c_double, "i64": _c.c_double}[form]()
+        return _c.c_int32()
+
+    def _form_result(self, form, out):
+        """The Python value of the C output cell."""
+        if isinstance(out, _ffi.Ratio):
             return Fraction(out.num, out.den)
-        if plain_out != "d":
+        if self.out.split(":")[0] != "d":
             return bool(out.value) if self.out == "bool" else Class(out.value)
         if form == "f32":
             np = sys.modules.get("numpy")
             return np.float32(out.value) if np is not None else out.value
         return out.value
+
+    def _form_call(self, form, values, set_key, settings):
+        """One call of a number form: form is f32, ratio or i64."""
+        detail = _ffi.Detail()
+        out = self._form_out(form, form != "f32" and "exact" in self.forms)
+        fn = self._form_fn(form, out)
+        args = self._head("", set_key, settings)
+        for kind, v in zip(self.kinds, values):
+            args.append(int(v) if kind != "d" else self._form_arg(form, v))
+        status = fn(*args, _c.byref(out), _c.byref(detail))
+        if status != 0:
+            _raise(status, detail)
+        return self._form_result(form, out)
 
     def _pick(self, values):
         """Looks at the types of the real arguments: (form or None, values for the plain form)."""

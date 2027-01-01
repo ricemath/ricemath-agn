@@ -4,14 +4,17 @@ import ctypes
 import re
 import sys
 import unittest
+from typing import Any
 from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 
-import pyrmathagn as agn
+import pyrmathagn as _agn
 from pyrmathagn import _ffi, functions
+
+agn: Any = _agn
 
 try:
     import numpy
@@ -147,12 +150,51 @@ class Coverage(unittest.TestCase):
 
 
 class Forms(unittest.TestCase):
+    def check_same(self, func, name, got, plain, tol):
+        """A form result equals the plain result (an exact result by its float)."""
+        if "exact" in func.forms:
+            self.assertIsInstance(got, Fraction)
+            self.assertEqual(float(got), plain)
+        elif func.out == "d":
+            self.assertTrue(near(got, plain, tol) or abs(plain) < 1e-30, (name, got, plain))
+        else:
+            self.assertEqual(got, plain)
+
+    def check_f32(self, func, name, key, values, ds):
+        """The f32 form against the plain call of the same f32 values; 1 when it ran."""
+        small = [F32(v) if i in ds else v for i, v in enumerate(values)]
+        try:
+            got = call(func, key, small)
+        except agn.AgnError:
+            return 0
+        ref = call(func, key, [float(v) for v in small])
+        if func.out == "d":
+            self.assertTrue(near(got, ref, 1e-4) or abs(float(ref)) < 1e-30, (name, got, ref))
+        else:
+            self.assertEqual(got, ref)
+        return 1
+
+    def check_ratio(self, func, name, key, values, ds, plain):
+        """The ratio form of the example; 1 when it ran."""
+        if any(Fraction(values[i]).denominator >= 2**62 or abs(values[i]) >= 2**62 for i in ds):
+            return 0
+        q = [Fraction(v) if i in ds else v for i, v in enumerate(values)]
+        self.check_same(func, name, call(func, key, q), plain, 1e-9)
+        return 1
+
+    def check_i64(self, func, name, key, values, ds, plain):
+        """The integer form of the example; 1 when it ran."""
+        if not all(values[i] == int(values[i]) and abs(values[i]) < 2**53 for i in ds):
+            return 0
+        n = [int(v) if i in ds else v for i, v in enumerate(values)]
+        self.check_same(func, name, call(func, key, n), plain, 1e-9)
+        return 1
+
     def test_each_form_of_each_function_with_its_example(self):
         rows = read_rows()
         done = {"f32": 0, "ratio": 0, "i64": 0}
         for name, func in funcs():
-            row = rows[stem_of(name, func)]
-            parsed = parse_example(row["example"], func)
+            parsed = parse_example(rows[stem_of(name, func)]["example"], func)
             if parsed is None:
                 continue
             key, values = parsed
@@ -164,45 +206,11 @@ class Forms(unittest.TestCase):
                 continue
             ds = [i for i, k in enumerate(func.kinds) if k == "d"]
             with self.subTest(name=name, form="f32"):
-                if "f32" in func.forms:
-                    small = [F32(values[i]) if i in ds else values[i] for i in range(len(values))]
-                    try:
-                        got = call(func, key, small)
-                    except agn.AgnError:
-                        got = None
-                    if got is not None:
-                        ref = call(func, key, [float(v) for v in small])
-                        if func.out == "d":
-                            self.assertTrue(near(got, ref, 1e-4) or abs(float(ref)) < 1e-30, (name, got, ref))
-                        else:
-                            self.assertEqual(got, ref)
-                        done["f32"] += 1
-            exact = [i for i in ds if Fraction(values[i]).denominator < 2**62 and abs(values[i]) < 2**62]
+                done["f32"] += self.check_f32(func, name, key, values, ds) if "f32" in func.forms else 0
             with self.subTest(name=name, form="ratio"):
-                if "ratio" in func.forms and len(exact) == len(ds):
-                    q = [Fraction(values[i]) if i in ds else values[i] for i in range(len(values))]
-                    got = call(func, key, q)
-                    if "exact" in func.forms:
-                        self.assertIsInstance(got, Fraction)
-                        self.assertEqual(float(got), plain)
-                    elif func.out == "d":
-                        self.assertTrue(near(got, plain, 1e-9) or abs(plain) < 1e-30, (name, got, plain))
-                    else:
-                        self.assertEqual(got, plain)
-                    done["ratio"] += 1
-            whole = all(values[i] == int(values[i]) and abs(values[i]) < 2**53 for i in ds)
+                done["ratio"] += self.check_ratio(func, name, key, values, ds, plain) if "ratio" in func.forms else 0
             with self.subTest(name=name, form="i64"):
-                if "i64" in func.forms and whole:
-                    n = [int(values[i]) if i in ds else values[i] for i in range(len(values))]
-                    got = call(func, key, n)
-                    if "exact" in func.forms:
-                        self.assertIsInstance(got, Fraction)
-                        self.assertEqual(float(got), plain)
-                    elif func.out == "d":
-                        self.assertTrue(near(got, plain, 1e-9) or abs(plain) < 1e-30, (name, got, plain))
-                    else:
-                        self.assertEqual(got, plain)
-                    done["i64"] += 1
+                done["i64"] += self.check_i64(func, name, key, values, ds, plain) if "i64" in func.forms else 0
         self.assertGreater(done["f32"], 10)
         self.assertGreater(done["ratio"], 10)
         self.assertGreater(done["i64"], 3)
@@ -227,8 +235,6 @@ class Forms(unittest.TestCase):
         with self.assertRaises(TypeError):
             agn.eddington_ratio(1, False)
 
-
-class Edges(unittest.TestCase):
     def test_2_pow_53_plus_1_is_an_error_and_2_pow_53_is_exact(self):
         big = 2**53 + 1
         with self.assertRaises(agn.AgnError):

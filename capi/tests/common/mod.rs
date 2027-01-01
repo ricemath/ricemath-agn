@@ -1,19 +1,5 @@
 //! Helpers of the tests of the calls with uncertainty: reference rows, the C calls and the comparison with
 //! the Rust results (bits of the values, the standard deviations, the gradients and the warnings).
-#![expect(
-    clippy::indexing_slicing,
-    clippy::unwrap_used,
-    unreachable_pub,
-    clippy::float_cmp_const,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    unsafe_code,
-    dead_code,
-    clippy::borrow_as_ptr,
-    reason = "numeric code: the form of the formula"
-)]
-
 use core::ffi::c_void;
 use core::ptr;
 use std::fs;
@@ -29,21 +15,21 @@ use ricemath_agn_capi::types::{
     rm_agn_budget, rm_agn_detail, rm_agn_measured, rm_agn_uncertain,
 };
 
-pub const SENTINEL: f64 = 12345.678;
+pub(super) const SENTINEL: f64 = 12345.678;
 
-pub fn sp(s: &Settings) -> *const c_void {
+pub(super) fn sp(s: &Settings) -> *const c_void {
     ptr::from_ref(s).cast()
 }
 
-pub fn nums(t: &str) -> Vec<f64> {
+pub(super) fn nums(t: &str) -> Vec<f64> {
     t.split(';').map(|v| v.parse().unwrap()).collect()
 }
 
-pub fn meas(value: f64, std_dev: f64) -> rm_agn_measured {
+pub(super) fn meas(value: f64, std_dev: f64) -> rm_agn_measured {
     rm_agn_measured { value, std_dev }
 }
 
-pub fn curve(key: &str) -> Demarcation {
+pub(super) fn curve(key: &str) -> Demarcation {
     DemarcationHyperbola::by_key(key).map_or_else(
         || Demarcation::Line(DemarcationLine::by_key(key).unwrap()),
         Demarcation::Hyperbola,
@@ -52,7 +38,7 @@ pub fn curve(key: &str) -> Demarcation {
 
 /// The rows of the reference files for one function: `[function, key, inputs]`. A function with no row
 /// there (the outflow scalars are named by case) gets fixed inputs of the right size on first use.
-pub fn rows_of(function: &str) -> Vec<Vec<String>> {
+pub(super) fn rows_of(function: &str) -> Vec<Vec<String>> {
     let mut rows = Vec::new();
     let dir = format!("{}/../tests/data", env!("CARGO_MANIFEST_DIR"));
     for file in [
@@ -102,7 +88,7 @@ pub fn rows_of(function: &str) -> Vec<Vec<String>> {
     rows
 }
 
-pub fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) {
+pub(super) fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) {
     let mut o = SENTINEL;
     let mut d = rm_agn_detail::new(-1);
     let st = f(&mut o, &mut d);
@@ -112,7 +98,7 @@ pub fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) 
     (st, o)
 }
 
-pub fn run_u(
+pub(super) fn run_u(
     f: impl FnOnce(*mut rm_agn_uncertain, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_uncertain, rm_agn_detail) {
     let mut o = Uncertain {
@@ -126,7 +112,7 @@ pub fn run_u(
     (st, o, d)
 }
 
-pub fn run_b(
+pub(super) fn run_b(
     f: impl FnOnce(*mut rm_agn_budget, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_budget, rm_agn_detail) {
     let mut o: rm_agn_budget = Budget {
@@ -143,7 +129,7 @@ pub fn run_b(
     (st, o, d)
 }
 
-pub fn run_p<const N: usize>(
+pub(super) fn run_p<const N: usize>(
     f: impl FnOnce(*mut rm_agn_uncertain, *mut f64, *mut rm_agn_detail) -> i32,
 ) -> (i32, rm_agn_uncertain, [f64; N], rm_agn_detail) {
     let mut o = Uncertain {
@@ -176,7 +162,7 @@ fn failed(e: &UncertainError, st: i32, d: &rm_agn_detail, what: &str) {
 }
 
 /// Compares a `_u` result; returns true when Rust gave a value.
-pub fn cmp_u(
+pub(super) fn cmp_u(
     r: Result<Uncertain<f64>, UncertainError>,
     st: i32,
     o: &rm_agn_uncertain,
@@ -205,7 +191,7 @@ pub fn cmp_u(
     }
 }
 
-pub fn cmp_p<const N: usize>(
+pub(super) fn cmp_p<const N: usize>(
     r: Result<Propagated<f64, N>, UncertainError>,
     st: i32,
     o: &rm_agn_uncertain,
@@ -239,7 +225,7 @@ pub fn cmp_p<const N: usize>(
     }
 }
 
-pub fn cmp_b(
+pub(super) fn cmp_b(
     r: Result<Budget<f64>, UncertainError>,
     st: i32,
     o: &rm_agn_budget,
@@ -269,6 +255,6 @@ pub fn cmp_b(
     }
 }
 
-pub fn exact(m: f64) -> Measured<f64> {
+pub(super) fn exact(m: f64) -> Measured<f64> {
     Measured::exact(m)
 }

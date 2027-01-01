@@ -14,7 +14,7 @@ plain_rows <- function() {
     text <- sub("^[^(]+\\((.*)\\)$", "\\1", f[1])
     pieces <- strsplit(text, ", ", fixed = TRUE)[[1]]
     args <- lapply(pieces, function(x) {
-      if (grepl("::", x, fixed = TRUE)) tolower(sub(".*::", "", x)) else as.numeric(x)
+      if (grepl("::", x, fixed = TRUE)) sub("^angstrom", "", tolower(sub(".*::", "", x))) else as.numeric(x)
     })
     rows[[length(rows) + 1L]] <- list(name = name, args = args,
                                      value = as.numeric(sub("^Ok\\((.*)\\)$", "\\1", f[2])))
@@ -55,7 +55,7 @@ test_that("all budget and batch names replay plain oracle calls", {
     for (i in seq_len(nrow(data <- fixture(file)))) {
       row <- data[i, ]
       for (suffix in c("_budget", "_batch")) {
-        name <- paste0(row$function, suffix)
+        name <- paste0(row[["function"]], suffix)
         fn <- get0(name, ns, inherits = FALSE)
         if (is.null(fn) || !"set_key" %in% names(formals(fn)) || row$set %in% c("-", "custom")) next
         argcol <- intersect(c("args", "arguments"), names(row))[1]
@@ -74,7 +74,7 @@ test_that("all budget and batch names replay plain oracle calls", {
   # Diagnostic fixtures contain class names rather than numeric results.
   data <- fixture("diagnostics")
   for (base in c("nii_class", "sii_class", "oi_class")) {
-    rows <- data[data$function == base, ]
+    rows <- data[data[["function"]] == base, ]
     expect_gt(nrow(rows), 0, info = base)
     for (i in seq_len(nrow(rows))) {
       result <- do.call(get(paste0(base, "_batch"), ns), as.list(nums(rows$arguments[i])))

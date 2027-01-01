@@ -52,7 +52,11 @@ fn curve(key: &str) -> Demarcation {
 
 #[test]
 fn reference_values_gradients_and_set_deviations() {
-    let text = include_str!("data/diagnostics.tsv");
+    let text = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/data/diagnostics.tsv"
+    ))
+    .unwrap();
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();

@@ -41,7 +41,11 @@ fn settings_for(key: &str) -> Settings {
 
 #[test]
 fn reference_values_gradients_and_set_deviations() {
-    let text = include_str!("data/bolometric.tsv");
+    let text = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/data/bolometric.tsv"
+    ))
+    .unwrap();
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();

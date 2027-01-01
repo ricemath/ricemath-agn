@@ -15,5 +15,9 @@ The checker's self-test rejects missing, empty, copied and repeated text and che
 both generated forms and forms of deferred names. A plain function without text
 still fails. The first Rust test run failed before the checker was added.
 
+The focused Rust checks passed: the new test and the three user-page tests.
+The checker passes for 467 page names. The longest new text has 35 words.
+Formatting, Rust and Python lint, and the new gate step also pass.
+
 The full gate is left to the factory. The focused checks cover the new page,
 the checker and its gate step. Later parts supply the remaining explanations.

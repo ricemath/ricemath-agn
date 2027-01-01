@@ -32,10 +32,12 @@ for row = rows
     check_(ricemath.agn.settings_validate(changed), 'changed settings validate');
     check_(ricemath.agn.settings_fingerprint(changed) ~= ricemath.agn.settings_fingerprint(s), 'changed fingerprint');
     check_(isequal(s, ricemath.agn.library_defaults_()), 'fraction leaves original unchanged');
-    % Equal large integers prove the MEX boundary does not narrow int64 to double.
-    large = intmax('int64');
+    % Exercise the core's exact-integer bound without rounding at the MEX boundary.
+    large = int64(flintmax);
     exact = ricemath.agn.settings_set_fraction(s, 'density_condensation_factor', large, large);
     check_(ricemath.agn.settings_get('density_condensation_factor', exact) == double(large / large), 'large fraction');
+    expect_error_('ricemath:agn:BadNumber', @() ricemath.agn.settings_set_fraction(s, args{1}, large + int64(1), large));
+    expect_error_('ricemath:agn:BadNumber', @() ricemath.agn.settings_set_fraction(s, args{1}, intmin('int64'), int64(1)));
     expect_error_('ricemath:agn:BadNumber', @() ricemath.agn.settings_set_fraction(s, args{1}, int64(1), int64(0)));
     expect_error_('ricemath:agn:BadArgument', @() ricemath.agn.settings_set_fraction(s, args{1}, pi, int64(1)));
     expect_error_('ricemath:agn:BadArgument', @() ricemath.agn.settings_set_fraction(s, args{1}, [1 2], int64(1)));

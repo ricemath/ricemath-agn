@@ -1,6 +1,6 @@
 function s = settings_set_fraction(s, key, numerator, denominator)
 % SETTINGS_SET_FRACTION  A copy of the settings with a key set to an exact integer ratio.
-%   Use int64 arguments for integers beyond the exact range of double.
+%   Arguments may be int64; the C core requires magnitudes at most 2^53 and a positive denominator.
   numerator = integer_(numerator, 'numerator');
   denominator = integer_(denominator, 'denominator');
   r = ricemath_agn_mex('set_fraction', ricemath.agn.block_(s), key, numerator, denominator);

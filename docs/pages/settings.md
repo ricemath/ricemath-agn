@@ -245,7 +245,7 @@ In COBOL the settings are in the item `RM-SETTINGS`. `RM-AGN-SETTINGS-DEFAULT`, 
 
 ## MATLAB and GNU Octave
 
-The package `ricemath.agn` has `settings`, `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_yaml`, `describe_settings`, `settings_get`, `settings_set`, `settings_set_fraction`, `settings_fingerprint` and `settings_validate`. The fingerprint is a `uint64`; fraction arguments accept `int64` without conversion to double. A function takes `'settings', s` as last arguments. See `matlab/README.md`.
+The package `ricemath.agn` has `settings`, `settings_from_file`, `settings_from_env`, `set_default_settings`, `settings_yaml`, `describe_settings`, `settings_get`, `settings_set`, `settings_set_fraction`, `settings_fingerprint` and `settings_validate`. The fingerprint is a `uint64`; fraction arguments accept `int64` without conversion to double at the boundary, with the core limit of 2^53 in magnitude and a positive denominator. A function takes `'settings', s` as last arguments. See `matlab/README.md`.
 
 ## Go
 

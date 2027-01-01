@@ -81,7 +81,7 @@ A function that uses a constant of a paper takes an optional settings argument: 
 | `ricemath.agn.describe_settings(s)` | Each setting with value, standard deviation, unit, citation and `source` (`default` or `changed`) |
 | `ricemath.agn.settings_get(key, s)` | The value and the standard deviation of one key |
 | `ricemath.agn.settings_set(s, key, value, std_dev)` | A copy of `s` with one key changed (a number, or a set name as text) |
-| `ricemath.agn.settings_set_fraction(s, key, numerator, denominator)` | A copy of `s` with one key set to an exact ratio, with zero standard deviation; use `int64` for large integers |
+| `ricemath.agn.settings_set_fraction(s, key, numerator, denominator)` | A copy of `s` with one key set to an exact ratio, with zero standard deviation; integer magnitudes are at most 2^53 and the denominator is positive |
 | `ricemath.agn.settings_fingerprint(s)` | The settings fingerprint as `uint64`, with no conversion to double |
 | `ricemath.agn.settings_validate(s)` | True when the settings are valid; raises a settings error otherwise |
 

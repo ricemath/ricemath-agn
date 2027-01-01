@@ -426,8 +426,8 @@ fn monte_carlo_agrees_with_propagation() {
 fn covariance_overflow_does_not_become_zero() {
     let s = Settings::DEFAULT;
     // The first input derivative is finite and large; its exact input contributes nothing.
-    let p = ed::eddington_ratio_propagate(&s, &[1.0e200, 1.0], &[0.0, 1.0], None);
-    assert_eq!(p.unwrap().output.std_dev, 1.0);
+    let p = ed::eddington_luminosity_erg_s_propagate(&s, &[1.0], &[1.0e200], None);
+    assert!(p.is_err());
     let rho = [[1.0, -0.5], [-0.5, 1.0]];
     let correlated = ed::eddington_ratio_propagate(&s, &[1.0e200, 1.0e200], &[1.0, 1.0], Some(&rho)).unwrap();
     assert!((correlated.output.std_dev / 1.0e200 - 1.0).abs() < 1e-14);

@@ -664,11 +664,12 @@ fn the_virial_factors_of_the_woo_sets_equal_the_settings() {
 
 #[test]
 fn covariance_overflow_does_not_become_zero() {
-    let set = VirialCalibration { width_exponent: m(1.0e200, 0.0), luminosity_exponent: m(1.0e200, 0.0), ..custom_virial() };
-    let zero_sd = v::virial_log_mass_msun_propagate(&set, &[3000.0, 1.0e44], &[0.0, 1.0], None).unwrap();
+    let base = custom_virial();
+    let set = VirialCalibration { width_exponent: m(1.0e200, 0.0), luminosity_exponent: m(1.0e200, 0.0), ..base };
+    let zero_sd = v::virial_log_mass_msun_propagate(&set, &[1.0, 1.0e44], &[0.0, 1.0], None).unwrap();
     assert_eq!(zero_sd.output.std_dev, 1.0);
-    let correlated = v::virial_log_mass_msun_propagate(&set, &[3000.0, 1.0e44], &[1.0, 1.0], Some(&[[1.0, -0.5], [-0.5, 1.0]])).unwrap();
-    assert!(correlated.output.std_dev > 0.0);
-    let ordinary = v::virial_log_mass_msun_propagate(&custom_virial(), &[3000.0, 1.0e44], &[1.0, 1.0], None).unwrap();
+    let correlated = v::virial_log_mass_msun_propagate(&set, &[1.0, 1.0e44], &[1.0, 1.0], Some(&[[1.0, -0.5], [-0.5, 1.0]])).unwrap();
+    assert!((correlated.output.std_dev / 1.0e200 - 1.0).abs() < 1e-14);
+    let ordinary = v::virial_log_mass_msun_propagate(&base, &[3000.0, 1.0e44], &[1.0, 1.0], None).unwrap();
     assert!(ordinary.output.std_dev.is_finite() && ordinary.output.std_dev > 0.0);
 }

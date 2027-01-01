@@ -103,9 +103,7 @@ def collect(items):
     """Splits the header into (generated functions, hand-written names)."""
     names = {n for n, _, _ in items}
     byname = {n: (c, p) for n, c, p in items}
-    # The forms of this language come with its own task.
-    bases = [n for n, _, _ in items if not number_form(n, names)
-             and n.startswith("settings_") is False and not any(
+    bases = [n for n, _, _ in items if n.startswith("settings_") is False and not any(
         n.endswith(s) and n[: -len(s)] in names for s in SUFFIXES)]
     funcs, specials = [], []
     for n in bases:
@@ -210,7 +208,12 @@ def function_lines(spec):
 
 
 def build():
-    funcs, specials = collect(parse(HEADER.read_text(encoding="utf-8")))
+    items = parse(HEADER.read_text(encoding="utf-8"))
+    funcs, specials = collect(items)
+    # The forms of this language come with its own task. Keep collect() complete
+    # so other binding generators can record their own omitted C forms.
+    names = {n for n, _, _ in items}
+    specials = [n for n in specials if not number_form(n, names)]
     L = head_lines()
     names_out = ["calibrations"]
     for spec in funcs:

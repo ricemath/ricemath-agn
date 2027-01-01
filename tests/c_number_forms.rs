@@ -83,12 +83,17 @@ fn python_generator_defers_only_number_forms_with_plain_exports() {
             "-I",
             "-c",
             r"
+import ast
 import runpy
 m = runpy.run_path('tools/gen_python.py')
 items = m['parse'](m['HEADER'].read_text(encoding='utf-8'))
 names = {n for n, _, _ in items}
-funcs, specials = m['collect'](items)
-wrapped = {f[0] for f in funcs} | set(specials)
+generated = ast.parse(m['build']())
+wrapped = set()
+for node in generated.body:
+    if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+        if node.target.id in ('PUBLIC', 'SPECIAL'):
+            wrapped.update(ast.literal_eval(node.value))
 forms = {n for n in names if m['number_form'](n, names)}
 assert forms, 'the header must contain paired C number forms'
 assert not forms & wrapped, sorted(forms & wrapped)

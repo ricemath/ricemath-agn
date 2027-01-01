@@ -131,6 +131,9 @@ The language packages use the same C library, but some calls have names that fit
 | go | settings_fingerprint | the value is the FNV-1a hash of the Rust config text, which lists each field in the order of the Rust tables, with the citation of each coefficient and fractions as `p/q`; `Settings.YAML` writes another text, so a hash of it would differ from the value of the C library and would not identify the same settings. |
 
 | wasm | *_f32 | the forms of this language come with its own task |
+| python | *_f32 | the forms of this language come with its own task |
+| python | *_ratio | the forms of this language come with its own task |
+| python | *_i64 | the forms of this language come with its own task |
 | wasm | *_ratio | the forms of this language come with its own task |
 | wasm | *_i64 | the forms of this language come with its own task |
 | go | *_f32 | the forms of this language come with its own task |

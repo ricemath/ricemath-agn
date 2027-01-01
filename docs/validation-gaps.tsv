@@ -1,18 +1,92 @@
 # function	reason
+accretion_rate_msun_yr_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_msun_yr_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_msun_yr_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_msun_yr_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_thin_disc_msun_yr_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_thin_disc_msun_yr_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_thin_disc_msun_yr_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+accretion_rate_thin_disc_msun_yr_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_expected_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_expected_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_expected_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_expected_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+alpha_ox_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 apply_env_text	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 apply_env_var	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 apply_yaml	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 batch_kernel	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 binned_density	no row of tests/data names this function; checked in tests/lf.rs
 bolometric_lf_per_dex_mpc3_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+bolometric_lf_per_dex_mpc3_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_lf_per_dex_mpc3_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_lf_per_dex_mpc3_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_lf_per_dex_mpc3_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_constant_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_constant_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 bolometric_luminosity_continuum_erg_s_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+bolometric_luminosity_continuum_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_continuum_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_continuum_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_continuum_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_power_law_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_power_law_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_xray_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+bolometric_luminosity_xray_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 by_key	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 combined_class	no row of tests/data names this function; checked in tests/diagnostics.rs
+combined_class_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+combined_class_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+combined_class_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+combined_class_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+demarcation_excess_dex_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+demarcation_excess_dex_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+demarcation_log_ratio_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+demarcation_log_ratio_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 dimensionless_accretion_rate_thin_disc	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+dimensionless_accretion_rate_thin_disc_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+dimensionless_accretion_rate_thin_disc_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+dimensionless_accretion_rate_thin_disc_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+dimensionless_accretion_rate_thin_disc_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 double_power_law_mag_parameters	no row of tests/data names this function; checked in tests/lf.rs
 double_power_law_per_dex_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+double_power_law_per_dex_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+double_power_law_per_dex_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 double_power_law_per_mag_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+double_power_law_per_mag_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+double_power_law_per_mag_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_accretion_rate_msun_yr_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_accretion_rate_msun_yr_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_accretion_rate_msun_yr_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_accretion_rate_msun_yr_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_opacity_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_opacity_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_opacity_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_luminosity_opacity_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 eddington_ratio_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+eddington_ratio_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_ratio_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_ratio_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+eddington_ratio_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_density_cm3_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_density_cm3_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_density_cm3_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_density_cm3_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_scattering_opacity_cm2_g_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_scattering_opacity_cm2_g_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_scattering_opacity_cm2_g_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_scattering_opacity_cm2_g_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_temperature_oiii_k_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_temperature_oiii_k_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_temperature_oiii_k_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+electron_temperature_oiii_k_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 fingerprint	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 force_scalar_kernel	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 fraction	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
@@ -20,30 +94,126 @@ from_yaml	no independent numeric oracle rows; regression coverage is in tests/pl
 gaussian_sum_velocities	no row of tests/data names this function; checked in tests/outflow.rs
 get	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 hbeta_log_radius_light_days	no row of tests/data names this function; checked in tests/virial.rs
+hbeta_log_radius_light_days_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+hbeta_log_radius_light_days_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+hbeta_log_radius_light_days_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+hbeta_log_radius_light_days_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+host_log_mass_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+host_log_mass_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 info	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 ionised_gas_mass_balmer_msun	no row of tests/data names this function; checked in tests/outflow.rs
+ionised_gas_mass_balmer_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_balmer_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_balmer_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_balmer_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 ionised_gas_mass_oiii_msun	no row of tests/data names this function; checked in tests/outflow.rs
+ionised_gas_mass_oiii_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_oiii_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_oiii_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+ionised_gas_mass_oiii_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 irac_agn_selected	no row of tests/data names this function; checked in tests/lf.rs
+irac_agn_selected_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+irac_agn_selected_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+irac_agn_selected_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+irac_agn_selected_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 is_valid	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 linear_from_log10	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log10_from_linear	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_cavity_power_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_cavity_power_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_10_kev_from_mir_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_10_kev_from_mir_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_10_kev_from_mir_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_10_kev_from_mir_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_kev_erg_s_hz_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_kev_erg_s_hz_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_kev_erg_s_hz_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_luminosity_2_kev_erg_s_hz_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_bulge_luminosity_k	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_bulge_luminosity_k_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_bulge_luminosity_k_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_bulge_luminosity_v	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_bulge_luminosity_v_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_bulge_luminosity_v_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_bulge_mass	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_bulge_mass_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_bulge_mass_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_fundamental_plane_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_fundamental_plane_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_fundamental_plane_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_fundamental_plane_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_stellar_mass	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_stellar_mass_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_stellar_mass_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 log_mass_msun_from_velocity_dispersion	no row of tests/data names this function; checked in tests/scaling.rs
+log_mass_msun_from_velocity_dispersion_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_mass_msun_from_velocity_dispersion_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_radio_core_luminosity_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_radio_core_luminosity_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_radio_core_luminosity_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+log_radio_core_luminosity_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_after_growth_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_after_growth_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_after_growth_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_after_growth_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 mass_outflow_rate_msun_yr	no row of tests/data names this function; checked in tests/outflow.rs
+mass_outflow_rate_msun_yr_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_outflow_rate_msun_yr_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_outflow_rate_msun_yr_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+mass_outflow_rate_msun_yr_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 named_set_value	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 nii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
 nii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+nii_class_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+nii_class_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+nii_class_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+nii_class_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 oi_class	no row of tests/data names this function; checked in tests/diagnostics.rs
 oi_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+oi_class_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+oi_class_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+oi_class_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+oi_class_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 one_over_va_density	no row of tests/data names this function; checked in tests/lf.rs
 outflow_kinetic_power_erg_s	no row of tests/data names this function; checked in tests/outflow.rs
+outflow_kinetic_power_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_kinetic_power_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_kinetic_power_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_kinetic_power_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 outflow_max_velocity_km_s	no row of tests/data names this function; checked in tests/outflow.rs
+outflow_max_velocity_km_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_max_velocity_km_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_max_velocity_km_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_max_velocity_km_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 outflow_momentum_rate_dyn	no row of tests/data names this function; checked in tests/outflow.rs
+outflow_momentum_rate_dyn_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_momentum_rate_dyn_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_momentum_rate_dyn_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+outflow_momentum_rate_dyn_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+power_law_band_ratio_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+power_law_band_ratio_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 profile_velocities	no row of tests/data names this function; checked in tests/outflow.rs
+radio_loudness_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_loudness_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_loudness_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_loudness_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_luminosity_w_hz_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_luminosity_w_hz_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_luminosity_w_hz_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radio_luminosity_w_hz_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radius_luminosity_log_radius_light_days_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+radius_luminosity_log_radius_light_days_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 rest_frame_lag_days	no row of tests/data names this function; checked in tests/virial.rs
+rest_frame_lag_days_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+rest_frame_lag_days_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+reverberation_log_mass_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+reverberation_log_mass_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+reverberation_log_mass_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+reverberation_log_mass_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+salpeter_time_yr_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+salpeter_time_yr_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+salpeter_time_yr_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+salpeter_time_yr_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 set	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 set_fraction	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 set_named	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
@@ -64,9 +234,41 @@ settings_validate	C boundary alias; exercised in capi/tests/calls.rs
 settings_yaml	C boundary alias; exercised in capi/tests/calls.rs
 sii_class	no row of tests/data names this function; checked in tests/diagnostics.rs
 sii_class_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+sii_class_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sii_class_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sii_class_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sii_class_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 single_epoch_log_mass_msun	no row of tests/data names this function; checked in tests/virial.rs
 single_epoch_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+single_epoch_log_mass_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+single_epoch_log_mass_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+single_epoch_log_mass_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+single_epoch_log_mass_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 solar_mass	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_angle_arcsec_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_angle_arcsec_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_angle_arcsec_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_angle_arcsec_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_radius_pc_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_radius_pc_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_radius_pc_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+sphere_of_influence_radius_pc_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 validate	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 virial_log_mass_msun_batch	batch call: compared bit for bit with the plain function in tests/batch.rs
+virial_log_mass_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+virial_log_mass_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+virial_product_msun_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+virial_product_msun_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+virial_product_msun_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+virial_product_msun_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_bolometric_correction_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_bolometric_correction_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_lf_per_dex_mpc3_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_lf_per_dex_mpc3_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_lf_per_dex_mpc3_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_lf_per_dex_mpc3_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_luminosity_erg_s_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_luminosity_erg_s_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_luminosity_erg_s_with_i64	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
+xray_luminosity_erg_s_with_ratio	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs
 yaml	no independent numeric oracle rows; regression coverage is in tests/plain_api.rs or tests/batch.rs; edge coverage in tests/edge_inputs.rs

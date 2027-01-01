@@ -136,7 +136,7 @@ These links are reading aids, not sources for the formulas or calibration values
 
 ## Calling forms and shared types
 
-For a function named `eddington_ratio`, `eddington_ratio` takes `f64`, `eddington_ratio_f32` takes `f32` and rounds once, `eddington_ratio_u` takes measured numbers, and `eddington_ratio_ratio` takes integers and exact ratios. The ratio result is exact when the formula uses only arithmetic operations and whole powers; otherwise each ratio input is rounded once to `f64`. A 64-bit integer that `f64` cannot hold is an error. The full list is in `docs/number-forms.tsv`.
+For a function named `eddington_ratio`, `eddington_ratio` takes `f64`, `eddington_ratio_f32` takes `f32` and rounds once, and `eddington_ratio_ratio` takes integers and exact ratios. Its `_u` form takes measured numbers. A ratio result is exact when the formula uses only arithmetic operations and whole powers; otherwise each ratio input is rounded once to `f64`. A 64-bit integer that `f64` cannot hold is an error. The full list is in `docs/number-forms.tsv`.
 
 ```rust
 use ricemath_agn::eddington::{eddington_ratio, eddington_ratio_f32, eddington_ratio_ratio, eddington_ratio_u};

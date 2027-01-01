@@ -55,7 +55,7 @@ log10(M/Msun) = 8.11, L_bol/L_Edd = 0.245
 
 ## Why
 
-For numeric inputs, `eddington_ratio` takes `f64`, `eddington_ratio_f32` takes `f32` and rounds the result one time, `eddington_ratio_u` takes measured numbers, and `eddington_ratio_ratio` takes integers and exact ratios. The ratio result is exact when the formula uses only arithmetic operations and whole powers; for other formulas it rounds each input ratio once to `f64`. A 64-bit integer that `f64` cannot hold is an error. The complete list is in `docs/number-forms.tsv`.
+For numeric inputs, `eddington_ratio` takes `f64`, `eddington_ratio_f32` takes `f32` and rounds the result one time, and `eddington_ratio_ratio` takes integers and exact ratios. A function's `_u` form takes measured numbers. A ratio result is exact when the formula uses only arithmetic operations and whole powers; other forms round each ratio input once to `f64`. A 64-bit integer that `f64` cannot hold is an error. The complete list is in `docs/number-forms.tsv`.
 
 ```rust
 use ricemath_agn::eddington::{eddington_ratio, eddington_ratio_f32, eddington_ratio_ratio, eddington_ratio_u};

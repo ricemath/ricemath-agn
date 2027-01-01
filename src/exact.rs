@@ -43,6 +43,11 @@ pub(crate) const fn ratio(num: i64, den: i64) -> f64 {
     }
 }
 
+#[rustfmt::skip]
+#[path = "generated/exact.rs"]
+mod forms;
+pub use forms::*;
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -196,3 +196,26 @@ fn spec_that_claims_more_than_the_register_fails() {
     assert!(!ok && err.contains("beta"), "{err}");
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn generated_forms_inherit_citations_but_hand_written_forms_need_entries() {
+    // Given generated forms, when scanned, then only hand-written functions need entries.
+    if !Path::new("tools").is_dir() {
+        eprintln!("bibliography repository check skipped: tools/ absent");
+        return;
+    }
+    let root = sample("generated-forms");
+    fs::create_dir_all(root.join("src/generated")).unwrap();
+    fs::write(
+        root.join("src/generated/m.rs"),
+        "pub fn alpha_f32() {}\npub fn alpha_ratio() {}\n",
+    )
+    .unwrap();
+    let (ok, err) = run(&root, "--check");
+    assert!(ok, "{err}");
+    edit(&root, "src/m.rs", |t| t + "\npub fn alpha_ratio() {}\n");
+    let (ok, err) = run(&root, "--check");
+    assert!(!ok, "hand-written forms still need a citation");
+    assert!(err.contains("alpha_ratio"), "{err}");
+    let _ = fs::remove_dir_all(root);
+}

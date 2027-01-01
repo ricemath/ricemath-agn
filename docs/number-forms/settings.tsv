@@ -1,0 +1,2 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+named_set_value	yes	-	-	-	-			f32: generator emits an unused empty crate import for this text lookup; ratio and integer: no real parameter; uncertain: lookup already returns a measured coefficient

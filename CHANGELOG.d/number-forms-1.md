@@ -1,0 +1,2 @@
+- Add generated f32 and integer/ratio forms for bolometric, diagnostics, eddington, exact, lf, outflow, radio and scaling; document settings and uncertainty form limitations.
+- Keep generated forms under their plain functions' citations while retaining citation checks for hand-written functions.

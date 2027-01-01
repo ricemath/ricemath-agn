@@ -1038,3 +1038,8 @@ pub fn electron_temperature_oiii_k_propagate(
         "electron_temperature_oiii_k",
     )
 }
+
+#[rustfmt::skip]
+#[path = "generated/diagnostics.rs"]
+mod forms;
+pub use forms::*;

@@ -1,0 +1,12 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+double_power_law_per_dex	yes	rounded	yes	rounded	yes		44.0, 44.0, 1.0e-6, 0.5, 2.5	
+double_power_law_per_mag	yes	rounded	yes	rounded	yes		-26.0, -26.0, 2.0e-6, -1.5, -3.5	
+double_power_law_mag_parameters	yes	rounded	yes	rounded	yes		1.0, 0.5, 2.5	
+bolometric_lf_per_dex_mpc3	yes	rounded	yes	rounded	yes		46.0, 2.0	
+bolometric_lf_per_dex_mpc3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 45.0, 1.0	uncertain: use bolometric_lf_per_dex_mpc3_u with the same settings
+xray_lf_per_dex_mpc3	yes	rounded	yes	rounded	yes		43.0, 0.0	
+xray_lf_per_dex_mpc3_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 44.0, 1.0	uncertain: use xray_lf_per_dex_mpc3_u with the same settings
+one_over_va_density	yes	rounded	-	rounded	yes		&[100.0; 4], 0.5	uncertain: the result already includes the Poisson standard deviation; volumes are exact
+binned_density	yes	rounded	-	rounded	yes		25, &[43.0, 43.5], &[100.0, 100.0]	uncertain: the result already includes the Poisson standard deviation; volumes are exact
+irac_agn_selected	yes	rounded	-	rounded	yes		1.0, 1.5, 2.5, 4.5	uncertain: the result is not a real number
+irac_agn_selected_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0, 1.5, 2.5, 4.5	uncertain: use irac_agn_selected_u with the same settings

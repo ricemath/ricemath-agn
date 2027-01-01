@@ -1201,3 +1201,8 @@ pub fn irac_agn_selected_with(
         && flux_density_ch3 > flux_density_ch2
         && flux_density_ch4 > flux_density_ch3)
 }
+
+#[rustfmt::skip]
+#[path = "generated/lf.rs"]
+mod forms;
+pub use forms::*;

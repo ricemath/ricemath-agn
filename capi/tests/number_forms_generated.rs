@@ -4,8 +4,6 @@
     clippy::borrow_as_ptr,
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
-    clippy::float_cmp,
-    clippy::wildcard_imports,
     clippy::multiple_unsafe_ops_per_block,
     reason = "generated C example comparisons and caller storage"
 )]
@@ -117,7 +115,7 @@ fn bolometric_luminosity_constant_erg_s_i64_example() {
         let plain_status = calls::rm_agn_bolometric_luminosity_constant_erg_s(
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -229,7 +227,7 @@ fn bolometric_luminosity_power_law_erg_s_i64_example() {
         let plain_status = calls::rm_agn_bolometric_luminosity_power_law_erg_s(
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -335,7 +333,7 @@ fn xray_bolometric_correction_with_i64_example() {
         );
         let plain_status = calls::rm_agn_xray_bolometric_correction_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -441,7 +439,7 @@ fn bolometric_luminosity_xray_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -558,8 +556,8 @@ fn alpha_ox_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_alpha_ox(
-            1_000_000_000_000_i64 as f64,
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -682,8 +680,8 @@ fn alpha_ox_with_i64_example() {
         );
         let plain_status = calls::rm_agn_alpha_ox_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -789,7 +787,7 @@ fn bolometric_luminosity_continuum_erg_s_i64_example() {
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s(
             0,
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -901,7 +899,7 @@ fn bolometric_luminosity_continuum_erg_s_with_i64_example() {
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s_with(
             s.as_ptr().cast(),
             2,
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -982,7 +980,7 @@ fn log_luminosity_2_kev_erg_s_hz_i64_example() {
         );
         let status = forms::rm_agn_log_luminosity_2_kev_erg_s_hz_i64(30, &mut result, &mut detail);
         let plain_status =
-            calls::rm_agn_log_luminosity_2_kev_erg_s_hz(30_i64 as f64, &mut expected, &mut detail);
+            calls::rm_agn_log_luminosity_2_kev_erg_s_hz(30_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -1073,7 +1071,7 @@ fn log_luminosity_2_kev_erg_s_hz_with_i64_example() {
         );
         let plain_status = calls::rm_agn_log_luminosity_2_kev_erg_s_hz_with(
             s.as_ptr().cast(),
-            30_i64 as f64,
+            30_f64,
             &mut expected,
             &mut detail,
         );
@@ -1149,8 +1147,7 @@ fn alpha_ox_expected_i64_example() {
             0
         );
         let status = forms::rm_agn_alpha_ox_expected_i64(30, &mut result, &mut detail);
-        let plain_status =
-            calls::rm_agn_alpha_ox_expected(30_i64 as f64, &mut expected, &mut detail);
+        let plain_status = calls::rm_agn_alpha_ox_expected(30_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -1241,7 +1238,7 @@ fn alpha_ox_expected_with_i64_example() {
         );
         let plain_status = calls::rm_agn_alpha_ox_expected_with(
             s.as_ptr().cast(),
-            31_i64 as f64,
+            31_f64,
             &mut expected,
             &mut detail,
         );
@@ -1419,7 +1416,7 @@ fn demarcation_log_ratio_i64_example() {
                 Demarcation::Line(c) => c.key,
             })
             .len(),
-            -1_i64 as f64,
+            -1_f64,
             &mut expected,
             &mut detail,
         );
@@ -1602,8 +1599,8 @@ fn demarcation_excess_dex_i64_example() {
                 Demarcation::Line(c) => c.key,
             })
             .len(),
-            -1_i64 as f64,
-            0_i64 as f64,
+            -1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -1681,8 +1678,7 @@ fn nii_class_i64_example() {
             0
         );
         let status = forms::rm_agn_nii_class_i64(-1, 0, &mut result, &mut detail);
-        let plain_status =
-            calls_more::rm_agn_nii_class(-1_i64 as f64, 0_i64 as f64, &mut expected, &mut detail);
+        let plain_status = calls_more::rm_agn_nii_class(-1_f64, 0_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -1769,8 +1765,8 @@ fn nii_class_with_i64_example() {
             forms::rm_agn_nii_class_with_i64(s.as_ptr().cast(), 0, 0, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_nii_class_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -1848,8 +1844,7 @@ fn sii_class_i64_example() {
             0
         );
         let status = forms::rm_agn_sii_class_i64(-1, 0, &mut result, &mut detail);
-        let plain_status =
-            calls_more::rm_agn_sii_class(-1_i64 as f64, 0_i64 as f64, &mut expected, &mut detail);
+        let plain_status = calls_more::rm_agn_sii_class(-1_f64, 0_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -1936,8 +1931,8 @@ fn sii_class_with_i64_example() {
             forms::rm_agn_sii_class_with_i64(s.as_ptr().cast(), 0, 0, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_sii_class_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -2015,8 +2010,7 @@ fn oi_class_i64_example() {
             0
         );
         let status = forms::rm_agn_oi_class_i64(-2, 0, &mut result, &mut detail);
-        let plain_status =
-            calls_more::rm_agn_oi_class(-2_i64 as f64, 0_i64 as f64, &mut expected, &mut detail);
+        let plain_status = calls_more::rm_agn_oi_class(-2_f64, 0_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -2103,8 +2097,8 @@ fn oi_class_with_i64_example() {
             forms::rm_agn_oi_class_with_i64(s.as_ptr().cast(), 0, 0, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_oi_class_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -2196,10 +2190,10 @@ fn combined_class_i64_example() {
         );
         let status = forms::rm_agn_combined_class_i64(0, 0, 0, 2, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_combined_class(
-            0_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
-            2_i64 as f64,
+            0_f64,
+            0_f64,
+            0_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -2304,10 +2298,10 @@ fn combined_class_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_combined_class_with(
             s.as_ptr().cast(),
-            -1_i64 as f64,
-            -1_i64 as f64,
-            -2_i64 as f64,
-            0_i64 as f64,
+            -1_f64,
+            -1_f64,
+            -2_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -2390,7 +2384,7 @@ fn electron_density_cm3_i64_example() {
         );
         let status = forms::rm_agn_electron_density_cm3_i64(0, 1, &mut result, &mut detail);
         let plain_status =
-            calls_more::rm_agn_electron_density_cm3(0, 1_i64 as f64, &mut expected, &mut detail);
+            calls_more::rm_agn_electron_density_cm3(0, 1_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -2487,7 +2481,7 @@ fn electron_density_cm3_with_i64_example() {
         let plain_status = calls_more::rm_agn_electron_density_cm3_with(
             s.as_ptr().cast(),
             1,
-            1_i64 as f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -2567,11 +2561,8 @@ fn electron_temperature_oiii_k_i64_example() {
             0
         );
         let status = forms::rm_agn_electron_temperature_oiii_k_i64(100, &mut result, &mut detail);
-        let plain_status = calls_more::rm_agn_electron_temperature_oiii_k(
-            100_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls_more::rm_agn_electron_temperature_oiii_k(100_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -2662,7 +2653,7 @@ fn electron_temperature_oiii_k_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_electron_temperature_oiii_k_with(
             s.as_ptr().cast(),
-            100_i64 as f64,
+            100_f64,
             &mut expected,
             &mut detail,
         );
@@ -2743,7 +2734,7 @@ fn eddington_luminosity_erg_s_i64_example() {
         );
         let status = forms::rm_agn_eddington_luminosity_erg_s_i64(1, &mut result, &mut detail);
         let plain_status =
-            calls::rm_agn_eddington_luminosity_erg_s(1_i64 as f64, &mut expected, &mut detail);
+            calls::rm_agn_eddington_luminosity_erg_s(1_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -2834,7 +2825,7 @@ fn eddington_luminosity_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_eddington_luminosity_erg_s_with(
             s.as_ptr().cast(),
-            1_i64 as f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -2923,8 +2914,8 @@ fn eddington_luminosity_opacity_erg_s_i64_example() {
         let status =
             forms::rm_agn_eddington_luminosity_opacity_erg_s_i64(1, 0, &mut result, &mut detail);
         let plain_status = calls::rm_agn_eddington_luminosity_opacity_erg_s(
-            1_i64 as f64,
-            0_i64 as f64,
+            1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -3023,8 +3014,8 @@ fn eddington_luminosity_opacity_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_eddington_luminosity_opacity_erg_s_with(
             s.as_ptr().cast(),
-            1_i64 as f64,
-            0_i64 as f64,
+            1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -3105,11 +3096,8 @@ fn electron_scattering_opacity_cm2_g_i64_example() {
         );
         let status =
             forms::rm_agn_electron_scattering_opacity_cm2_g_i64(1, &mut result, &mut detail);
-        let plain_status = calls::rm_agn_electron_scattering_opacity_cm2_g(
-            1_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls::rm_agn_electron_scattering_opacity_cm2_g(1_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -3200,7 +3188,7 @@ fn electron_scattering_opacity_cm2_g_with_i64_example() {
         );
         let plain_status = calls::rm_agn_electron_scattering_opacity_cm2_g_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -3317,8 +3305,8 @@ fn eddington_ratio_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_ratio(
-            1_000_000_000_000_i64 as f64,
-            10_000_000_i64 as f64,
+            1_000_000_000_000_f64,
+            10_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -3441,8 +3429,8 @@ fn eddington_ratio_with_i64_example() {
         );
         let plain_status = calls::rm_agn_eddington_ratio_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
-            10_000_000_i64 as f64,
+            1_000_000_000_000_f64,
+            10_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -3538,11 +3526,8 @@ fn accretion_rate_msun_yr_i64_example() {
         );
         let status =
             forms::rm_agn_accretion_rate_msun_yr_i64(1_000_000_000_000, &mut result, &mut detail);
-        let plain_status = calls::rm_agn_accretion_rate_msun_yr(
-            1_000_000_000_000_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls::rm_agn_accretion_rate_msun_yr(1_000_000_000_000_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -3645,7 +3630,7 @@ fn accretion_rate_msun_yr_with_i64_example() {
         );
         let plain_status = calls::rm_agn_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -3745,7 +3730,7 @@ fn eddington_accretion_rate_msun_yr_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr(
-            100_000_000_i64 as f64,
+            100_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -3851,7 +3836,7 @@ fn eddington_accretion_rate_msun_yr_with_i64_example() {
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            100_000_000_i64 as f64,
+            100_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -3927,7 +3912,7 @@ fn salpeter_time_yr_i64_example() {
             0
         );
         let status = forms::rm_agn_salpeter_time_yr_i64(1, &mut result, &mut detail);
-        let plain_status = calls::rm_agn_salpeter_time_yr(1_i64 as f64, &mut expected, &mut detail);
+        let plain_status = calls::rm_agn_salpeter_time_yr(1_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -4014,7 +3999,7 @@ fn salpeter_time_yr_with_i64_example() {
             forms::rm_agn_salpeter_time_yr_with_i64(s.as_ptr().cast(), 0, &mut result, &mut detail);
         let plain_status = calls::rm_agn_salpeter_time_yr_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -4136,9 +4121,9 @@ fn mass_after_growth_msun_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun(
-            1_000_000_i64 as f64,
-            1_i64 as f64,
-            50_000_000_i64 as f64,
+            1_000_000_f64,
+            1_f64,
+            50_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -4254,9 +4239,9 @@ fn mass_after_growth_msun_with_i64_example() {
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun_with(
             s.as_ptr().cast(),
-            1_000_000_i64 as f64,
-            1_i64 as f64,
-            0_i64 as f64,
+            1_000_000_f64,
+            1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -4378,9 +4363,9 @@ fn accretion_rate_thin_disc_msun_yr_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr(
-            1_000_000_000_000_i64 as f64,
-            100_000_000_i64 as f64,
-            1_i64 as f64,
+            1_000_000_000_000_f64,
+            100_000_000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -4508,9 +4493,9 @@ fn accretion_rate_thin_disc_msun_yr_with_i64_example() {
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
-            100_000_000_i64 as f64,
-            1_i64 as f64,
+            1_000_000_000_000_f64,
+            100_000_000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -4632,9 +4617,9 @@ fn dimensionless_accretion_rate_thin_disc_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc(
-            1_000_000_000_000_i64 as f64,
-            10_000_000_i64 as f64,
-            1_i64 as f64,
+            1_000_000_000_000_f64,
+            10_000_000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -4762,9 +4747,9 @@ fn dimensionless_accretion_rate_thin_disc_with_i64_example() {
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
-            10_000_000_i64 as f64,
-            1_i64 as f64,
+            1_000_000_000_000_f64,
+            10_000_000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -4877,11 +4862,11 @@ fn double_power_law_per_dex_i64_example() {
         let status =
             forms::rm_agn_double_power_law_per_dex_i64(44, 44, 0, 0, 2, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_double_power_law_per_dex(
-            44_i64 as f64,
-            44_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
-            2_i64 as f64,
+            44_f64,
+            44_f64,
+            0_f64,
+            0_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -5001,11 +4986,11 @@ fn double_power_law_per_mag_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_double_power_law_per_mag(
-            -26_i64 as f64,
-            -26_i64 as f64,
-            0_i64 as f64,
-            -2_i64 as f64,
-            -4_i64 as f64,
+            -26_f64,
+            -26_f64,
+            0_f64,
+            -2_f64,
+            -4_f64,
             &mut expected,
             &mut detail,
         );
@@ -5093,8 +5078,8 @@ fn bolometric_lf_per_dex_mpc3_i64_example() {
         );
         let status = forms::rm_agn_bolometric_lf_per_dex_mpc3_i64(46, 2, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_bolometric_lf_per_dex_mpc3(
-            46_i64 as f64,
-            2_i64 as f64,
+            46_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -5193,8 +5178,8 @@ fn bolometric_lf_per_dex_mpc3_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_bolometric_lf_per_dex_mpc3_with(
             s.as_ptr().cast(),
-            45_i64 as f64,
-            1_i64 as f64,
+            45_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -5277,12 +5262,8 @@ fn xray_lf_per_dex_mpc3_i64_example() {
             0
         );
         let status = forms::rm_agn_xray_lf_per_dex_mpc3_i64(43, 0, &mut result, &mut detail);
-        let plain_status = calls_more::rm_agn_xray_lf_per_dex_mpc3(
-            43_i64 as f64,
-            0_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls_more::rm_agn_xray_lf_per_dex_mpc3(43_f64, 0_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -5378,8 +5359,8 @@ fn xray_lf_per_dex_mpc3_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_xray_lf_per_dex_mpc3_with(
             s.as_ptr().cast(),
-            44_i64 as f64,
-            1_i64 as f64,
+            44_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -5471,10 +5452,10 @@ fn irac_agn_selected_i64_example() {
         );
         let status = forms::rm_agn_irac_agn_selected_i64(1, 2, 2, 4, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_irac_agn_selected(
-            1_i64 as f64,
-            2_i64 as f64,
-            2_i64 as f64,
-            4_i64 as f64,
+            1_f64,
+            2_f64,
+            2_f64,
+            4_f64,
             &mut expected,
             &mut detail,
         );
@@ -5579,10 +5560,10 @@ fn irac_agn_selected_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_irac_agn_selected_with(
             s.as_ptr().cast(),
-            1_i64 as f64,
-            2_i64 as f64,
-            2_i64 as f64,
-            4_i64 as f64,
+            1_f64,
+            2_f64,
+            2_f64,
+            4_f64,
             &mut expected,
             &mut detail,
         );
@@ -5672,8 +5653,8 @@ fn outflow_max_velocity_km_s_i64_example() {
         let status =
             forms::rm_agn_outflow_max_velocity_km_s_i64(-500, 100, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_outflow_max_velocity_km_s(
-            -500_i64 as f64,
-            100_i64 as f64,
+            -500_f64,
+            100_f64,
             &mut expected,
             &mut detail,
         );
@@ -5773,8 +5754,8 @@ fn outflow_max_velocity_km_s_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_outflow_max_velocity_km_s_with(
             s.as_ptr().cast(),
-            -500_i64 as f64,
-            100_i64 as f64,
+            -500_f64,
+            100_f64,
             &mut expected,
             &mut detail,
         );
@@ -5885,8 +5866,8 @@ fn ionised_gas_mass_balmer_msun_i64_example() {
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun(
             0,
-            1_000_000_000_000_i64 as f64,
-            500_i64 as f64,
+            1_000_000_000_000_f64,
+            500_f64,
             &mut expected,
             &mut detail,
         );
@@ -6003,8 +5984,8 @@ fn ionised_gas_mass_balmer_msun_with_i64_example() {
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun_with(
             s.as_ptr().cast(),
             0,
-            1_000_000_000_000_i64 as f64,
-            500_i64 as f64,
+            1_000_000_000_000_f64,
+            500_f64,
             &mut expected,
             &mut detail,
         );
@@ -6114,9 +6095,9 @@ fn ionised_gas_mass_oiii_msun_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun(
-            1_000_000_000_000_i64 as f64,
-            500_i64 as f64,
-            0_i64 as f64,
+            1_000_000_000_000_f64,
+            500_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -6232,9 +6213,9 @@ fn ionised_gas_mass_oiii_msun_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun_with(
             s.as_ptr().cast(),
-            1_000_000_000_000_i64 as f64,
-            500_i64 as f64,
-            0_i64 as f64,
+            1_000_000_000_000_f64,
+            500_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -6345,9 +6326,9 @@ fn mass_outflow_rate_msun_yr_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr(
-            100_000_000_i64 as f64,
-            1000_i64 as f64,
-            1_i64 as f64,
+            100_000_000_f64,
+            1000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -6464,9 +6445,9 @@ fn mass_outflow_rate_msun_yr_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr_with(
             s.as_ptr().cast(),
-            100_000_000_i64 as f64,
-            1000_i64 as f64,
-            1_i64 as f64,
+            100_000_000_f64,
+            1000_f64,
+            1_f64,
             &mut expected,
             &mut detail,
         );
@@ -6571,9 +6552,9 @@ fn outflow_kinetic_power_erg_s_i64_example() {
         let status =
             forms::rm_agn_outflow_kinetic_power_erg_s_i64(0, 1, 0, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_outflow_kinetic_power_erg_s(
-            0_i64 as f64,
-            1_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -6689,9 +6670,9 @@ fn outflow_kinetic_power_erg_s_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_outflow_kinetic_power_erg_s_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            1_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            1_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -6781,8 +6762,8 @@ fn outflow_momentum_rate_dyn_i64_example() {
         let status =
             forms::rm_agn_outflow_momentum_rate_dyn_i64(100, 1000, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_outflow_momentum_rate_dyn(
-            100_i64 as f64,
-            1000_i64 as f64,
+            100_f64,
+            1000_f64,
             &mut expected,
             &mut detail,
         );
@@ -6882,8 +6863,8 @@ fn outflow_momentum_rate_dyn_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_outflow_momentum_rate_dyn_with(
             s.as_ptr().cast(),
-            100_i64 as f64,
-            1000_i64 as f64,
+            100_f64,
+            1000_f64,
             &mut expected,
             &mut detail,
         );
@@ -6980,10 +6961,10 @@ fn radio_luminosity_w_hz_i64_example() {
         let status =
             forms::rm_agn_radio_luminosity_w_hz_i64(1, 100, 0, -1, &mut result, &mut detail);
         let plain_status = calls::rm_agn_radio_luminosity_w_hz(
-            1_i64 as f64,
-            100_i64 as f64,
-            0_i64 as f64,
-            -1_i64 as f64,
+            1_f64,
+            100_f64,
+            0_f64,
+            -1_f64,
             &mut expected,
             &mut detail,
         );
@@ -7092,10 +7073,10 @@ fn radio_luminosity_w_hz_with_i64_example() {
         );
         let plain_status = calls::rm_agn_radio_luminosity_w_hz_with(
             s.as_ptr().cast(),
-            1_i64 as f64,
-            100_i64 as f64,
-            0_i64 as f64,
-            -1_i64 as f64,
+            1_f64,
+            100_f64,
+            0_f64,
+            -1_f64,
             &mut expected,
             &mut detail,
         );
@@ -7196,11 +7177,11 @@ fn radio_loudness_i64_example() {
         );
         let status = forms::rm_agn_radio_loudness_i64(0, 1, 1, 0, 0, &mut result, &mut detail);
         let plain_status = calls::rm_agn_radio_loudness(
-            0_i64 as f64,
-            1_i64 as f64,
-            1_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            1_f64,
+            1_f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -7315,11 +7296,11 @@ fn radio_loudness_with_i64_example() {
         );
         let plain_status = calls::rm_agn_radio_loudness_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            5_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            5_f64,
+            0_f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -7408,8 +7389,8 @@ fn log_radio_core_luminosity_erg_s_i64_example() {
         let status =
             forms::rm_agn_log_radio_core_luminosity_erg_s_i64(43, 8, &mut result, &mut detail);
         let plain_status = calls::rm_agn_log_radio_core_luminosity_erg_s(
-            43_i64 as f64,
-            8_i64 as f64,
+            43_f64,
+            8_f64,
             &mut expected,
             &mut detail,
         );
@@ -7508,8 +7489,8 @@ fn log_radio_core_luminosity_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_log_radio_core_luminosity_erg_s_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            0_i64 as f64,
+            0_f64,
+            0_f64,
             &mut expected,
             &mut detail,
         );
@@ -7602,8 +7583,8 @@ fn log_mass_msun_from_fundamental_plane_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_log_mass_msun_from_fundamental_plane(
-            38_i64 as f64,
-            40_i64 as f64,
+            38_f64,
+            40_f64,
             &mut expected,
             &mut detail,
         );
@@ -7702,8 +7683,8 @@ fn log_mass_msun_from_fundamental_plane_with_i64_example() {
         );
         let plain_status = calls::rm_agn_log_mass_msun_from_fundamental_plane_with(
             s.as_ptr().cast(),
-            39_i64 as f64,
-            40_i64 as f64,
+            39_f64,
+            40_f64,
             &mut expected,
             &mut detail,
         );
@@ -7803,7 +7784,7 @@ fn log_cavity_power_erg_s_i64_example() {
         let plain_status = calls::rm_agn_log_cavity_power_erg_s(
             (Settings::DEFAULT.cavity_power_radio).key.as_ptr().cast(),
             (Settings::DEFAULT.cavity_power_radio).key.len(),
-            40_i64 as f64,
+            40_f64,
             &mut expected,
             &mut detail,
         );
@@ -7903,7 +7884,7 @@ fn host_log_mass_msun_i64_example() {
         let plain_status = calls_more::rm_agn_host_log_mass_msun(
             (HostScaling::KH13_MSIGMA).key.as_ptr().cast(),
             (HostScaling::KH13_MSIGMA).key.len(),
-            200_i64 as f64,
+            200_f64,
             &mut expected,
             &mut detail,
         );
@@ -7988,7 +7969,7 @@ fn log_mass_msun_from_velocity_dispersion_i64_example() {
         let status =
             forms::rm_agn_log_mass_msun_from_velocity_dispersion_i64(200, &mut result, &mut detail);
         let plain_status = calls_more::rm_agn_log_mass_msun_from_velocity_dispersion(
-            200_i64 as f64,
+            200_f64,
             &mut expected,
             &mut detail,
         );
@@ -8088,7 +8069,7 @@ fn log_mass_msun_from_bulge_mass_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_mass(
-            100_000_000_000_i64 as f64,
+            100_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -8188,7 +8169,7 @@ fn log_mass_msun_from_bulge_luminosity_k_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
-            100_000_000_000_i64 as f64,
+            100_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -8288,7 +8269,7 @@ fn log_mass_msun_from_bulge_luminosity_v_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
-            100_000_000_000_i64 as f64,
+            100_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -8388,7 +8369,7 @@ fn log_mass_msun_from_stellar_mass_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_stellar_mass(
-            100_000_000_000_i64 as f64,
+            100_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -8493,8 +8474,8 @@ fn sphere_of_influence_radius_pc_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc(
-            100_000_000_i64 as f64,
-            200_i64 as f64,
+            100_000_000_f64,
+            200_f64,
             &mut expected,
             &mut detail,
         );
@@ -8605,8 +8586,8 @@ fn sphere_of_influence_radius_pc_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc_with(
             s.as_ptr().cast(),
-            100_000_000_i64 as f64,
-            200_i64 as f64,
+            100_000_000_f64,
+            200_f64,
             &mut expected,
             &mut detail,
         );
@@ -8716,9 +8697,9 @@ fn sphere_of_influence_angle_arcsec_i64_example() {
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec(
-            100_000_000_i64 as f64,
-            200_i64 as f64,
-            16_i64 as f64,
+            100_000_000_f64,
+            200_f64,
+            16_f64,
             &mut expected,
             &mut detail,
         );
@@ -8834,9 +8815,9 @@ fn sphere_of_influence_angle_arcsec_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec_with(
             s.as_ptr().cast(),
-            100_000_000_i64 as f64,
-            200_i64 as f64,
-            16_i64 as f64,
+            100_000_000_f64,
+            200_f64,
+            16_f64,
             &mut expected,
             &mut detail,
         );
@@ -8919,12 +8900,8 @@ fn rest_frame_lag_days_i64_example() {
             0
         );
         let status = forms::rm_agn_rest_frame_lag_days_i64(30, 0, &mut result, &mut detail);
-        let plain_status = calls::rm_agn_rest_frame_lag_days(
-            30_i64 as f64,
-            0_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls::rm_agn_rest_frame_lag_days(30_f64, 0_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result.num as f64 / result.den as f64, expected);
@@ -9005,12 +8982,8 @@ fn virial_product_msun_i64_example() {
             0
         );
         let status = forms::rm_agn_virial_product_msun_i64(1, 1000, &mut result, &mut detail);
-        let plain_status = calls::rm_agn_virial_product_msun(
-            1_i64 as f64,
-            1000_i64 as f64,
-            &mut expected,
-            &mut detail,
-        );
+        let plain_status =
+            calls::rm_agn_virial_product_msun(1_f64, 1000_f64, &mut expected, &mut detail);
         assert_eq!(status, plain_status);
         if status == 0 {
             assert_eq!(result, expected);
@@ -9107,8 +9080,8 @@ fn virial_product_msun_with_i64_example() {
         );
         let plain_status = calls::rm_agn_virial_product_msun_with(
             s.as_ptr().cast(),
-            2_i64 as f64,
-            1000_i64 as f64,
+            2_f64,
+            1000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9203,8 +9176,8 @@ fn reverberation_log_mass_msun_i64_example() {
             forms::rm_agn_reverberation_log_mass_msun_i64(1, 20, 3000, &mut result, &mut detail);
         let plain_status = calls::rm_agn_reverberation_log_mass_msun(
             1,
-            20_i64 as f64,
-            3000_i64 as f64,
+            20_f64,
+            3000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9310,8 +9283,8 @@ fn reverberation_log_mass_msun_with_i64_example() {
         let plain_status = calls::rm_agn_reverberation_log_mass_msun_with(
             s.as_ptr().cast(),
             0,
-            1_i64 as f64,
-            1000_i64 as f64,
+            1_f64,
+            1000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9447,8 +9420,8 @@ fn virial_log_mass_msun_i64_example() {
                 .as_ptr()
                 .cast(),
             (VirialCalibration::VP06_HBETA_FWHM_L5100).key.len(),
-            4000_i64 as f64,
-            10_000_000_000_000_000_i64 as f64,
+            4000_f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9560,8 +9533,8 @@ fn single_epoch_log_mass_msun_i64_example() {
         );
         let plain_status = calls::rm_agn_single_epoch_log_mass_msun(
             1,
-            4000_i64 as f64,
-            10_000_000_000_000_000_i64 as f64,
+            4000_f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9679,8 +9652,8 @@ fn single_epoch_log_mass_msun_with_i64_example() {
         let plain_status = calls::rm_agn_single_epoch_log_mass_msun_with(
             s.as_ptr().cast(),
             2,
-            4000_i64 as f64,
-            10_000_000_000_000_000_i64 as f64,
+            4000_f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9792,7 +9765,7 @@ fn radius_luminosity_log_radius_light_days_i64_example() {
         let plain_status = calls::rm_agn_radius_luminosity_log_radius_light_days(
             (RadiusLuminosity::BENTZ13_RL_ALL).key.as_ptr().cast(),
             (RadiusLuminosity::BENTZ13_RL_ALL).key.len(),
-            10_000_000_000_000_000_i64 as f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9889,7 +9862,7 @@ fn hbeta_log_radius_light_days_i64_example() {
             &mut detail,
         );
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days(
-            10_000_000_000_000_000_i64 as f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -9995,7 +9968,7 @@ fn hbeta_log_radius_light_days_with_i64_example() {
         );
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days_with(
             s.as_ptr().cast(),
-            10_000_000_000_000_000_i64 as f64,
+            10_000_000_000_000_000_f64,
             &mut expected,
             &mut detail,
         );
@@ -10096,11 +10069,11 @@ fn power_law_band_ratio_i64_example() {
         let status =
             forms::rm_agn_power_law_band_ratio_i64(2, 2, 10, 0, 2, &mut result, &mut detail);
         let plain_status = calls::rm_agn_power_law_band_ratio(
-            2_i64 as f64,
-            2_i64 as f64,
-            10_i64 as f64,
-            0_i64 as f64,
-            2_i64 as f64,
+            2_f64,
+            2_f64,
+            10_f64,
+            0_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -10209,10 +10182,10 @@ fn xray_luminosity_erg_s_i64_example() {
         );
         let status = forms::rm_agn_xray_luminosity_erg_s_i64(0, 0, 0, 2, &mut result, &mut detail);
         let plain_status = calls::rm_agn_xray_luminosity_erg_s(
-            0_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
-            2_i64 as f64,
+            0_f64,
+            0_f64,
+            0_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -10334,10 +10307,10 @@ fn xray_luminosity_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_xray_luminosity_erg_s_with(
             s.as_ptr().cast(),
-            0_i64 as f64,
-            0_i64 as f64,
-            0_i64 as f64,
-            2_i64 as f64,
+            0_f64,
+            0_f64,
+            0_f64,
+            2_f64,
             &mut expected,
             &mut detail,
         );
@@ -10422,7 +10395,7 @@ fn log_luminosity_2_10_kev_from_mir_erg_s_i64_example() {
         let status =
             forms::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_i64(43, &mut result, &mut detail);
         let plain_status = calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s(
-            43_i64 as f64,
+            43_f64,
             &mut expected,
             &mut detail,
         );
@@ -10516,7 +10489,7 @@ fn log_luminosity_2_10_kev_from_mir_erg_s_with_i64_example() {
         );
         let plain_status = calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with(
             s.as_ptr().cast(),
-            44_i64 as f64,
+            44_f64,
             &mut expected,
             &mut detail,
         );

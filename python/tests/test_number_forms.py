@@ -1,12 +1,13 @@
 """Tests of the number forms (f32, integer, ratio) of pyrmathagn. Run: python3 -I -m unittest discover -s python/tests"""
+
 import ast
 import ctypes
 import re
 import sys
 import unittest
-from typing import Any
 from fractions import Fraction
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
@@ -20,7 +21,9 @@ try:
     import numpy
 
     F32 = numpy.float32
-except ImportError:  # the package never needs numpy; a class with the same type name stands in for it
+except (
+    ImportError
+):  # the package never needs numpy; a class with the same type name stands in for it
     F32 = type("float32", (float,), {"__module__": "numpy"})
 
 FORM_COLUMNS = {"f32": "f32", "ratio": "ratio", "i64": "integer"}
@@ -39,7 +42,9 @@ NOT_HERE = {
 
 
 def read_rows():
-    lines = (ROOT / "docs" / "number-forms.tsv").read_text(encoding="utf-8").splitlines()
+    lines = (
+        (ROOT / "docs" / "number-forms.tsv").read_text(encoding="utf-8").splitlines()
+    )
     head = lines[0].split("\t")
     rows = {}
     for line in lines[1:]:
@@ -104,6 +109,7 @@ def eval_number(text):
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
             return go(node.left) / go(node.right)
         raise ValueError(text)
+
     return go(tree)
 
 
@@ -129,9 +135,16 @@ class Coverage(unittest.TestCase):
                     missing.append(f"{stem}: {form}")
         for stem, row in rows.items():
             base = stem.removesuffix("_with")
-            if stem in seen or base in NOT_HERE or stem in NOT_HERE or stem.endswith("_batch"):
+            if (
+                stem in seen
+                or base in NOT_HERE
+                or stem in NOT_HERE
+                or stem.endswith("_batch")
+            ):
                 continue
-            if any(row[c] not in ("-", "") for c in FORM_COLUMNS.values()) and base not in {n for n, _ in funcs()}:
+            if any(
+                row[c] not in ("-", "") for c in FORM_COLUMNS.values()
+            ) and base not in {n for n, _ in funcs()}:
                 missing.append(f"{stem}: not in this package and not named in NOT_HERE")
         self.assertEqual(missing, [])
 
@@ -140,7 +153,9 @@ class Coverage(unittest.TestCase):
         for name, func in funcs():
             for form, column in FORM_COLUMNS.items():
                 if form in func.forms:
-                    self.assertNotIn(rows[stem_of(name, func)][column], ("-", ""), f"{name} {form}")
+                    self.assertNotIn(
+                        rows[stem_of(name, func)][column], ("-", ""), f"{name} {form}"
+                    )
 
     def test_the_form_names_are_not_public_names(self):
         for name in set(agn.__all__) | set(functions.PUBLIC):
@@ -156,7 +171,9 @@ class Forms(unittest.TestCase):
             self.assertIsInstance(got, Fraction)
             self.assertEqual(float(got), plain)
         elif func.out == "d":
-            self.assertTrue(near(got, plain, tol) or abs(plain) < 1e-30, (name, got, plain))
+            self.assertTrue(
+                near(got, plain, tol) or abs(plain) < 1e-30, (name, got, plain)
+            )
         else:
             self.assertEqual(got, plain)
 
@@ -169,14 +186,19 @@ class Forms(unittest.TestCase):
             return 0
         ref = call(func, key, [float(v) for v in small])
         if func.out == "d":
-            self.assertTrue(near(got, ref, 1e-4) or abs(float(ref)) < 1e-30, (name, got, ref))
+            self.assertTrue(
+                near(got, ref, 1e-4) or abs(float(ref)) < 1e-30, (name, got, ref)
+            )
         else:
             self.assertEqual(got, ref)
         return 1
 
     def check_ratio(self, func, name, key, values, ds, plain):
         """The ratio form of the example; 1 when it ran."""
-        if any(Fraction(values[i]).denominator >= 2**62 or abs(values[i]) >= 2**62 for i in ds):
+        if any(
+            Fraction(values[i]).denominator >= 2**62 or abs(values[i]) >= 2**62
+            for i in ds
+        ):
             return 0
         q = [Fraction(v) if i in ds else v for i, v in enumerate(values)]
         self.check_same(func, name, call(func, key, q), plain, 1e-9)
@@ -206,22 +228,41 @@ class Forms(unittest.TestCase):
                 continue
             ds = [i for i, k in enumerate(func.kinds) if k == "d"]
             with self.subTest(name=name, form="f32"):
-                done["f32"] += self.check_f32(func, name, key, values, ds) if "f32" in func.forms else 0
+                done["f32"] += (
+                    self.check_f32(func, name, key, values, ds)
+                    if "f32" in func.forms
+                    else 0
+                )
             with self.subTest(name=name, form="ratio"):
-                done["ratio"] += self.check_ratio(func, name, key, values, ds, plain) if "ratio" in func.forms else 0
+                done["ratio"] += (
+                    self.check_ratio(func, name, key, values, ds, plain)
+                    if "ratio" in func.forms
+                    else 0
+                )
             with self.subTest(name=name, form="i64"):
-                done["i64"] += self.check_i64(func, name, key, values, ds, plain) if "i64" in func.forms else 0
+                done["i64"] += (
+                    self.check_i64(func, name, key, values, ds, plain)
+                    if "i64" in func.forms
+                    else 0
+                )
         self.assertGreater(done["f32"], 10)
         self.assertGreater(done["ratio"], 10)
         self.assertGreater(done["i64"], 3)
 
     def test_all_float_is_the_plain_form_with_the_same_bits(self):
-        self.assertEqual(agn.eddington_ratio(1.0e12, 1.0e7), agn.eddington_ratio(1.0e12, 1.0e7, settings=None))
+        self.assertEqual(
+            agn.eddington_ratio(1.0e12, 1.0e7),
+            agn.eddington_ratio(1.0e12, 1.0e7, settings=None),
+        )
         self.assertIs(type(agn.eddington_ratio(1.0e12, 1.0e7)), float)
 
     def test_a_float_beside_an_int_is_the_plain_form(self):
-        self.assertEqual(agn.eddington_ratio(10**12, 1.0e7), agn.eddington_ratio(1.0e12, 1.0e7))
-        self.assertEqual(agn.eddington_ratio(Fraction(1, 2), 2.0), agn.eddington_ratio(0.5, 2.0))
+        self.assertEqual(
+            agn.eddington_ratio(10**12, 1.0e7), agn.eddington_ratio(1.0e12, 1.0e7)
+        )
+        self.assertEqual(
+            agn.eddington_ratio(Fraction(1, 2), 2.0), agn.eddington_ratio(0.5, 2.0)
+        )
 
     def test_f32_gives_a_float32_only_when_numpy_is_loaded(self):
         got = agn.eddington_ratio(F32(1.0e12), F32(1.0e7))
@@ -243,7 +284,9 @@ class Forms(unittest.TestCase):
             agn.eddington_ratio(big, 1.0e8)  # beside a float: the integer is checked
         with self.assertRaises(agn.AgnError):
             agn.eddington_ratio(Fraction(big), 10**8)  # the ratio form
-        self.assertEqual(agn.eddington_ratio(2**53, 10**8), agn.eddington_ratio(float(2**53), 1.0e8))
+        self.assertEqual(
+            agn.eddington_ratio(2**53, 10**8), agn.eddington_ratio(float(2**53), 1.0e8)
+        )
 
     def test_an_integer_outside_64_bits_is_an_error(self):
         with self.assertRaises(agn.AgnError):
@@ -256,9 +299,16 @@ class Forms(unittest.TestCase):
             Fraction(1, 0)
         fn = _ffi.lib.rm_agn_eddington_ratio_ratio
         fn.restype = ctypes.c_int32
-        fn.argtypes = [_ffi.Ratio, _ffi.Ratio, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(_ffi.Detail)]
+        fn.argtypes = [
+            _ffi.Ratio,
+            _ffi.Ratio,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(_ffi.Detail),
+        ]
         out, detail = ctypes.c_double(), _ffi.Detail()
-        status = fn(_ffi.Ratio(1, 0), _ffi.Ratio(1, 1), ctypes.byref(out), ctypes.byref(detail))
+        status = fn(
+            _ffi.Ratio(1, 0), _ffi.Ratio(1, 1), ctypes.byref(out), ctypes.byref(detail)
+        )
         self.assertNotEqual(status, 0)
 
     def test_a_result_above_the_range_of_f32_is_an_error(self):

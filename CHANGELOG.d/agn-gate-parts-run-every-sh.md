@@ -1,0 +1,1 @@
+- Keep the language gate tools part compatible with POSIX shells and check sourced parts for `pipefail` in `set` lines.

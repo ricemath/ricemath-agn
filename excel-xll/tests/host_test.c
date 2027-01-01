@@ -247,6 +247,55 @@ static void settings_replay(const char* root) {
     free(text);
 }
 
+/* Replay generated settings examples without typing their fixture values into this test. */
+static void settings_oracle_replay(const char* root) {
+    char path[512];
+    snprintf(path, sizeof path, "%s/tests/data/plain_api.tsv", root);
+    char* text = slurp(path);
+    CHECK(text != NULL, "cannot read generated plain API data");
+    if (!text) return;
+    void* block = rmx_block_new();
+    rmx_err e;
+    int replayed = 0;
+    char* save = NULL;
+    for (char* line = strtok_r(text, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+        char* expected = strchr(line, '\t');
+        char* call;
+        char key[128], name[128];
+        double value, sd, want, ws, got, gs;
+        if (!expected) continue;
+        if ((call = strstr(line, "s.set(\"")) != NULL) {
+            if (sscanf(call, "s.set(\"%127[^\"]\", Measured::new(%lf,%lf)", key, &value, &sd) != 3) continue;
+            CHECK(rmx_settings_set(block, key, value, sd, &e) == 0, "oracle numeric setter");
+        } else if ((call = strstr(line, "s.set_fraction(\"")) != NULL) {
+            int64_t num, den;
+            char n[32], d[32];
+            if (sscanf(call, "s.set_fraction(\"%127[^\"]\",%" SCNd64 ",%" SCNd64 ")", key, &num, &den) != 3) continue;
+            snprintf(n, sizeof n, "%" PRId64, num);
+            snprintf(d, sizeof d, "%" PRId64, den);
+            CHECK(rmx_settings_set_fraction(block, key, n, d, &e) == 0, "oracle fraction setter");
+        } else if ((call = strstr(line, "s.set_named(\"")) != NULL) {
+            if (sscanf(call, "s.set_named(\"%127[^\"]\", \"%127[^\"]\")", key, name) != 2) continue;
+            CHECK(rmx_settings_set_named(block, key, name, &e) == 0, "oracle named setter");
+            char yaml[65536], needle[160];
+            snprintf(needle, sizeof needle, "set: %s", name);
+            CHECK(rmx_yaml(block, yaml, sizeof yaml, &e) == 0 && strstr(yaml, needle) != NULL &&
+                  strstr(expected, name) != NULL, "oracle named result");
+            replayed++;
+            continue;
+        } else continue;
+        char* measured = strstr(expected, "Measured { value: ");
+        CHECK(measured && sscanf(measured, "Measured { value: %lf, std_dev: %lf", &want, &ws) == 2 &&
+              rmx_get(block, key, &got, &gs, &e) == 0 && got == want && gs == ws, "oracle measured result");
+        CHECK(rmx_settings_validate(block, &e) == 0, "oracle settings validate");
+        replayed++;
+    }
+    CHECK(replayed == 3, "expected three generated settings examples, got %d", replayed);
+    printf("replayed %d generated settings examples\n", replayed);
+    rmx_block_free(block);
+    free(text);
+}
+
 /* Given invalid setters, errors preserve the settings; integer limits never round through double. */
 static void settings_edges(void) {
     void* block = rmx_block_new();
@@ -403,6 +452,7 @@ int main(int argc, char** argv) {
     settings_calls();
     settings_replay(argv[1]);
     settings_edges();
+    settings_oracle_replay(argv[1]);
     uncertain();
     printf(failures ? "excel-xll host test: %d failures\n" : "excel-xll host test: all passed\n", failures);
     return failures != 0;

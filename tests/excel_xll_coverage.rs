@@ -9,7 +9,16 @@ fn read(path: &str) -> String {
         .unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-const DERIVED: [&str; 8] = ["_with", "_u", "_propagate", "_budget", "_batch", "_f32", "_ratio", "_i64"];
+const DERIVED: [&str; 8] = [
+    "_with",
+    "_u",
+    "_propagate",
+    "_budget",
+    "_batch",
+    "_f32",
+    "_ratio",
+    "_i64",
+];
 
 /// Functions of the header: (names of the base functions, names that have a `_u` or `_propagate` form).
 fn header_functions(header: &str) -> (BTreeSet<String>, BTreeSet<String>) {

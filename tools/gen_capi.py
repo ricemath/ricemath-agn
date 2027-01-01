@@ -333,7 +333,7 @@ def example_leads(row: dict[str, str]) -> list:
     rust = load("gen_number_forms")
     examples = rust.split_top(row["example"])
     funcs = {f.name: f for f in rust.read_module(row["module"])}
-    params = funcs[name].params
+    params = funcs[row["function"]].params
     leads = []
     for p, ex in zip(params, examples, strict=True):
         if p.kind == "real":
@@ -373,6 +373,7 @@ def test(row: dict[str, str], args: list[list[str]], kind: str, forms: str) -> s
     """Generate a call using the shared list example, and compare with its plain call."""
     name = row["function"]
     leads = example_leads(row)
+    calls = []
     exact = row["ratio"] == "exact" and kind != "f32"
     is_int = any(t == "int32_t*" and n == "out_value" for t, n in args)
     for typ, ex in leads:

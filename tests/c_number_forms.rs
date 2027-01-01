@@ -10,10 +10,14 @@ fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
     let header = read("capi/include/ricemath_agn.h");
     let examples = read("capi/tests/number_forms_generated.rs");
     let page = read("docs/c-api.md");
-    let rows: BTreeMap<_, _> = manifest.lines().skip(1).map(|line| {
-        let cells: Vec<_> = line.split('\t').collect();
-        ((cells[0], cells[1]), cells)
-    }).collect();
+    let rows: BTreeMap<_, _> = manifest
+        .lines()
+        .skip(1)
+        .map(|line| {
+            let cells: Vec<_> = line.split('\t').collect();
+            ((cells[0], cells[1]), cells)
+        })
+        .collect();
     for line in index.lines().skip(1) {
         let source: Vec<_> = line.split('\t').collect();
         let row = rows.get(&(source[0], source[1])).expect("C coverage row");
@@ -24,11 +28,17 @@ fn every_index_form_has_a_c_export_and_example_or_a_page_reason() {
                 assert!(!header.contains(&format!(" {name}(")), "{name}");
             } else if row[c_column] == "-" {
                 assert!(!row[5].is_empty(), "{name}: no reason");
-                assert!(page.contains(&format!("`{}`", source[1])), "{name}: no page reason");
+                assert!(
+                    page.contains(&format!("`{}`", source[1])),
+                    "{name}: no page reason"
+                );
             } else {
                 assert_eq!(row[c_column], name);
                 assert!(header.contains(&format!(" {name}(")), "{name}: no export");
-                assert!(examples.contains(&format!("fn {}_{}_example()", source[1], suffix)), "{name}: no example");
+                assert!(
+                    examples.contains(&format!("fn {}_{}_example()", source[1], suffix)),
+                    "{name}: no example"
+                );
             }
         }
     }

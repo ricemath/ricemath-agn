@@ -122,3 +122,39 @@ fn a_copy_without_one_function_fails_and_names_it() {
         ]
     );
 }
+
+// Given grouped omissions, coverage still rejects a missing name or an absent reason.
+#[test]
+fn grouped_omissions_require_each_name_and_a_reason() {
+    let r = root();
+    let tmp = std::env::temp_dir().join(format!("fortran_group_cov_{}", std::process::id()));
+    fs::create_dir_all(&tmp).unwrap();
+    copy_dir(&r.join("fortran/src"), &tmp.join("src"));
+    let page = fs::read_to_string(r.join("fortran/README.md")).unwrap();
+    let name = "eddington_ratio_f32";
+    let line = page
+        .lines()
+        .find(|line| line.starts_with("- `eddington_ratio_f32`"))
+        .unwrap();
+    fs::write(
+        tmp.join("README.md"),
+        page.replace(line, &line.replace(&format!("`{name}`, "), "")),
+    )
+    .unwrap();
+    assert_eq!(missing(&r, &tmp), vec![name.to_string()]);
+    let (names, _) = line.split_once(": ").unwrap();
+    fs::write(
+        tmp.join("README.md"),
+        page.replace(line, &format!("{names}: not written yet")),
+    )
+    .unwrap();
+    assert_eq!(
+        missing(&r, &tmp),
+        vec![
+            "eddington_ratio_f32",
+            "eddington_ratio_i64",
+            "eddington_ratio_ratio"
+        ]
+    );
+    fs::remove_dir_all(tmp).unwrap();
+}

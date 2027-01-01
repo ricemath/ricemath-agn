@@ -397,7 +397,7 @@ def test(row: dict[str, str], args: list[list[str]], kind: str, forms: str) -> s
             if typ == "real" and kind == "f32"
             else f"({call}).num as f64 / ({call}).den as f64"
             if typ == "real" and kind == "ratio"
-            else f"{call}_i64 as f64"
+            else f"{call}_f64"
             if typ == "real"
             else call
         )
@@ -492,7 +492,7 @@ def number_forms_main() -> None:
     tests = [
         NOTE,
         "//! Example calls generated from the shared number-form index.\n",
-        '#![expect(clippy::borrow_as_ptr, clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::float_cmp, clippy::wildcard_imports, clippy::multiple_unsafe_ops_per_block, reason = "generated C example comparisons and caller storage")]\n',
+        '#![expect(clippy::borrow_as_ptr, clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::multiple_unsafe_ops_per_block, reason = "generated C example comparisons and caller storage")]\n',
         "use ricemath_agn::*; use ricemath_agn::diagnostics::Demarcation;\nuse ricemath_agn_capi::{number_forms::rm_ratio, number_forms_generated as forms, calls, calls_more, settings, types::rm_agn_detail};\n",
     ]
     report = ["module\tfunction\tf32\tratio\ti64\treason\n"]
@@ -526,10 +526,10 @@ def number_forms_main() -> None:
     }
     for path, text in list(files.items()):
         if path.endswith(".rs"):
-            text = re.sub(r"(?<![\w.])\d{5,}", lambda m: f"{int(m[0]):_}", text)
+            formatted = re.sub(r"(?<![\w.])\d{5,}", lambda m: f"{int(m[0]):_}", text)
             run = subprocess.run(
                 ["/usr/bin/env", "rustfmt", "--edition", "2024", "--emit", "stdout"],
-                input=text,
+                input=formatted,
                 text=True,
                 capture_output=True,
                 check=True,

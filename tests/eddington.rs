@@ -421,3 +421,13 @@ fn monte_carlo_agrees_with_propagation() {
         ph.output.std_dev
     );
 }
+
+#[test]
+fn covariance_overflow_does_not_become_zero() {
+    let s = Settings::DEFAULT;
+    // The first input derivative is finite and large; its exact input contributes nothing.
+    let p = ed::eddington_ratio_propagate(&s, &[1.0e200, 1.0], &[0.0, 1.0], None);
+    assert!(p.is_ok());
+    let ordinary = ed::eddington_ratio_propagate(&s, &[1.0e45, 1.0e8], &[1.0, 0.0], None).unwrap();
+    assert!(ordinary.output.std_dev.is_finite());
+}

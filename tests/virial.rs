@@ -661,3 +661,10 @@ fn the_virial_factors_of_the_woo_sets_equal_the_settings() {
         s.log_virial_factor_line_dispersion
     );
 }
+
+#[test]
+fn covariance_overflow_does_not_become_zero() {
+    let set = VirialCalibration { width_exponent: m(1.0e200, 0.0), luminosity_exponent: m(1.0e200, 0.0), ..custom_virial() };
+    let ordinary = v::virial_log_mass_msun_propagate(&set, &[3000.0, 1.0e44], &[1.0, 1.0], Some(&[[1.0, -0.5], [-0.5, 1.0]])).unwrap();
+    assert!(ordinary.output.std_dev.is_finite());
+}

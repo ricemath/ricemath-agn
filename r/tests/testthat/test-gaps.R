@@ -10,7 +10,7 @@ plain_rows <- function() {
   for (line in lines) {
     f <- strsplit(line, "\t", fixed = TRUE)[[1]]
     name <- sub("\\(.*", "", f[1])
-    if (grepl("default\\.", f[1])) next
+    if (grepl("DEFAULT.", f[1], fixed = TRUE)) next
     if (grepl("_with$", name) || !grepl("^Ok\\([-+0-9.eE]+\\)$", f[2])) next
     text <- sub("^[^(]+\\((.*)\\)$", "\\1", f[1])
     pieces <- strsplit(text, ", ", fixed = TRUE)[[1]]
@@ -72,15 +72,16 @@ test_that("all budget and batch names replay plain oracle calls", {
       }
     }
   }
-  # Diagnostic fixtures contain class names rather than numeric results.
-  data <- fixture("diagnostics")
+  # Class fixtures store the Rust enum names.
+  lines <- readLines(root("tests", "data", "plain_api.tsv"))
   for (base in c("nii_class", "sii_class", "oi_class")) {
-    rows <- data[data[["function"]] == base, ]
-    expect_gt(nrow(rows), 0, info = base)
-    for (i in seq_len(nrow(rows))) {
-      result <- do.call(get(paste0(base, "_batch"), ns), as.list(nums(rows$arguments[i])))
-      expect_equal(result, tolower(rows$value[i]), info = base)
-    }
+    line <- lines[startsWith(lines, paste0(base, "("))]
+    expect_length(line, 1)
+    f <- strsplit(line, "\t", fixed = TRUE)[[1]]
+    args <- as.numeric(strsplit(sub("^[^(]+\\((.*)\\)$", "\\1", f[1]), ", ", fixed = TRUE)[[1]])
+    result <- do.call(get(paste0(base, "_batch"), ns), as.list(args))
+    want <- tolower(sub("^Ok\\((.*)\\)$", "\\1", f[2]))
+    expect_equal(result, want, info = base)
     covered <- union(covered, paste0(base, "_batch"))
   }
   expected <- grep("_(budget|batch)$", getNamespaceExports("ricemathagn"), value = TRUE)

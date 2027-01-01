@@ -42,8 +42,8 @@ test("the JavaScript names are the public Rust functions", () => {
   const enums = new Set(["GasLine", "Line", "Width", "Band", "Class", "Doublet", "Warning"]);
   for (const [k, v] of Object.entries(A)) {
     if (fixed.has(k) || enums.has(k)) continue;
-    const base = k.replace(/(Budget|Batch)$/, "");
-    assert.ok(typeof v === "function" && [...bases].some((b) => camel(b) === base), `unknown export ${k}`);
+    const names = [k, k.replace(/(Budget|Batch|F32|Ratio)$/, "")];
+    assert.ok(typeof v === "function" && [...bases].some((b) => names.includes(camel(b))), `unknown export ${k}`);
   }
 });
 
@@ -146,6 +146,125 @@ test("an enum constant, a batch call and an array call", () => {
   assert.throws(() => agn.eddingtonRatioBatch([1], [1, 2]), (/** @type {any} */ e) => e.kind === "BadArgument");
   const p = agn.profileVelocities({ velocity_km_s: [-300, -100, 0, 100, 300], flux: [0, 1, 2, 1, 0] });
   assert.ok(Math.abs(p.v50KmS) < 1e-9);
+  assert.equal(agn.memoryBlocks(), 0);
+});
+
+// --- Number forms: f32 and ratio (docs/number-forms.tsv is the list) ---
+const rows = text("docs/number-forms.tsv").trim().split("\n").map((l) => l.split("\t"));
+const head = /** @type {string[]} */ (rows.shift());
+const col = (/** @type {string} */ n) => head.indexOf(n);
+const listed = rows.filter((r) => !/_with$/.test(r[col("function")] ?? ""));
+const readme = text("wasm/js/README.md");
+const KEYS = ["heckman04_oiii", "netzer19_5100", "vp06_hbeta_fwhm_l5100", "kh13_msigma", "bentz13_rl_all",
+  "k01_maxsb_nii", "default", "radio_core", "cavity_power_radio", "merloni07", "bentz13_rl_all_l5100"];
+
+/** The exact ratio of a decimal literal such as `1.0e12` or `30.5`. */
+function exact(/** @type {string} */ lit) {
+  const m = /^(-?)(\d[\d_]*)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(lit);
+  if (!m) throw new Error(`not a number: ${lit}`);
+  const frac = m[3] ?? "";
+  let num = BigInt((m[2] ?? "").replaceAll("_", "") + frac) * (m[1] ? -1n : 1n);
+  let den = 10n ** BigInt(frac.length);
+  const e = Number(m[4] ?? 0);
+  if (e >= 0) num *= 10n ** BigInt(e); else den *= 10n ** BigInt(-e);
+  return { num, den };
+}
+
+/** The arguments of the example: codes are 0, keys are found by trying, real numbers are literals. */
+function example(/** @type {string} */ fn, /** @type {string} */ form, /** @type {string} */ sample) {
+  const lits = sample.split(",").map((t) => t.trim()).filter((t) => /^-?\d[\d_]*(\.\d+)?([eE][+-]?\d+)?$/.test(t));
+  const params = /** @type {any} */ (agn.CALLS)[fn][form].p.filter((/** @type {string[]} */ q) => q[1] !== "s");
+  const reals = params.filter((/** @type {string[]} */ q) => q[1] === "f" || q[1] === "r" || q[1] === "d").length;
+  const mine = lits.slice(lits.length - reals);
+  let at = 0;
+  const args = /** @type {any[][]} */ ([]);
+  for (const [, kind] of params) {
+    if (kind === "i") args.push([0]);
+    else if (kind === "t") args.push(KEYS);
+    else args.push([/** @type {string} */ (mine[at++])]);
+  }
+  return args;
+}
+
+/** Calls `f` with each choice of the lists of candidates (the first that does not throw). */
+function firstWorking(/** @type {any[][]} */ args, /** @type {(a: any[]) => any} */ make, /** @type {(a: any[]) => any} */ f) {
+  const keyAt = args.findIndex((a) => a.length > 1);
+  const tries = keyAt < 0 ? [args.map((a) => a[0])] : KEYS.map((k) => args.map((a, i) => (i === keyAt ? k : a[0])));
+  let last;
+  for (const t of tries) {
+    try {
+      const plain = f(make(t));
+      return { args: t, plain };
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last;
+}
+
+test("number forms: each form of the list has a call, or the page says why not", () => {
+  let checked = 0;
+  for (const r of listed) {
+    const fn = /** @type {string} */ (r[col("function")]);
+    for (const [form, ending] of [["f32", "F32"], ["ratio", "Ratio"]]) {
+      const has = typeof A[camel(fn) + ending] === "function";
+      if (r[col(/** @type {string} */ (form))] === "-") {
+        assert.ok(!has, `${camel(fn) + ending} is not in the list`);
+      } else if (!has) {
+        assert.ok(readme.includes("`" + camel(fn) + ending + "`"), `${fn}: no ${ending} form and no reason on the page`);
+      } else checked += 1;
+    }
+  }
+  assert.ok(checked > 150, `only ${checked} forms`);
+});
+
+test("number forms: one call of each f32 and ratio form with the example of the list", () => {
+  let calls = 0;
+  for (const r of rows) {
+    const fn = /** @type {string} */ (r[col("function")]);
+    if (/_with$/.test(fn) || r[col("example")] === "") continue;
+    const sample = /** @type {string} */ (r[col("example")]);
+    for (const [form, ending] of [["f32", "F32"], ["ratio", "Ratio"]]) {
+      if (r[col(/** @type {string} */ (form))] === "-" || typeof A[camel(fn) + ending] !== "function") continue;
+      const lists = example(fn, /** @type {string} */ (form), sample);
+      if (form === "f32") {
+        const { args, plain } = firstWorking(lists, (t) => t, (t) => A[camel(fn)](...t.map((x, i) =>
+          (lists[i] ?? []).length > 1 || typeof x !== "string" || !/^-?\d/.test(x) ? x : Math.fround(Number(x)))));
+        const got = A[camel(fn) + ending](...args.map((x) => (typeof x === "string" && /^-?\d/.test(x) ? Number(x) : x)));
+        assert.equal(got, typeof plain === "number" ? (Number.isInteger(plain) ? plain : Math.fround(plain)) : plain, fn);
+      } else {
+        const { args, plain } = firstWorking(lists, (t) => t, (t) => A[camel(fn)](...t.map((x) =>
+          (typeof x === "string" && /^-?\d/.test(x) ? Number(x) : x))));
+        const got = A[camel(fn) + ending](...args.map((x) => (typeof x === "string" && /^-?\d/.test(x) ? exact(x) : x)));
+        if (typeof got === "object") assert.ok(Math.abs(Number(got.num) / Number(got.den) - plain) <= 1e-12 * Math.abs(plain), fn);
+        else assert.equal(got, plain, fn);
+      }
+      calls += 1;
+    }
+  }
+  assert.ok(calls > 150, `only ${calls} calls`);
+  assert.equal(agn.memoryBlocks(), 0);
+});
+
+test("number forms: integers, a denominator of 0 and a value above the range of f32", () => {
+  const f = agn.eddingtonAccretionRateMsunYrRatio;
+  const plain = agn.eddingtonAccretionRateMsunYr(1e8);
+  assert.equal(f(100000000n), plain);
+  assert.equal(f({ num: 200000000n, den: 2n }), plain);
+  assert.equal(A.eddingtonAccretionRateMsunYrRatio({ mass_msun: { num: 1n, den: 1n } }) > 0, true);
+  // 2^53 + 1 is not a number of JavaScript: it must come as a bigint, a number is refused.
+  assert.throws(() => f(/** @type {any} */ (2 ** 53 + 1)), (/** @type {any} */ e) => e.kind === "BadArgument");
+  assert.equal(f(2n ** 53n + 1n), agn.eddingtonAccretionRateMsunYr(Number(2n ** 53n + 1n)));
+  assert.throws(() => f(2n ** 63n), (/** @type {any} */ e) => e.kind === "OutOfRange");
+  assert.throws(() => f({ num: 1n, den: -(2n ** 63n) - 1n }), (/** @type {any} */ e) => e.kind === "OutOfRange");
+  assert.throws(() => f({ num: 1n, den: 0n }), (/** @type {any} */ e) => e instanceof agn.AgnError);
+  assert.throws(() => f({ num: 1, den: 1 }), (/** @type {any} */ e) => e.kind === "BadArgument");
+  // A value above the range of f32 is an error or infinity at the f32 edge; it never changes to a finite number.
+  const big = agn.eddingtonAccretionRateMsunYrF32(1e30);
+  assert.equal(big, Math.fround(agn.eddingtonAccretionRateMsunYr(Math.fround(1e30))));
+  let over;
+  try { over = agn.eddingtonAccretionRateMsunYrF32(1e300); } catch (e) { over = e; }
+  assert.ok(over instanceof agn.AgnError || over === Infinity || !Number.isFinite(over));
   assert.equal(agn.memoryBlocks(), 0);
 });
 

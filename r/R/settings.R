@@ -110,3 +110,29 @@ describe_settings <- function(s = NULL) {
              unit = ifelse(info[[2]] == "-", "", info[[2]]), citation = info[[3]], locator = info[[4]],
              description = info[[5]], source = ifelse(changed, "changed", "default"), stringsAsFactors = FALSE)
 }
+
+#' Copy settings with an exact fraction. Signed 64-bit integers may be text.
+settings_set_fraction <- function(s, key, num, den) {
+  integer_text <- function(x) {
+    if (is.numeric(x)) {
+      if (length(x) != 1L || !is.finite(x) || abs(x) > 2^53 - 1 || x != floor(x)) {
+        .rmr_stop("BadArgument", "fraction", "use exact integers or signed 64-bit integer text")
+      }
+      x <- sprintf("%.0f", x)
+    }
+    if (!is.character(x) || length(x) != 1L || is.na(x) || !grepl("^-?[0-9]+$", x)) {
+      .rmr_stop("BadArgument", "fraction", "use one integer or integer text")
+    }
+    x
+  }
+  if (!is.character(key) || length(key) != 1L || is.na(key)) {
+    .rmr_stop("BadArgument", "key", "use one text value")
+  }
+  .rmr_wrap(.rmr_call(.Call(rmr_settings_set_fraction, .rmr_block(s), key,
+                           integer_text(num), integer_text(den))))
+}
+
+#' Validate all settings. Return TRUE or raise ricemath_agn_error.
+settings_validate <- function(s = NULL) {
+  .rmr_call(.Call(rmr_settings_validate, .rmr_block(s)))
+}

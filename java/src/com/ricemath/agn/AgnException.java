@@ -16,6 +16,9 @@ public final class AgnException extends RuntimeException {
     /** The value: the line of a config error. */
     private final int line;
 
+    /** The first failed batch row, or -1 when no row is associated with the error. */
+    private final long failedIndex;
+
     /**
      * Makes an error.
      *
@@ -26,6 +29,10 @@ public final class AgnException extends RuntimeException {
      * @param line the line of a config error, or 0
      */
     public AgnException(int status, String kind, String argument, String reason, int line) {
+        this(status, kind, argument, reason, line, -1);
+    }
+
+    AgnException(int status, String kind, String argument, String reason, int line, long failedIndex) {
         super((line > 0 ? "line " + line + ": " : "") + kind + (argument.isEmpty() ? "" : " (" + argument + ")")
                 + (reason.isEmpty() ? "" : ": " + reason));
         this.status = status;
@@ -33,6 +40,15 @@ public final class AgnException extends RuntimeException {
         this.argument = argument;
         this.reason = reason;
         this.line = line;
+        this.failedIndex = failedIndex;
+    }
+
+    /**
+     * The first failed batch row, or -1 for errors without a row index.
+     * @return the zero-based row index, or -1
+     */
+    public long failedIndex() {
+        return failedIndex;
     }
 
     /**

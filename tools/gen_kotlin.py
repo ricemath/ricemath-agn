@@ -41,8 +41,8 @@ METHOD = re.compile(
     r"/\*\*((?:(?!\*/).)*)\*/\s*public static (\S+) (\w+)\(([^)]*)\)\s*\{", re.DOTALL
 )
 BASIC = {
-    "double": "Double", "boolean": "Boolean", "long": "Long", "String": "String",
-    "double[]": "DoubleArray", "double[][]": "Array<DoubleArray>",
+    "double": "Double", "boolean": "Boolean", "long": "Long", "String": "String", "void": "Unit",
+    "double[]": "DoubleArray", "double[][]": "Array<DoubleArray>", "AgnClass[]": "Array<AgnClass>",
 }  # fmt: skip
 MAX_LINE = 100
 IMPORTS = (

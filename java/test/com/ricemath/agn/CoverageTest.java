@@ -43,7 +43,7 @@ public final class CoverageTest {
                     suffix = s;
                 }
             }
-            if (suffix.equals("_with") || suffix.equals("_budget") && declared(sources, name)) {
+            if (suffix.equals("_with") || (suffix.equals("_budget") || suffix.equals("_batch")) && declared(sources, name)) {
                 continue; // an overload of the base method, or the budget method itself
             }
             if (suffix.equals("_with") || suffix.equals("_budget") || suffix.equals("_batch")) {
@@ -101,6 +101,11 @@ public final class CoverageTest {
         // A reason that says "not written yet" does not count.
         String bad = readme + "\n- `" + first + "`: reason: not written yet in this version\n";
         Check.ok(missing(header, without, settings, bad).contains(first), "a weak reason was accepted");
+        for (String batch : names(header).stream().filter(n -> n.endsWith("_batch")).toList()) {
+            String removed = sources.replace(batch + "(", batch + "_removed(");
+            Check.ok(missing(header, removed, settings, readme).contains(batch),
+                    "coverage did not detect the removed batch " + batch);
+        }
         Check.finish("CoverageTest");
     }
 }

@@ -927,7 +927,7 @@ SEXP rmr_gaussian_sum_velocities(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP
         components[i].sigma_km_s = REAL(a)[3*i+2];
     }
     rm_agn_line_velocities o; memset(&o, 0, sizeof o);
-    int32_t status = rm_agn_gaussian_sum_velocities(components, (size_t)XLENGTH(VECTOR_ELT(args, 0)), &o, &d);
+    int32_t status = rm_agn_gaussian_sum_velocities(components, count, &o, &d);
     if (status) return rmr_error(status, &d, 0);
     SEXP result = PROTECT(allocVector(REALSXP, 9));
     SEXP names = PROTECT(allocVector(STRSXP, 9));

@@ -128,7 +128,8 @@ def extra_functions(items, header):
             elif arg == "n":
                 call.append("n")
             elif arg.endswith("_len"):
-                call.append(f"(size_t)XLENGTH(VECTOR_ELT(args, {len(args)-1}))")
+                call.append("count" if arg == "components_len" else
+                            f"(size_t)XLENGTH(VECTOR_ELT(args, {len(args)-1}))")
             else:
                 index = len(args)
                 args.append(arg)
@@ -145,9 +146,9 @@ def extra_functions(items, header):
                 kinds.append(kind)
         signature = (["set_key"] if set_key else []) + args + (["settings = NULL"] if settings else [])
         rs += [f"{name} <- function({', '.join(signature)}) {{",
-               f"  .rmr_extra(rmr_{name}, list({', '.join(args)}), c({', '.join(repr(k) for k in kinds)}), "
+               (f"  .rmr_extra(rmr_{name}, list({', '.join(args)}), c({', '.join(repr(k) for k in kinds)}), "
                f"{'settings' if settings else 'NULL'}, {'set_key' if set_key else 'NULL'}, "
-               f"{str(batch).upper()}, {str(output == 'int32_t').upper()})", "}", ""]
+               f"{str(batch).upper()}, {str(output == 'int32_t').upper()})"), "}", ""]
         cs += [f"SEXP rmr_{name}(SEXP st, SEXP key, SEXP args, SEXP unused, SEXP flag)", "{",
                "    (void)st; (void)key; (void)unused; (void)flag;",
                "    rm_agn_detail d; memset(&d, 0, sizeof d);"]

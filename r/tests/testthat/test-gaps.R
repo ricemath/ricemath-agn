@@ -10,6 +10,7 @@ plain_rows <- function() {
   for (line in lines) {
     f <- strsplit(line, "\t", fixed = TRUE)[[1]]
     name <- sub("\\(.*", "", f[1])
+    if (grepl("default\\.", f[1])) next
     if (grepl("_with$", name) || !grepl("^Ok\\([-+0-9.eE]+\\)$", f[2])) next
     text <- sub("^[^(]+\\((.*)\\)$", "\\1", f[1])
     pieces <- strsplit(text, ", ", fixed = TRUE)[[1]]

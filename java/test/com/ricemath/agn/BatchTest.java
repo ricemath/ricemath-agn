@@ -49,7 +49,7 @@ public final class BatchTest {
         if (type == String.class && text.equals("&Settings::DEFAULT.virial_hbeta")) {
             return new Settings().yaml().lines().filter(s -> s.strip().startsWith("set:")
                     && s.contains("vp06_hbeta_fwhm_l5100")).findFirst().orElseThrow()
-                    .strip().substring(4).split("\\s")[0];
+                    .strip().substring(4).strip().split("\\s")[0];
         }
         throw new IllegalArgumentException(type + " " + text);
     }
@@ -146,7 +146,6 @@ public final class BatchTest {
         Check.ok(Arrays.stream(classified).allMatch(c -> c == AgnClass.NONE), "bad class rows are NONE");
         Settings changed = new Settings();
         changed.set("electron_mean_molecular_weight", new Settings().get("electron_mean_molecular_weight").value() * 2);
-        Agn.eddington_ratio_batch(new double[] {luminosity}, new double[] {mass}, new double[1], changed);
         double[] custom = new double[1];
         Agn.eddington_ratio_batch(new double[] {luminosity}, new double[] {mass}, custom, changed);
         Check.ok(custom[0] == Agn.eddington_ratio(luminosity, mass, changed)

@@ -857,11 +857,12 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
                 libm::sqrt(var.max(0.0))
             } else {
                 let scale = scales.iter().fold(0.0_f64, |m, x| m.max(x.abs()));
-                let mut scaled = 0.0;
+                let mut normalized_variance = 0.0;
                 for a in 0..5 {
                     for b in 0..5 {
                         if scales[a] != 0.0 && scales[b] != 0.0 && cov[a][b] != 0.0 {
-                            scaled += (co[o][a] * libm::sqrt(cov[a][a].max(0.0)) / scale)
+                            normalized_variance += (co[o][a] * libm::sqrt(cov[a][a].max(0.0))
+                                / scale)
                                 * (co[o][b] * libm::sqrt(cov[b][b].max(0.0)) / scale)
                                 * (cov[a][b]
                                     / (libm::sqrt(cov[a][a].max(0.0))
@@ -869,7 +870,7 @@ fn finish_u(v: [f64; 5], cov: &[[f64; 5]; 5], ok: [bool; 5]) -> LineVelocitiesU 
                         }
                     }
                 }
-                scale * libm::sqrt(scaled.max(0.0))
+                scale * libm::sqrt(normalized_variance.max(0.0))
             },
             warning: None,
         })

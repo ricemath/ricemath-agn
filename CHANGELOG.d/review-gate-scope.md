@@ -1,0 +1,1 @@
+- Review gates select language tools and gate parts, preserve Rust steps for test changes, and keep repository checks for documentation changes. Unknown paths still use the whole gate.

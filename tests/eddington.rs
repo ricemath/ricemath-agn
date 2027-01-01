@@ -430,7 +430,8 @@ fn covariance_overflow_does_not_become_zero() {
     assert!(p.unwrap().output.std_dev.is_finite());
     let rho = [[1.0, -0.5], [-0.5, 1.0]];
     let correlated =
-        ed::eddington_ratio_propagate(&s, &[1.0e45, 1.0e8], &[1.0e200, 1.0e200], Some(&rho)).unwrap();
+        ed::eddington_ratio_propagate(&s, &[1.0e45, 1.0e8], &[1.0e200, 1.0e200], Some(&rho))
+            .unwrap();
     assert!(correlated.output.std_dev.is_finite() && correlated.output.std_dev > 0.0);
     let ordinary = ed::eddington_ratio_propagate(&s, &[1.0e45, 1.0e8], &[1.0, 0.0], None).unwrap();
     assert!(ordinary.output.std_dev.is_finite() && ordinary.output.std_dev > 0.0);

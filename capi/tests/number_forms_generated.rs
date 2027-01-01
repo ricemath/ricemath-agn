@@ -30,14 +30,14 @@ fn bolometric_luminosity_constant_erg_s_f32_example() {
         let status = forms::rm_agn_bolometric_luminosity_constant_erg_s_f32(
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_constant_erg_s(
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -67,7 +67,7 @@ fn bolometric_luminosity_constant_erg_s_ratio_example() {
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -77,12 +77,12 @@ fn bolometric_luminosity_constant_erg_s_ratio_example() {
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -110,14 +110,14 @@ fn bolometric_luminosity_constant_erg_s_i64_example() {
         let status = forms::rm_agn_bolometric_luminosity_constant_erg_s_i64(
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_constant_erg_s(
             (ConstantCorrection::HECKMAN04_OIII).key.as_ptr().cast(),
             (ConstantCorrection::HECKMAN04_OIII).key.len(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -142,14 +142,14 @@ fn bolometric_luminosity_power_law_erg_s_f32_example() {
         let status = forms::rm_agn_bolometric_luminosity_power_law_erg_s_f32(
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_power_law_erg_s(
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -179,7 +179,7 @@ fn bolometric_luminosity_power_law_erg_s_ratio_example() {
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -189,12 +189,12 @@ fn bolometric_luminosity_power_law_erg_s_ratio_example() {
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -222,14 +222,14 @@ fn bolometric_luminosity_power_law_erg_s_i64_example() {
         let status = forms::rm_agn_bolometric_luminosity_power_law_erg_s_i64(
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_power_law_erg_s(
             (PowerLawCorrection::NETZER19_5100).key.as_ptr().cast(),
             (PowerLawCorrection::NETZER19_5100).key.len(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -253,13 +253,13 @@ fn xray_bolometric_correction_with_f32_example() {
         );
         let status = forms::rm_agn_xray_bolometric_correction_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_xray_bolometric_correction_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -288,7 +288,7 @@ fn xray_bolometric_correction_with_ratio_example() {
         let status = forms::rm_agn_xray_bolometric_correction_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -297,12 +297,12 @@ fn xray_bolometric_correction_with_ratio_example() {
         let plain_status = calls::rm_agn_xray_bolometric_correction_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -329,13 +329,13 @@ fn xray_bolometric_correction_with_i64_example() {
         );
         let status = forms::rm_agn_xray_bolometric_correction_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_xray_bolometric_correction_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -359,13 +359,13 @@ fn bolometric_luminosity_xray_erg_s_with_f32_example() {
         );
         let status = forms::rm_agn_bolometric_luminosity_xray_erg_s_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -394,7 +394,7 @@ fn bolometric_luminosity_xray_erg_s_with_ratio_example() {
         let status = forms::rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -403,12 +403,12 @@ fn bolometric_luminosity_xray_erg_s_with_ratio_example() {
         let plain_status = calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -435,13 +435,13 @@ fn bolometric_luminosity_xray_erg_s_with_i64_example() {
         );
         let status = forms::rm_agn_bolometric_luminosity_xray_erg_s_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -464,14 +464,14 @@ fn alpha_ox_f32_example() {
             0
         );
         let status = forms::rm_agn_alpha_ox_f32(
-            1000000000000.0_f32,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_alpha_ox(
-            f64::from(1000000000000.0_f32),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -499,11 +499,11 @@ fn alpha_ox_ratio_example() {
         );
         let status = forms::rm_agn_alpha_ox_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -511,22 +511,22 @@ fn alpha_ox_ratio_example() {
         );
         let plain_status = calls::rm_agn_alpha_ox(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -551,11 +551,15 @@ fn alpha_ox_i64_example() {
             settings::rm_agn_settings_default(s.as_mut_ptr().cast(), &mut detail),
             0
         );
-        let status =
-            forms::rm_agn_alpha_ox_i64(1000000000000, 1000000000000, &mut result, &mut detail);
+        let status = forms::rm_agn_alpha_ox_i64(
+            1_000_000_000_000,
+            1_000_000_000_000,
+            &mut result,
+            &mut detail,
+        );
         let plain_status = calls::rm_agn_alpha_ox(
-            1000000000000_i64 as f64,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -579,15 +583,15 @@ fn alpha_ox_with_f32_example() {
         );
         let status = forms::rm_agn_alpha_ox_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_alpha_ox_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -616,11 +620,11 @@ fn alpha_ox_with_ratio_example() {
         let status = forms::rm_agn_alpha_ox_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -629,22 +633,22 @@ fn alpha_ox_with_ratio_example() {
         let plain_status = calls::rm_agn_alpha_ox_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -671,15 +675,15 @@ fn alpha_ox_with_i64_example() {
         );
         let status = forms::rm_agn_alpha_ox_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
-            1000000000000,
+            1_000_000_000_000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_alpha_ox_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -703,13 +707,13 @@ fn bolometric_luminosity_continuum_erg_s_f32_example() {
         );
         let status = forms::rm_agn_bolometric_luminosity_continuum_erg_s_f32(
             0,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s(
             0,
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -738,7 +742,7 @@ fn bolometric_luminosity_continuum_erg_s_ratio_example() {
         let status = forms::rm_agn_bolometric_luminosity_continuum_erg_s_ratio(
             0,
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -747,12 +751,12 @@ fn bolometric_luminosity_continuum_erg_s_ratio_example() {
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s(
             0,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -779,13 +783,13 @@ fn bolometric_luminosity_continuum_erg_s_i64_example() {
         );
         let status = forms::rm_agn_bolometric_luminosity_continuum_erg_s_i64(
             0,
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s(
             0,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -810,14 +814,14 @@ fn bolometric_luminosity_continuum_erg_s_with_f32_example() {
         let status = forms::rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(
             s.as_ptr().cast(),
             2,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s_with(
             s.as_ptr().cast(),
             2,
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -847,7 +851,7 @@ fn bolometric_luminosity_continuum_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             2,
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -857,12 +861,12 @@ fn bolometric_luminosity_continuum_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             2,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -890,14 +894,14 @@ fn bolometric_luminosity_continuum_erg_s_with_i64_example() {
         let status = forms::rm_agn_bolometric_luminosity_continuum_erg_s_with_i64(
             s.as_ptr().cast(),
             2,
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_bolometric_luminosity_continuum_erg_s_with(
             s.as_ptr().cast(),
             2,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3219,14 +3223,14 @@ fn eddington_ratio_f32_example() {
             0
         );
         let status = forms::rm_agn_eddington_ratio_f32(
-            1000000000000.0_f32,
-            10000000.0_f32,
+            1_000_000_000_000.0_f32,
+            10_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_ratio(
-            f64::from(1000000000000.0_f32),
-            f64::from(10000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(10_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3254,11 +3258,11 @@ fn eddington_ratio_ratio_example() {
         );
         let status = forms::rm_agn_eddington_ratio_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             },
             &mut result,
@@ -3266,22 +3270,22 @@ fn eddington_ratio_ratio_example() {
         );
         let plain_status = calls::rm_agn_eddington_ratio(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000,
+                    num: 10_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3306,11 +3310,15 @@ fn eddington_ratio_i64_example() {
             settings::rm_agn_settings_default(s.as_mut_ptr().cast(), &mut detail),
             0
         );
-        let status =
-            forms::rm_agn_eddington_ratio_i64(1000000000000, 10000000, &mut result, &mut detail);
+        let status = forms::rm_agn_eddington_ratio_i64(
+            1_000_000_000_000,
+            10_000_000,
+            &mut result,
+            &mut detail,
+        );
         let plain_status = calls::rm_agn_eddington_ratio(
-            1000000000000_i64 as f64,
-            10000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            10_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3334,15 +3342,15 @@ fn eddington_ratio_with_f32_example() {
         );
         let status = forms::rm_agn_eddington_ratio_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
-            10000000.0_f32,
+            1_000_000_000_000.0_f32,
+            10_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_ratio_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
-            f64::from(10000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(10_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3371,11 +3379,11 @@ fn eddington_ratio_with_ratio_example() {
         let status = forms::rm_agn_eddington_ratio_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             },
             &mut result,
@@ -3384,22 +3392,22 @@ fn eddington_ratio_with_ratio_example() {
         let plain_status = calls::rm_agn_eddington_ratio_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000,
+                    num: 10_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3426,15 +3434,15 @@ fn eddington_ratio_with_i64_example() {
         );
         let status = forms::rm_agn_eddington_ratio_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
-            10000000,
+            1_000_000_000_000,
+            10_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_ratio_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
-            10000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            10_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3456,10 +3464,13 @@ fn accretion_rate_msun_yr_f32_example() {
             settings::rm_agn_settings_default(s.as_mut_ptr().cast(), &mut detail),
             0
         );
-        let status =
-            forms::rm_agn_accretion_rate_msun_yr_f32(1000000000000.0_f32, &mut result, &mut detail);
+        let status = forms::rm_agn_accretion_rate_msun_yr_f32(
+            1_000_000_000_000.0_f32,
+            &mut result,
+            &mut detail,
+        );
         let plain_status = calls::rm_agn_accretion_rate_msun_yr(
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3487,7 +3498,7 @@ fn accretion_rate_msun_yr_ratio_example() {
         );
         let status = forms::rm_agn_accretion_rate_msun_yr_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -3495,12 +3506,12 @@ fn accretion_rate_msun_yr_ratio_example() {
         );
         let plain_status = calls::rm_agn_accretion_rate_msun_yr(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3526,9 +3537,9 @@ fn accretion_rate_msun_yr_i64_example() {
             0
         );
         let status =
-            forms::rm_agn_accretion_rate_msun_yr_i64(1000000000000, &mut result, &mut detail);
+            forms::rm_agn_accretion_rate_msun_yr_i64(1_000_000_000_000, &mut result, &mut detail);
         let plain_status = calls::rm_agn_accretion_rate_msun_yr(
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3552,13 +3563,13 @@ fn accretion_rate_msun_yr_with_f32_example() {
         );
         let status = forms::rm_agn_accretion_rate_msun_yr_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3587,7 +3598,7 @@ fn accretion_rate_msun_yr_with_ratio_example() {
         let status = forms::rm_agn_accretion_rate_msun_yr_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -3596,12 +3607,12 @@ fn accretion_rate_msun_yr_with_ratio_example() {
         let plain_status = calls::rm_agn_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3628,13 +3639,13 @@ fn accretion_rate_msun_yr_with_i64_example() {
         );
         let status = forms::rm_agn_accretion_rate_msun_yr_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
+            1_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3657,12 +3668,12 @@ fn eddington_accretion_rate_msun_yr_f32_example() {
             0
         );
         let status = forms::rm_agn_eddington_accretion_rate_msun_yr_f32(
-            100000000.0_f32,
+            100_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr(
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3690,7 +3701,7 @@ fn eddington_accretion_rate_msun_yr_ratio_example() {
         );
         let status = forms::rm_agn_eddington_accretion_rate_msun_yr_ratio(
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             &mut result,
@@ -3698,12 +3709,12 @@ fn eddington_accretion_rate_msun_yr_ratio_example() {
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr(
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3728,10 +3739,13 @@ fn eddington_accretion_rate_msun_yr_i64_example() {
             settings::rm_agn_settings_default(s.as_mut_ptr().cast(), &mut detail),
             0
         );
-        let status =
-            forms::rm_agn_eddington_accretion_rate_msun_yr_i64(100000000, &mut result, &mut detail);
+        let status = forms::rm_agn_eddington_accretion_rate_msun_yr_i64(
+            100_000_000,
+            &mut result,
+            &mut detail,
+        );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr(
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -3755,13 +3769,13 @@ fn eddington_accretion_rate_msun_yr_with_f32_example() {
         );
         let status = forms::rm_agn_eddington_accretion_rate_msun_yr_with_f32(
             s.as_ptr().cast(),
-            100000000.0_f32,
+            100_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -3790,7 +3804,7 @@ fn eddington_accretion_rate_msun_yr_with_ratio_example() {
         let status = forms::rm_agn_eddington_accretion_rate_msun_yr_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             &mut result,
@@ -3799,12 +3813,12 @@ fn eddington_accretion_rate_msun_yr_with_ratio_example() {
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -3831,13 +3845,13 @@ fn eddington_accretion_rate_msun_yr_with_i64_example() {
         );
         let status = forms::rm_agn_eddington_accretion_rate_msun_yr_with_i64(
             s.as_ptr().cast(),
-            100000000,
+            100_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_eddington_accretion_rate_msun_yr_with(
             s.as_ptr().cast(),
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -4023,16 +4037,16 @@ fn mass_after_growth_msun_f32_example() {
             0
         );
         let status = forms::rm_agn_mass_after_growth_msun_f32(
-            1000000.0_f32,
+            1_000_000.0_f32,
             1.0_f32,
-            50000000.0_f32,
+            50_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun(
-            f64::from(1000000.0_f32),
+            f64::from(1_000_000.0_f32),
             f64::from(1.0_f32),
-            f64::from(50000000.0_f32),
+            f64::from(50_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -4060,12 +4074,12 @@ fn mass_after_growth_msun_ratio_example() {
         );
         let status = forms::rm_agn_mass_after_growth_msun_ratio(
             rm_ratio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
             rm_ratio {
-                num: 50000000,
+                num: 50_000_000,
                 den: 1,
             },
             &mut result,
@@ -4073,23 +4087,23 @@ fn mass_after_growth_msun_ratio_example() {
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun(
             (rm_ratio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 1 }).num as f64 / (rm_ratio { num: 1, den: 1 }).den as f64,
             (rm_ratio {
-                num: 50000000,
+                num: 50_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 50000000,
+                    num: 50_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4115,16 +4129,16 @@ fn mass_after_growth_msun_i64_example() {
             0
         );
         let status = forms::rm_agn_mass_after_growth_msun_i64(
-            1000000,
+            1_000_000,
             1,
-            50000000,
+            50_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun(
-            1000000_i64 as f64,
+            1_000_000_i64 as f64,
             1_i64 as f64,
-            50000000_i64 as f64,
+            50_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -4148,7 +4162,7 @@ fn mass_after_growth_msun_with_f32_example() {
         );
         let status = forms::rm_agn_mass_after_growth_msun_with_f32(
             s.as_ptr().cast(),
-            1000000.0_f32,
+            1_000_000.0_f32,
             1.0_f32,
             0.0_f32,
             &mut result,
@@ -4156,7 +4170,7 @@ fn mass_after_growth_msun_with_f32_example() {
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun_with(
             s.as_ptr().cast(),
-            f64::from(1000000.0_f32),
+            f64::from(1_000_000.0_f32),
             f64::from(1.0_f32),
             f64::from(0.0_f32),
             &mut expected,
@@ -4187,7 +4201,7 @@ fn mass_after_growth_msun_with_ratio_example() {
         let status = forms::rm_agn_mass_after_growth_msun_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
@@ -4198,12 +4212,12 @@ fn mass_after_growth_msun_with_ratio_example() {
         let plain_status = calls::rm_agn_mass_after_growth_msun_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000,
+                num: 1_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000,
+                    num: 1_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4232,7 +4246,7 @@ fn mass_after_growth_msun_with_i64_example() {
         );
         let status = forms::rm_agn_mass_after_growth_msun_with_i64(
             s.as_ptr().cast(),
-            1000000,
+            1_000_000,
             1,
             0,
             &mut result,
@@ -4240,7 +4254,7 @@ fn mass_after_growth_msun_with_i64_example() {
         );
         let plain_status = calls::rm_agn_mass_after_growth_msun_with(
             s.as_ptr().cast(),
-            1000000_i64 as f64,
+            1_000_000_i64 as f64,
             1_i64 as f64,
             0_i64 as f64,
             &mut expected,
@@ -4265,15 +4279,15 @@ fn accretion_rate_thin_disc_msun_yr_f32_example() {
             0
         );
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_f32(
-            1000000000000.0_f32,
-            100000000.0_f32,
+            1_000_000_000_000.0_f32,
+            100_000_000.0_f32,
             1.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr(
-            f64::from(1000000000000.0_f32),
-            f64::from(100000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
             &mut detail,
@@ -4302,11 +4316,11 @@ fn accretion_rate_thin_disc_msun_yr_ratio_example() {
         );
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
@@ -4315,22 +4329,22 @@ fn accretion_rate_thin_disc_msun_yr_ratio_example() {
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4357,15 +4371,15 @@ fn accretion_rate_thin_disc_msun_yr_i64_example() {
             0
         );
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_i64(
-            1000000000000,
-            100000000,
+            1_000_000_000_000,
+            100_000_000,
             1,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr(
-            1000000000000_i64 as f64,
-            100000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            100_000_000_i64 as f64,
             1_i64 as f64,
             &mut expected,
             &mut detail,
@@ -4390,16 +4404,16 @@ fn accretion_rate_thin_disc_msun_yr_with_f32_example() {
         );
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
-            100000000.0_f32,
+            1_000_000_000_000.0_f32,
+            100_000_000.0_f32,
             1.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
-            f64::from(100000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
             &mut detail,
@@ -4429,11 +4443,11 @@ fn accretion_rate_thin_disc_msun_yr_with_ratio_example() {
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
@@ -4443,22 +4457,22 @@ fn accretion_rate_thin_disc_msun_yr_with_ratio_example() {
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4486,16 +4500,16 @@ fn accretion_rate_thin_disc_msun_yr_with_i64_example() {
         );
         let status = forms::rm_agn_accretion_rate_thin_disc_msun_yr_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
-            100000000,
+            1_000_000_000_000,
+            100_000_000,
             1,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_accretion_rate_thin_disc_msun_yr_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
-            100000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            100_000_000_i64 as f64,
             1_i64 as f64,
             &mut expected,
             &mut detail,
@@ -4519,15 +4533,15 @@ fn dimensionless_accretion_rate_thin_disc_f32_example() {
             0
         );
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_f32(
-            1000000000000.0_f32,
-            10000000.0_f32,
+            1_000_000_000_000.0_f32,
+            10_000_000.0_f32,
             1.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc(
-            f64::from(1000000000000.0_f32),
-            f64::from(10000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(10_000_000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
             &mut detail,
@@ -4556,11 +4570,11 @@ fn dimensionless_accretion_rate_thin_disc_ratio_example() {
         );
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
@@ -4569,22 +4583,22 @@ fn dimensionless_accretion_rate_thin_disc_ratio_example() {
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000,
+                    num: 10_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4611,15 +4625,15 @@ fn dimensionless_accretion_rate_thin_disc_i64_example() {
             0
         );
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_i64(
-            1000000000000,
-            10000000,
+            1_000_000_000_000,
+            10_000_000,
             1,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc(
-            1000000000000_i64 as f64,
-            10000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            10_000_000_i64 as f64,
             1_i64 as f64,
             &mut expected,
             &mut detail,
@@ -4644,16 +4658,16 @@ fn dimensionless_accretion_rate_thin_disc_with_f32_example() {
         );
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
-            10000000.0_f32,
+            1_000_000_000_000.0_f32,
+            10_000_000.0_f32,
             1.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
-            f64::from(10000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
+            f64::from(10_000_000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
             &mut detail,
@@ -4683,11 +4697,11 @@ fn dimensionless_accretion_rate_thin_disc_with_ratio_example() {
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             },
             rm_ratio { num: 1, den: 1 },
@@ -4697,22 +4711,22 @@ fn dimensionless_accretion_rate_thin_disc_with_ratio_example() {
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
             (rm_ratio {
-                num: 10000000,
+                num: 10_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000,
+                    num: 10_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -4740,16 +4754,16 @@ fn dimensionless_accretion_rate_thin_disc_with_i64_example() {
         );
         let status = forms::rm_agn_dimensionless_accretion_rate_thin_disc_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
-            10000000,
+            1_000_000_000_000,
+            10_000_000,
             1,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_dimensionless_accretion_rate_thin_disc_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
-            10000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
+            10_000_000_i64 as f64,
             1_i64 as f64,
             &mut expected,
             &mut detail,
@@ -4817,7 +4831,7 @@ fn double_power_law_per_dex_ratio_example() {
             rm_ratio { num: 44, den: 1 },
             rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             },
             rm_ratio { num: 1, den: 2 },
             rm_ratio { num: 5, den: 2 },
@@ -4829,12 +4843,12 @@ fn double_power_law_per_dex_ratio_example() {
             (rm_ratio { num: 44, den: 1 }).num as f64 / (rm_ratio { num: 44, den: 1 }).den as f64,
             (rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 1000000,
+                    den: 1_000_000,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 2 }).num as f64 / (rm_ratio { num: 1, den: 2 }).den as f64,
@@ -4934,7 +4948,7 @@ fn double_power_law_per_mag_ratio_example() {
             rm_ratio { num: -26, den: 1 },
             rm_ratio {
                 num: 1,
-                den: 500000,
+                den: 500_000,
             },
             rm_ratio { num: -3, den: 2 },
             rm_ratio { num: -7, den: 2 },
@@ -4946,12 +4960,12 @@ fn double_power_law_per_mag_ratio_example() {
             (rm_ratio { num: -26, den: 1 }).num as f64 / (rm_ratio { num: -26, den: 1 }).den as f64,
             (rm_ratio {
                 num: 1,
-                den: 500000,
+                den: 500_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 500000,
+                    den: 500_000,
                 })
                 .den as f64,
             (rm_ratio { num: -3, den: 2 }).num as f64 / (rm_ratio { num: -3, den: 2 }).den as f64,
@@ -5784,14 +5798,14 @@ fn ionised_gas_mass_balmer_msun_f32_example() {
         );
         let status = forms::rm_agn_ionised_gas_mass_balmer_msun_f32(
             0,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             500.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun(
             0,
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             f64::from(500.0_f32),
             &mut expected,
             &mut detail,
@@ -5821,7 +5835,7 @@ fn ionised_gas_mass_balmer_msun_ratio_example() {
         let status = forms::rm_agn_ionised_gas_mass_balmer_msun_ratio(
             0,
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio { num: 500, den: 1 },
@@ -5831,12 +5845,12 @@ fn ionised_gas_mass_balmer_msun_ratio_example() {
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun(
             0,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -5864,14 +5878,14 @@ fn ionised_gas_mass_balmer_msun_i64_example() {
         );
         let status = forms::rm_agn_ionised_gas_mass_balmer_msun_i64(
             0,
-            1000000000000,
+            1_000_000_000_000,
             500,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun(
             0,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             500_i64 as f64,
             &mut expected,
             &mut detail,
@@ -5897,7 +5911,7 @@ fn ionised_gas_mass_balmer_msun_with_f32_example() {
         let status = forms::rm_agn_ionised_gas_mass_balmer_msun_with_f32(
             s.as_ptr().cast(),
             0,
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             500.0_f32,
             &mut result,
             &mut detail,
@@ -5905,7 +5919,7 @@ fn ionised_gas_mass_balmer_msun_with_f32_example() {
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun_with(
             s.as_ptr().cast(),
             0,
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             f64::from(500.0_f32),
             &mut expected,
             &mut detail,
@@ -5936,7 +5950,7 @@ fn ionised_gas_mass_balmer_msun_with_ratio_example() {
             s.as_ptr().cast(),
             0,
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio { num: 500, den: 1 },
@@ -5947,12 +5961,12 @@ fn ionised_gas_mass_balmer_msun_with_ratio_example() {
             s.as_ptr().cast(),
             0,
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -5981,7 +5995,7 @@ fn ionised_gas_mass_balmer_msun_with_i64_example() {
         let status = forms::rm_agn_ionised_gas_mass_balmer_msun_with_i64(
             s.as_ptr().cast(),
             0,
-            1000000000000,
+            1_000_000_000_000,
             500,
             &mut result,
             &mut detail,
@@ -5989,7 +6003,7 @@ fn ionised_gas_mass_balmer_msun_with_i64_example() {
         let plain_status = calls_more::rm_agn_ionised_gas_mass_balmer_msun_with(
             s.as_ptr().cast(),
             0,
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             500_i64 as f64,
             &mut expected,
             &mut detail,
@@ -6013,14 +6027,14 @@ fn ionised_gas_mass_oiii_msun_f32_example() {
             0
         );
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_f32(
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             500.0_f32,
             0.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun(
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             f64::from(500.0_f32),
             f64::from(0.0_f32),
             &mut expected,
@@ -6050,7 +6064,7 @@ fn ionised_gas_mass_oiii_msun_ratio_example() {
         );
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_ratio(
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio { num: 500, den: 1 },
@@ -6060,12 +6074,12 @@ fn ionised_gas_mass_oiii_msun_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun(
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -6093,14 +6107,14 @@ fn ionised_gas_mass_oiii_msun_i64_example() {
             0
         );
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_i64(
-            1000000000000,
+            1_000_000_000_000,
             500,
             0,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun(
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             500_i64 as f64,
             0_i64 as f64,
             &mut expected,
@@ -6126,7 +6140,7 @@ fn ionised_gas_mass_oiii_msun_with_f32_example() {
         );
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_with_f32(
             s.as_ptr().cast(),
-            1000000000000.0_f32,
+            1_000_000_000_000.0_f32,
             500.0_f32,
             0.0_f32,
             &mut result,
@@ -6134,7 +6148,7 @@ fn ionised_gas_mass_oiii_msun_with_f32_example() {
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun_with(
             s.as_ptr().cast(),
-            f64::from(1000000000000.0_f32),
+            f64::from(1_000_000_000_000.0_f32),
             f64::from(500.0_f32),
             f64::from(0.0_f32),
             &mut expected,
@@ -6165,7 +6179,7 @@ fn ionised_gas_mass_oiii_msun_with_ratio_example() {
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             },
             rm_ratio { num: 500, den: 1 },
@@ -6176,12 +6190,12 @@ fn ionised_gas_mass_oiii_msun_with_ratio_example() {
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 1000000000000,
+                num: 1_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 1000000000000,
+                    num: 1_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -6210,7 +6224,7 @@ fn ionised_gas_mass_oiii_msun_with_i64_example() {
         );
         let status = forms::rm_agn_ionised_gas_mass_oiii_msun_with_i64(
             s.as_ptr().cast(),
-            1000000000000,
+            1_000_000_000_000,
             500,
             0,
             &mut result,
@@ -6218,7 +6232,7 @@ fn ionised_gas_mass_oiii_msun_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_ionised_gas_mass_oiii_msun_with(
             s.as_ptr().cast(),
-            1000000000000_i64 as f64,
+            1_000_000_000_000_i64 as f64,
             500_i64 as f64,
             0_i64 as f64,
             &mut expected,
@@ -6243,14 +6257,14 @@ fn mass_outflow_rate_msun_yr_f32_example() {
             0
         );
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_f32(
-            100000000.0_f32,
+            100_000_000.0_f32,
             1000.0_f32,
             1.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr(
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(1000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
@@ -6280,7 +6294,7 @@ fn mass_outflow_rate_msun_yr_ratio_example() {
         );
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_ratio(
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 1000, den: 1 },
@@ -6290,12 +6304,12 @@ fn mass_outflow_rate_msun_yr_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr(
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -6324,14 +6338,14 @@ fn mass_outflow_rate_msun_yr_i64_example() {
             0
         );
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_i64(
-            100000000,
+            100_000_000,
             1000,
             1,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr(
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             1000_i64 as f64,
             1_i64 as f64,
             &mut expected,
@@ -6357,7 +6371,7 @@ fn mass_outflow_rate_msun_yr_with_f32_example() {
         );
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_with_f32(
             s.as_ptr().cast(),
-            100000000.0_f32,
+            100_000_000.0_f32,
             1000.0_f32,
             1.0_f32,
             &mut result,
@@ -6365,7 +6379,7 @@ fn mass_outflow_rate_msun_yr_with_f32_example() {
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr_with(
             s.as_ptr().cast(),
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(1000.0_f32),
             f64::from(1.0_f32),
             &mut expected,
@@ -6396,7 +6410,7 @@ fn mass_outflow_rate_msun_yr_with_ratio_example() {
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 1000, den: 1 },
@@ -6407,12 +6421,12 @@ fn mass_outflow_rate_msun_yr_with_ratio_example() {
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -6442,7 +6456,7 @@ fn mass_outflow_rate_msun_yr_with_i64_example() {
         );
         let status = forms::rm_agn_mass_outflow_rate_msun_yr_with_i64(
             s.as_ptr().cast(),
-            100000000,
+            100_000_000,
             1000,
             1,
             &mut result,
@@ -6450,7 +6464,7 @@ fn mass_outflow_rate_msun_yr_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_mass_outflow_rate_msun_yr_with(
             s.as_ptr().cast(),
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             1000_i64 as f64,
             1_i64 as f64,
             &mut expected,
@@ -6513,7 +6527,7 @@ fn outflow_kinetic_power_erg_s_ratio_example() {
         let status = forms::rm_agn_outflow_kinetic_power_erg_s_ratio(
             rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             },
             rm_ratio { num: 1, den: 1 },
             rm_ratio { num: 0, den: 1 },
@@ -6523,12 +6537,12 @@ fn outflow_kinetic_power_erg_s_ratio_example() {
         let plain_status = calls_more::rm_agn_outflow_kinetic_power_erg_s(
             (rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 1000000,
+                    den: 1_000_000,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 1 }).num as f64 / (rm_ratio { num: 1, den: 1 }).den as f64,
@@ -6623,7 +6637,7 @@ fn outflow_kinetic_power_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             },
             rm_ratio { num: 1, den: 1 },
             rm_ratio { num: 0, den: 1 },
@@ -6634,12 +6648,12 @@ fn outflow_kinetic_power_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             (rm_ratio {
                 num: 1,
-                den: 1000000,
+                den: 1_000_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 1000000,
+                    den: 1_000_000,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 1 }).num as f64 / (rm_ratio { num: 1, den: 1 }).den as f64,
@@ -7997,12 +8011,12 @@ fn log_mass_msun_from_bulge_mass_f32_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_mass_f32(
-            100000000000.0_f32,
+            100_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_mass(
-            f64::from(100000000000.0_f32),
+            f64::from(100_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -8030,7 +8044,7 @@ fn log_mass_msun_from_bulge_mass_ratio_example() {
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_mass_ratio(
             rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -8038,12 +8052,12 @@ fn log_mass_msun_from_bulge_mass_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_mass(
             (rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000000,
+                    num: 100_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8068,10 +8082,13 @@ fn log_mass_msun_from_bulge_mass_i64_example() {
             settings::rm_agn_settings_default(s.as_mut_ptr().cast(), &mut detail),
             0
         );
-        let status =
-            forms::rm_agn_log_mass_msun_from_bulge_mass_i64(100000000000, &mut result, &mut detail);
+        let status = forms::rm_agn_log_mass_msun_from_bulge_mass_i64(
+            100_000_000_000,
+            &mut result,
+            &mut detail,
+        );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_mass(
-            100000000000_i64 as f64,
+            100_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -8094,12 +8111,12 @@ fn log_mass_msun_from_bulge_luminosity_k_f32_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_k_f32(
-            100000000000.0_f32,
+            100_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
-            f64::from(100000000000.0_f32),
+            f64::from(100_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -8127,7 +8144,7 @@ fn log_mass_msun_from_bulge_luminosity_k_ratio_example() {
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_k_ratio(
             rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -8135,12 +8152,12 @@ fn log_mass_msun_from_bulge_luminosity_k_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
             (rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000000,
+                    num: 100_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8166,12 +8183,12 @@ fn log_mass_msun_from_bulge_luminosity_k_i64_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_k_i64(
-            100000000000,
+            100_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
-            100000000000_i64 as f64,
+            100_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -8194,12 +8211,12 @@ fn log_mass_msun_from_bulge_luminosity_v_f32_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_v_f32(
-            100000000000.0_f32,
+            100_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
-            f64::from(100000000000.0_f32),
+            f64::from(100_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -8227,7 +8244,7 @@ fn log_mass_msun_from_bulge_luminosity_v_ratio_example() {
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_v_ratio(
             rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -8235,12 +8252,12 @@ fn log_mass_msun_from_bulge_luminosity_v_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
             (rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000000,
+                    num: 100_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8266,12 +8283,12 @@ fn log_mass_msun_from_bulge_luminosity_v_i64_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_bulge_luminosity_v_i64(
-            100000000000,
+            100_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
-            100000000000_i64 as f64,
+            100_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -8294,12 +8311,12 @@ fn log_mass_msun_from_stellar_mass_f32_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_stellar_mass_f32(
-            100000000000.0_f32,
+            100_000_000_000.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_stellar_mass(
-            f64::from(100000000000.0_f32),
+            f64::from(100_000_000_000.0_f32),
             &mut expected,
             &mut detail,
         );
@@ -8327,7 +8344,7 @@ fn log_mass_msun_from_stellar_mass_ratio_example() {
         );
         let status = forms::rm_agn_log_mass_msun_from_stellar_mass_ratio(
             rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -8335,12 +8352,12 @@ fn log_mass_msun_from_stellar_mass_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_stellar_mass(
             (rm_ratio {
-                num: 100000000000,
+                num: 100_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000000,
+                    num: 100_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8366,12 +8383,12 @@ fn log_mass_msun_from_stellar_mass_i64_example() {
             0
         );
         let status = forms::rm_agn_log_mass_msun_from_stellar_mass_i64(
-            100000000000,
+            100_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_log_mass_msun_from_stellar_mass(
-            100000000000_i64 as f64,
+            100_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -8394,13 +8411,13 @@ fn sphere_of_influence_radius_pc_f32_example() {
             0
         );
         let status = forms::rm_agn_sphere_of_influence_radius_pc_f32(
-            100000000.0_f32,
+            100_000_000.0_f32,
             200.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc(
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(200.0_f32),
             &mut expected,
             &mut detail,
@@ -8429,7 +8446,7 @@ fn sphere_of_influence_radius_pc_ratio_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_radius_pc_ratio(
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 200, den: 1 },
@@ -8438,12 +8455,12 @@ fn sphere_of_influence_radius_pc_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc(
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8470,13 +8487,13 @@ fn sphere_of_influence_radius_pc_i64_example() {
             0
         );
         let status = forms::rm_agn_sphere_of_influence_radius_pc_i64(
-            100000000,
+            100_000_000,
             200,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc(
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             200_i64 as f64,
             &mut expected,
             &mut detail,
@@ -8501,14 +8518,14 @@ fn sphere_of_influence_radius_pc_with_f32_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_radius_pc_with_f32(
             s.as_ptr().cast(),
-            100000000.0_f32,
+            100_000_000.0_f32,
             200.0_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc_with(
             s.as_ptr().cast(),
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(200.0_f32),
             &mut expected,
             &mut detail,
@@ -8538,7 +8555,7 @@ fn sphere_of_influence_radius_pc_with_ratio_example() {
         let status = forms::rm_agn_sphere_of_influence_radius_pc_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 200, den: 1 },
@@ -8548,12 +8565,12 @@ fn sphere_of_influence_radius_pc_with_ratio_example() {
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8581,14 +8598,14 @@ fn sphere_of_influence_radius_pc_with_i64_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_radius_pc_with_i64(
             s.as_ptr().cast(),
-            100000000,
+            100_000_000,
             200,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_radius_pc_with(
             s.as_ptr().cast(),
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             200_i64 as f64,
             &mut expected,
             &mut detail,
@@ -8612,14 +8629,14 @@ fn sphere_of_influence_angle_arcsec_f32_example() {
             0
         );
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_f32(
-            100000000.0_f32,
+            100_000_000.0_f32,
             200.0_f32,
             16.5_f32,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec(
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(200.0_f32),
             f64::from(16.5_f32),
             &mut expected,
@@ -8649,7 +8666,7 @@ fn sphere_of_influence_angle_arcsec_ratio_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_ratio(
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 200, den: 1 },
@@ -8659,12 +8676,12 @@ fn sphere_of_influence_angle_arcsec_ratio_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec(
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8692,14 +8709,14 @@ fn sphere_of_influence_angle_arcsec_i64_example() {
             0
         );
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_i64(
-            100000000,
+            100_000_000,
             200,
             16,
             &mut result,
             &mut detail,
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec(
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             200_i64 as f64,
             16_i64 as f64,
             &mut expected,
@@ -8725,7 +8742,7 @@ fn sphere_of_influence_angle_arcsec_with_f32_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_with_f32(
             s.as_ptr().cast(),
-            100000000.0_f32,
+            100_000_000.0_f32,
             200.0_f32,
             16.5_f32,
             &mut result,
@@ -8733,7 +8750,7 @@ fn sphere_of_influence_angle_arcsec_with_f32_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec_with(
             s.as_ptr().cast(),
-            f64::from(100000000.0_f32),
+            f64::from(100_000_000.0_f32),
             f64::from(200.0_f32),
             f64::from(16.5_f32),
             &mut expected,
@@ -8764,7 +8781,7 @@ fn sphere_of_influence_angle_arcsec_with_ratio_example() {
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             },
             rm_ratio { num: 200, den: 1 },
@@ -8775,12 +8792,12 @@ fn sphere_of_influence_angle_arcsec_with_ratio_example() {
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 100000000,
+                num: 100_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 100000000,
+                    num: 100_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -8809,7 +8826,7 @@ fn sphere_of_influence_angle_arcsec_with_i64_example() {
         );
         let status = forms::rm_agn_sphere_of_influence_angle_arcsec_with_i64(
             s.as_ptr().cast(),
-            100000000,
+            100_000_000,
             200,
             16,
             &mut result,
@@ -8817,7 +8834,7 @@ fn sphere_of_influence_angle_arcsec_with_i64_example() {
         );
         let plain_status = calls_more::rm_agn_sphere_of_influence_angle_arcsec_with(
             s.as_ptr().cast(),
-            100000000_i64 as f64,
+            100_000_000_i64 as f64,
             200_i64 as f64,
             16_i64 as f64,
             &mut expected,
@@ -9368,7 +9385,7 @@ fn virial_log_mass_msun_ratio_example() {
             (VirialCalibration::VP06_HBETA_FWHM_L5100).key.len(),
             rm_ratio { num: 4000, den: 1 },
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9383,12 +9400,12 @@ fn virial_log_mass_msun_ratio_example() {
             (rm_ratio { num: 4000, den: 1 }).num as f64
                 / (rm_ratio { num: 4000, den: 1 }).den as f64,
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9420,7 +9437,7 @@ fn virial_log_mass_msun_i64_example() {
                 .cast(),
             (VirialCalibration::VP06_HBETA_FWHM_L5100).key.len(),
             4000,
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
@@ -9431,7 +9448,7 @@ fn virial_log_mass_msun_i64_example() {
                 .cast(),
             (VirialCalibration::VP06_HBETA_FWHM_L5100).key.len(),
             4000_i64 as f64,
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -9493,7 +9510,7 @@ fn single_epoch_log_mass_msun_ratio_example() {
             1,
             rm_ratio { num: 4000, den: 1 },
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9504,12 +9521,12 @@ fn single_epoch_log_mass_msun_ratio_example() {
             (rm_ratio { num: 4000, den: 1 }).num as f64
                 / (rm_ratio { num: 4000, den: 1 }).den as f64,
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9537,14 +9554,14 @@ fn single_epoch_log_mass_msun_i64_example() {
         let status = forms::rm_agn_single_epoch_log_mass_msun_i64(
             1,
             4000,
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_single_epoch_log_mass_msun(
             1,
             4000_i64 as f64,
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -9609,7 +9626,7 @@ fn single_epoch_log_mass_msun_with_ratio_example() {
             2,
             rm_ratio { num: 4000, den: 1 },
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9621,12 +9638,12 @@ fn single_epoch_log_mass_msun_with_ratio_example() {
             (rm_ratio { num: 4000, den: 1 }).num as f64
                 / (rm_ratio { num: 4000, den: 1 }).den as f64,
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9655,7 +9672,7 @@ fn single_epoch_log_mass_msun_with_i64_example() {
             s.as_ptr().cast(),
             2,
             4000,
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
@@ -9663,7 +9680,7 @@ fn single_epoch_log_mass_msun_with_i64_example() {
             s.as_ptr().cast(),
             2,
             4000_i64 as f64,
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -9725,7 +9742,7 @@ fn radius_luminosity_log_radius_light_days_ratio_example() {
             (RadiusLuminosity::BENTZ13_RL_ALL).key.as_ptr().cast(),
             (RadiusLuminosity::BENTZ13_RL_ALL).key.len(),
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9735,12 +9752,12 @@ fn radius_luminosity_log_radius_light_days_ratio_example() {
             (RadiusLuminosity::BENTZ13_RL_ALL).key.as_ptr().cast(),
             (RadiusLuminosity::BENTZ13_RL_ALL).key.len(),
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9768,14 +9785,14 @@ fn radius_luminosity_log_radius_light_days_i64_example() {
         let status = forms::rm_agn_radius_luminosity_log_radius_light_days_i64(
             (RadiusLuminosity::BENTZ13_RL_ALL).key.as_ptr().cast(),
             (RadiusLuminosity::BENTZ13_RL_ALL).key.len(),
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_radius_luminosity_log_radius_light_days(
             (RadiusLuminosity::BENTZ13_RL_ALL).key.as_ptr().cast(),
             (RadiusLuminosity::BENTZ13_RL_ALL).key.len(),
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -9828,7 +9845,7 @@ fn hbeta_log_radius_light_days_ratio_example() {
         );
         let status = forms::rm_agn_hbeta_log_radius_light_days_ratio(
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9836,12 +9853,12 @@ fn hbeta_log_radius_light_days_ratio_example() {
         );
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days(
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9867,12 +9884,12 @@ fn hbeta_log_radius_light_days_i64_example() {
             0
         );
         let status = forms::rm_agn_hbeta_log_radius_light_days_i64(
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days(
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -9931,7 +9948,7 @@ fn hbeta_log_radius_light_days_with_ratio_example() {
         let status = forms::rm_agn_hbeta_log_radius_light_days_with_ratio(
             s.as_ptr().cast(),
             rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             },
             &mut result,
@@ -9940,12 +9957,12 @@ fn hbeta_log_radius_light_days_with_ratio_example() {
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days_with(
             s.as_ptr().cast(),
             (rm_ratio {
-                num: 10000000000000000,
+                num: 10_000_000_000_000_000,
                 den: 1,
             })
             .num as f64
                 / (rm_ratio {
-                    num: 10000000000000000,
+                    num: 10_000_000_000_000_000,
                     den: 1,
                 })
                 .den as f64,
@@ -9972,13 +9989,13 @@ fn hbeta_log_radius_light_days_with_i64_example() {
         );
         let status = forms::rm_agn_hbeta_log_radius_light_days_with_i64(
             s.as_ptr().cast(),
-            10000000000000000,
+            10_000_000_000_000_000,
             &mut result,
             &mut detail,
         );
         let plain_status = calls::rm_agn_hbeta_log_radius_light_days_with(
             s.as_ptr().cast(),
-            10000000000000000_i64 as f64,
+            10_000_000_000_000_000_i64 as f64,
             &mut expected,
             &mut detail,
         );
@@ -10146,7 +10163,7 @@ fn xray_luminosity_erg_s_ratio_example() {
         let status = forms::rm_agn_xray_luminosity_erg_s_ratio(
             rm_ratio {
                 num: 1,
-                den: 1000000000000,
+                den: 1_000_000_000_000,
             },
             rm_ratio { num: 1, den: 1000 },
             rm_ratio { num: 0, den: 1 },
@@ -10157,12 +10174,12 @@ fn xray_luminosity_erg_s_ratio_example() {
         let plain_status = calls::rm_agn_xray_luminosity_erg_s(
             (rm_ratio {
                 num: 1,
-                den: 1000000000000,
+                den: 1_000_000_000_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 1000000000000,
+                    den: 1_000_000_000_000,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 1000 }).num as f64
@@ -10261,7 +10278,7 @@ fn xray_luminosity_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             rm_ratio {
                 num: 1,
-                den: 1000000000000,
+                den: 1_000_000_000_000,
             },
             rm_ratio { num: 1, den: 1000 },
             rm_ratio { num: 1, den: 2 },
@@ -10273,12 +10290,12 @@ fn xray_luminosity_erg_s_with_ratio_example() {
             s.as_ptr().cast(),
             (rm_ratio {
                 num: 1,
-                den: 1000000000000,
+                den: 1_000_000_000_000,
             })
             .num as f64
                 / (rm_ratio {
                     num: 1,
-                    den: 1000000000000,
+                    den: 1_000_000_000_000,
                 })
                 .den as f64,
             (rm_ratio { num: 1, den: 1000 }).num as f64

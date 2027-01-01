@@ -526,6 +526,7 @@ def number_forms_main() -> None:
     }
     for path, text in list(files.items()):
         if path.endswith(".rs"):
+            text = re.sub(r"(?<![\w.])\d{5,}", lambda m: f"{int(m[0]):_}", text)
             run = subprocess.run(
                 ["/usr/bin/env", "rustfmt", "--edition", "2024", "--emit", "stdout"],
                 input=text,

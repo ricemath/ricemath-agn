@@ -2,3 +2,4 @@
 - Place C number type examples before the technical notes on the user page.
 - JavaScript export coverage defers paired C number forms while continuing to require orphan and unknown names, with a Rust regression test.
 - Group Fortran number-form omissions by plain function, preserving explicit names and strict coverage. Defer paired Rust-spec number forms in JavaScript coverage.
+- Excel Office.js coverage defers paired C number forms while retaining errors for missing plain functions, orphan forms and unknown names; a Rust regression covers these cases.

@@ -29,3 +29,8 @@ Fortran lists all deferred names in groups by plain function, with one shared
 reason per group. Coverage rejects a removed group member or an absent reason.
 JavaScript uses the same paired-form rule for C header names and Rust specs;
 its regression checks keep orphan forms and unknown names visible.
+
+Excel Office.js coverage also defers paired C forms. Its Rust regression checks
+all three suffixes for plain and settings-taking exports, and keeps missing
+plain functions, orphan forms and unknown names visible. All eleven Excel
+runtime checks and the user-page example pass after this change.

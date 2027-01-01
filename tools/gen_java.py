@@ -129,7 +129,8 @@ def batches():
                     else JAVA_ENUM[gp.ENUM_OF[field]] if "int32_t" in argument else "double")
             inputs.append((field, kind))
         if output is None:
-            raise ValueError(f"batch {name} has no out_values parameter")
+            message = f"batch {name} has no out_values parameter"
+            raise ValueError(message)
         yield name, comment, inputs, output, any("settings" in a for a in arguments)
 
 

@@ -41,7 +41,18 @@ preg_match('/<!-- functions:start -->(.*?)<!-- functions:end -->/s', $page, $tab
 $rows = $table[1] ?? '';
 ok($rows !== '', 'the page has no function table');
 preg_match_all('/^int32_t rm_agn_(\w+)\(/m', (string) file_get_contents(root() . '/capi/include/ricemath_agn.h'), $names);
+$omitted = [];
+foreach (file(dirname(__DIR__) . '/not-in-this-package.tsv', FILE_IGNORE_NEW_LINES) as $line) {
+    [$name, $reason] = explode("\t", $line, 2);
+    $omitted[$name] = $reason;
+}
 foreach ($names[1] as $name) {
+    $numericBase = preg_replace('/_(f32|ratio|i64)$/', '', $name);
+    if ($numericBase !== $name && in_array($numericBase, $names[1], true)
+        && ($omitted[$name] ?? '') === 'the forms of this language come with its own task'
+        && str_contains($rows, '](not-in-this-package.tsv)')) {
+        continue;
+    }
     $base = str_ends_with($name, '_batch') ? $name : (string) preg_replace('/_(with|u|propagate|budget)$/', '', $name);
     ok(str_contains($rows, "| `{$base}(") || str_contains($rows, "| `{$base}` |"), "{$name}: no line in the function table");
 }

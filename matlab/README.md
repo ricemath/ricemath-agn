@@ -81,6 +81,9 @@ A function that uses a constant of a paper takes an optional settings argument: 
 | `ricemath.agn.describe_settings(s)` | Each setting with value, standard deviation, unit, citation and `source` (`default` or `changed`) |
 | `ricemath.agn.settings_get(key, s)` | The value and the standard deviation of one key |
 | `ricemath.agn.settings_set(s, key, value, std_dev)` | A copy of `s` with one key changed (a number, or a set name as text) |
+| `ricemath.agn.settings_set_fraction(s, key, numerator, denominator)` | A copy of `s` with one key set to an exact ratio, with zero standard deviation; use `int64` for large integers |
+| `ricemath.agn.settings_fingerprint(s)` | The settings fingerprint as `uint64`, with no conversion to double |
+| `ricemath.agn.settings_validate(s)` | True when the settings are valid; raises a settings error otherwise |
 
 ## Functions
 
@@ -154,7 +157,7 @@ An argument with a name that has a unit is in that unit. Enumeration arguments (
 
 ## Not in this package
 
-These functions of the C library have no file here. Each has its reason.
+The array calls use the plain function names; a scalar is broadcast and other arguments must have the same size. A bad element raises an exception at its index. The budget calls and record calls below have no MEX marshaller; each row gives its technical reason. See also `docs/language-coverage.md`.
 
 <!-- missing:start -->
 | C function | Reason |
@@ -178,16 +181,16 @@ These functions of the C library have no file here. Each has its reason.
 | `single_epoch_log_mass_msun_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |
 | `radius_luminosity_log_radius_light_days_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |
 | `hbeta_log_radius_light_days_budget` | The result is a record with three parts; use the uncertain form (two outputs) for the total. |
-| `virial_log_mass_msun_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `single_epoch_log_mass_msun_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `eddington_ratio_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `bolometric_luminosity_continuum_erg_s_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `nii_class_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `sii_class_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `oi_class_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `double_power_law_per_dex_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `double_power_law_per_mag_batch` | A call for a C array; each plain function already takes arrays element by element. |
-| `bolometric_lf_per_dex_mpc3_batch` | A call for a C array; each plain function already takes arrays element by element. |
+| `virial_log_mass_msun_batch` | the name is ricemath.agn.virial_log_mass_msun with array arguments; scalar arguments are broadcast. |
+| `single_epoch_log_mass_msun_batch` | the name is ricemath.agn.single_epoch_log_mass_msun with array arguments; scalar arguments are broadcast. |
+| `eddington_ratio_batch` | the name is ricemath.agn.eddington_ratio with array arguments; scalar arguments are broadcast. |
+| `bolometric_luminosity_continuum_erg_s_batch` | the name is ricemath.agn.bolometric_luminosity_continuum_erg_s with array arguments; scalar arguments are broadcast. |
+| `nii_class_batch` | the name is ricemath.agn.nii_class with array arguments; scalar arguments are broadcast. |
+| `sii_class_batch` | the name is ricemath.agn.sii_class with array arguments; scalar arguments are broadcast. |
+| `oi_class_batch` | the name is ricemath.agn.oi_class with array arguments; scalar arguments are broadcast. |
+| `double_power_law_per_dex_batch` | the name is ricemath.agn.double_power_law_per_dex with array arguments; scalar arguments are broadcast. |
+| `double_power_law_per_mag_batch` | the name is ricemath.agn.double_power_law_per_mag with array arguments; scalar arguments are broadcast. |
+| `bolometric_lf_per_dex_mpc3_batch` | the name is ricemath.agn.bolometric_lf_per_dex_mpc3 with array arguments; scalar arguments are broadcast. |
 <!-- missing:end -->
 
 ## Release notes

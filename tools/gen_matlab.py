@@ -111,7 +111,7 @@ def missing_table(header):
         elif n.endswith("_budget"):
             reason = "The result is a record with three parts; use the uncertain form (two outputs) for the total."
         elif n.endswith("_batch"):
-            reason = "A call for a C array; each plain function already takes arrays element by element."
+            reason = f"the name is ricemath.agn.{n.removesuffix('_batch')} with array arguments; scalar arguments are broadcast."
         elif n in written or n in [f[0] for f in funcs] or any(n == w + sfx for w in written for sfx in ("_with", "_u", "_propagate")):
             continue
         else:

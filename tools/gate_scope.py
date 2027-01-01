@@ -71,6 +71,18 @@ def owner(name: str) -> str | None:
         return ""
     if name.startswith("tests/"):
         return "rust"
+    if name.startswith(("tools/gate.d/", "tools/language_gaps/", "tools/lint/")):
+        relative = name.split("/", 2)[2]
+        # Long aliases win: excel-xll belongs to XLL, not Office.js Excel.
+        aliases = sorted(
+            ((stem, lang) for lang, (_, _, stems) in LANGUAGES.items() for stem in stems),
+            key=lambda pair: len(pair[0]),
+            reverse=True,
+        )
+        for stem, lang in aliases:
+            if re.search(rf"(?:^|[-_./]){re.escape(stem)}(?=$|[-_./])", relative):
+                return lang
+        return None
     for lang, (_, folders, stems) in LANGUAGES.items():
         if name.startswith(folders):
             return lang
@@ -78,13 +90,12 @@ def owner(name: str) -> str | None:
             escaped = re.escape(stem)
             own = (
                 rf"(docs/{escaped}\.md|docs/{escaped}/.+|tools/{escaped}/.+|"
-                rf"tools/gen_{escaped}(?:_\w+)?\.\w+|"
-                rf"tools/gate\.d/\d\d-{escaped}(?:[-_.].*)?\.sh|"
-                rf"tools/language_gaps/{escaped}\.txt|"
-                rf"tools/lint/{escaped}(?:[-_.].*)?)"
+                rf"tools/gen_{escaped}(?:_\w+)?\.\w+)"
             )
             if re.fullmatch(own, name):
                 return lang
+    if name == "docs/c-api.md":
+        return None
     if name in {"AGENTS.md", "README.md"} or (
         name.startswith("docs/") and Path(name).suffix in TEXT
     ):
@@ -190,7 +201,7 @@ def gate_sections(text: str) -> list[tuple[str, str]]:
         parts.append(("", body[:loop.start()]))
         for path in sorted((ROOT / "tools/gate.d").glob("[0-9][0-9]-*.sh")):
             content = path.read_text()
-            titles = [match[1] for line in content.splitlines() if (match := STEP.match(line))]
+            titles = re.findall(r'\bstep "([^"\n]*)"', content)
             # A part runs in its own shell; keep that boundary and its local setup.
             part_title = titles[0] if titles else ""
             parts.append((part_title, "(\n" + content + "\n)\n"))
@@ -213,7 +224,12 @@ def shorten(text: str, langs: set[str]) -> tuple[str, list[str]]:
         )
     }
     # The setup lines before a step belong to it.
-    out |= {i for i, (title, _) in enumerate(parts) if i and not title and i + 1 in out}
+    out |= {
+        i
+        for i, (title, body) in enumerate(parts)
+        if i and not title and i + 1 in out
+        and all(SETUP.fullmatch(line) for line in body.splitlines())
+    }
     # A step that sets a name or fills a build folder for a later step stays in the gate.
     for i in reversed(range(len(parts))):
         later = "".join(body for k, (_, body) in enumerate(parts) if k > i and k not in out)
@@ -273,14 +289,34 @@ def self_test() -> int:
         )
         if kept(files) != want
     ]
-    for lang in LANGUAGES:
-        short, left_out = shorten(text, {lang})
+    for lang in [*LANGUAGES, "rust", ""]:
+        langs = kept([LANGUAGES[lang][1][0] + "example"]) if lang in LANGUAGES else {lang} - {""}
+        short, left_out = shorten(text, langs or set())
         if not valid(short):
             errors.append(f"{lang}: the shell cannot read the shorter gate")
-        if any(language(title) == lang for title in left_out):
+        if any(language(title) in (langs or set()) for title in left_out):
             errors.append(f"{lang}: its own step is left out")
         if "GATE GREEN (SCOPED)" not in short:
             errors.append(f"{lang}: it does not print GATE GREEN (SCOPED)")
+        retained = [(title, body) for title, body in gate_sections(text) if title not in left_out]
+        if any(language(title) not in {None, *(langs or set())} for title, _ in retained):
+            errors.append(f"{lang}: an unrelated binding step remains")
+        if not any(title.startswith("Made files: user pages") for title, _ in retained):
+            errors.append(f"{lang}: a repository check is missing")
+        if lang == "rust" and any(CORE.match(title) for title in left_out):
+            errors.append("tests/: a Rust step is missing")
+        if lang != "rust" and any(CORE.match(title) for title, _ in retained):
+            errors.append(f"{lang}: an unneeded Rust step remains")
+        if "for part in tools/gate.d/" in short:
+            errors.append(f"{lang}: the unfiltered gate-part loop remains")
+        if lang not in {"perl"} and 'step "Perl: CPAN archive' in short:
+            errors.append(f"{lang}: the Perl gate part remains")
+        if lang == "php" and 'step "PHP package tests"' not in short:
+            errors.append("php: its package test is missing")
+        if lang == "rust" and 'step "C library: smoke' in short:
+            errors.append("tests/: a C binding test remains")
+        if 'step "Language gap files:' not in short:
+            errors.append(f"{lang}: a gate-part repository check is missing")
     print("\n".join(errors) or "gate_scope self-test: ok")
     return 1 if errors else 0
 

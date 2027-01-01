@@ -30,8 +30,11 @@ fn review_scope_owners_and_rust_steps() {
     if !Path::new(ROOT).join("tools/gate_scope.py").is_file() {
         return;
     }
-    let out = Command::new("python3")
-        .args(["-I", "-c", r#"
+    let Ok(out) = Command::new("python3")
+        .args([
+            "-I",
+            "-c",
+            r#"
 import runpy
 scope = runpy.run_path('tools/gate_scope.py')
 kept = scope['kept']
@@ -45,9 +48,16 @@ assert kept(['src/lib.rs']) is None
 assert kept(['capi/tests/smoke.c']) is None
 assert kept(['tools/gate.d/50-basics.sh']) is None
 assert kept(['unknown/file']) is None
-"#])
+"#,
+        ])
         .current_dir(ROOT)
         .output()
-        .expect("python3 runs the review scope regression");
-    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    else {
+        panic!("python3 runs the review scope regression");
+    };
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
 }

@@ -113,7 +113,8 @@ def extra_params(params):
     for param in params:
         m = re.match(r"(const )?([\w ]+?)(\*?)\s*(\w+)$", param)
         if m is None:
-            raise ValueError(f"Unsupported C parameter declaration: {param}")
+            message = f"Unsupported C parameter declaration: {param}"
+            raise ValueError(message)
         typ, star, arg = m.group(2).strip(), m.group(3), m.group(4)
         settings |= arg == "settings"
         set_key |= arg == "set_key"
@@ -169,7 +170,8 @@ def extra_functions(items, header):
             record = re.search(
                 r"typedef struct " + output + r" \{(.*?)\} " + output, header, re.DOTALL)
             if record is None:
-                raise ValueError(f"Missing C result record declaration: {output}")
+                message = f"Missing C result record declaration: {output}"
+                raise ValueError(message)
             fields = re.findall(r"(?:double|int32_t) (\w+);", record.group(1))
             fields = [f for f in fields if f != "warning_kind"]
             cs += [f"    {output} o; memset(&o, 0, sizeof o);",

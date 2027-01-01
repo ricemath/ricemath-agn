@@ -1,5 +1,18 @@
 //! Helpers of the tests of the calls with uncertainty: reference rows, the C calls and the comparison with
 //! the Rust results (bits of the values, the standard deviations, the gradients and the warnings).
+#![expect(
+    clippy::unwrap_used,
+    reason = "Reference-data helpers must fail the test immediately when a fixture or calibration key cannot be read."
+)]
+#![expect(
+    dead_code,
+    reason = "This shared module is compiled separately by test binaries that use different subsets of its helpers."
+)]
+#![expect(
+    unsafe_code,
+    reason = "Testing C warning text requires reading the returned raw pointer for its documented length."
+)]
+
 use core::ffi::c_void;
 use core::ptr;
 use std::fs;
@@ -55,14 +68,15 @@ pub(super) fn rows_of(function: &str) -> Vec<Vec<String>> {
         let text = fs::read_to_string(format!("{dir}/{file}.tsv")).unwrap();
         for l in text.lines().skip(1) {
             let c: Vec<&str> = l.split('\t').collect();
-            let joined = if c.len() > 3 {
-                format!("{};{};{}", c[1], c[2], c[3])
+            let joined = if let [_, first, second, third, ..] = c.as_slice() {
+                format!("{first};{second};{third}")
             } else {
                 String::new()
             };
+            let column = |index| *c.get(index).unwrap();
             let row = match file {
-                "eddington" => vec![c[1], c[2], c[3]],
-                "lf" => vec![c[0], "-", c[1]],
+                "eddington" => vec![column(1), column(2), column(3)],
+                "lf" => vec![column(0), "-", column(1)],
                 "thin_disc" if function == "accretion_rate_thin_disc_msun_yr" => {
                     vec![function, "-", joined.as_str()]
                 }
@@ -72,9 +86,9 @@ pub(super) fn rows_of(function: &str) -> Vec<Vec<String>> {
                     vec![function, "-", joined.as_str()]
                 }
                 "thin_disc" | "thin_disc_dimensionless" => continue,
-                _ => vec![c[0], c[1], c[2]],
+                _ => vec![column(0), column(1), column(2)],
             };
-            if row[0] == function {
+            if row.first() == Some(&function) {
                 rows.push(row.into_iter().map(str::to_string).collect());
             }
         }
@@ -91,9 +105,9 @@ pub(super) fn rows_of(function: &str) -> Vec<Vec<String>> {
 pub(super) fn run_f(f: impl FnOnce(*mut f64, *mut rm_agn_detail) -> i32) -> (i32, f64) {
     let mut o = SENTINEL;
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     if st != RM_AGN_OK {
-        assert_eq!(o, SENTINEL, "an error leaves the output unchanged");
+        assert_eq!(o.to_bits(), SENTINEL.to_bits(), "an error leaves the output unchanged");
     }
     (st, o)
 }
@@ -108,7 +122,7 @@ pub(super) fn run_u(
     }
     .into();
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     (st, o, d)
 }
 
@@ -125,7 +139,7 @@ pub(super) fn run_b(
     }
     .into();
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, &mut d);
+    let st = f(&raw mut o, &raw mut d);
     (st, o, d)
 }
 
@@ -140,7 +154,7 @@ pub(super) fn run_p<const N: usize>(
     .into();
     let mut g = [SENTINEL; N];
     let mut d = rm_agn_detail::new(-1);
-    let st = f(&mut o, g.as_mut_ptr(), &mut d);
+    let st = f(&raw mut o, g.as_mut_ptr(), &raw mut d);
     (st, o, g, d)
 }
 
@@ -217,7 +231,7 @@ pub(super) fn cmp_p<const N: usize>(
         Err(e) => {
             failed(&e, st, d, what);
             assert!(
-                g.iter().all(|x| *x == SENTINEL),
+                g.iter().all(|x| x.to_bits() == SENTINEL.to_bits()),
                 "{what}: gradient untouched on error"
             );
             false

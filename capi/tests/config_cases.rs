@@ -1,19 +1,5 @@
 //! Each case of spec/config_cases.tsv through the C calls gives the same result as in Rust.
-#![expect(
-    clippy::panic,
-    clippy::undocumented_unsafe_blocks,
-    clippy::multiple_unsafe_ops_per_block,
-    trivial_numeric_casts,
-    reason = "test code: a failed unwrap, index or panic is a failed test"
-)]
-#![expect(
-    unsafe_code,
-    clippy::borrow_as_ptr,
-    clippy::cast_sign_loss,
-    clippy::doc_markdown,
-    clippy::semicolon_if_nothing_returned,
-    reason = "numeric code: the form of the formula"
-)]
+#![expect(unsafe_code, reason = "These tests must call the unsafe C interface and inspect returned C pointers.")]
 
 use core::ffi::{c_char, c_void};
 use core::ptr;

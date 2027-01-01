@@ -31,7 +31,7 @@ SPECIAL_REASON = ("the worksheet dispatcher converts scalar formula arguments an
 
 def exclusion_reasons(funcs, specials, byname):
     """Keep the documented scalar-interface boundary explicit for each C layout."""
-    reasons = {n: "C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library." for n in specials}
+    reasons = dict.fromkeys(specials, "C arrays and result records have no worksheet conversion in the scalar dispatcher; use the C library.")
     for n, _, _, _, _, forms, _ in funcs:
         if "budget" in forms:
             reasons[n + "_budget"] = ("The C rm_agn_budget record separates input, settings, scatter and total uncertainty; "

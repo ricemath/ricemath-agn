@@ -320,12 +320,17 @@ static void settings_edges(void) {
     CHECK(rmx_settings_set_fraction(block, "log_virial_factor_fwhm", overflow, max, &e) != 0, "integer overflow");
     const char* numerators[] = {max, min};
     for (size_t i = 0; i < sizeof numerators / sizeof numerators[0]; i++) {
-        CHECK(rmx_settings_set_fraction(block, "log_virial_factor_fwhm", numerators[i], max, &e) == 0,
-              "signed integer limit %s", e.kind);
-        double got, sd;
-        CHECK(rmx_get(block, "log_virial_factor_fwhm", &got, &sd, &e) == 0 &&
-              got == (double)(i == 0 ? INT64_MAX : INT64_MIN) / (double)INT64_MAX && sd == 0,
-              "integer limit result");
+        void* direct = rmx_block_clone(block);
+        rm_agn_detail d;
+        const char* key = "log_virial_factor_fwhm";
+        int want = rm_agn_settings_set_fraction(direct, key, strlen(key),
+                                                i == 0 ? INT64_MAX : INT64_MIN, INT64_MAX, &d);
+        int got = rmx_settings_set_fraction(block, key, numerators[i], max, &e);
+        CHECK(got == want, "integer limits preserve the C status: got %d want %d", got, want);
+        CHECK(rmx_settings_fingerprint(block, before, &e) == 0 &&
+              rmx_settings_fingerprint(direct, after, &e) == 0 && strcmp(before, after) == 0,
+              "integer limits preserve the C settings result");
+        rmx_block_free(direct);
     }
     CHECK(rmx_settings_validate(block, &e) == 0, "validate after integer limit calls");
     rmx_block_free(block);

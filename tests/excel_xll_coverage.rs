@@ -178,10 +178,22 @@ fn assigned_settings_calls_have_exports_registration_and_user_help() {
     }
     let code = read("excel-xll/src/xll.c");
     let page = read("excel-xll/README.md");
-    for name in ["SET", "SET_FRACTION", "SET_NAMED", "VALIDATE", "FINGERPRINT"] {
+    for name in [
+        "SET",
+        "SET_FRACTION",
+        "SET_NAMED",
+        "VALIDATE",
+        "FINGERPRINT",
+    ] {
         let symbol = format!("RMAGN_SETTINGS_{name}");
-        assert!(code.contains(&format!("XLOPER12* {symbol}(")), "{symbol}: no export");
-        assert!(code.contains(&format!("{{\"{symbol}\", \"Q")), "{symbol}: no registration");
+        assert!(
+            code.contains(&format!("XLOPER12* {symbol}(")),
+            "{symbol}: no export"
+        );
+        assert!(
+            code.contains(&format!("{{\"{symbol}\", \"Q")),
+            "{symbol}: no registration"
+        );
         assert!(page.contains(&symbol), "{symbol}: no user help");
     }
 }
@@ -199,16 +211,27 @@ fn assigned_array_and_record_calls_have_explicit_coverage_reasons() {
     let header = read("capi/include/ricemath_agn.h");
     let mut checked = 0;
     for line in header.lines() {
-        let Some(rest) = line.strip_prefix("int32_t rm_agn_") else { continue };
+        let Some(rest) = line.strip_prefix("int32_t rm_agn_") else {
+            continue;
+        };
         let name = rest.split('(').next().unwrap();
-        if !(name.ends_with("_budget") || name.ends_with("_batch")
+        if !(name.ends_with("_budget")
+            || name.ends_with("_batch")
             || line.contains("rm_agn_line_velocities* out_value")
             || line.contains("rm_agn_mag_parameters* out_value")
-            || name == "one_over_va_density" || name == "binned_density") {
+            || name == "one_over_va_density"
+            || name == "binned_density")
+        {
             continue;
         }
-        assert!(coverage.contains(&format!("| excel-xll | {name} |")), "{name}: no coverage reason");
-        assert!(named_with_reason(&page, name), "{name}: no user-page reason");
+        assert!(
+            coverage.contains(&format!("| excel-xll | {name} |")),
+            "{name}: no coverage reason"
+        );
+        assert!(
+            named_with_reason(&page, name),
+            "{name}: no user-page reason"
+        );
         checked += 1;
     }
     assert_eq!(checked, 29, "the assigned C array and record layouts");

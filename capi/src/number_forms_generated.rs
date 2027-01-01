@@ -3,6 +3,7 @@
 #![expect(
     clippy::multiple_unsafe_ops_per_block,
     clippy::cast_possible_truncation,
+    clippy::similar_names,
     reason = "checked C numeric boundary"
 )]
 use crate::number_forms::{checked_real, rm_ratio};
@@ -32,7 +33,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_f32(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -75,7 +76,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_ratio(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -115,7 +116,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_constant_erg_s_i64(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -155,7 +156,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_f32(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -198,7 +199,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_ratio(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -238,7 +239,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_power_law_erg_s_i64(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -276,7 +277,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_f32(
             let status = crate::calls::rm_agn_xray_bolometric_correction_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -318,7 +319,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_ratio(
             let status = crate::calls::rm_agn_xray_bolometric_correction_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -356,7 +357,7 @@ pub unsafe extern "C" fn rm_agn_xray_bolometric_correction_with_i64(
             let status = crate::calls::rm_agn_xray_bolometric_correction_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -394,7 +395,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_f32(
             let status = crate::calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
                 settings,
                 luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -436,7 +437,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_ratio(
             let status = crate::calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
                 settings,
                 luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -474,7 +475,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_xray_erg_s_with_i64(
             let status = crate::calls::rm_agn_bolometric_luminosity_xray_erg_s_with(
                 settings,
                 luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -513,7 +514,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_f32(
             let status = crate::calls::rm_agn_alpha_ox(
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -557,7 +558,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_ratio(
             let status = crate::calls::rm_agn_alpha_ox(
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -596,7 +597,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_i64(
             let status = crate::calls::rm_agn_alpha_ox(
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -637,7 +638,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_with_f32(
                 settings,
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -683,7 +684,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_with_ratio(
                 settings,
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -724,7 +725,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_with_i64(
                 settings,
                 luminosity_2500_erg_s_hz,
                 luminosity_2_kev_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -762,7 +763,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_f32(
             let status = crate::calls::rm_agn_bolometric_luminosity_continuum_erg_s(
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -803,7 +804,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_ratio(
             let status = crate::calls::rm_agn_bolometric_luminosity_continuum_erg_s(
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -841,7 +842,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_i64(
             let status = crate::calls::rm_agn_bolometric_luminosity_continuum_erg_s(
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -881,7 +882,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_f32(
                 settings,
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -924,7 +925,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_ratio
                 settings,
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -964,7 +965,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_luminosity_continuum_erg_s_with_i64(
                 settings,
                 band,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1000,7 +1001,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1042,7 +1043,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1078,7 +1079,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1116,7 +1117,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_f32(
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1160,7 +1161,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_ratio(
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1198,7 +1199,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_kev_erg_s_hz_with_i64(
             let status = crate::calls::rm_agn_log_luminosity_2_kev_erg_s_hz_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1234,7 +1235,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_alpha_ox_expected(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1276,7 +1277,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_alpha_ox_expected(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1312,7 +1313,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_alpha_ox_expected(
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1350,7 +1351,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_f32(
             let status = crate::calls::rm_agn_alpha_ox_expected_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1394,7 +1395,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_ratio(
             let status = crate::calls::rm_agn_alpha_ox_expected_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1432,7 +1433,7 @@ pub unsafe extern "C" fn rm_agn_alpha_ox_expected_with_i64(
             let status = crate::calls::rm_agn_alpha_ox_expected_with(
                 settings,
                 log_luminosity_2500_erg_s_hz,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1472,7 +1473,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_f32(
                 curve_key,
                 curve_key_len,
                 log_x,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1515,7 +1516,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_ratio(
                 curve_key,
                 curve_key_len,
                 log_x,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1555,7 +1556,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_log_ratio_i64(
                 curve_key,
                 curve_key_len,
                 log_x,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1598,7 +1599,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_f32(
                 curve_key_len,
                 log_x,
                 log_y,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1644,7 +1645,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_ratio(
                 curve_key_len,
                 log_x,
                 log_y,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1687,7 +1688,7 @@ pub unsafe extern "C" fn rm_agn_demarcation_excess_dex_i64(
                 curve_key_len,
                 log_x,
                 log_y,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1723,8 +1724,12 @@ pub unsafe extern "C" fn rm_agn_nii_class_f32(
             let log_nii_ha = f64::from(log_nii_ha);
             let log_oiii_hb = f64::from(log_oiii_hb);
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_nii_class(log_nii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_nii_class(
+                log_nii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -1758,8 +1763,12 @@ pub unsafe extern "C" fn rm_agn_nii_class_ratio(
             let log_nii_ha = checked_real(log_nii_ha.num, log_nii_ha.den)?;
             let log_oiii_hb = checked_real(log_oiii_hb.num, log_oiii_hb.den)?;
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_nii_class(log_nii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_nii_class(
+                log_nii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -1793,8 +1802,12 @@ pub unsafe extern "C" fn rm_agn_nii_class_i64(
             let log_nii_ha = checked_real(log_nii_ha, 1)?;
             let log_oiii_hb = checked_real(log_oiii_hb, 1)?;
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_nii_class(log_nii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_nii_class(
+                log_nii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -1833,7 +1846,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_with_f32(
                 settings,
                 log_nii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1874,7 +1887,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_with_ratio(
                 settings,
                 log_nii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1915,7 +1928,7 @@ pub unsafe extern "C" fn rm_agn_nii_class_with_i64(
                 settings,
                 log_nii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -1951,8 +1964,12 @@ pub unsafe extern "C" fn rm_agn_sii_class_f32(
             let log_sii_ha = f64::from(log_sii_ha);
             let log_oiii_hb = f64::from(log_oiii_hb);
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_sii_class(log_sii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_sii_class(
+                log_sii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -1986,8 +2003,12 @@ pub unsafe extern "C" fn rm_agn_sii_class_ratio(
             let log_sii_ha = checked_real(log_sii_ha.num, log_sii_ha.den)?;
             let log_oiii_hb = checked_real(log_oiii_hb.num, log_oiii_hb.den)?;
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_sii_class(log_sii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_sii_class(
+                log_sii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2021,8 +2042,12 @@ pub unsafe extern "C" fn rm_agn_sii_class_i64(
             let log_sii_ha = checked_real(log_sii_ha, 1)?;
             let log_oiii_hb = checked_real(log_oiii_hb, 1)?;
             let mut value = 0_i32;
-            let status =
-                crate::calls_more::rm_agn_sii_class(log_sii_ha, log_oiii_hb, &mut value, detail);
+            let status = crate::calls_more::rm_agn_sii_class(
+                log_sii_ha,
+                log_oiii_hb,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2061,7 +2086,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_with_f32(
                 settings,
                 log_sii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2102,7 +2127,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_with_ratio(
                 settings,
                 log_sii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2143,7 +2168,7 @@ pub unsafe extern "C" fn rm_agn_sii_class_with_i64(
                 settings,
                 log_sii_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2180,7 +2205,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_f32(
             let log_oiii_hb = f64::from(log_oiii_hb);
             let mut value = 0_i32;
             let status =
-                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &mut value, detail);
+                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2215,7 +2240,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_ratio(
             let log_oiii_hb = checked_real(log_oiii_hb.num, log_oiii_hb.den)?;
             let mut value = 0_i32;
             let status =
-                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &mut value, detail);
+                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2250,7 +2275,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_i64(
             let log_oiii_hb = checked_real(log_oiii_hb, 1)?;
             let mut value = 0_i32;
             let status =
-                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &mut value, detail);
+                crate::calls_more::rm_agn_oi_class(log_oi_ha, log_oiii_hb, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2289,7 +2314,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_with_f32(
                 settings,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2330,7 +2355,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_with_ratio(
                 settings,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2371,7 +2396,7 @@ pub unsafe extern "C" fn rm_agn_oi_class_with_i64(
                 settings,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2416,7 +2441,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_f32(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2461,7 +2486,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_ratio(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2506,7 +2531,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_i64(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2553,7 +2578,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_with_f32(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2600,7 +2625,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_with_ratio(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2647,7 +2672,7 @@ pub unsafe extern "C" fn rm_agn_combined_class_with_i64(
                 log_sii_ha,
                 log_oi_ha,
                 log_oiii_hb,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -2682,8 +2707,12 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_f32(
             let output = out(out_value)?;
             let ratio = f64::from(ratio);
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_density_cm3(doublet, ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_density_cm3(
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2719,8 +2748,12 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_ratio(
             let output = out(out_value)?;
             let ratio = checked_real(ratio.num, ratio.den)?;
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_density_cm3(doublet, ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_density_cm3(
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2753,8 +2786,12 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_i64(
             let output = out(out_value)?;
             let ratio = checked_real(ratio, 1)?;
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_density_cm3(doublet, ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_density_cm3(
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2789,7 +2826,11 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_f32(
             let ratio = f64::from(ratio);
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_density_cm3_with(
-                settings, doublet, ratio, &mut value, detail,
+                settings,
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -2828,7 +2869,11 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_ratio(
             let ratio = checked_real(ratio.num, ratio.den)?;
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_density_cm3_with(
-                settings, doublet, ratio, &mut value, detail,
+                settings,
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -2864,7 +2909,11 @@ pub unsafe extern "C" fn rm_agn_electron_density_cm3_with_i64(
             let ratio = checked_real(ratio, 1)?;
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_density_cm3_with(
-                settings, doublet, ratio, &mut value, detail,
+                settings,
+                doublet,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -2897,8 +2946,11 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_f32(
             let output = out(out_value)?;
             let ratio = f64::from(ratio);
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_temperature_oiii_k(ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_temperature_oiii_k(
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2933,8 +2985,11 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_ratio(
             let output = out(out_value)?;
             let ratio = checked_real(ratio.num, ratio.den)?;
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_temperature_oiii_k(ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_temperature_oiii_k(
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -2966,8 +3021,11 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_i64(
             let output = out(out_value)?;
             let ratio = checked_real(ratio, 1)?;
             let mut value = 0.0_f64;
-            let status =
-                crate::calls_more::rm_agn_electron_temperature_oiii_k(ratio, &mut value, detail);
+            let status = crate::calls_more::rm_agn_electron_temperature_oiii_k(
+                ratio,
+                &raw mut value,
+                detail,
+            );
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -3001,7 +3059,10 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_f32(
             let ratio = f64::from(ratio);
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_temperature_oiii_k_with(
-                settings, ratio, &mut value, detail,
+                settings,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3039,7 +3100,10 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_ratio(
             let ratio = checked_real(ratio.num, ratio.den)?;
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_temperature_oiii_k_with(
-                settings, ratio, &mut value, detail,
+                settings,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3074,7 +3138,10 @@ pub unsafe extern "C" fn rm_agn_electron_temperature_oiii_k_with_i64(
             let ratio = checked_real(ratio, 1)?;
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_electron_temperature_oiii_k_with(
-                settings, ratio, &mut value, detail,
+                settings,
+                ratio,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3108,7 +3175,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_f32(
             let mass_msun = f64::from(mass_msun);
             let mut value = 0.0_f64;
             let status =
-                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &mut value, detail);
+                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -3144,7 +3211,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_ratio(
             let mass_msun = checked_real(mass_msun.num, mass_msun.den)?;
             let mut value = 0.0_f64;
             let status =
-                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &mut value, detail);
+                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -3177,7 +3244,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_i64(
             let mass_msun = checked_real(mass_msun, 1)?;
             let mut value = 0.0_f64;
             let status =
-                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &mut value, detail);
+                crate::calls::rm_agn_eddington_luminosity_erg_s(mass_msun, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -3211,7 +3278,10 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_f32(
             let mass_msun = f64::from(mass_msun);
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_luminosity_erg_s_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3249,7 +3319,10 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_ratio(
             let mass_msun = checked_real(mass_msun.num, mass_msun.den)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_luminosity_erg_s_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3284,7 +3357,10 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_erg_s_with_i64(
             let mass_msun = checked_real(mass_msun, 1)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_luminosity_erg_s_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -3322,7 +3398,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_f32(
             let status = crate::calls::rm_agn_eddington_luminosity_opacity_erg_s(
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3364,7 +3440,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_ratio(
             let status = crate::calls::rm_agn_eddington_luminosity_opacity_erg_s(
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3403,7 +3479,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_i64(
             let status = crate::calls::rm_agn_eddington_luminosity_opacity_erg_s(
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3444,7 +3520,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_f32(
                 settings,
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3488,7 +3564,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_ratio(
                 settings,
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3529,7 +3605,7 @@ pub unsafe extern "C" fn rm_agn_eddington_luminosity_opacity_erg_s_with_i64(
                 settings,
                 mass_msun,
                 opacity_cm2_g,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3565,7 +3641,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g(
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3605,7 +3681,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g(
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3641,7 +3717,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g(
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3679,7 +3755,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_f32(
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g_with(
                 settings,
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3721,7 +3797,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_ratio(
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g_with(
                 settings,
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3759,7 +3835,7 @@ pub unsafe extern "C" fn rm_agn_electron_scattering_opacity_cm2_g_with_i64(
             let status = crate::calls::rm_agn_electron_scattering_opacity_cm2_g_with(
                 settings,
                 hydrogen_mass_fraction,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3798,7 +3874,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_f32(
             let status = crate::calls::rm_agn_eddington_ratio(
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3841,7 +3917,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_ratio(
             let status = crate::calls::rm_agn_eddington_ratio(
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3880,7 +3956,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_i64(
             let status = crate::calls::rm_agn_eddington_ratio(
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3921,7 +3997,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_with_f32(
                 settings,
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -3966,7 +4042,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_with_ratio(
                 settings,
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4007,7 +4083,7 @@ pub unsafe extern "C" fn rm_agn_eddington_ratio_with_i64(
                 settings,
                 luminosity_bol_erg_s,
                 mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4043,7 +4119,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_accretion_rate_msun_yr(
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4083,7 +4159,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_accretion_rate_msun_yr(
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4119,7 +4195,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_accretion_rate_msun_yr(
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4157,7 +4233,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_f32(
             let status = crate::calls::rm_agn_accretion_rate_msun_yr_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4199,7 +4275,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_ratio(
             let status = crate::calls::rm_agn_accretion_rate_msun_yr_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4237,7 +4313,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_msun_yr_with_i64(
             let status = crate::calls::rm_agn_accretion_rate_msun_yr_with(
                 settings,
                 luminosity_bol_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4272,7 +4348,9 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_f32(
             let mass_msun = f64::from(mass_msun);
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr(
-                mass_msun, &mut value, detail,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4309,7 +4387,9 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_ratio(
             let mass_msun = checked_real(mass_msun.num, mass_msun.den)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr(
-                mass_msun, &mut value, detail,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4343,7 +4423,9 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_i64(
             let mass_msun = checked_real(mass_msun, 1)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr(
-                mass_msun, &mut value, detail,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4378,7 +4460,10 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_f32(
             let mass_msun = f64::from(mass_msun);
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4416,7 +4501,10 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_ratio(
             let mass_msun = checked_real(mass_msun.num, mass_msun.den)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4451,7 +4539,10 @@ pub unsafe extern "C" fn rm_agn_eddington_accretion_rate_msun_yr_with_i64(
             let mass_msun = checked_real(mass_msun, 1)?;
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_eddington_accretion_rate_msun_yr_with(
-                settings, mass_msun, &mut value, detail,
+                settings,
+                mass_msun,
+                &raw mut value,
+                detail,
             );
             if status != 0 {
                 return Err(Failure {
@@ -4484,7 +4575,8 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_f32(
             let output = out(out_value)?;
             let eddington_ratio = f64::from(eddington_ratio);
             let mut value = 0.0_f64;
-            let status = crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &mut value, detail);
+            let status =
+                crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -4519,7 +4611,8 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_ratio(
             let output = out(out_value)?;
             let eddington_ratio = checked_real(eddington_ratio.num, eddington_ratio.den)?;
             let mut value = 0.0_f64;
-            let status = crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &mut value, detail);
+            let status =
+                crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -4551,7 +4644,8 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_i64(
             let output = out(out_value)?;
             let eddington_ratio = checked_real(eddington_ratio, 1)?;
             let mut value = 0.0_f64;
-            let status = crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &mut value, detail);
+            let status =
+                crate::calls::rm_agn_salpeter_time_yr(eddington_ratio, &raw mut value, detail);
             if status != 0 {
                 return Err(Failure {
                     status,
@@ -4587,7 +4681,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_f32(
             let status = crate::calls::rm_agn_salpeter_time_yr_with(
                 settings,
                 eddington_ratio,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4628,7 +4722,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_ratio(
             let status = crate::calls::rm_agn_salpeter_time_yr_with(
                 settings,
                 eddington_ratio,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4666,7 +4760,7 @@ pub unsafe extern "C" fn rm_agn_salpeter_time_yr_with_i64(
             let status = crate::calls::rm_agn_salpeter_time_yr_with(
                 settings,
                 eddington_ratio,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4708,7 +4802,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_f32(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4753,7 +4847,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_ratio(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4795,7 +4889,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_i64(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4839,7 +4933,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_f32(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4886,7 +4980,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_ratio(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4930,7 +5024,7 @@ pub unsafe extern "C" fn rm_agn_mass_after_growth_msun_with_i64(
                 mass_msun,
                 eddington_ratio,
                 time_yr,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -4972,7 +5066,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_f32(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5018,7 +5112,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_ratio(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5060,7 +5154,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_i64(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5104,7 +5198,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_f32(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5152,7 +5246,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_ratio(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5196,7 +5290,7 @@ pub unsafe extern "C" fn rm_agn_accretion_rate_thin_disc_msun_yr_with_i64(
                 luminosity_opt_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5238,7 +5332,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_f32(
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5284,7 +5378,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_ratio(
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5326,7 +5420,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_i64(
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5370,7 +5464,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_f32(
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5418,7 +5512,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_rati
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5462,7 +5556,7 @@ pub unsafe extern "C" fn rm_agn_dimensionless_accretion_rate_thin_disc_with_i64(
                 luminosity_5100_erg_s,
                 mass_msun,
                 cos_inclination,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5510,7 +5604,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_dex_f32(
                 phi_star,
                 gamma_1,
                 gamma_2,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5562,7 +5656,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_dex_ratio(
                 phi_star,
                 gamma_1,
                 gamma_2,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5610,7 +5704,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_dex_i64(
                 phi_star,
                 gamma_1,
                 gamma_2,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5658,7 +5752,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_mag_f32(
                 phi_star_per_mag,
                 alpha,
                 beta,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5709,7 +5803,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_mag_ratio(
                 phi_star_per_mag,
                 alpha,
                 beta,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5757,7 +5851,7 @@ pub unsafe extern "C" fn rm_agn_double_power_law_per_mag_i64(
                 phi_star_per_mag,
                 alpha,
                 beta,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5796,7 +5890,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_f32(
             let status = crate::calls_more::rm_agn_bolometric_lf_per_dex_mpc3(
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5839,7 +5933,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_ratio(
             let status = crate::calls_more::rm_agn_bolometric_lf_per_dex_mpc3(
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5878,7 +5972,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_i64(
             let status = crate::calls_more::rm_agn_bolometric_lf_per_dex_mpc3(
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5919,7 +6013,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_f32(
                 settings,
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -5964,7 +6058,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_ratio(
                 settings,
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6005,7 +6099,7 @@ pub unsafe extern "C" fn rm_agn_bolometric_lf_per_dex_mpc3_with_i64(
                 settings,
                 log_luminosity_bol_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6044,7 +6138,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_f32(
             let status = crate::calls_more::rm_agn_xray_lf_per_dex_mpc3(
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6089,7 +6183,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_ratio(
             let status = crate::calls_more::rm_agn_xray_lf_per_dex_mpc3(
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6128,7 +6222,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_i64(
             let status = crate::calls_more::rm_agn_xray_lf_per_dex_mpc3(
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6169,7 +6263,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_f32(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6216,7 +6310,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_ratio(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6257,7 +6351,7 @@ pub unsafe extern "C" fn rm_agn_xray_lf_per_dex_mpc3_with_i64(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6302,7 +6396,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_f32(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6347,7 +6441,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_ratio(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6392,7 +6486,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_i64(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6439,7 +6533,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_f32(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6486,7 +6580,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_ratio(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6533,7 +6627,7 @@ pub unsafe extern "C" fn rm_agn_irac_agn_selected_with_i64(
                 flux_density_ch2,
                 flux_density_ch3,
                 flux_density_ch4,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6572,7 +6666,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_f32(
             let status = crate::calls_more::rm_agn_outflow_max_velocity_km_s(
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6615,7 +6709,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_ratio(
             let status = crate::calls_more::rm_agn_outflow_max_velocity_km_s(
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6654,7 +6748,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_i64(
             let status = crate::calls_more::rm_agn_outflow_max_velocity_km_s(
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6695,7 +6789,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_f32(
                 settings,
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6740,7 +6834,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_ratio(
                 settings,
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6781,7 +6875,7 @@ pub unsafe extern "C" fn rm_agn_outflow_max_velocity_km_s_with_i64(
                 settings,
                 velocity_shift_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6822,7 +6916,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_f32(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6866,7 +6960,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_ratio(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6907,7 +7001,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_i64(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6950,7 +7044,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_f32(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -6996,7 +7090,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_ratio(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7039,7 +7133,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_balmer_msun_with_i64(
                 line,
                 luminosity_erg_s,
                 density_cm3,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7081,7 +7175,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_f32(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7127,7 +7221,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_ratio(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7169,7 +7263,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_i64(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7213,7 +7307,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_f32(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7261,7 +7355,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_ratio(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7305,7 +7399,7 @@ pub unsafe extern "C" fn rm_agn_ionised_gas_mass_oiii_msun_with_i64(
                 luminosity_erg_s,
                 density_cm3,
                 log_oxygen_to_solar,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7347,7 +7441,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_f32(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7392,7 +7486,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_ratio(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7434,7 +7528,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_i64(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7478,7 +7572,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_f32(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7525,7 +7619,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_ratio(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7569,7 +7663,7 @@ pub unsafe extern "C" fn rm_agn_mass_outflow_rate_msun_yr_with_i64(
                 mass_msun,
                 velocity_km_s,
                 radius_kpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7611,7 +7705,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_f32(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7656,7 +7750,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_ratio(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7698,7 +7792,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_i64(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7742,7 +7836,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_f32(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7789,7 +7883,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_ratio(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7833,7 +7927,7 @@ pub unsafe extern "C" fn rm_agn_outflow_kinetic_power_erg_s_with_i64(
                 mass_rate_msun_yr,
                 velocity_km_s,
                 sigma_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7872,7 +7966,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_f32(
             let status = crate::calls_more::rm_agn_outflow_momentum_rate_dyn(
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7914,7 +8008,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_ratio(
             let status = crate::calls_more::rm_agn_outflow_momentum_rate_dyn(
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7953,7 +8047,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_i64(
             let status = crate::calls_more::rm_agn_outflow_momentum_rate_dyn(
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -7994,7 +8088,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_f32(
                 settings,
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8038,7 +8132,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_ratio(
                 settings,
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8079,7 +8173,7 @@ pub unsafe extern "C" fn rm_agn_outflow_momentum_rate_dyn_with_i64(
                 settings,
                 mass_rate_msun_yr,
                 velocity_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8124,7 +8218,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_f32(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8173,7 +8267,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_ratio(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8218,7 +8312,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_i64(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8265,7 +8359,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_f32(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8316,7 +8410,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_ratio(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8363,7 +8457,7 @@ pub unsafe extern "C" fn rm_agn_radio_luminosity_w_hz_with_i64(
                 luminosity_distance_mpc,
                 redshift,
                 spectral_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8411,7 +8505,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_f32(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8464,7 +8558,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_ratio(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8512,7 +8606,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_i64(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8562,7 +8656,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_with_f32(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8617,7 +8711,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_with_ratio(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8667,7 +8761,7 @@ pub unsafe extern "C" fn rm_agn_radio_loudness_with_i64(
                 redshift,
                 spectral_index,
                 flux_density_2500_jy,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8706,7 +8800,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_f32(
             let status = crate::calls::rm_agn_log_radio_core_luminosity_erg_s(
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8751,7 +8845,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_ratio(
             let status = crate::calls::rm_agn_log_radio_core_luminosity_erg_s(
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8790,7 +8884,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_i64(
             let status = crate::calls::rm_agn_log_radio_core_luminosity_erg_s(
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8831,7 +8925,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_f32(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8878,7 +8972,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_ratio(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8919,7 +9013,7 @@ pub unsafe extern "C" fn rm_agn_log_radio_core_luminosity_erg_s_with_i64(
                 settings,
                 log_luminosity_2_10_kev_erg_s,
                 log_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -8958,7 +9052,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_f32(
             let status = crate::calls::rm_agn_log_mass_msun_from_fundamental_plane(
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9006,7 +9100,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_ratio(
             let status = crate::calls::rm_agn_log_mass_msun_from_fundamental_plane(
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9045,7 +9139,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_i64(
             let status = crate::calls::rm_agn_log_mass_msun_from_fundamental_plane(
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9086,7 +9180,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_f32(
                 settings,
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9136,7 +9230,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_ratio(
                 settings,
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9177,7 +9271,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_fundamental_plane_with_i64(
                 settings,
                 log_radio_core_luminosity_erg_s,
                 log_luminosity_2_10_kev_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9217,7 +9311,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_f32(
                 set_key,
                 set_key_len,
                 log_radio_luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9263,7 +9357,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_ratio(
                 set_key,
                 set_key_len,
                 log_radio_luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9303,7 +9397,7 @@ pub unsafe extern "C" fn rm_agn_log_cavity_power_erg_s_i64(
                 set_key,
                 set_key_len,
                 log_radio_luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9343,7 +9437,7 @@ pub unsafe extern "C" fn rm_agn_host_log_mass_msun_f32(
                 set_key,
                 set_key_len,
                 host_property,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9386,7 +9480,7 @@ pub unsafe extern "C" fn rm_agn_host_log_mass_msun_ratio(
                 set_key,
                 set_key_len,
                 host_property,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9426,7 +9520,7 @@ pub unsafe extern "C" fn rm_agn_host_log_mass_msun_i64(
                 set_key,
                 set_key_len,
                 host_property,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9462,7 +9556,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_velocity_dispersion_f32(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_velocity_dispersion(
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9502,7 +9596,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_velocity_dispersion_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_velocity_dispersion(
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9538,7 +9632,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_velocity_dispersion_i64(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_velocity_dispersion(
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9574,7 +9668,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_mass_f32(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_mass(
                 bulge_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9613,7 +9707,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_mass_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_mass(
                 bulge_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9649,7 +9743,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_mass_i64(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_mass(
                 bulge_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9685,7 +9779,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_k_f32(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
                 bulge_luminosity_k_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9725,7 +9819,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_k_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
                 bulge_luminosity_k_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9761,7 +9855,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_k_i64(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_k(
                 bulge_luminosity_k_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9797,7 +9891,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_v_f32(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
                 bulge_luminosity_v_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9837,7 +9931,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_v_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
                 bulge_luminosity_v_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9873,7 +9967,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_bulge_luminosity_v_i64(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_bulge_luminosity_v(
                 bulge_luminosity_v_lsun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9909,7 +10003,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_stellar_mass_f32(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_stellar_mass(
                 stellar_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9948,7 +10042,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_stellar_mass_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_stellar_mass(
                 stellar_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -9984,7 +10078,7 @@ pub unsafe extern "C" fn rm_agn_log_mass_msun_from_stellar_mass_i64(
             let mut value = 0.0_f64;
             let status = crate::calls_more::rm_agn_log_mass_msun_from_stellar_mass(
                 stellar_mass_msun,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10023,7 +10117,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_f32(
             let status = crate::calls_more::rm_agn_sphere_of_influence_radius_pc(
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10066,7 +10160,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_ratio(
             let status = crate::calls_more::rm_agn_sphere_of_influence_radius_pc(
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10105,7 +10199,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_i64(
             let status = crate::calls_more::rm_agn_sphere_of_influence_radius_pc(
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10146,7 +10240,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_f32(
                 settings,
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10191,7 +10285,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_ratio(
                 settings,
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10232,7 +10326,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_radius_pc_with_i64(
                 settings,
                 mass_msun,
                 velocity_dispersion_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10274,7 +10368,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_f32(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10320,7 +10414,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_ratio(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10362,7 +10456,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_i64(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10406,7 +10500,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_f32(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10454,7 +10548,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_ratio(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10498,7 +10592,7 @@ pub unsafe extern "C" fn rm_agn_sphere_of_influence_angle_arcsec_with_i64(
                 mass_msun,
                 velocity_dispersion_km_s,
                 distance_mpc,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10537,7 +10631,7 @@ pub unsafe extern "C" fn rm_agn_rest_frame_lag_days_f32(
             let status = crate::calls::rm_agn_rest_frame_lag_days(
                 lag_observed_days,
                 redshift,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10635,7 +10729,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_f32(
             let status = crate::calls::rm_agn_virial_product_msun(
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10677,7 +10771,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_ratio(
             let status = crate::calls::rm_agn_virial_product_msun(
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10716,7 +10810,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_i64(
             let status = crate::calls::rm_agn_virial_product_msun(
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10757,7 +10851,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_with_f32(
                 settings,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10801,7 +10895,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_with_ratio(
                 settings,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10842,7 +10936,7 @@ pub unsafe extern "C" fn rm_agn_virial_product_msun_with_i64(
                 settings,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10883,7 +10977,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_f32(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10927,7 +11021,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_ratio(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -10968,7 +11062,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_i64(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11011,7 +11105,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_f32(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11057,7 +11151,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_ratio(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11100,7 +11194,7 @@ pub unsafe extern "C" fn rm_agn_reverberation_log_mass_msun_with_i64(
                 width_kind,
                 lag_days,
                 line_width_km_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11143,7 +11237,7 @@ pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_f32(
                 set_key_len,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11189,7 +11283,7 @@ pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_ratio(
                 set_key_len,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11232,7 +11326,7 @@ pub unsafe extern "C" fn rm_agn_virial_log_mass_msun_i64(
                 set_key_len,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11273,7 +11367,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_f32(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11317,7 +11411,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_ratio(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11358,7 +11452,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_i64(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11401,7 +11495,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_f32(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11447,7 +11541,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_ratio(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11490,7 +11584,7 @@ pub unsafe extern "C" fn rm_agn_single_epoch_log_mass_msun_with_i64(
                 line,
                 line_width_km_s,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11530,7 +11624,7 @@ pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_f32(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11573,7 +11667,7 @@ pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_ratio(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11613,7 +11707,7 @@ pub unsafe extern "C" fn rm_agn_radius_luminosity_log_radius_light_days_i64(
                 set_key,
                 set_key_len,
                 luminosity_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11649,7 +11743,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days(
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11689,7 +11783,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days(
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11725,7 +11819,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days(
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11763,7 +11857,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_f32(
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days_with(
                 settings,
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11805,7 +11899,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_ratio(
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days_with(
                 settings,
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11843,7 +11937,7 @@ pub unsafe extern "C" fn rm_agn_hbeta_log_radius_light_days_with_i64(
             let status = crate::calls::rm_agn_hbeta_log_radius_light_days_with(
                 settings,
                 luminosity_5100_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11891,7 +11985,7 @@ pub unsafe extern "C" fn rm_agn_power_law_band_ratio_f32(
                 from_high_kev,
                 to_low_kev,
                 to_high_kev,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11942,7 +12036,7 @@ pub unsafe extern "C" fn rm_agn_power_law_band_ratio_ratio(
                 from_high_kev,
                 to_low_kev,
                 to_high_kev,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -11990,7 +12084,7 @@ pub unsafe extern "C" fn rm_agn_power_law_band_ratio_i64(
                 from_high_kev,
                 to_low_kev,
                 to_high_kev,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12035,7 +12129,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_f32(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12084,7 +12178,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_ratio(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12129,7 +12223,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_i64(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12176,7 +12270,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_f32(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12227,7 +12321,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_ratio(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12274,7 +12368,7 @@ pub unsafe extern "C" fn rm_agn_xray_luminosity_erg_s_with_i64(
                 luminosity_distance_mpc,
                 redshift,
                 photon_index,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12310,7 +12404,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_f32(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s(
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12350,7 +12444,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_ratio(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s(
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12386,7 +12480,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_i64(
             let mut value = 0.0_f64;
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s(
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12424,7 +12518,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_f32(
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with(
                 settings,
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12466,7 +12560,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_rati
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with(
                 settings,
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {
@@ -12504,7 +12598,7 @@ pub unsafe extern "C" fn rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with_i64(
             let status = crate::calls::rm_agn_log_luminosity_2_10_kev_from_mir_erg_s_with(
                 settings,
                 log_luminosity_12um_erg_s,
-                &mut value,
+                &raw mut value,
                 detail,
             );
             if status != 0 {

@@ -62,9 +62,9 @@ def c_module(defines, structs, funcs):
     ptype = {"double": ("real(c_double)", "value"), "int32_t": ("integer(c_int32_t)", "value"),
              "int64_t": ("integer(c_int64_t)", "value"), "size_t": ("integer(c_size_t)", "value"), "uint64_t": ("integer(c_int64_t)", "value"),
              "rm_agn_measured": ("type(rm_agn_measured)", "value")}
-    names = {n for n, _, _ in funcs}
+    all_names = {n for n, _, _ in funcs}
     for n, _, params in funcs:
-        if any(n.endswith(s) and n[:-len(s)] in names for s in ("_f32", "_ratio", "_i64")):
+        if any(n.endswith(s) and n[:-len(s)] in all_names for s in ("_f32", "_ratio", "_i64")):
             continue  # the forms of this language come with its own task
         names = [p[2] for p in params]
         L.append(wrap(f"    function rm_agn_{n}(", names, f") bind(C, name='rm_agn_{n}') result(status)", "    "))

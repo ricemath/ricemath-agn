@@ -308,7 +308,7 @@ def emit(row: dict[str, str], source: str, args: list[list[str]], kind: str) -> 
             "            *output = rm_ratio { num, den };",
         ]
     else:
-        call = ", ".join([n for _, n in inputs] + ["&mut value", "detail"])
+        call = ", ".join([n for _, n in inputs] + ["&raw mut value", "detail"])
         lines += [
             f"            let mut value = {'0_i32' if output == 'int32_t' else '0.0_f64'};",
             f"            let status = crate::{source}::rm_agn_{name}({call});",
@@ -484,7 +484,7 @@ def number_forms_main() -> None:
     source = [
         NOTE,
         "//! C number forms from the shared index.\n",
-        '#![expect(clippy::multiple_unsafe_ops_per_block, clippy::cast_possible_truncation, reason = "checked C numeric boundary")]\n',
+        '#![expect(clippy::multiple_unsafe_ops_per_block, clippy::cast_possible_truncation, clippy::similar_names, reason = "checked C numeric boundary")]\n',
         "use core::ffi::{c_char, c_void};\nuse crate::number_forms::{checked_real, rm_ratio};\nuse crate::settings::{guard, out};\n",
         "use crate::status::{Failure, RM_AGN_NOT_FINITE, RM_AGN_OUT_OF_RANGE, failure_of_error};\n",
         "use crate::types::rm_agn_detail;\n",
@@ -492,6 +492,7 @@ def number_forms_main() -> None:
     tests = [
         NOTE,
         "//! Example calls generated from the shared number-form index.\n",
+        '#![expect(clippy::borrow_as_ptr, clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::float_cmp, clippy::wildcard_imports, clippy::multiple_unsafe_ops_per_block, reason = "generated C example comparisons and caller storage")]\n',
         "use ricemath_agn::*; use ricemath_agn::diagnostics::Demarcation;\nuse ricemath_agn_capi::{number_forms::rm_ratio, number_forms_generated as forms, calls, calls_more, settings, types::rm_agn_detail};\n",
     ]
     report = ["module\tfunction\tf32\tratio\ti64\treason\n"]

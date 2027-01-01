@@ -152,11 +152,11 @@ func TestReplayBudgetOfSettings(t *testing.T) {
 	b, err = HbetaLogRadiusLightDaysBudget(s, m(1e44))
 	u, e2 = HbetaLogRadiusLightDaysU(s, m(1e44))
 	check("hbeta", b, u, err, e2, s.coefs["radius_luminosity_hbeta"]["scatter"].V)
-	b, err = SingleEpochLogMassMsunBudget(s, 0, m(4000), m(1e44))
-	u, e2 = SingleEpochLogMassMsunU(s, 0, m(4000), m(1e44))
-	set, _ := lineSet(s, 0)
+	b, err = SingleEpochLogMassMsunBudget(s, HBeta, m(4000), m(1e44))
+	u, e2 = SingleEpochLogMassMsunU(s, HBeta, m(4000), m(1e44))
+	set, _ := lineSet(s, HBeta)
 	check("single epoch", b, u, err, e2, set["scatter"].V)
-	if _, err := SingleEpochLogMassMsunBudget(s, 0, m(-1), m(1e44)); err == nil {
+	if _, err := SingleEpochLogMassMsunBudget(s, HBeta, m(-1), m(1e44)); err == nil {
 		t.Error("a negative line width gives no error")
 	}
 }

@@ -65,7 +65,6 @@ Excel cannot read a file, so give the text of the file in a cell.
 | `RICEMATH.AGN.SETTINGS_SET_DEFAULT(config_text)` | sets the settings of each function that has no settings argument; an empty text goes back to the defaults |
 | `RICEMATH.AGN.SETTINGS_YAML([config_text])` | writes the settings as YAML text |
 | `RICEMATH.AGN.SETTINGS_DESCRIBE([config_text])` | rows of key, value and standard deviation |
-
 | `RICEMATH.AGN.SETTINGS_FINGERPRINT([config_text])` | the 64-bit fingerprint as decimal text |
 | `RICEMATH.AGN.SETTINGS_GET(key, [config_text])` | value and standard deviation in one row |
 | `RICEMATH.AGN.SETTINGS_SET(key, value, [std_dev], [config_text])` | YAML text with the numeric setting changed |
@@ -225,6 +224,11 @@ Units are in the names of the inputs. A range of cells is a list of numbers.
 ## Functions that are not in Excel
 
 - `gaussian_sum_velocities`: its input is a table of Gaussian line components, which a cell cannot hold; use the JavaScript package.
+- `settings_apply_yaml`: the name is `RICEMATH.AGN.SETTINGS_FROM_YAML` for applying YAML to default settings; worksheets pass settings as YAML text rather than mutable C handles.
+- `settings_info`: the WebAssembly JavaScript bridge exposes setting values, but has no binding for the C metadata records (unit, citation, locator and exact flag); `SETTINGS_DESCRIBE` lists values and standard deviations only.
+- `settings_info_count`: the WebAssembly JavaScript bridge has no binding for the C metadata record list or its count; the row count of `SETTINGS_DESCRIBE` counts values rather than metadata records.
+- `settings_set_fraction`: the JavaScript Settings bridge has no exact integer fraction setter; Excel numeric cells cannot preserve the C setter's full integer range. Pass exact fraction text through `SETTINGS_FROM_YAML` instead.
+- `settings_validate`: the JavaScript Settings bridge has no binding for the standalone C validator; settings text is checked by `SETTINGS_FROM_YAML` and individual changes by the worksheet setters.
 - `accretion_rate_msun_yr_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ACCRETION_RATE_MSUN_YR_U`.
 - `accretion_rate_thin_disc_msun_yr_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ACCRETION_RATE_THIN_DISC_MSUN_YR_U`.
 - `alpha_ox_propagate`: the JavaScript package of wasm/js/ has no call for the form with correlated inputs. For independent errors use `RICEMATH.AGN.ALPHA_OX_U`.

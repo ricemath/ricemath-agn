@@ -193,6 +193,10 @@ def readme(specs):
             rows.append(f"| `RICEMATH.AGN.{s['excel']}_U({inputs}, {sds})` | value, std_dev, note in one row | as the plain function |")
         if s["reason"]:
             open_items.append(f"- `{s['name']}`: {s['reason']}.")
+    for line in read("docs/language-coverage.md").splitlines():
+        cells = [c.strip() for c in line.strip("| ").split("|", 2)]
+        if len(cells) == 3 and cells[0] == "excel" and cells[1].startswith("settings_"):
+            open_items.append(f"- `{cells[1]}`: {cells[2]}")
     props = [f"- `{s['name']}_propagate`: the JavaScript package of wasm/js/ has no call for the form with "
              f"correlated inputs. For independent errors use `RICEMATH.AGN.{s['excel']}_U`." for s in specs if s["propagate"]]
     notwritten = "\n".join(open_items + props) or "- None."
@@ -209,7 +213,7 @@ A blank or invalid batch input gives a cell error; ranges keep every row in its 
 
 """
     return TEMPLATE.replace("@FUNCTIONS@", "\n".join(rows)).replace("@NOTWRITTEN@", notwritten).replace(
-        "## Functions\n", settings_rows + "\n\n## Functions\n\n" + extra)
+        "\n## Functions\n", settings_rows + "\n\n## Functions\n\n" + extra)
 
 
 TEMPLATE = read("tools/excel_readme.tpl")

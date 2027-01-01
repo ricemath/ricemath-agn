@@ -151,4 +151,3 @@ assert(bindingNames('int32_t rm_agn_eddington_ratio_unknown(void);')
         String::from_utf8_lossy(&output.stderr)
     );
 }
-

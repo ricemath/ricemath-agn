@@ -262,7 +262,7 @@ begin
       Examples.Include ("orphan_i64");
       Examples.Include ("eddington_ratio_unknown");
       Gap := Problems (Examples, Modules, Have, Open_Set);
-      if Gap.Length /= 4 then
+      if Natural (Gap.Length) /= 4 then
          Fail ("unknown names or orphan forms escaped coverage");
       end if;
       for Name of Examples loop

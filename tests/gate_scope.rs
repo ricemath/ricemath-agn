@@ -34,7 +34,7 @@ fn review_scope_owners_and_rust_steps() -> std::io::Result<()> {
         .args([
             "-I",
             "-c",
-            r#"
+            r"
 import runpy
 scope = runpy.run_path('tools/gate_scope.py')
 kept = scope['kept']
@@ -48,7 +48,7 @@ assert kept(['src/lib.rs']) is None
 assert kept(['capi/tests/smoke.c']) is None
 assert kept(['tools/gate.d/50-basics.sh']) is None
 assert kept(['unknown/file']) is None
-"#,
+",
         ])
         .current_dir(ROOT)
         .output()?;

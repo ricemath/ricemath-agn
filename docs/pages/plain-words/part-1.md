@@ -193,4 +193,4 @@ The website shows each text on the page of its function. The formulas, units and
 
 ### electron_scattering_opacity_cm2_g_with
 
-**In plain words:** Gives the light scattering strength of fully ionized hydrogen and helium using constants you supply. Use it when your calculation of light pressure needs the same physical constants as your other calculations.
+**In plain words:** Gives the light scattering strength of hydrogen and helium gas with all electrons freed, using constants you supply. Use it when your calculation of light pressure needs the same physical constants as your other calculations.

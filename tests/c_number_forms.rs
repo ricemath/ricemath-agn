@@ -151,3 +151,42 @@ assert(bindingNames('int32_t rm_agn_eddington_ratio_unknown(void);')
         String::from_utf8_lossy(&output.stderr)
     );
 }
+
+// Given C-only forms, JavaScript coverage defers paired names but retains orphan and unknown names.
+#[test]
+fn javascript_coverage_defers_only_number_forms_with_plain_exports() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("wasm/js/test").is_dir() {
+        return;
+    }
+    let output = std::process::Command::new("node")
+        .args([
+            "--input-type=module",
+            "-e",
+            r#"
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { bindingNames } from "./wasm/js/test/header_names.mjs";
+const header = fs.readFileSync("capi/include/ricemath_agn.h", "utf8");
+const names = bindingNames(header);
+assert(names.has("eddington_ratio"));
+for (const suffix of ["_f32", "_ratio", "_i64"]) {
+    assert(!names.has("eddington_ratio" + suffix));
+    assert(!names.has("eddington_ratio_with" + suffix));
+    const orphan = "orphan" + suffix;
+    assert(bindingNames(`int32_t rm_agn_${orphan}(void);`).has(orphan));
+}
+assert(bindingNames("int32_t rm_agn_unknown(void);").has("unknown"));
+assert(bindingNames("int32_t rm_agn_eddington_ratio_unknown(void);")
+    .has("eddington_ratio_unknown"));
+"#,
+        ])
+        .current_dir(root)
+        .output()
+        .expect("run JavaScript header coverage regression");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}

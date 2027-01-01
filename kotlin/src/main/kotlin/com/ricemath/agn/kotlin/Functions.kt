@@ -3113,7 +3113,7 @@ fun virial_log_mass_msun_batch(
     line_width_km_s: DoubleArray,
     luminosity_erg_s: DoubleArray,
     out_values: DoubleArray,
-): void =
+): Unit =
     Agn.virial_log_mass_msun_batch(set_key, line_width_km_s, luminosity_erg_s, out_values)
 
 /**
@@ -3133,7 +3133,7 @@ fun single_epoch_log_mass_msun_batch(
     luminosity_erg_s: DoubleArray,
     out_values: DoubleArray,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.single_epoch_log_mass_msun_batch(line, line_width_km_s, luminosity_erg_s, out_values, settings)
 
 /**
@@ -3151,7 +3151,7 @@ fun eddington_ratio_batch(
     mass_msun: DoubleArray,
     out_values: DoubleArray,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.eddington_ratio_batch(luminosity_bol_erg_s, mass_msun, out_values, settings)
 
 /**
@@ -3169,7 +3169,7 @@ fun bolometric_luminosity_continuum_erg_s_batch(
     luminosity_erg_s: DoubleArray,
     out_values: DoubleArray,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.bolometric_luminosity_continuum_erg_s_batch(band, luminosity_erg_s, out_values, settings)
 
 /**
@@ -3185,9 +3185,9 @@ fun bolometric_luminosity_continuum_erg_s_batch(
 fun nii_class_batch(
     log_nii_ha: DoubleArray,
     log_oiii_hb: DoubleArray,
-    out_values: AgnClass[],
+    out_values: Array<AgnClass>,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.nii_class_batch(log_nii_ha, log_oiii_hb, out_values, settings)
 
 /**
@@ -3203,9 +3203,9 @@ fun nii_class_batch(
 fun sii_class_batch(
     log_sii_ha: DoubleArray,
     log_oiii_hb: DoubleArray,
-    out_values: AgnClass[],
+    out_values: Array<AgnClass>,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.sii_class_batch(log_sii_ha, log_oiii_hb, out_values, settings)
 
 /**
@@ -3221,9 +3221,9 @@ fun sii_class_batch(
 fun oi_class_batch(
     log_oi_ha: DoubleArray,
     log_oiii_hb: DoubleArray,
-    out_values: AgnClass[],
+    out_values: Array<AgnClass>,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.oi_class_batch(log_oi_ha, log_oiii_hb, out_values, settings)
 
 /**
@@ -3245,7 +3245,7 @@ fun double_power_law_per_dex_batch(
     gamma_1: Double,
     gamma_2: Double,
     out_values: DoubleArray,
-): void =
+): Unit =
     Agn.double_power_law_per_dex_batch(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2, out_values)
 
 /**
@@ -3267,7 +3267,7 @@ fun double_power_law_per_mag_batch(
     alpha: Double,
     beta: Double,
     out_values: DoubleArray,
-): void =
+): Unit =
     Agn.double_power_law_per_mag_batch(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta, out_values)
 
 /**
@@ -3285,7 +3285,7 @@ fun bolometric_lf_per_dex_mpc3_batch(
     redshift: DoubleArray,
     out_values: DoubleArray,
     settings: Settings = Settings.defaults(),
-): void =
+): Unit =
     Agn.bolometric_lf_per_dex_mpc3_batch(log_luminosity_bol_erg_s, redshift, out_values, settings)
 
 /**

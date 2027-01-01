@@ -103,7 +103,9 @@ def collect(items):
     """Splits the header into (generated functions, hand-written names)."""
     names = {n for n, _, _ in items}
     byname = {n: (c, p) for n, c, p in items}
-    bases = [n for n, _, _ in items if n.startswith("settings_") is False and not any(
+    # The forms of this language come with its own task.
+    bases = [n for n, _, _ in items if not number_form(n, names)
+             and n.startswith("settings_") is False and not any(
         n.endswith(s) and n[: -len(s)] in names for s in SUFFIXES)]
     funcs, specials = [], []
     for n in bases:

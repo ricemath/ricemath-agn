@@ -70,3 +70,40 @@ fn checkout_still_requires_coverage_inputs() {
     fs::create_dir_all(root.join("tools")).unwrap();
     check_number_forms(&root);
 }
+
+// Given C number forms, Python defers paired forms and still reports orphan or unknown names.
+#[test]
+fn python_generator_defers_only_number_forms_with_plain_exports() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if !root.join("tools/gen_python.py").is_file() {
+        return;
+    }
+    let output = std::process::Command::new("python3")
+        .args([
+            "-I",
+            "-c",
+            r"
+import runpy
+m = runpy.run_path('tools/gen_python.py')
+items = m['parse'](m['HEADER'].read_text(encoding='utf-8'))
+names = {n for n, _, _ in items}
+funcs, specials = m['collect'](items)
+wrapped = {f[0] for f in funcs} | set(specials)
+forms = {n for n in names if m['number_form'](n, names)}
+assert forms, 'the header must contain paired C number forms'
+assert not forms & wrapped, sorted(forms & wrapped)
+orphans = [('orphan' + suffix, '', []) for suffix in ('_f32', '_ratio', '_i64')]
+unknown = [('eddington_ratio_unknown', '', [])]
+_, special = m['collect'](items + orphans + unknown)
+assert {n for n, _, _ in orphans + unknown} <= set(special)
+",
+        ])
+        .current_dir(root)
+        .output()
+        .expect("run the Python binding generator coverage regression");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}

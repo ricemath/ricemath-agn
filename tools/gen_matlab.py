@@ -101,9 +101,10 @@ def missing_table(header):
     names = [n for n, _c, _p in items]
     gateway = (ROOT / "matlab" / "src" / "ricemath_agn_mex.c").read_text(encoding="utf-8")
     rows = ["| C function | Reason |", "|---|---|"]
+    number_forms = {}
     for n in names:
         if gp.number_form(n, names):
-            rows.append(f"| `{n}` | the forms of this language come with its own task |")
+            number_forms.setdefault(n.rsplit("_", 1)[0], []).append(f"`{n}`")
             continue
         if n in written:
             continue
@@ -126,6 +127,8 @@ def missing_table(header):
                 "binned_density": "The MEX element-wise dispatcher cannot reduce a count and the node and volume slices to one uncertain density result; call the C library for this aggregate operation.",
             }.get(n, "The arguments are tables or records, which a C caller gives with pointers; call the C library for it.")
         rows.append(f"| `{n}` | {reason} |")
+    rows.extend(f"| {', '.join(forms)} | the forms of this language come with its own task |"
+                for forms in number_forms.values())
     return "\n".join(rows)
 
 

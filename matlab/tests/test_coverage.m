@@ -20,4 +20,18 @@ fid = fopen(fullfile(tmp, 'README.md'), 'w'); fputs(fid, t); fclose(fid);
 m3 = coverage_missing(tmp, header);
 check_(any(~cellfun(@isempty, regexp(m3, '_budget$'))), '"not written yet" must fail the test');
 rmdir(tmp, 's');
+% Each name in a grouped row still needs its own explicit entry and a valid reason.
+tmp = tempname();
+copyfile(matlab_dir, tmp);
+t = fileread(fullfile(tmp, 'README.md'));
+t = strrep(t, '`eddington_luminosity_erg_s_f32`', '`removed_form`');
+fid = fopen(fullfile(tmp, 'README.md'), 'w'); fputs(fid, t); fclose(fid);
+m4 = coverage_missing(tmp, header);
+check_(any(strcmp(m4, 'eddington_luminosity_erg_s_f32')), 'a missing grouped name must fail');
+check_(~any(strcmp(m4, 'eddington_luminosity_erg_s_ratio')), 'other grouped names remain covered');
+t = strrep(t, 'the forms of this language come with its own task', 'not written yet');
+fid = fopen(fullfile(tmp, 'README.md'), 'w'); fputs(fid, t); fclose(fid);
+m5 = coverage_missing(tmp, header);
+check_(any(strcmp(m5, 'eddington_luminosity_erg_s_ratio')), 'a grouped row needs a valid reason');
+rmdir(tmp, 's');
 printf('ok test_coverage\n');

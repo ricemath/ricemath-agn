@@ -1,0 +1,6 @@
+function	f64	f32	uncertain	ratio	integer	formula	example	reason
+power_law_band_ratio	yes	rounded	yes	rounded	yes		2.0, 2.0, 10.0, 0.5, 2.0	
+xray_luminosity_erg_s	yes	rounded	yes	rounded	yes		1.0e-12, 0.001, 0.0, 1.8	
+xray_luminosity_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 1.0e-12, 0.001, 0.5, 2.0	uncertain: available through xray_luminosity_erg_s_u with caller settings
+log_luminosity_2_10_kev_from_mir_erg_s	yes	rounded	yes	rounded	yes		43.0	
+log_luminosity_2_10_kev_from_mir_erg_s_with	yes	rounded	-	rounded	yes		&Settings::DEFAULT, 44.0	uncertain: available through log_luminosity_2_10_kev_from_mir_erg_s_u with caller settings

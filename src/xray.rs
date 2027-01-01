@@ -489,3 +489,8 @@ pub fn log_luminosity_2_10_kev_from_mir_erg_s_propagate(
         "log_luminosity_2_10_kev_from_mir_erg_s",
     )
 }
+
+#[rustfmt::skip]
+#[path = "generated/xray.rs"]
+mod forms;
+pub use forms::*;

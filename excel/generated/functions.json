@@ -3764,6 +3764,925 @@
       "options": {}
     },
     {
+      "id": "ACCRETION_RATE_THIN_DISC_MSUN_YR_BUDGET",
+      "name": "ACCRETION_RATE_THIN_DISC_MSUN_YR_BUDGET",
+      "description": "The 'budget' form of 'accretion_rate_thin_disc_msun_yr' (eddington), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "luminosity_opt_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_opt_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LF_PER_DEX_MPC3_BATCH",
+      "name": "BOLOMETRIC_LF_PER_DEX_MPC3_BATCH",
+      "description": "For each element: the bolometric quasar luminosity function per dex per Mpc^3 (log10 of erg/s and redshift).",
+      "parameters": [
+        {
+          "name": "log_luminosity_bol_erg_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "redshift",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_BUDGET",
+      "name": "BOLOMETRIC_LUMINOSITY_CONSTANT_ERG_S_BUDGET",
+      "description": "The 'budget' form of 'bolometric_luminosity_constant_erg_s' (bolometric), with the three parts of the uncertainty. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_BATCH",
+      "name": "BOLOMETRIC_LUMINOSITY_CONTINUUM_ERG_S_BATCH",
+      "description": "For each element: the bolometric luminosity in erg/s from 'lambda L_lambda' of a band ('RM_AGN_BAND_*').",
+      "parameters": [
+        {
+          "name": "band",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_BUDGET",
+      "name": "BOLOMETRIC_LUMINOSITY_XRAY_ERG_S_BUDGET",
+      "description": "The 'budget' form of 'bolometric_luminosity_xray_erg_s' (bolometric), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_BUDGET",
+      "name": "DIMENSIONLESS_ACCRETION_RATE_THIN_DISC_BUDGET",
+      "description": "The 'budget' form of 'dimensionless_accretion_rate_thin_disc' (eddington), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_5100_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "cos_inclination_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_DEX_BATCH",
+      "name": "DOUBLE_POWER_LAW_PER_DEX_BATCH",
+      "description": "For each element: the double power law per dex; the four parameters are the same for the whole array.",
+      "parameters": [
+        {
+          "name": "log_luminosity",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "log_luminosity_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_1",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "gamma_2",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "DOUBLE_POWER_LAW_PER_MAG_BATCH",
+      "name": "DOUBLE_POWER_LAW_PER_MAG_BATCH",
+      "description": "For each element: the double power law per magnitude; the four parameters are the same for the whole array.",
+      "parameters": [
+        {
+          "name": "absolute_magnitude",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "magnitude_star",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "phi_star_per_mag",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "alpha",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "beta",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "EDDINGTON_RATIO_BATCH",
+      "name": "EDDINGTON_RATIO_BATCH",
+      "description": "For each element: the Eddington ratio of a bolometric luminosity in erg/s and a mass in solar masses.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "mass_msun",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "HBETA_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+      "name": "HBETA_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+      "description": "The 'budget' form of 'hbeta_log_radius_light_days' (virial), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "luminosity_5100_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_5100_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "HOST_LOG_MASS_MSUN_BUDGET",
+      "name": "HOST_LOG_MASS_MSUN_BUDGET",
+      "description": "The 'budget' form of 'host_log_mass_msun' (scaling), with the three parts of the uncertainty. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "host_property",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "host_property_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_CAVITY_POWER_ERG_S_BUDGET",
+      "name": "LOG_CAVITY_POWER_ERG_S_BUDGET",
+      "description": "The 'budget' form of 'log_cavity_power_erg_s' (radio), with the three parts of the uncertainty. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "log_radio_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_radio_luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ_BUDGET",
+      "name": "LOG_LUMINOSITY_2_KEV_ERG_S_HZ_BUDGET",
+      "description": "The 'budget' form of 'log_luminosity_2_kev_erg_s_hz' (bolometric), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2500_erg_s_hz",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2500_erg_s_hz_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_BUDGET",
+      "name": "LOG_MASS_MSUN_FROM_FUNDAMENTAL_PLANE_BUDGET",
+      "description": "The 'budget' form of 'log_mass_msun_from_fundamental_plane' (radio), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "log_radio_core_luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_radio_core_luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "LOG_RADIO_CORE_LUMINOSITY_ERG_S_BUDGET",
+      "name": "LOG_RADIO_CORE_LUMINOSITY_ERG_S_BUDGET",
+      "description": "The 'budget' form of 'log_radio_core_luminosity_erg_s' (radio), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "log_luminosity_2_10_kev_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_mass_msun",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "log_luminosity_2_10_kev_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "log_mass_msun_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "NII_CLASS_BATCH",
+      "name": "NII_CLASS_BATCH",
+      "description": "For each element: the class ('RM_AGN_CLASS_*') in the [N II] diagram.",
+      "parameters": [
+        {
+          "name": "log_nii_ha",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "OI_CLASS_BATCH",
+      "name": "OI_CLASS_BATCH",
+      "description": "For each element: the class ('RM_AGN_CLASS_*') in the [O I] diagram.",
+      "parameters": [
+        {
+          "name": "log_oi_ha",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+      "name": "RADIUS_LUMINOSITY_LOG_RADIUS_LIGHT_DAYS_BUDGET",
+      "description": "The 'budget' form of 'radius_luminosity_log_radius_light_days' (virial), with the three parts of the uncertainty. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SII_CLASS_BATCH",
+      "name": "SII_CLASS_BATCH",
+      "description": "For each element: the class ('RM_AGN_CLASS_*') in the [S II] diagram.",
+      "parameters": [
+        {
+          "name": "log_sii_ha",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "log_oiii_hb",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SINGLE_EPOCH_LOG_MASS_MSUN_BUDGET",
+      "name": "SINGLE_EPOCH_LOG_MASS_MSUN_BUDGET",
+      "description": "The 'budget' form of 'single_epoch_log_mass_msun' (virial), with the three parts of the uncertainty. Enums: 'line' is 'RM_AGN_LINE_*'.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SINGLE_EPOCH_LOG_MASS_MSUN_BATCH",
+      "name": "SINGLE_EPOCH_LOG_MASS_MSUN_BATCH",
+      "description": "For each element: the log mass in solar masses of the set of the settings block for a line, as 'rm_agn_single_epoch_log_mass_msun_with'.",
+      "parameters": [
+        {
+          "name": "line",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_LOG_MASS_MSUN_BUDGET",
+      "name": "VIRIAL_LOG_MASS_MSUN_BUDGET",
+      "description": "The 'budget' form of 'virial_log_mass_msun' (virial), with the three parts of the uncertainty. The first argument is a calibration set, by key.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "line_width_km_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "VIRIAL_LOG_MASS_MSUN_BATCH",
+      "name": "VIRIAL_LOG_MASS_MSUN_BATCH",
+      "description": "For each element: the log mass in solar masses of a virial set (key), as 'rm_agn_virial_log_mass_msun'.",
+      "parameters": [
+        {
+          "name": "set_key",
+          "description": "text",
+          "type": "string"
+        },
+        {
+          "name": "line_width_km_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "luminosity_erg_s",
+          "description": "range of numbers",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "XRAY_BOLOMETRIC_CORRECTION_BUDGET",
+      "name": "XRAY_BOLOMETRIC_CORRECTION_BUDGET",
+      "description": "The 'budget' form of 'xray_bolometric_correction' (bolometric), with the three parts of the uncertainty.",
+      "parameters": [
+        {
+          "name": "luminosity_bol_erg_s",
+          "description": "number",
+          "type": "number"
+        },
+        {
+          "name": "luminosity_bol_erg_s_sd",
+          "description": "standard deviation",
+          "type": "number"
+        },
+        {
+          "name": "settings",
+          "description": "config text (optional)",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_FINGERPRINT",
+      "name": "SETTINGS_FINGERPRINT",
+      "description": "The settings fingerprint as decimal text (all 64 bits).",
+      "parameters": [
+        {
+          "name": "config_text",
+          "description": "config_text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_GET",
+      "name": "SETTINGS_GET",
+      "description": "The value and standard deviation of a numeric setting.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "key",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "config_text",
+          "description": "config_text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_SET",
+      "name": "SETTINGS_SET",
+      "description": "Returns YAML with a numeric setting changed; value and std_dev are numbers.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "key",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "description": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "std_dev",
+          "description": "std_dev",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "config_text",
+          "description": "config_text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
+      "id": "SETTINGS_SET_NAMED",
+      "name": "SETTINGS_SET_NAMED",
+      "description": "Returns YAML with a named calibration selected.",
+      "parameters": [
+        {
+          "name": "key",
+          "description": "key",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "set_key",
+          "description": "set_key",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "config_text",
+          "description": "config_text",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "result": {
+        "dimensionality": "matrix"
+      },
+      "options": {}
+    },
+    {
       "id": "SETTINGS_DEFAULT",
       "name": "SETTINGS_DEFAULT",
       "description": "The settings of the library as YAML text, with no change.",
@@ -3780,7 +4699,7 @@
       "parameters": [
         {
           "name": "config_text",
-          "description": "text",
+          "description": "config_text",
           "type": "string",
           "optional": true
         }
@@ -3797,7 +4716,7 @@
       "parameters": [
         {
           "name": "env_text",
-          "description": "text",
+          "description": "env_text",
           "type": "string",
           "optional": true
         }
@@ -3814,7 +4733,7 @@
       "parameters": [
         {
           "name": "config_text",
-          "description": "text",
+          "description": "config_text",
           "type": "string",
           "optional": true
         }
@@ -3831,7 +4750,7 @@
       "parameters": [
         {
           "name": "config_text",
-          "description": "text",
+          "description": "config_text",
           "type": "string",
           "optional": true
         }
@@ -3848,7 +4767,7 @@
       "parameters": [
         {
           "name": "config_text",
-          "description": "text",
+          "description": "config_text",
           "type": "string",
           "optional": true
         }

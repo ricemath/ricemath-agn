@@ -33,6 +33,7 @@
 }
 
 .rmr_run <- function(fun, argnames, kinds, args, std_dev, settings, set_key, has_settings, can_u, out) {
+  if (out == "b" && is.null(std_dev)) std_dev <- rep(list(0), sum(kinds == "d"))
   uncertain <- !is.null(std_dev)
   if (uncertain && !can_u) .rmr_stop("Unavailable", "std_dev", "this function has no uncertain form")
   sds <- if (uncertain) .rmr_std_dev(std_dev, argnames, kinds) else vector("list", length(kinds))
@@ -69,7 +70,46 @@
     value <- names(.RMR_ENUMS$Class)[match(value, .RMR_ENUMS$Class)]
   }
   if (!uncertain) return(value)
+  if (out == "b") return(data.frame(value = value, from_inputs = res[[5]][, 1],
+      from_settings = res[[5]][, 2], scatter = res[[5]][, 3], total = res[[2]],
+      warning = c("none", "near_limit", "outside_calibration")[res[[3]] + 1L],
+      warning_input = res[[4]], stringsAsFactors = FALSE))
   data.frame(value = value, std_dev = res[[2]],
              warning = c("none", "near_limit", "outside_calibration")[res[[3]] + 1L],
              warning_input = res[[4]], stringsAsFactors = FALSE)
+}
+
+# Array and record calls keep each C array together and require scalar controls.
+.rmr_extra <- function(fun, args, kinds, settings, set_key, batch, classes) {
+  for (i in seq_along(args)) {
+    kind <- kinds[i]
+    if (kind %in% names(.RMR_ENUMS)) {
+      args[[i]] <- .rmr_enum(args[[i]], "enum", .RMR_ENUMS[[kind]])
+    } else {
+      if (kind == "components") {
+        if (!is.matrix(args[[i]]) || ncol(args[[i]]) != 3L) {
+          .rmr_stop("BadArgument", "components", "use a numeric matrix with columns flux, velocity_km_s, sigma_km_s")
+        }
+        args[[i]] <- as.vector(t(args[[i]]))
+      }
+      if (!is.numeric(args[[i]])) .rmr_stop("BadArgument", "arguments", "use numeric inputs")
+      args[[i]] <- as.double(args[[i]])
+    }
+    if (!kind %in% c("array", "components") && length(args[[i]]) != 1L) {
+      .rmr_stop("Length", "arguments", "controls must have length one")
+    }
+    if (kind == "count" && (!is.finite(args[[i]]) || args[[i]] < 0 ||
+                            args[[i]] > 2^53 - 1 || args[[i]] != floor(args[[i]]))) {
+      .rmr_stop("OutOfRange", "count", "use a nonnegative exact R integer up to 2^53 - 1")
+    }
+  }
+  if (batch && length(unique(lengths(args[kinds == "array"]))) != 1L) {
+    .rmr_stop("Length", "arguments", "batch arrays must have equal lengths")
+  }
+  if (!is.null(set_key) && (!is.character(set_key) || length(set_key) != 1L || is.na(set_key))) {
+    .rmr_stop("BadArgument", "set_key", "use one text value")
+  }
+  res <- .rmr_call(.Call(fun, .rmr_block(settings), set_key, args, NULL, FALSE))
+  if (classes) return(names(.RMR_ENUMS$Class)[match(res, .RMR_ENUMS$Class)])
+  res
 }

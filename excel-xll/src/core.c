@@ -1,5 +1,7 @@
 #include "core.h"
 #include <stdio.h>
+#include <errno.h>
+#include <inttypes.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -175,6 +177,56 @@ int rmx_get(const void* block, const char* key, double* value, double* std_dev, 
     if (s) return fail(s, &d, err);
     *value = m.value;
     *std_dev = m.std_dev;
+    return 0;
+}
+
+/* Decimal integer text preserves all signed 64-bit inputs from worksheet cells. */
+static int integer_of(const char* text, int64_t* out) {
+    if (text == NULL || *text == 0) return 0;
+    const char* p = text;
+    if (*p == '-' || *p == '+') p++;
+    if (*p == 0) return 0;
+    for (; *p; p++) if (*p < '0' || *p > '9') return 0;
+    errno = 0;
+    char* end;
+    intmax_t n = strtoimax(text, &end, 10);
+    if (errno == ERANGE || *end || n < INT64_MIN || n > INT64_MAX) return 0;
+    *out = (int64_t)n;
+    return 1;
+}
+
+int rmx_settings_set(void* block, const char* key, double value, double std_dev, rmx_err* err) {
+    rm_agn_detail d;
+    int s = rm_agn_settings_set(block, key, strlen(key), value, std_dev, &d);
+    return s ? fail(s, &d, err) : 0;
+}
+
+int rmx_settings_set_fraction(void* block, const char* key, const char* num, const char* den, rmx_err* err) {
+    int64_t n, v;
+    if (!integer_of(num, &n) || !integer_of(den, &v)) return fail(RM_AGN_CONFIG_BAD_NUMBER, NULL, err);
+    rm_agn_detail d;
+    int s = rm_agn_settings_set_fraction(block, key, strlen(key), n, v, &d);
+    return s ? fail(s, &d, err) : 0;
+}
+
+int rmx_settings_set_named(void* block, const char* key, const char* set_key, rmx_err* err) {
+    rm_agn_detail d;
+    int s = rm_agn_settings_set_named(block, key, strlen(key), set_key, strlen(set_key), &d);
+    return s ? fail(s, &d, err) : 0;
+}
+
+int rmx_settings_validate(const void* block, rmx_err* err) {
+    rm_agn_detail d;
+    int s = rm_agn_settings_validate(block, &d);
+    return s ? fail(s, &d, err) : 0;
+}
+
+int rmx_settings_fingerprint(const void* block, char out[17], rmx_err* err) {
+    rm_agn_detail d;
+    uint64_t value;
+    int s = rm_agn_settings_fingerprint(block, &value, &d);
+    if (s) return fail(s, &d, err);
+    snprintf(out, 17, "%016" PRIx64, value);
     return 0;
 }
 

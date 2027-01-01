@@ -1,0 +1,1 @@
+- Excel (Office.js): add all 24 budget and batch worksheet forms and four settings operations; document the YAML alias and four JavaScript bridge limitations, closing the 33 requested language gaps.

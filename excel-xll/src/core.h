@@ -59,6 +59,11 @@ int rmx_apply_text(void* block, const char* text, size_t* applied, rmx_err* err)
 int rmx_apply_file(void* block, const char* path, size_t* applied, rmx_err* err);
 int rmx_apply_environ(void* block, size_t* applied, rmx_err* err);
 int rmx_get(const void* block, const char* key, double* value, double* std_dev, rmx_err* err);
+int rmx_settings_set(void* block, const char* key, double value, double std_dev, rmx_err* err);
+int rmx_settings_set_fraction(void* block, const char* key, const char* num, const char* den, rmx_err* err);
+int rmx_settings_set_named(void* block, const char* key, const char* set_key, rmx_err* err);
+int rmx_settings_validate(const void* block, rmx_err* err);
+int rmx_settings_fingerprint(const void* block, char out[17], rmx_err* err);
 int rmx_yaml(const void* block, char* buffer, size_t capacity, rmx_err* err);
 int rmx_describe(const char* key, char* buffer, size_t capacity, rmx_err* err);
 

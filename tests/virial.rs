@@ -67,7 +67,11 @@ fn radius_set(key: &str) -> RadiusLuminosity {
 
 #[test]
 fn values_gradients_and_set_deviations_equal_the_oracle() {
-    let text = include_str!("data/virial.tsv");
+    let text = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/data/virial.tsv"
+    ))
+    .unwrap();
     let mut n = 0;
     for line in text.lines().skip(1) {
         let f: Vec<&str> = line.split('\t').collect();

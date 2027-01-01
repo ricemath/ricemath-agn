@@ -251,17 +251,11 @@ def emit(row: dict[str, str], source: str, args: list[list[str]], kind: str) -> 
     name = row["function"]
     exact = row["ratio"] == "exact" and kind != "f32"
     output = next(t for t, n in args if n == "out_value")[:-1]
-    result_type = (
-        "rm_ratio"
-        if exact
-        else (
-            "f32"
-            if kind == "f32" and output == "double"
-            else "i32"
-            if output == "int32_t"
-            else "f64"
-        )
-    )
+    result_type = "i32" if output == "int32_t" else "f64"
+    if exact:
+        result_type = "rm_ratio"
+    elif kind == "f32" and output == "double":
+        result_type = "f32"
     types = {
         "double": {"f32": "f32", "ratio": "rm_ratio", "i64": "i64"}[kind],
         "int32_t": "i32",
@@ -288,20 +282,15 @@ def emit(row: dict[str, str], source: str, args: list[list[str]], kind: str) -> 
     ]
     for t, n in inputs:
         if t == "double" and not exact:
-            expr = (
-                f"f64::from({n})"
-                if kind == "f32"
-                else f"checked_real({n}.num, {n}.den)?"
-                if kind == "ratio"
-                else f"checked_real({n}, 1)?"
-            )
+            expr = {
+                "f32": f"f64::from({n})",
+                "ratio": f"checked_real({n}.num, {n}.den)?",
+                "i64": f"checked_real({n}, 1)?",
+            }[kind]
             lines.append(f"            let {n} = {expr};")
     if exact:
-        real = [
-            f"({n}.num, {n}.den)" if kind == "ratio" else n
-            for t, n in inputs
-            if t == "double"
-        ]
+        real = [f"({n}.num, {n}.den)" if kind == "ratio" else n
+                for t, n in inputs if t == "double"]
         lines += [
             f"            let value = ricemath_agn::{row['module']}::{name}_ratio({', '.join(real)})",
             "                .map_err(|e| failure_of_error(&e))?;",
@@ -351,20 +340,10 @@ def example_leads(row: dict[str, str]) -> list:
             leads.extend([("same", f"{key}.as_ptr().cast()"), ("same", f"{key}.len()")])
         else:
             variants = {
-                "HBeta": 1,
-                "HAlpha": 0,
-                "MgII": 2,
-                "CIV": 3,
-                "LineDispersion": 1,
-                "Fwhm": 0,
-                "Angstrom5100": 0,
-                "Angstrom3000": 1,
-                "Angstrom1350": 2,
-                "Sii": 0,
-                "Oii": 1,
-                "Hbeta": 0,
-                "Halpha": 1,
-                "Oiii5007": 2,
+                "HBeta": 1, "HAlpha": 0, "MgII": 2, "CIV": 3,
+                "LineDispersion": 1, "Fwhm": 0,
+                "Angstrom5100": 0, "Angstrom3000": 1, "Angstrom1350": 2,
+                "Sii": 0, "Oii": 1, "Hbeta": 0, "Halpha": 1, "Oiii5007": 2,
             }
             enum_value = str(variants[ex.rsplit("::", 1)[1]]) if "::" in ex else ex
             leads.append(("same", enum_value))
@@ -402,15 +381,9 @@ def test(row: dict[str, str], args: list[list[str]], kind: str, forms: str) -> s
             else call
         for (typ, _ex), call in zip(leads, calls, strict=True)
     ]
-    init = (
-        "rm_ratio { num: 0, den: 1 }"
-        if exact
-        else "0_i32"
-        if is_int
-        else "0.0_f32"
-        if kind == "f32"
-        else "0.0_f64"
-    )
+    init = "0_i32" if is_int else "0.0_f32" if kind == "f32" else "0.0_f64"
+    if exact:
+        init = "rm_ratio { num: 0, den: 1 }"
     check = "assert_eq!(status, plain_status);"
     if kind == "f32" and not is_int:
         check = "if plain_status == 0 && expected.abs() > f64::from(f32::MAX) { assert_eq!(status, 11); } else { assert_eq!(status, plain_status); }"
@@ -444,39 +417,18 @@ def test(row: dict[str, str], args: list[list[str]], kind: str, forms: str) -> s
 
 def exclusion(binding) -> str:
     """Explain why the existing binding cannot carry scalar number forms."""
-    reason = ""
     if binding is None:
-        reason = "the present C binding has no plain call"
-    elif any(
-        t
-        not in (
-            "double",
-            "int32_t",
-            "size_t",
-            "const char*",
-            "const void*",
-            "double*",
-            "int32_t*",
-            "rm_agn_detail*",
-        )
-        or (
-            t.endswith("*")
-            and n
-            not in (
-                "settings",
-                "set_key",
-                "set_key_len",
-                "curve_key",
-                "out_value",
-                "detail",
-            )
-        )
-        for t, n in binding[1]
-    ):
-        reason = "the present C list or structure binding cannot carry these forms without conversion storage"
-    elif not any(t == "double" for t, _ in binding[1]):
-        reason = "no scalar real parameter in the present C binding"
-    return reason
+        return "the present C binding has no plain call"
+    types = {
+        "double", "int32_t", "size_t", "const char*", "const void*",
+        "double*", "int32_t*", "rm_agn_detail*",
+    }
+    pointers = {"settings", "set_key", "set_key_len", "curve_key", "out_value", "detail"}
+    if any(t not in types or (t.endswith("*") and n not in pointers) for t, n in binding[1]):
+        return "the present C list or structure binding cannot carry these forms without conversion storage"
+    if not any(t == "double" for t, _ in binding[1]):
+        return "no scalar real parameter in the present C binding"
+    return ""
 
 
 def number_forms_main() -> None:
@@ -503,20 +455,14 @@ def number_forms_main() -> None:
             binding = known.get(name)
             reason = exclusion(binding)
             cells = []
-            for kind, column in (
-                ("f32", "f32"),
-                ("ratio", "ratio"),
-                ("i64", "integer"),
-            ):
+            for kind, column in (("f32", "f32"), ("ratio", "ratio"), ("i64", "integer")):
                 if row[column] == "-" or reason or binding is None:
                     cells.append("-")
                 else:
                     cells.append(f"rm_agn_{name}_{kind}")
                     source.append(emit(row, binding[0], binding[1], kind))
                     tests.append(test(row, binding[1], kind, binding[0]))
-            report.append(
-                "\t".join([row["module"], name, *cells, reason or row["reason"]]) + "\n"
-            )
+            report.append("\t".join([row["module"], name, *cells, reason or row["reason"]]) + "\n")
     files = {
         "capi/src/number_forms_generated.rs": "".join(source),
         "capi/tests/number_forms_generated.rs": "".join(tests),

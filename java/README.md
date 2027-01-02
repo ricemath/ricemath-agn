@@ -174,66 +174,66 @@ The table is written by `tools/gen_java.py`. The column Forms lists the other fo
 <!-- functions:start -->
 | Call | Unit of the result | Result | Valid range | Forms |
 |---|---|---|---|---|
-| `eddington_luminosity_erg_s(mass_msun)` | erg/s | `4 pi G M m_p c mu_e / sigma_T` (double) | mass above 0 | settings, u, propagate |
-| `eddington_luminosity_opacity_erg_s(mass_msun, opacity_cm2_g)` | erg/s | `4 pi G M c / kappa` (double) | both above 0 | settings, u, propagate |
-| `electron_scattering_opacity_cm2_g(hydrogen_mass_fraction)` | cm^2/g | `sigma_T (1 + X) / (2 m_u)` (double) | X from 0 to 1 | settings, u, propagate |
-| `eddington_ratio(luminosity_bol_erg_s, mass_msun)` | 1 | L divided by the Eddington luminosity (double) | both above 0 | settings, u, propagate |
-| `accretion_rate_msun_yr(luminosity_bol_erg_s)` | Msun/yr | `L / (eta c^2)`; the hole grows by `(1 - eta)` times this (double) | L above 0 | settings, u, propagate |
-| `eddington_accretion_rate_msun_yr(mass_msun)` | Msun/yr | Eddington luminosity `/ (k c^2)` (double) | mass above 0 | settings, u, propagate |
-| `salpeter_time_yr(eddington_ratio)` | yr | e-folding time of the mass (double) | ratio above 0 | settings, u, propagate |
-| `mass_after_growth_msun(mass_msun, eddington_ratio, time_yr)` | Msun | `M exp(t / t_Salpeter)` (double) | M and ratio above 0; t from 0 | settings, u, propagate |
-| `accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s, mass_msun, cos_inclination)` | Msun/yr | The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the cosine of the inclination (double) | - | settings, u, propagate, budget |
-| `dimensionless_accretion_rate_thin_disc(luminosity_5100_erg_s, mass_msun, cos_inclination)` | - | The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s (double) | - | settings, u, propagate, budget |
-| `rest_frame_lag_days(lag_observed_days, redshift)` | - | observed lag / (1 + z), days (double) | lag > 0, z >= 0 | u, propagate |
-| `virial_product_msun(lag_days, line_width_km_s)` | - | `c tau W^2 / (G Msun)`, solar masses (double) | both > 0 | settings, u, propagate |
-| `reverberation_log_mass_msun(width_kind, lag_days, line_width_km_s)` | - | log10 of the virial product plus the virial factor setting for the width kind (double) | both > 0 | settings, u, propagate |
-| `single_epoch_log_mass_msun(line, line_width_km_s, luminosity_erg_s)` | - | the same with the default set of the line (double) | both > 0 | settings, u, propagate, budget |
-| `hbeta_log_radius_light_days(luminosity_5100_erg_s)` | - | the same with `Settings::radius_luminosity_hbeta` (double) | L > 0 | settings, u, propagate, budget |
-| `xray_bolometric_correction(luminosity_bol_erg_s)` | - | `K(L) = a (1 + (log10(L / L_sun) / b)^c)` (no unit) (double) | `L_bol` above `L_sun` (1 W = 1e7 erg/s) | settings, u, propagate, budget |
-| `bolometric_luminosity_xray_erg_s(luminosity_2_10_kev_erg_s)` | - | `K(L) L` (erg/s) (double) | `L` above `L_sun` | settings, u, propagate, budget |
-| `alpha_ox(luminosity_2500_erg_s_hz, luminosity_2_kev_erg_s_hz)` | - | `log10(L_2keV / L_2500) / log10(nu_2keV / nu_2500)` (double) | both above 0 | settings, u, propagate |
-| `bolometric_luminosity_continuum_erg_s(band, luminosity_erg_s)` | - | `factor(band) * L` (erg/s); `band` is `ContinuumBand` (double) | `L` finite and above 0 | settings, u, propagate |
-| `log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz)` | - | `y = ry + intercept + slope (x - rx)` of the field `lx_luv` (log10 of erg/s/Hz) (double) | argument finite | settings, u, propagate, budget |
-| `alpha_ox_expected(log_luminosity_2500_erg_s_hz)` | - | the same form with the field `alpha_ox_luv` (the sign of `alpha_ox`) (double) | argument finite | settings, u, propagate |
-| `power_law_band_ratio(photon_index, from_low_kev, from_high_kev, to_low_kev, to_high_kev)` | - | energy flux in band "to" over band "from" for `N(E) ~ E^-G`, no absorption; smooth at `G = 2` (double) | none | u, propagate |
-| `xray_luminosity_erg_s(flux_erg_s_cm2, luminosity_distance_mpc, redshift, photon_index)` | - | `4 pi D^2 F (1+z)^(G-2)` (double) | erg/s | settings, u, propagate |
-| `log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s)` | - | field `xray_mir` (`asmus15_x_from_mir`); log10 of nuclear `nu L_nu` at 12 um in, log10 of intrinsic 2-10 keV luminosity out (double) | log10 erg/s | settings, u, propagate |
-| `radio_luminosity_w_hz(flux_density_jy, luminosity_distance_mpc, redshift, spectral_index)` | - | `4 pi D^2 S (1+z)^-(1+alpha)` for `S_nu ~ nu^alpha` (double) | W/Hz | settings, u, propagate |
-| `radio_loudness(flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy)` | - | `R = f(6 cm) / f(2500 A)` of rest-frame flux densities, `S_R (nu_R / ((1+z) nu))^alpha / S_2500`, `nu_R = radio_loudness_frequency_ghz` (double) | none | settings, u, propagate |
-| `log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s, log_mass_msun)` | - | field `fundamental_plane_radio` (`merloni03_fundamental_plane`); log10 `nu L_nu` of the core at 5 GHz (double) | log10 erg/s | settings, u, propagate, budget |
-| `log_mass_msun_from_fundamental_plane(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s)` | - | field `fundamental_plane_mass` (`gultekin19_mass_predictor`); a fit with the mass as the dependent variable, not the inverse of the line above (double) | log10 Msun | settings, u, propagate, budget |
-| `virial_log_mass_msun(setKey, line_width_km_s, luminosity_erg_s)` | - | log10 mass from the set of the caller (double) | both > 0 | u, propagate, budget |
-| `radius_luminosity_log_radius_light_days(setKey, luminosity_erg_s)` | - | log10 radius in light-days from the set of the caller (double) | L > 0 | u, propagate, budget |
-| `bolometric_luminosity_constant_erg_s(setKey, luminosity_erg_s)` | - | `factor * L` (erg/s) (double) | `L` finite and above 0 | u, propagate, budget |
-| `bolometric_luminosity_power_law_erg_s(setKey, luminosity_erg_s)` | - | `coefficient (L / reference)^exponent L` (erg/s) (double) | `L` finite and above 0 | u, propagate |
-| `log_cavity_power_erg_s(setKey, log_radio_luminosity_erg_s)` | - | mechanical power from a `LogLinearRelation`; reads no setting (no `_with`; the other forms take the set first) (double) | log10 erg/s | u, propagate, budget |
-| `log_mass_msun_from_velocity_dispersion(velocity_dispersion_km_s)` | - | the same with `Settings::scaling_velocity_dispersion` (default `kh13_msigma`) (double) | velocity_dispersion_km_s > 0 | - |
-| `log_mass_msun_from_bulge_mass(bulge_mass_msun)` | - | the same with `Settings::scaling_bulge_mass` (default `kh13_mbulge`) (double) | bulge_mass_msun > 0 | - |
-| `log_mass_msun_from_bulge_luminosity_k(bulge_luminosity_k_lsun)` | - | the same with `Settings::scaling_bulge_luminosity_k` (default `kh13_mlk`) (double) | luminosity_k_lsun > 0 | - |
-| `log_mass_msun_from_bulge_luminosity_v(bulge_luminosity_v_lsun)` | - | the same with `Settings::scaling_bulge_luminosity_v` (default `mm13_ml_early`) (double) | luminosity_v_lsun > 0 | - |
-| `log_mass_msun_from_stellar_mass(stellar_mass_msun)` | - | the same with `Settings::scaling_stellar_mass` (default `rv15_mbh_mstar_agn`) (double) | stellar_mass_msun > 0 | - |
-| `sphere_of_influence_radius_pc(mass_msun, velocity_dispersion_km_s)` | - | `G M / sigma^2` in parsec (the constants of the settings) (double) | both > 0 | settings, u, propagate |
-| `sphere_of_influence_angle_arcsec(mass_msun, velocity_dispersion_km_s, distance_mpc)` | - | the radius over the distance, times 648000 / pi, arcsecond (double) | all > 0 | settings, u, propagate |
-| `host_log_mass_msun(setKey, host_property)` | - | log10 mass from the set of the caller (`_u`, `_propagate`, `_budget`; no `_with`) (double) | x > 0 | u, propagate, budget |
-| `demarcation_log_ratio(setKey, log_x)` | - | y of the curve (dex); error at or on the right of the pole (double) | plain, `_u`, `_propagate` | u, propagate |
-| `demarcation_excess_dex(setKey, log_x, log_y)` | - | `log_y` minus the curve (dex); vertical distance, not the shortest one (double) | plain, `_u`, `_propagate` | u, propagate |
-| `nii_class(log_nii_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [N II] diagram (`AgnClass`) | - | settings |
-| `sii_class(log_sii_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [S II] diagram (`AgnClass`) | - | settings |
-| `oi_class(log_oi_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [O I] diagram (`AgnClass`) | - | settings |
-| `combined_class(log_nii_ha, log_sii_ha, log_oi_ha, log_oiii_hb)` | class | `EmissionLineClass` (also `Ambiguous`) (`AgnClass`) | plain, `_with` | settings |
-| `electron_density_cm3(doublet, ratio)` | - | cm^-3; linear ratio 6716/6731 or 3729/3726 (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `electron_temperature_oiii_k(ratio)` | - | K; linear ratio (4959+5007)/4363 (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `outflow_max_velocity_km_s(velocity_shift_km_s, sigma_km_s)` | km/s | km/s; `\ (double) | shift\ | settings, u, propagate |
-| `ionised_gas_mass_balmer_msun(line, luminosity_erg_s, density_cm3)` | Msun | Msun; `Hbeta` or `Halpha` (`Oiii5007` is an error: use the next function) (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `ionised_gas_mass_oiii_msun(luminosity_erg_s, density_cm3, log_oxygen_to_solar)` | Msun | Msun; `log_oxygen_to_solar` is log10 of the oxygen abundance in solar units (0: solar) (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `mass_outflow_rate_msun_yr(mass_msun, velocity_km_s, radius_kpc)` | Msun/yr | Msun/yr; `B M v / R` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `outflow_kinetic_power_erg_s(mass_rate_msun_yr, velocity_km_s, sigma_km_s)` | erg/s | erg/s; `(Mdot / 2)(v^2 + 3 sigma^2)`, sigma along one axis (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `outflow_momentum_rate_dyn(mass_rate_msun_yr, velocity_km_s)` | dyn | dyn; divide by `L / c` (L in erg/s, c in cm/s) to compare with the radiation momentum (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `double_power_law_per_dex(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2)` | - | `phi_star / (r^g1 + r^g2)`, `r = 10^(logL - logL*)`; `phi_star / 2` at the break (double) | plain, `_u`, `_propagate` | u, propagate |
-| `double_power_law_per_mag(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta)` | - | the form per magnitude (`0.4 (alpha+1) d` in the exponents) (double) | plain, `_u`, `_propagate` | u, propagate |
-| `bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s, redshift)` | - | Mpc^-3 dex^-1; Hopkins et al. 2007; `bolometric_lf` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s, redshift)` | - | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate |
-| `irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4)` | class | `bool`: the wedge of Donley et al. 2012; `irac_wedge` (boolean) | plain, `_with` | settings |
+| `eddington_luminosity_erg_s(mass_msun)` | erg/s | `4 pi G M m_p c mu_e / sigma_T` (double) | mass above 0 | settings, u, propagate, f32, ratio, i64 |
+| `eddington_luminosity_opacity_erg_s(mass_msun, opacity_cm2_g)` | erg/s | `4 pi G M c / kappa` (double) | both above 0 | settings, u, propagate, f32, ratio, i64 |
+| `electron_scattering_opacity_cm2_g(hydrogen_mass_fraction)` | cm^2/g | `sigma_T (1 + X) / (2 m_u)` (double) | X from 0 to 1 | settings, u, propagate, f32, ratio, i64 |
+| `eddington_ratio(luminosity_bol_erg_s, mass_msun)` | 1 | L divided by the Eddington luminosity (double) | both above 0 | settings, u, propagate, f32, ratio, i64 |
+| `accretion_rate_msun_yr(luminosity_bol_erg_s)` | Msun/yr | `L / (eta c^2)`; the hole grows by `(1 - eta)` times this (double) | L above 0 | settings, u, propagate, f32, ratio, i64 |
+| `eddington_accretion_rate_msun_yr(mass_msun)` | Msun/yr | Eddington luminosity `/ (k c^2)` (double) | mass above 0 | settings, u, propagate, f32, ratio, i64 |
+| `salpeter_time_yr(eddington_ratio)` | yr | e-folding time of the mass (double) | ratio above 0 | settings, u, propagate, f32, ratio, i64 |
+| `mass_after_growth_msun(mass_msun, eddington_ratio, time_yr)` | Msun | `M exp(t / t_Salpeter)` (double) | M and ratio above 0; t from 0 | settings, u, propagate, f32, ratio, i64 |
+| `accretion_rate_thin_disc_msun_yr(luminosity_opt_erg_s, mass_msun, cos_inclination)` | Msun/yr | The thin disc accretion rate in Msun/yr from the optical luminosity in erg/s, the mass in solar masses and the cosine of the inclination (double) | - | settings, u, propagate, budget, f32, ratio, i64 |
+| `dimensionless_accretion_rate_thin_disc(luminosity_5100_erg_s, mass_msun, cos_inclination)` | - | The dimensionless thin disc accretion rate from the luminosity at 5100 Angstrom in erg/s (double) | - | settings, u, propagate, budget, f32, ratio, i64 |
+| `rest_frame_lag_days(lag_observed_days, redshift)` | - | observed lag / (1 + z), days (double) | lag > 0, z >= 0 | u, propagate, f32, ratio, i64, exact |
+| `virial_product_msun(lag_days, line_width_km_s)` | - | `c tau W^2 / (G Msun)`, solar masses (double) | both > 0 | settings, u, propagate, f32, ratio, i64 |
+| `reverberation_log_mass_msun(width_kind, lag_days, line_width_km_s)` | - | log10 of the virial product plus the virial factor setting for the width kind (double) | both > 0 | settings, u, propagate, f32, ratio, i64 |
+| `single_epoch_log_mass_msun(line, line_width_km_s, luminosity_erg_s)` | - | the same with the default set of the line (double) | both > 0 | settings, u, propagate, budget, f32, ratio, i64 |
+| `hbeta_log_radius_light_days(luminosity_5100_erg_s)` | - | the same with `Settings::radius_luminosity_hbeta` (double) | L > 0 | settings, u, propagate, budget, f32, ratio, i64 |
+| `xray_bolometric_correction(luminosity_bol_erg_s)` | - | `K(L) = a (1 + (log10(L / L_sun) / b)^c)` (no unit) (double) | `L_bol` above `L_sun` (1 W = 1e7 erg/s) | settings, u, propagate, budget, f32, ratio, i64 |
+| `bolometric_luminosity_xray_erg_s(luminosity_2_10_kev_erg_s)` | - | `K(L) L` (erg/s) (double) | `L` above `L_sun` | settings, u, propagate, budget, f32, ratio, i64 |
+| `alpha_ox(luminosity_2500_erg_s_hz, luminosity_2_kev_erg_s_hz)` | - | `log10(L_2keV / L_2500) / log10(nu_2keV / nu_2500)` (double) | both above 0 | settings, u, propagate, f32, ratio, i64 |
+| `bolometric_luminosity_continuum_erg_s(band, luminosity_erg_s)` | - | `factor(band) * L` (erg/s); `band` is `ContinuumBand` (double) | `L` finite and above 0 | settings, u, propagate, f32, ratio, i64 |
+| `log_luminosity_2_kev_erg_s_hz(log_luminosity_2500_erg_s_hz)` | - | `y = ry + intercept + slope (x - rx)` of the field `lx_luv` (log10 of erg/s/Hz) (double) | argument finite | settings, u, propagate, budget, f32, ratio, i64 |
+| `alpha_ox_expected(log_luminosity_2500_erg_s_hz)` | - | the same form with the field `alpha_ox_luv` (the sign of `alpha_ox`) (double) | argument finite | settings, u, propagate, f32, ratio, i64 |
+| `power_law_band_ratio(photon_index, from_low_kev, from_high_kev, to_low_kev, to_high_kev)` | - | energy flux in band "to" over band "from" for `N(E) ~ E^-G`, no absorption; smooth at `G = 2` (double) | none | u, propagate, f32, ratio, i64 |
+| `xray_luminosity_erg_s(flux_erg_s_cm2, luminosity_distance_mpc, redshift, photon_index)` | - | `4 pi D^2 F (1+z)^(G-2)` (double) | erg/s | settings, u, propagate, f32, ratio, i64 |
+| `log_luminosity_2_10_kev_from_mir_erg_s(log_luminosity_12um_erg_s)` | - | field `xray_mir` (`asmus15_x_from_mir`); log10 of nuclear `nu L_nu` at 12 um in, log10 of intrinsic 2-10 keV luminosity out (double) | log10 erg/s | settings, u, propagate, f32, ratio, i64 |
+| `radio_luminosity_w_hz(flux_density_jy, luminosity_distance_mpc, redshift, spectral_index)` | - | `4 pi D^2 S (1+z)^-(1+alpha)` for `S_nu ~ nu^alpha` (double) | W/Hz | settings, u, propagate, f32, ratio, i64 |
+| `radio_loudness(flux_density_radio_jy, frequency_ghz, redshift, spectral_index, flux_density_2500_jy)` | - | `R = f(6 cm) / f(2500 A)` of rest-frame flux densities, `S_R (nu_R / ((1+z) nu))^alpha / S_2500`, `nu_R = radio_loudness_frequency_ghz` (double) | none | settings, u, propagate, f32, ratio, i64 |
+| `log_radio_core_luminosity_erg_s(log_luminosity_2_10_kev_erg_s, log_mass_msun)` | - | field `fundamental_plane_radio` (`merloni03_fundamental_plane`); log10 `nu L_nu` of the core at 5 GHz (double) | log10 erg/s | settings, u, propagate, budget, f32, ratio, i64 |
+| `log_mass_msun_from_fundamental_plane(log_radio_core_luminosity_erg_s, log_luminosity_2_10_kev_erg_s)` | - | field `fundamental_plane_mass` (`gultekin19_mass_predictor`); a fit with the mass as the dependent variable, not the inverse of the line above (double) | log10 Msun | settings, u, propagate, budget, f32, ratio, i64 |
+| `virial_log_mass_msun(setKey, line_width_km_s, luminosity_erg_s)` | - | log10 mass from the set of the caller (double) | both > 0 | u, propagate, budget, f32, ratio, i64 |
+| `radius_luminosity_log_radius_light_days(setKey, luminosity_erg_s)` | - | log10 radius in light-days from the set of the caller (double) | L > 0 | u, propagate, budget, f32, ratio, i64 |
+| `bolometric_luminosity_constant_erg_s(setKey, luminosity_erg_s)` | - | `factor * L` (erg/s) (double) | `L` finite and above 0 | u, propagate, budget, f32, ratio, i64 |
+| `bolometric_luminosity_power_law_erg_s(setKey, luminosity_erg_s)` | - | `coefficient (L / reference)^exponent L` (erg/s) (double) | `L` finite and above 0 | u, propagate, f32, ratio, i64 |
+| `log_cavity_power_erg_s(setKey, log_radio_luminosity_erg_s)` | - | mechanical power from a `LogLinearRelation`; reads no setting (no `_with`; the other forms take the set first) (double) | log10 erg/s | u, propagate, budget, f32, ratio, i64 |
+| `log_mass_msun_from_velocity_dispersion(velocity_dispersion_km_s)` | - | the same with `Settings::scaling_velocity_dispersion` (default `kh13_msigma`) (double) | velocity_dispersion_km_s > 0 | f32, ratio, i64 |
+| `log_mass_msun_from_bulge_mass(bulge_mass_msun)` | - | the same with `Settings::scaling_bulge_mass` (default `kh13_mbulge`) (double) | bulge_mass_msun > 0 | f32, ratio, i64 |
+| `log_mass_msun_from_bulge_luminosity_k(bulge_luminosity_k_lsun)` | - | the same with `Settings::scaling_bulge_luminosity_k` (default `kh13_mlk`) (double) | luminosity_k_lsun > 0 | f32, ratio, i64 |
+| `log_mass_msun_from_bulge_luminosity_v(bulge_luminosity_v_lsun)` | - | the same with `Settings::scaling_bulge_luminosity_v` (default `mm13_ml_early`) (double) | luminosity_v_lsun > 0 | f32, ratio, i64 |
+| `log_mass_msun_from_stellar_mass(stellar_mass_msun)` | - | the same with `Settings::scaling_stellar_mass` (default `rv15_mbh_mstar_agn`) (double) | stellar_mass_msun > 0 | f32, ratio, i64 |
+| `sphere_of_influence_radius_pc(mass_msun, velocity_dispersion_km_s)` | - | `G M / sigma^2` in parsec (the constants of the settings) (double) | both > 0 | settings, u, propagate, f32, ratio, i64 |
+| `sphere_of_influence_angle_arcsec(mass_msun, velocity_dispersion_km_s, distance_mpc)` | - | the radius over the distance, times 648000 / pi, arcsecond (double) | all > 0 | settings, u, propagate, f32, ratio, i64 |
+| `host_log_mass_msun(setKey, host_property)` | - | log10 mass from the set of the caller (`_u`, `_propagate`, `_budget`; no `_with`) (double) | x > 0 | u, propagate, budget, f32, ratio, i64 |
+| `demarcation_log_ratio(setKey, log_x)` | - | y of the curve (dex); error at or on the right of the pole (double) | plain, `_u`, `_propagate` | u, propagate, f32, ratio, i64 |
+| `demarcation_excess_dex(setKey, log_x, log_y)` | - | `log_y` minus the curve (dex); vertical distance, not the shortest one (double) | plain, `_u`, `_propagate` | u, propagate, f32, ratio, i64 |
+| `nii_class(log_nii_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [N II] diagram (`AgnClass`) | - | settings, f32, ratio, i64 |
+| `sii_class(log_sii_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [S II] diagram (`AgnClass`) | - | settings, f32, ratio, i64 |
+| `oi_class(log_oi_ha, log_oiii_hb)` | class | The class ('RM_AGN_CLASS_*') in the [O I] diagram (`AgnClass`) | - | settings, f32, ratio, i64 |
+| `combined_class(log_nii_ha, log_sii_ha, log_oi_ha, log_oiii_hb)` | class | `EmissionLineClass` (also `Ambiguous`) (`AgnClass`) | plain, `_with` | settings, f32, ratio, i64 |
+| `electron_density_cm3(doublet, ratio)` | - | cm^-3; linear ratio 6716/6731 or 3729/3726 (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `electron_temperature_oiii_k(ratio)` | - | K; linear ratio (4959+5007)/4363 (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `outflow_max_velocity_km_s(velocity_shift_km_s, sigma_km_s)` | km/s | km/s; `\ (double) | shift\ | settings, u, propagate, f32, ratio, i64 |
+| `ionised_gas_mass_balmer_msun(line, luminosity_erg_s, density_cm3)` | Msun | Msun; `Hbeta` or `Halpha` (`Oiii5007` is an error: use the next function) (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `ionised_gas_mass_oiii_msun(luminosity_erg_s, density_cm3, log_oxygen_to_solar)` | Msun | Msun; `log_oxygen_to_solar` is log10 of the oxygen abundance in solar units (0: solar) (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `mass_outflow_rate_msun_yr(mass_msun, velocity_km_s, radius_kpc)` | Msun/yr | Msun/yr; `B M v / R` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `outflow_kinetic_power_erg_s(mass_rate_msun_yr, velocity_km_s, sigma_km_s)` | erg/s | erg/s; `(Mdot / 2)(v^2 + 3 sigma^2)`, sigma along one axis (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `outflow_momentum_rate_dyn(mass_rate_msun_yr, velocity_km_s)` | dyn | dyn; divide by `L / c` (L in erg/s, c in cm/s) to compare with the radiation momentum (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `double_power_law_per_dex(log_luminosity, log_luminosity_star, phi_star, gamma_1, gamma_2)` | - | `phi_star / (r^g1 + r^g2)`, `r = 10^(logL - logL*)`; `phi_star / 2` at the break (double) | plain, `_u`, `_propagate` | u, propagate, f32, ratio, i64 |
+| `double_power_law_per_mag(absolute_magnitude, magnitude_star, phi_star_per_mag, alpha, beta)` | - | the form per magnitude (`0.4 (alpha+1) d` in the exponents) (double) | plain, `_u`, `_propagate` | u, propagate, f32, ratio, i64 |
+| `bolometric_lf_per_dex_mpc3(log_luminosity_bol_erg_s, redshift)` | - | Mpc^-3 dex^-1; Hopkins et al. 2007; `bolometric_lf` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `xray_lf_per_dex_mpc3(log_luminosity_2_10_kev_erg_s, redshift)` | - | Mpc^-3 dex^-1 (h70); Ueda et al. 2014 LDDE; `xray_lf` (double) | plain, `_with`, `_u`, `_propagate` | settings, u, propagate, f32, ratio, i64 |
+| `irac_agn_selected(flux_density_ch1, flux_density_ch2, flux_density_ch3, flux_density_ch4)` | class | `bool`: the wedge of Donley et al. 2012; `irac_wedge` (boolean) | plain, `_with` | settings, f32, ratio, i64 |
 | `profile_velocities(velocity_km_s, flux)` | km/s | `LineVelocities` (v05, v10, v50, v90, v95, w80, w90, offset, asymmetry) from samples; flux linear between samples; no continuum (noise with negative samples needs a model profile) (`LineVelocities`) | plain, `_u` (flux as `Measured`; velocities exact) | - |
 | `gaussian_sum_velocities(components)` | km/s | the same from a sum of Gaussians (`flux`, `velocity_km_s`, `sigma_km_s`) (`LineVelocities`) | plain, `_u` | - |
 | `double_power_law_mag_parameters(phi_star_per_dex, gamma_1, gamma_2)` | per mag | `MagParameters`: `0.4 phi_star`, `-(g1+1)`, `-(g2+1)` (`MagParameters`) | plain, `_u` | - |

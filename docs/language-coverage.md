@@ -132,9 +132,9 @@ The language packages use the same C library, but some calls have names that fit
 | go | settings_validate | the name is `Settings.Validate`. |
 | go | settings_fingerprint | the value is the FNV-1a hash of the Rust config text, which lists each field in the order of the Rust tables, with the citation of each coefficient and fractions as `p/q`; `Settings.YAML` writes another text, so a hash of it would differ from the value of the C library and would not identify the same settings. |
 
-| python | *_f32 | the forms of this language come with its own task |
-| python | *_ratio | the forms of this language come with its own task |
-| python | *_i64 | the forms of this language come with its own task |
+| python | *_f32 | the name is the base function with numpy.float32 arguments; see `python/pyrmathagn/_runtime.py`. |
+| python | *_ratio | the name is the base function with Fraction arguments; see `python/pyrmathagn/_runtime.py`. |
+| python | *_i64 | the name is the base function with int arguments; see `python/pyrmathagn/_runtime.py`. |
 | wasm | *_i64 | a whole number has no form of its own in JavaScript; pass it as a `bigint` to the `Ratio` form, see `wasm/js/README.md`. |
 | go | *_f32 | the forms of this language come with its own task |
 | go | *_ratio | the forms of this language come with its own task |

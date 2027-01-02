@@ -1,0 +1,1 @@
+- Python package: one name per function now picks the plain, f32, integer or ratio form from the types of its arguments; the generator reads docs/number-forms.tsv; page section Number types.

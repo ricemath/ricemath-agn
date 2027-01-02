@@ -3,10 +3,11 @@ import ctypes
 import itertools
 import sys
 from enum import IntEnum
+from fractions import Fraction
 from typing import Any, NamedTuple
 
 from . import _ffi
-from .errors import from_status
+from .errors import AgnError, from_status
 
 _c = ctypes
 
@@ -118,6 +119,35 @@ def _raise(status, detail):
     raise from_status(status, detail)
 
 
+_EXACT_INT = 2**53
+_I64 = 2**63
+
+
+def _is_f32(x):
+    """True for a numpy.float32 value. numpy is never imported here: the value shows its own type."""
+    t = type(x)
+    return t.__name__ == "float32" and t.__module__ == "numpy"
+
+
+def _check_int(v):
+    """The float of a whole number, or an error when a float cannot hold it."""
+    try:
+        f = float(v)
+    except OverflowError:
+        f = None
+    if f is None or int(f) != v:
+        raise AgnError("OutOfRange", 0, "", f"the integer {v} is not exact as a float")
+    return f
+
+
+def _as_ratio(v):
+    """The C ratio of an int or a Fraction; an error when a part does not fit in 64 bits."""
+    q = Fraction(v)
+    if not (-_I64 <= q.numerator < _I64 and q.denominator < _I64):
+        raise AgnError("OutOfRange", 0, "", f"{v} does not fit in a ratio of 64-bit integers")
+    return _ffi.Ratio(q.numerator, q.denominator)
+
+
 class Func:
     """The forms of one function, read from the C header by tools/gen_python.py."""
 
@@ -157,7 +187,88 @@ class Func:
                 out.append(_c.c_int32)
         return out
 
+    def _form_fn(self, form, out):
+        """The C function of a form, with its types set once."""
+        arg_t = {"f32": _c.c_float, "ratio": _ffi.Ratio, "i64": _c.c_int64}[form]
+        name = "rm_agn_" + self.name + ("_with" if "settings" in self.forms else "") + "_" + form
+        fn = self._fns.get(name)
+        if fn is None:
+            fn = getattr(_ffi.lib, name)
+            fn.restype = _c.c_int32
+            head = [_c.c_void_p] if "settings" in self.forms else []
+            if self.set_key:
+                head += [_c.c_char_p, _c.c_size_t]
+            fn.argtypes = head + [arg_t if k == "d" else _c.c_int32 for k in self.kinds] + [
+                _c.POINTER(type(out)), _c.POINTER(_ffi.Detail)]
+            self._fns[name] = fn
+        return fn
+
+    @staticmethod
+    def _form_arg(form, v):
+        """One real argument converted for its form."""
+        if form == "f32":
+            return float(v)
+        if form == "i64":
+            if not -_I64 <= v < _I64:
+                raise AgnError("OutOfRange", 0, "", f"{v} does not fit in 64 bits")
+            return int(v)
+        return _as_ratio(v)
+
+    def _form_out(self, form, exact):
+        """A fresh C output cell for the form."""
+        if exact:
+            return _ffi.Ratio()
+        if self.out.split(":")[0] == "d":
+            return {"f32": _c.c_float, "ratio": _c.c_double, "i64": _c.c_double}[form]()
+        return _c.c_int32()
+
+    def _form_result(self, form, out):
+        """The Python value of the C output cell."""
+        if isinstance(out, _ffi.Ratio):
+            return Fraction(out.num, out.den)
+        if self.out.split(":")[0] != "d":
+            return bool(out.value) if self.out == "bool" else Class(out.value)
+        if form == "f32":
+            np = sys.modules.get("numpy")
+            return np.float32(out.value) if np is not None else out.value
+        return out.value
+
+    def _form_call(self, form, values, set_key, settings):
+        """One call of a number form: form is f32, ratio or i64."""
+        detail = _ffi.Detail()
+        out = self._form_out(form, form != "f32" and "exact" in self.forms)
+        fn = self._form_fn(form, out)
+        args = self._head("", set_key, settings)
+        for kind, v in zip(self.kinds, values):
+            args.append(int(v) if kind != "d" else self._form_arg(form, v))
+        status = fn(*args, _c.byref(out), _c.byref(detail))
+        if status != 0:
+            _raise(status, detail)
+        return self._form_result(form, out)
+
+    def _pick(self, values):
+        """Looks at the types of the real arguments: (form or None, values for the plain form)."""
+        real = [v for k, v in zip(self.kinds, values) if k == "d"]
+        if any(isinstance(v, bool) for v in real):
+            raise TypeError("a bool is not a number here")
+        if any(_is_uncertain(v) for v in real):
+            return None, values
+        if real and all(_is_f32(v) for v in real):
+            return ("f32" if "f32" in self.forms else None), values
+        if real and all(isinstance(v, (int, Fraction)) and not _is_f32(v) for v in real):
+            if all(isinstance(v, int) for v in real) and "i64" in self.forms:
+                return "i64", values
+            if "ratio" in self.forms:
+                return "ratio", values
+        checked = tuple(_check_int(v) if k == "d" and isinstance(v, int) else v
+                        for k, v in zip(self.kinds, values))
+        return None, checked
+
     def call(self, values, set_key=None, settings=None, correlation=None, budget=False) -> Any:
+        if not budget and correlation is None:
+            form, values = self._pick(values)
+            if form is not None:
+                return self._form_call(form, values, set_key, settings)
         detail = _ffi.Detail()
         uncertain = any(_is_uncertain(v) for k, v in zip(self.kinds, values) if k == "d")
         if budget:

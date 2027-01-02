@@ -99,6 +99,31 @@ def number_form(name, names):
     return any(name.endswith(s) and name[:-len(s)] in names for s in ("_f32", "_ratio", "_i64"))
 
 
+NUMBER_FORMS = (("f32", "_f32", 3), ("ratio", "_ratio", 5), ("i64", "_i64", 6))
+
+
+def number_rows():
+    """The rows of docs/number-forms.tsv: function -> {form: the cell}. A `-` cell means no such form."""
+    path = ROOT / "docs" / "number-forms.tsv"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    head = lines[0].split("\t")
+    col = {"f32": head.index("f32"), "ratio": head.index("ratio"), "i64": head.index("integer")}
+    rows = {}
+    for line in lines[1:]:
+        f = line.split("\t")
+        rows[f[1]] = {k: f[i] if i < len(f) else "-" for k, i in col.items()}
+    return rows
+
+
+def number_forms_of(n, has_with, names, rows):
+    """The number forms that the C header has for this function and the list allows."""
+    stem = n + ("_with" if has_with else "")
+    row = rows.get(stem, {})
+    return [k for k, suffix, _ in NUMBER_FORMS
+            if stem + suffix in names and row.get(k, "-") not in ("-", "")] + (
+        ["exact"] if row.get("ratio") == "exact" else [])
+
+
 def collect(items):
     """Splits the header into (generated functions, hand-written names)."""
     names = {n for n, _, _ in items}
@@ -106,6 +131,7 @@ def collect(items):
     bases = [n for n, _, _ in items if n.startswith("settings_") is False and not any(
         n.endswith(s) and n[: -len(s)] in names for s in SUFFIXES)]
     funcs, specials = [], []
+    rows = number_rows()
     for n in bases:
         comment, params = byname[n]
         info = classify(params)
@@ -117,6 +143,7 @@ def collect(items):
         forms = ["settings"] if has_with else []
         forms += [tag for s, tag in (("_u", "u"), ("_propagate", "propagate"), ("_budget", "budget"))
                   if n + s in names]
+        forms += number_forms_of(n, has_with, names, rows)
         funcs.append((n, comment, set_key, kinds, out, forms, has_with))
     return funcs, specials
 

@@ -46,6 +46,53 @@ print(agn.eddington_ratio(9e44, (1e8, 2e7)))
 Uncertain(value=0.07159533249030499, std_dev=0.014319066498060997, warning=None)
 ```
 
+## Number types
+
+Each function has one name. The name looks at the types of its number arguments and picks the form:
+
+- All `float`: the plain form, with `float` in and `float` out.
+- All `numpy.float32`: the `f32` form, with `numpy.float32` out. The package does not import numpy; it only
+  reads the type of the value you give it.
+- All `int` (or `int` and `fractions.Fraction`): the exact form. The integers are sent as they are, and a
+  `Fraction` as its numerator and denominator (both must fit in 64 bits). A result that is exact
+  (`rest_frame_lag_days`) is a `Fraction`; another result is a `float`, rounded once at the end.
+- An `int` or a `Fraction` beside a `float`: the plain form. Each `int` must be held exactly by a `float`
+  (up to 2**53); `2**53 + 1` is an error. A `bool` is refused with `TypeError`.
+
+```python
+from fractions import Fraction
+
+import pyrmathagn as agn
+
+print(agn.rest_frame_lag_days(30, 1))
+print(agn.rest_frame_lag_days(Fraction(45, 2), Fraction(1, 2)))
+print(agn.rest_frame_lag_days(30.0, 1.0))
+print(agn.eddington_ratio(10**12, 10**8))
+```
+
+```output
+15
+15
+15.0
+7.955036943367222e-35
+```
+
+```py
+import numpy as np
+
+import pyrmathagn as agn
+
+print(repr(agn.eddington_ratio(np.float32(1e12), np.float32(1e8))))  # a numpy.float32 result
+```
+
+A `float32` result above the range of `f32`, a zero denominator and a number that does not fit in 64 bits are
+errors (`AgnError`). The names of the forms (`NAME_f32`, `NAME_ratio`, `NAME_i64`) are not Python names.
+
+Functions with no such form: `profile_velocities`, `gaussian_sum_velocities`, `one_over_va_density` and
+`binned_density` (the argument is a list, and the C library has no form for it),
+`double_power_law_mag_parameters` (the result is a structure, and the C library has no form for it), and the
+`*_batch` functions (the output is a whole array of `float`). The `Settings` calls have no number form.
+
 ## Settings
 
 A `Settings` holds every number with its standard deviation. The sources are, from the weakest: the defaults, the file
